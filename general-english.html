@@ -3,8 +3,27 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Elementary Level - English လေ့လာရေး</title>
-  
+  <meta name="theme-color" content="#050b18">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Elementary Level (A2) — MEPT Master Hub</title>
+
+  <!-- ============================================================
+       LOGIN GUARD (MEPT Standard)
+       ============================================================ -->
+  <script>
+  (function() {
+    document.documentElement.style.visibility = 'hidden';
+    var raw = localStorage.getItem('mept_session');
+    var session = null;
+    try { session = raw ? JSON.parse(raw) : null; } catch (e) {}
+    if (!session || !session.username) {
+      window.location.replace('login.html');
+    } else {
+      document.documentElement.style.visibility = 'visible';
+    }
+  })();
+  </script>
+
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script>
@@ -36,6 +55,7 @@
         <span class="font-bold text-slate-900 hidden sm:block">🌿 Elementary Level</span>
       </div>
       <div class="flex items-center gap-3">
+        <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200" id="userChip">👤 Guest</span>
         <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-blue-100 text-blue-800" id="xpBadge">⚡ 0 XP</span>
         <button onclick="logout()" class="text-sm font-bold text-slate-500 hover:text-rose-600 transition-colors">ထွက်မည်</button>
       </div>
@@ -44,12 +64,12 @@
 
   <!-- VIEW 1: LESSON GRID -->
   <main id="gridView" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 fade-in">
-    
-    <!-- Hero Banner (Blue Theme) -->
+
+    <!-- Hero Banner -->
     <div class="rounded-3xl p-8 sm:p-12 mb-10 text-white shadow-xl relative overflow-hidden bg-gradient-to-r from-blue-700 to-cyan-600">
       <div class="absolute top-0 right-0 -mr-16 -mt-16 w-64 h-64 rounded-full bg-white opacity-10"></div>
       <div class="absolute bottom-0 right-32 -mb-10 w-32 h-32 rounded-full bg-white opacity-10"></div>
-      
+
       <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div>
           <div class="flex items-center gap-3 mb-3">
@@ -142,53 +162,76 @@
 
   <script>
     // ==========================================
-    // 1. AUTHENTICATION & GLOBAL FUNCTIONS
+    // 1. AUTHENTICATION (MEPT Standard)
     // ==========================================
-    const stateData = localStorage.getItem('englishPlatformState');
-    if (!stateData) {
-      alert('ဤစာမျက်နှာကို ကြည့်ရှုရန် ဦးစွာ Key ID ဖြင့် ဝင်ရောက်ပါ။');
-      window.location.href = 'login.html';
+    var sessionRaw = localStorage.getItem('mept_session');
+    var session = null;
+    try { session = sessionRaw ? JSON.parse(sessionRaw) : null; } catch (e) {}
+    if (!session || !session.username) {
+      window.location.replace('login.html');
     }
-    let state = JSON.parse(stateData);
-    document.getElementById('xpBadge').innerText = `⚡ ${state.xp || 0} XP`;
 
-    function speakText(text, lang = 'en-US') {
+    // Display username
+    var userChip = document.getElementById('userChip');
+    if (userChip) userChip.innerHTML = '👤 ' + session.username;
+
+    // ==========================================
+    // 2. PROGRESS STATE (separate key)
+    // ==========================================
+    var STATE_KEY = 'mept_elementary_state';
+    var stateRaw = localStorage.getItem(STATE_KEY);
+    var state = stateRaw ? JSON.parse(stateRaw) : { xp: 0, completedLessons: [], awards: [] };
+    if (!state.awards) state.awards = [];
+    if (!state.completedLessons) state.completedLessons = [];
+    if (typeof state.xp !== 'number') state.xp = 0;
+
+    function saveState() {
+      localStorage.setItem(STATE_KEY, JSON.stringify(state));
+    }
+
+    document.getElementById('xpBadge').innerText = '⚡ ' + (state.xp || 0) + ' XP';
+
+    // ==========================================
+    // 3. GLOBAL FUNCTIONS
+    // ==========================================
+    function speakText(text, lang) {
+      lang = lang || 'en-US';
       if (!('speechSynthesis' in window)) return alert('Browser တွင် AI အသံ မပံ့ပိုးပါ။');
       window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(text);
+      var u = new SpeechSynthesisUtterance(text);
       u.lang = lang;
       u.rate = 0.9;
       window.speechSynthesis.speak(u);
     }
 
     function startSpeech(index) {
-      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SR) return alert('Speech Recognition မပံ့ပိုးပါ။');
-      const rec = new SR();
+      var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) return alert('Speech Recognition မပံ့ပိုးပါ။ (Chrome/Edge ကို သုံးပါ)');
+      var rec = new SR();
       rec.lang = 'en-US';
-      rec.onresult = (e) => {
-        document.getElementById(`user-speak-${index}`).innerText = `🗣️ သင်ပြောသည်: "${e.results[0][0].transcript}"`;
-        document.getElementById(`ans-box-${index}`).classList.remove('hidden');
+      rec.onresult = function(e) {
+        document.getElementById('user-speak-' + index).innerText = '🗣️ သင်ပြောသည်: "' + e.results[0][0].transcript + '"';
+        document.getElementById('ans-box-' + index).classList.remove('hidden');
       };
       rec.start();
       alert('🎤 ပြောပါ...');
     }
 
     // ==========================================
-    // 2. MASSIVE DATA FOR 14 LESSONS (Elementary A2)
+    // 4. LESSON DATA (14 Lessons A2)
     // ==========================================
-    const lessonsData = [
-      // Lesson 1
+    var lessonsData = [
+      // ---------- Lesson 1 ----------
       {
         id: 'ele-1', unit: 'Unit 1', title: 'Simple Present Tense', titleMM: 'ပစ္စုပ္ပန်ကာလ ရိုးရိုး',
         explanation: 'နေ့စဉ် ပုံမှန်လုပ်ဆောင်သော အလေ့အကျင့်များ၊ အမှန်တရားများနှင့် သဘာဝဖြစ်စဉ်များကို ဖော်ပြရာတွင် Simple Present Tense ကို အသုံးပြုပါသည်။',
         vocab: [
-          ['Always', 'အမြဲတမ်း - ဘယ်တော့မှ မပြောင်းလဲဘဲ ပုံမှန်ဖြစ်ပျက်နေသော အခြေအနေကို ဖော်ပြရာတွင် သုံးသည်။ (ဥပမာ - The sun always rises in the east.)'],
-          ['Usually', 'များသောအားဖြင့် - နေ့စဉ်လုပ်ငန်းစဉ်တွင် အများစုလုပ်လေ့ရှိသည့် အလေ့အကျင့်ကို ပြသရန် သုံးသည်။ (ဥပမာ - I usually wake up at 6 AM.)'],
+          ['Always', 'အမြဲတမ်း - ဘယ်တော့မှ မပြောင်းလဲဘဲ ပုံမှန်ဖြစ်ပျက်နေသော အခြေအနေကို ဖော်ပြရာတွင် သုံးသည်။'],
+          ['Usually', 'များသောအားဖြင့် - နေ့စဉ်လုပ်ငန်းစဉ်တွင် အများစုလုပ်လေ့ရှိသည့် အလေ့အကျင့်ကို ပြသရန် သုံးသည်။'],
           ['Often', 'မကြာခဏ - တစ်ခါတစ်ရံထက် ပိုပြီး ဖြစ်ပျက်လေ့ရှိသည့် အခြေအနေကို ဖော်ပြသည်။'],
           ['Sometimes', 'တစ်ခါတစ်ရံ - အမြဲတမ်းမဟုတ်ဘဲ ရံဖန်ရံခါမှသာ ဖြစ်ပျက်လေ့ရှိသည့် အခြေအနေကို ပြသသည်။'],
           ['Never', 'ဘယ်တော့မှ - လုံးဝမဖြစ်ပျက်ဘူးဆိုသည့် အဓိပ္ပာယ်ဖြင့် ငြင်းပယ်ရာတွင် သုံးသည်။'],
-          ['Routine', 'ပုံမှန်လုပ်ငန်းစဉ် - နေ့စဉ် သို့မဟုတ် အချိန်မှန် လုပ်လေ့ရှိသည့် အလုပ်များဖြစ်သည်။ (ဥပမာ - Morning routine)'],
+          ['Routine', 'ပုံမှန်လုပ်ငန်းစဉ် - နေ့စဉ် သို့မဟုတ် အချိန်မှန် လုပ်လေ့ရှိသည့် အလုပ်များဖြစ်သည်။'],
           ['Fact', 'အမှန်တရား - သက်သေပြနိုင်သော သို့မဟုတ် လူတိုင်းလက်ခံထားသော အချက်အလက်ဖြစ်သည်။'],
           ['Habit', 'အလေ့အကျင့် - ထပ်ခါတလဲလဲ ပြုလုပ်ရာမှ ဖြစ်ပေါ်လာသော ပုံမှန်အပြုအမူဖြစ်သည်။'],
           ['Work', 'အလုပ်လုပ်သည် - အသက်မွေးဝမ်းကြောင်းအတွက် သို့မဟုတ် တာဝန်တစ်ခုကို ဆောင်ရွက်ခြင်းဖြစ်သည်။'],
@@ -220,14 +263,14 @@
           ['သူမက တက္ကသိုလ်မှာ ပညာသင်နေတဲ့အတွက် တစ်ခါတစ်ရံ အိမ်ပြန်နောက်ကျတယ်။', 'She sometimes comes home late because she is studying at university.']
         ],
         mockTest: [
-          ["'She ___ in a hospital.'",['work','works','working','worked'],1],
-          ["'They ___ English every day.'",['studies','study','studying','studied'],1],
-          ["'___ you like tea?'",['Do','Does','Is','Are'],0],
-          ["'He ___ like coffee.' (ငြင်းပယ်)",['don\'t','doesn\'t','isn\'t','aren\'t'],1],
-          ["'How often ___ you exercise?'",['do','does','is','are'],0]
+          ["'She ___ in a hospital.'", ['work', 'works', 'working', 'worked'], 1],
+          ["'They ___ English every day.'", ['studies', 'study', 'studying', 'studied'], 1],
+          ["'___ you like tea?'", ['Do', 'Does', 'Is', 'Are'], 0],
+          ["'He ___ like coffee.' (ငြင်းပယ်)", ['don\'t', 'doesn\'t', 'isn\'t', 'aren\'t'], 1],
+          ["'How often ___ you exercise?'", ['do', 'does', 'is', 'are'], 0]
         ]
       },
-      // Lesson 2
+      // ---------- Lesson 2 ----------
       {
         id: 'ele-2', unit: 'Unit 2', title: 'Present Continuous Tense', titleMM: 'ပစ္စုပ္ပန် ဆက်လက်ကာလ',
         explanation: 'လက်ရှိအချိန်တွင် ဖြစ်ပျက်နေသော သို့မဟုတ် လုပ်ဆောင်နေဆဲ ဖြစ်ရပ်များကို ဖော်ပြရာတွင် Present Continuous Tense ကို အသုံးပြုသည်။',
@@ -235,7 +278,7 @@
           ['Now', 'ယခု - စကားပြောနေသည့် အချိန်တိတိကို ရည်ညွှန်းသည်။'],
           ['Right now', 'အခုလက်ငင်း - ချက်ချင်းဖြစ်ပျက်နေသော အခြေအနေကို ပြသရန် သုံးသည်။'],
           ['At the moment', 'လက်ရှိအချိန်တွင် - ယခုအချိန်တွင် ဖြစ်ပျက်နေသည့် ကိစ္စအတွက် သုံးသည်။'],
-          ['Look!', 'ကြည့်ပါ! - လက်ရှိဖြစ်ပျက်နေသော အရာတစ်ခုကို အခြားသူအား အာရုံစိုက်စေလိုရာတွင် သုံးသည်။'],
+          ['Look!', 'ကြည့်ပါ! - လက်ရှိဖြစ်ပျက်နေသော အရာတစ်ခုကို အာရုံစိုက်စေလိုရာတွင် သုံးသည်။'],
           ['Listen!', 'နားထောင်ပါ! - လက်ရှိကြားနေရသော အသံကို အာရုံစိုက်စေလိုရာတွင် သုံးသည်။'],
           ['Wearing', 'ဝတ်ဆင်နေသည် - လက်ရှိအချိန်တွင် ခန္ဓာကိုယ်ပေါ်တွင် ရှိနေသော အဝတ်အစားကို ဆိုလိုသည်။'],
           ['Doing', 'လုပ်ဆောင်နေသည် - တစ်စုံတစ်ခုကို လုပ်နေဆဲဖြစ်ကြောင်း ဖော်ပြသည်။'],
@@ -269,21 +312,21 @@
           ['ကျွန်မတို့ ဟိုတယ်မှာ နေထိုင်နေတယ်၊ မနက်ဖြန် ပြန်သွားမယ်။', 'We are staying at a hotel, and we are going back tomorrow.']
         ],
         mockTest: [
-          ["'I ___ reading a book now.'",['am','is','are','be'],0],
-          ["'She ___ cooking dinner.'",['am','is','are','be'],1],
-          ["'They ___ playing football.'",['am','is','are','be'],2],
-          ["'What ___ you doing?'",['am','is','are','be'],2],
-          ["'Look! It ___ raining.'",['am','is','are','be'],1]
+          ["'I ___ reading a book now.'", ['am', 'is', 'are', 'be'], 0],
+          ["'She ___ cooking dinner.'", ['am', 'is', 'are', 'be'], 1],
+          ["'They ___ playing football.'", ['am', 'is', 'are', 'be'], 2],
+          ["'What ___ you doing?'", ['am', 'is', 'are', 'be'], 2],
+          ["'Look! It ___ raining.'", ['am', 'is', 'are', 'be'], 1]
         ]
       },
-      // Lesson 3
+      // ---------- Lesson 3 ----------
       {
         id: 'ele-3', unit: 'Unit 3', title: 'Simple Past Tense', titleMM: 'အတိတ်ကာလ ရိုးရိုး',
         explanation: 'အတိတ်တွင် ဖြစ်ပျက်ခဲ့ပြီး ပြီးဆုံးသွားသော အဖြစ်အပျက်များကို ပြောပြရာတွင် Simple Past Tense ကို အသုံးပြုသည်။',
         vocab: [
           ['Yesterday', 'မနေ့က - ဒီနေ့မတိုင်မီ ကြာခဲ့သော တစ်ရက်တာကာလဖြစ်သည်။'],
           ['Last week', 'ပြီးခဲ့သောအပတ် - ယခုအပတ်မတိုင်မီ အပတ်ကာလဖြစ်သည်။'],
-          ['Ago', 'က - အတိတ်ကာလ တစ်ခုကို ရည်ညွှန်းပြီး အဆုံးတွင် ထည့်သုံးသည်။ (ဥပမာ - two days ago)'],
+          ['Ago', 'က - အတိတ်ကာလ တစ်ခုကို ရည်ညွှန်းပြီး အဆုံးတွင် ထည့်သုံးသည်။'],
           ['Visited', 'သွားရောက်လည်ပတ်ခဲ့သည် - လူတစ်ဦး သို့မဟုတ် နေရာတစ်ခုသို့ သွားရောက်ခဲ့ခြင်းဖြစ်သည်။'],
           ['Watched', 'ကြည့်ရှုခဲ့သည် - ရုပ်ရှင်၊ တီဗီ သို့မဟုတ် ပွဲတစ်ခုကို အတိတ်က ကြည့်ခဲ့ခြင်းဖြစ်သည်။'],
           ['Played', 'ကစားခဲ့သည် - အတိတ်က အချိန်တစ်ခုတွင် ဂိမ်း သို့မဟုတ် အားကစားကို ပါဝင်ကစားခဲ့ခြင်းဖြစ်သည်။'],
@@ -318,14 +361,14 @@
           ['ကျွန်တော် ကမ်းခြေမှာ လှပတဲ့ နေဝင်ချိန်ကို မြင်ခဲ့ရတယ်။', 'I saw a beautiful sunset at the beach.']
         ],
         mockTest: [
-          ["'I ___ to the market yesterday.'",['go','went','gone','going'],1],
-          ["'She ___ a new dress last week.'",['buy','bought','buying','buys'],1],
-          ["'___ you watch TV last night?'",['Do','Does','Did','Are'],2],
-          ["'We ___ not go to school yesterday.'",['do','does','did','are'],2],
-          ["'They ___ football two days ago.'",['play','played','playing','plays'],1]
+          ["'I ___ to the market yesterday.'", ['go', 'went', 'gone', 'going'], 1],
+          ["'She ___ a new dress last week.'", ['buy', 'bought', 'buying', 'buys'], 1],
+          ["'___ you watch TV last night?'", ['Do', 'Does', 'Did', 'Are'], 2],
+          ["'We ___ not go to school yesterday.'", ['do', 'does', 'did', 'are'], 2],
+          ["'They ___ football two days ago.'", ['play', 'played', 'playing', 'plays'], 1]
         ]
       },
-      // Lesson 4
+      // ---------- Lesson 4 ----------
       {
         id: 'ele-4', unit: 'Unit 4', title: 'Future Plans (Will / Going to)', titleMM: 'အနာဂတ် အစီအစဉ်များ',
         explanation: 'အနာဂတ်တွင် လုပ်ဆောင်ရန် စီစဉ်ထားသော အစီအစဉ်များ (Going to) နှင့် ချက်ချင်းဆုံးဖြတ်လိုက်သော အရာများ၊ ကတိများ (Will) ကို ဖော်ပြပုံကို လေ့လာပါ။',
@@ -367,14 +410,14 @@
           ['မင်း ငါ့ကို ကူညီပေးမလား? ငါ အရမ်းအလုပ်များနေလို့။', 'Will you help me? I am very busy.']
         ],
         mockTest: [
-          ["'I ___ going to visit my aunt tomorrow.'",['am','is','are','be'],0],
-          ["'She ___ help you with your homework.' (ကတိ)",['will','is','are','going'],0],
-          ["'What ___ you going to do?'",['am','is','are','be'],2],
-          ["'We ___ going to travel next month.'",['am','is','are','be'],2],
-          ["'I think it ___ rain tonight.'",['will','is','are','going'],0]
+          ["'I ___ going to visit my aunt tomorrow.'", ['am', 'is', 'are', 'be'], 0],
+          ["'She ___ help you with your homework.' (ကတိ)", ['will', 'is', 'are', 'going'], 0],
+          ["'What ___ you going to do?'", ['am', 'is', 'are', 'be'], 2],
+          ["'We ___ going to travel next month.'", ['am', 'is', 'are', 'be'], 2],
+          ["'I think it ___ rain tonight.'", ['will', 'is', 'are', 'going'], 0]
         ]
       },
-      // Lesson 5
+      // ---------- Lesson 5 ----------
       {
         id: 'ele-5', unit: 'Unit 5', title: 'Present Perfect Tense', titleMM: 'ပစ္စုပ္ပန် ပြီးမြောက်ကာလ',
         explanation: 'အတိတ်တွင် ဖြစ်ပျက်ခဲ့သော်လည်း လက်ရှိအချိန်အထိ လွှမ်းမိုးမှုရှိနေသော အခြေအနေများ သို့မဟုတ် အတွေ့အကြုံများကို ပြောဆိုရာတွင် သုံးသည်။',
@@ -384,8 +427,8 @@
           ['Already', 'ပြီးသွားပြီ - မျှော်လင့်ထားသည်ထက် စောပြီး ပြီးမြောက်သွားကြောင်း ပြသသည်။'],
           ['Yet', 'သေး - မပြီးသေးကြောင်း ဖော်ပြရာတွင် ငြင်းပယ်ဝါကျနှင့် မေးခွန်းများတွင် သုံးသည်။'],
           ['Just', 'ယခုလေးတင် - သိပ်မကြာသေးမီက ဖြစ်ပျက်ခဲ့သော အရာကို ဖော်ပြသည်။'],
-          ['Since', 'ကတည်းက - အချိန်တစ်ခုမှ စတင်ခဲ့သည့် အချိန်ကာလကို ဖော်ပြသည်။ (ဥပမာ - since 2020)'],
-          ['For', 'ကြာ - အချိန်ကာလ တစ်ခုကို အလျားအတိုင်း အတိုင်းအတာပြရန် သုံးသည်။ (ဥပမာ - for 2 years)'],
+          ['Since', 'ကတည်းက - အချိန်တစ်ခုမှ စတင်ခဲ့သည့် အချိန်ကာလကို ဖော်ပြသည်။'],
+          ['For', 'ကြာ - အချိန်ကာလ တစ်ခုကို အလျားအတိုင်း အတိုင်းအတာပြရန် သုံးသည်။'],
           ['Experience', 'အတွေ့အကြုံ - လုပ်ဆောင်ခဲ့ခြင်းကြောင့် ရရှိလာသော ဗဟုသုတဖြစ်သည်။'],
           ['Achieve', 'အောင်မြင်စွာ ပြီးမြောက်သည် - ကြိုးစားအားထုတ်မှုဖြင့် ရည်မှန်းချက်တစ်ခုကို ပြီးမြောက်ခြင်းဖြစ်သည်။'],
           ['Recently', 'မကြာသေးမီက - သိပ်မကြာသေးသော အတိတ်ကာလကို ရည်ညွှန်းသည်။']
@@ -416,14 +459,14 @@
           ['သူက သူ့ရဲ့ ပညာသင်ဆု ရည်မှန်းချက်ကို အောင်မြင်စွာ ပြီးမြောက်ခဲ့ပါပြီ။', 'He has achieved his scholarship goal.']
         ],
         mockTest: [
-          ["'I have ___ my homework.'",['do','did','done','doing'],2],
-          ["'She has ___ to Japan.'",['go','went','gone','going'],2],
-          ["'Have you ___ eaten sushi?'",['ever','never','already','yet'],0],
-          ["'I have not finished ___ .'",['already','yet','ever','just'],1],
-          ["'We have lived here ___ 2010.'",['for','since','in','at'],1]
+          ["'I have ___ my homework.'", ['do', 'did', 'done', 'doing'], 2],
+          ["'She has ___ to Japan.'", ['go', 'went', 'gone', 'going'], 2],
+          ["'Have you ___ eaten sushi?'", ['ever', 'never', 'already', 'yet'], 0],
+          ["'I have not finished ___ .'", ['already', 'yet', 'ever', 'just'], 1],
+          ["'We have lived here ___ 2010.'", ['for', 'since', 'in', 'at'], 1]
         ]
       },
-      // Lesson 6
+      // ---------- Lesson 6 ----------
       {
         id: 'ele-6', unit: 'Unit 6', title: 'Comparatives & Superlatives', titleMM: 'နှိုင်းယှဉ်ခြင်း',
         explanation: 'အရာဝတ္ထု နှစ်ခု သို့မဟုတ် အများအပြားကို နှိုင်းယှဉ်၍ ပိုကောင်းကြောင်း၊ ပိုမြန်ကြောင်း ပြောဆိုရာတွင် -er / more နှင့် -est / most တို့ကို စနစ်တကျ သုံးစွဲပုံ ဖြစ်ပါသည်။',
@@ -434,7 +477,7 @@
           ['More expensive', 'ပိုပြီးဈေးကြီးသော - ဈေးနှုန်းကို နှိုင်းယှဉ်ရာတွင် သုံးသည်။'],
           ['The best', 'အကောင်းဆုံး - အရာဝတ္ထုအားလုံးထဲမှ အမြင့်ဆုံးအဆင့်ကို ဖော်ပြသည်။'],
           ['The most beautiful', 'အလှဆုံး - အလှတရားကို နှိုင်းယှဉ်ရာတွင် အမြင့်ဆုံးအဆင့်ကို ပြသသည်။'],
-          ['Than', 'ထက် - နှိုင်းယှဉ်ရာတွင် သုံးသော စကားလုံးဖြစ်သည်။ (ဥပမာ - taller than)'],
+          ['Than', 'ထက် - နှိုင်းယှဉ်ရာတွင် သုံးသော စကားလုံးဖြစ်သည်။'],
           ['Compare', 'နှိုင်းယှဉ်သည် - တူညီမှု သို့မဟုတ် ကွဲပြားမှုကို ကြည့်ရှုခြင်းဖြစ်သည်။'],
           ['Difference', 'ကွဲပြားမှု - အရာနှစ်ခုကြားတွင် မတူညီသော အချက်ဖြစ်သည်။'],
           ['Similar', 'ဆင်တူသော - အရာနှစ်ခုက ပုံစံတူညီခြင်းဖြစ်သည်။']
@@ -465,21 +508,21 @@
           ['သူမက ကျွန်တော်တွေ့ဖူးသမျှထဲမှာ အလှဆုံးမိန်းကလေးပါ။', 'She is the most beautiful girl I have ever met.']
         ],
         mockTest: [
-          ["'A car is ___ than a bike.'",['fast','faster','fastest','more fast'],1],
-          ["'She is the ___ girl in the class.'",['tall','taller','tallest','most tall'],2],
-          ["'This book is ___ expensive than that one.'",['more','most','much','very'],0],
-          ["'Yangon is ___ than Mandalay.'",['big','bigger','biggest','more big'],1],
-          ["'He is the most ___ person.'",['famous','famouser','famousest','more famous'],0]
+          ["'A car is ___ than a bike.'", ['fast', 'faster', 'fastest', 'more fast'], 1],
+          ["'She is the ___ girl in the class.'", ['tall', 'taller', 'tallest', 'most tall'], 2],
+          ["'This book is ___ expensive than that one.'", ['more', 'most', 'much', 'very'], 0],
+          ["'Yangon is ___ than Mandalay.'", ['big', 'bigger', 'biggest', 'more big'], 1],
+          ["'He is the most ___ person.'", ['famous', 'famouser', 'famousest', 'more famous'], 0]
         ]
       },
-      // Lesson 7
+      // ---------- Lesson 7 ----------
       {
         id: 'ele-7', unit: 'Unit 7', title: 'Prepositions of Time & Place', titleMM: 'အချိန်နှင့် နေရာ ဝိဘတ်များ',
         explanation: 'အချိန်ကို ဖော်ပြသည့် in, on, at နှင့် နေရာကို ဖော်ပြသည့် in, on, at, under, next to စသည်တို့ကို မှန်ကန်စွာ အသုံးပြုပုံကို လေ့လာပါ။',
         vocab: [
-          ['In', 'ထဲတွင် - လ၊ နှစ်၊ ရာသီ သို့မဟုတ် ပိတ်ထားသော နေရာများအတွက် သုံးသည်။ (in 2026, in the box)'],
-          ['On', 'အပေါ်တွင် - နေ့ရက်၊ ရက်စွဲ သို့မဟုတ် မျက်နှာပြင်ပေါ်တွင် ရှိခြင်းအတွက် သုံးသည်။ (on Monday, on the table)'],
-          ['At', 'တွင် - နာရီအတိအကျ သို့မဟုတ် တိကျသော နေရာတစ်ခုအတွက် သုံးသည်။ (at 7 PM, at the bus stop)'],
+          ['In', 'ထဲတွင် - လ၊ နှစ်၊ ရာသီ သို့မဟုတ် ပိတ်ထားသော နေရာများအတွက် သုံးသည်။'],
+          ['On', 'အပေါ်တွင် - နေ့ရက်၊ ရက်စွဲ သို့မဟုတ် မျက်နှာပြင်ပေါ်တွင် ရှိခြင်းအတွက် သုံးသည်။'],
+          ['At', 'တွင် - နာရီအတိအကျ သို့မဟုတ် တိကျသော နေရာတစ်ခုအတွက် သုံးသည်။'],
           ['Under', 'အောက်တွင် - တစ်စုံတစ်ခု၏ အောက်ဘက်တွင် ရှိနေခြင်းဖြစ်သည်။'],
           ['Next to', 'ဘေးတွင် - တစ်စုံတစ်ခု သို့မဟုတ် တစ်ဦးဦး၏ ဘေးတိုက်တွင် ရှိခြင်းဖြစ်သည်။'],
           ['Between', 'အကြားတွင် - အရာနှစ်ခု သို့မဟုတ် နှစ်ဦး၏ အလယ်တွင် ရှိခြင်းဖြစ်သည်။'],
@@ -489,9 +532,9 @@
           ['Outside', 'အပြင်ဘက်တွင် - တစ်စုံတစ်ခု၏ အပြင်ဘက်တွင် ရှိနေခြင်းဖြစ်သည်။']
         ],
         patterns: [
-          ['I wake up at [time].', 'ကျွန်တော် [အချိန်] မှာ နိုးတယ်။ (at 6 AM)'],
-          ['My birthday is in [month].', 'ကျွန်တော့်မွေးနေ့က [လ] မှာ ရှိတယ်။ (in May)'],
-          ['I will see you on [day].', '[ရက်] မှာ တွေ့ကြမယ်။ (on Monday)'],
+          ['I wake up at [time].', 'ကျွန်တော် [အချိန်] မှာ နိုးတယ်။'],
+          ['My birthday is in [month].', 'ကျွန်တော့်မွေးနေ့က [လ] မှာ ရှိတယ်။'],
+          ['I will see you on [day].', '[ရက်] မှာ တွေ့ကြမယ်။'],
           ['The cat is under the table.', 'ကြောင်က စားပွဲအောက်မှာ ရှိတယ်။'],
           ['The bank is next to the hospital.', 'ဘဏ်က ဆေးရုံဘေးမှာ ရှိတယ်။']
         ],
@@ -514,20 +557,20 @@
           ['သူက ကျွန်တော့်ရှေ့မှာ ထိုင်နေတယ်။', 'He is sitting in front of me.']
         ],
         mockTest: [
-          ["'I wake up ___ 6 AM.'",['in','on','at','by'],2],
-          ["'My birthday is ___ May.'",['in','on','at','by'],0],
-          ["'I will see you ___ Monday.'",['in','on','at','by'],1],
-          ["'The book is ___ the table.'",['in','on','at','by'],1],
-          ["'The cat is ___ the table.' (အောက်တွင်)",['on','under','next to','in'],1]
+          ["'I wake up ___ 6 AM.'", ['in', 'on', 'at', 'by'], 2],
+          ["'My birthday is ___ May.'", ['in', 'on', 'at', 'by'], 0],
+          ["'I will see you ___ Monday.'", ['in', 'on', 'at', 'by'], 1],
+          ["'The book is ___ the table.'", ['in', 'on', 'at', 'by'], 1],
+          ["'The cat is ___ the table.' (အောက်တွင်)", ['on', 'under', 'next to', 'in'], 1]
         ]
       },
-      // Lesson 8
+      // ---------- Lesson 8 ----------
       {
         id: 'ele-8', unit: 'Unit 8', title: 'Countable & Uncountable Nouns', titleMM: 'ရေတွက်နိုင်ခြင်းနှင့် မနိုင်ခြင်း',
         explanation: 'ရေတွက်နိုင်သော နာမ်များ (How many) နှင့် ရေတွက်မရသော နာမ်များ (How much) ကို ခွဲခြားသုံးစွဲပုံကို လေ့လာပါ။',
         vocab: [
-          ['Countable', 'ရေတွက်နိုင်သော - တစ်ခု၊ နှစ်ခုစသဖြင့် ရေတွက်လို့ရသော အရာများဖြစ်သည်။ (ဥပမာ - apples, books)'],
-          ['Uncountable', 'ရေတွက်မရသော - တစ်ခု၊ နှစ်ခုစသဖြင့် တိုက်ရိုက်ရေတွက်လို့မရသော အရာများဖြစ်သည်။ (ဥပမာ - water, sugar)'],
+          ['Countable', 'ရေတွက်နိုင်သော - တစ်ခု၊ နှစ်ခုစသဖြင့် ရေတွက်လို့ရသော အရာများဖြစ်သည်။'],
+          ['Uncountable', 'ရေတွက်မရသော - တစ်ခု၊ နှစ်ခုစသဖြင့် တိုက်ရိုက်ရေတွက်လို့မရသော အရာများဖြစ်သည်။'],
           ['How many', 'ဘယ်နှခု - ရေတွက်နိုင်သော နာမ်များအတွက် မေးခွန်းမေးရာတွင် သုံးသည်။'],
           ['How much', 'ဘယ်လောက် - ရေတွက်မရသော နာမ်များအတွက် မေးခွန်းမေးရာတွင် သုံးသည်။'],
           ['Some', 'အချို့ - မေးခွန်းနှင့် အပြုသဘောဝါကျများတွင် အသုံးပြုသည်။'],
@@ -538,11 +581,11 @@
           ['Cup', 'ခွက် - ကော်ဖီ သို့မဟုတ် လက်ဖက်ရည် သောက်ရန် သုံးသော ခွက်ဖြစ်သည်။']
         ],
         patterns: [
-          ['How many [countable nouns]?', 'ဘယ်နှခုလဲ? (ဥပမာ - How many apples?)'],
-          ['How much [uncountable nouns]?', 'ဘယ်လောက်လဲ? (ဥပမာ - How much water?)'],
+          ['How many [countable nouns]?', 'ဘယ်နှခုလဲ?'],
+          ['How much [uncountable nouns]?', 'ဘယ်လောက်လဲ?'],
           ['I have some [noun].', 'ကျွန်တော့်မှာ [နာမ်] အချို့ ရှိတယ်။'],
           ['I do not have any [noun].', 'ကျွန်တော့်မှာ [နာမ်] လုံးဝ မရှိဘူး။'],
-          ['I need a piece of [noun].', 'ကျွန်တော် [နာမ်] တစ်စ လိုတယ်။ (ဥပမာ - a piece of paper)']
+          ['I need a piece of [noun].', 'ကျွန်တော် [နာမ်] တစ်စ လိုတယ်။']
         ],
         paragraphEN: 'In English, it is very important to know the difference between countable and uncountable nouns. Countable nouns are things we can count, like one apple, two apples, or three books. Uncountable nouns are things we cannot count easily, like water, sugar, or rice. When we go to the supermarket, we need to buy some things. I need to buy some apples and a bottle of water. I also want to buy a lot of rice because my family eats rice every day. How many eggs do we have? We only have two eggs. How much milk do we have? We do not have any milk. We need to buy a lot of food today.',
         paragraphMM: 'English မှာ ရေတွက်နိုင်တဲ့ နာမ်နဲ့ ရေတွက်မရတဲ့ နာမ်ကြားက ကွာခြားချက်ကို သိထားဖို့ အရမ်းအရေးကြီးပါတယ်။ ရေတွက်နိုင်တဲ့ နာမ်ဆိုတာ ပန်းသီးတစ်လုံး၊ ပန်းသီးနှစ်လုံး ဒါမှမဟုတ် စာအုပ်သုံးအုပ်လို ရေတွက်လို့ရတဲ့ အရာတွေပါ။ ရေတွက်မရတဲ့ နာမ်ဆိုတာ ရေ၊ သကြား ဒါမှမဟုတ် ထမင်းလို အလွယ်တကူ ရေတွက်လို့မရတဲ့ အရာတွေပါ။ ကျွန်တော်တို့ စူပါမားကတ်သွားတဲ့အခါ ပစ္စည်းတချို့ ဝယ်ဖို့ လိုအပ်ပါတယ်။ ပန်းသီးအနည်းငယ်နဲ့ ရေတစ်ပုလင်း ဝယ်ဖို့ လိုပါတယ်။ မိသားစုက နေ့တိုင်း ထမင်းစားတာမို့ ဆန်အများကြီး ဝယ်ချင်ပါတယ်။ ငါတို့မှာ ကြက်ဥ ဘယ်နှလုံး ရှိလဲ? ကြက်ဥ နှစ်လုံးပဲ ရှိတယ်။ နို့ ဘယ်လောက် ရှိလဲ? နို့ လုံးဝမရှိဘူး။ ဒီနေ့ အစားအစာ အများကြီး ဝယ်ဖို့ လိုအပ်ပါတယ်။',
@@ -563,14 +606,14 @@
           ['သင့်မှာ ညီအကို ဘယ်နှယောက် ရှိလဲ? ကျွန်တော့်မှာ တစ်ယောက် ရှိတယ်။', 'How many brothers do you have? I have one.']
         ],
         mockTest: [
-          ["'How ___ apples do you have?'",['much','many','some','any'],1],
-          ["'How ___ water do you need?'",['much','many','some','any'],0],
-          ["'I have ___ books.'",['some','any','much','a'],0],
-          ["'We do not have ___ milk.'",['some','any','much','many'],1],
-          ["'Apple' is a ___ noun.",['countable','uncountable','abstract','proper'],0]
+          ["'How ___ apples do you have?'", ['much', 'many', 'some', 'any'], 1],
+          ["'How ___ water do you need?'", ['much', 'many', 'some', 'any'], 0],
+          ["'I have ___ books.'", ['some', 'any', 'much', 'a'], 0],
+          ["'We do not have ___ milk.'", ['some', 'any', 'much', 'many'], 1],
+          ["'Apple' is a ___ noun.", ['countable', 'uncountable', 'abstract', 'proper'], 0]
         ]
       },
-      // Lesson 9
+      // ---------- Lesson 9 ----------
       {
         id: 'ele-9', unit: 'Unit 9', title: 'Modals: Can, Could, Should', titleMM: 'ကြိယာထောက်ပံ့များ',
         explanation: 'စွမ်းရည် (Can/Could)၊ ယဉ်ကျေးစွာ တောင်းဆိုခြင်း (Could) နှင့် အကြံပြုခြင်း (Should) တို့အတွက် Modal Verbs များကို မည်သို့သုံးမည်ကို လေ့လာပါ။',
@@ -588,10 +631,10 @@
         ],
         patterns: [
           ['Subject + can + Verb 1', '... နိုင်တယ် (ဥပမာ - I can swim.)'],
-          ['Subject + could + Verb 1', '... နိုင်ခဲ့တယ် / ယဉ်ကျေးစွာတောင်းဆိုခြင်း (ဥပမာ - Could you help me?)'],
+          ['Subject + could + Verb 1', '... နိုင်ခဲ့တယ် / ယဉ်ကျေးစွာတောင်းဆိုခြင်း'],
           ['Subject + should + Verb 1', '... သင့်တယ် (ဥပမာ - You should see a doctor.)'],
-          ['Can you ...?', 'သင်လုပ်နိုင်လား? (တောင်းဆိုခြင်း)'],
-          ['You should not ...', 'သင်မလုပ်သင့်ဘူး (သတိပေးခြင်း)']
+          ['Can you ...?', 'သင်လုပ်နိုင်လား?'],
+          ['You should not ...', 'သင်မလုပ်သင့်ဘူး']
         ],
         paragraphEN: 'Modal verbs are very useful in English. They help us express ability, ask for permission, and give advice. I can speak two languages: Burmese and English. When I was young, I could run very fast, but now I am slower. If you want to improve your English, you should practice every day. You should not be afraid of making mistakes. When you need help, you can ask your teacher. You could also use online apps to learn new words. Could you please explain this lesson to me? Yes, I can. Remember, learning a language takes time, so you should be patient.',
         paragraphMM: 'Modal ကြိယာတွေက English မှာ အရမ်းအသုံးဝင်ပါတယ်။ သူတို့က စွမ်းရည်ကို ဖော်ပြဖို့၊ ခွင့်ပြုချက်တောင်းဖို့နဲ့ အကြံပြုချက်ပေးဖို့ ကူညီပေးပါတယ်။ ကျွန်တော် ဘာသာစကား နှစ်မျိုး ပြောနိုင်ပါတယ်။ မြန်မာစကားနဲ့ English ပါ။ ငယ်ငယ်တုန်းက ကျွန်တော် အရမ်းမြန်မြန် ပြေးနိုင်ခဲ့ပေမယ့် အခုတော့ ပိုနှေးသွားပါပြီ။ သင့်ရဲ့ English ကို တိုးတက်ချင်ရင် နေ့တိုင်း လေ့ကျင့်သင့်ပါတယ်။ အမှားလုပ်မိမှာ မကြောက်သင့်ပါဘူး။ အကူအညီလိုအပ်တဲ့အခါ ဆရာကို မေးနိုင်ပါတယ်။ စကားလုံးအသစ်တွေ သင်ယူဖို့ အွန်လိုင်း App တွေကိုလည်း သုံးနိုင်ပါတယ်။ ဒီသင်ခန်းစာကို ကျွန်တော့်ကို ရှင်းပြပေးလို့ ရမလား? ဟုတ်ကဲ့ ရှင်းပြပေးနိုင်ပါတယ်။ ဘာသာစကားတစ်ခု သင်ယူဖို့ အချိန်ယူရတယ်ဆိုတာ မှတ်ထားပါ၊ ဒါကြောင့် စိတ်ရှည်ရှည်ထားသင့်ပါတယ်။',
@@ -612,14 +655,14 @@
           ['အမှားလုပ်မိမှာ မကြောက်ပါနဲ့၊ ဒါက သင်ယူဖို့ ပိုကောင်းတဲ့ နည်းလမ်းပါ။', 'You should not be afraid to make mistakes; it is a better way to learn.']
         ],
         mockTest: [
-          ["'I ___ swim when I was young.'",['can','could','should','will'],1],
-          ["'You ___ see a doctor.' (အကြံပြုချက်)",['can','could','should','will'],2],
-          ["'___ you help me, please?'",['Can','Should','Must','Are'],0],
-          ["'She can ___ English very well.'",['speak','speaks','speaking','spoke'],0],
-          ["'You ___ not eat too much sugar.'",['can','could','should','will'],2]
+          ["'I ___ swim when I was young.'", ['can', 'could', 'should', 'will'], 1],
+          ["'You ___ see a doctor.' (အကြံပြုချက်)", ['can', 'could', 'should', 'will'], 2],
+          ["'___ you help me, please?'", ['Can', 'Should', 'Must', 'Are'], 0],
+          ["'She can ___ English very well.'", ['speak', 'speaks', 'speaking', 'spoke'], 0],
+          ["'You ___ not eat too much sugar.'", ['can', 'could', 'should', 'will'], 2]
         ]
       },
-      // Lesson 10
+      // ---------- Lesson 10 ----------
       {
         id: 'ele-10', unit: 'Unit 10', title: 'Shopping & Restaurant', titleMM: 'ဈေးဝယ်ခြင်းနှင့် စားသောက်ဆိုင်',
         explanation: 'နိုင်ငံခြား စားသောက်ဆိုင်များနှင့် ဆိုင်ကြီးများတွင် ဈေးနှုန်းမေးမြန်းခြင်း၊ ပစ္စည်းရွေးချယ်ခြင်းနှင့် ယဉ်ကျေးစွာ မှာယူခြင်းတို့ကို လက်တွေ့ စကားပြောများဖြင့် လေ့လာရပါမည်။',
@@ -661,14 +704,14 @@
           ['ကျွန်တော် ဒီပစ္စည်းကို ဝယ်ချင်ပါတယ်၊ ဒါပေမယ့် အိတ်ထဲမှာ ပိုက်ဆံမလုံလောက်ဘူး။', 'I want to buy this item, but I do not have enough money in my bag.']
         ],
         mockTest: [
-          ["'I would like to ___ a pizza.'",['eat','order','buy','sell'],1],
-          ["'Could I have the ___ , please?' (ငွေတောင်းခံလွှာ)",['menu','bill','card','cash'],1],
-          ["'How much ___ this shirt?'",['am','is','are','be'],1],
-          ["'Can I pay ___ card?'",['in','on','at','by'],3],
-          ["'The food is very ___ .' (အရသာရှိတယ်)",['delicious','bad','sour','cold'],0]
+          ["'I would like to ___ a pizza.'", ['eat', 'order', 'buy', 'sell'], 1],
+          ["'Could I have the ___ , please?' (ငွေတောင်းခံလွှာ)", ['menu', 'bill', 'card', 'cash'], 1],
+          ["'How much ___ this shirt?'", ['am', 'is', 'are', 'be'], 1],
+          ["'Can I pay ___ card?'", ['in', 'on', 'at', 'by'], 3],
+          ["'The food is very ___ .' (အရသာရှိတယ်)", ['delicious', 'bad', 'sour', 'cold'], 0]
         ]
       },
-      // Lesson 11
+      // ---------- Lesson 11 ----------
       {
         id: 'ele-11', unit: 'Unit 11', title: 'Asking & Giving Directions', titleMM: 'လမ်းညွှန်မေးမြန်းခြင်းနှင့် ပြောပြခြင်း',
         explanation: 'မြို့သစ်တစ်ခုသို့ ရောက်ရှိသည့်အခါ ဘူတာရုံ၊ လေဆိပ်၊ ဘဏ်နှင့် ဟိုတယ်များသို့ သွားရောက်ရန် လမ်းမေးနည်းနှင့် ညွှန်ပြနည်းများကို တိကျစွာ သင်ယူရပါမည်။',
@@ -692,226 +735,226 @@
           ['It is across from the bank.', 'အဲဒါက ဘဏ်ရဲ့ မျက်နှာချင်းဆိုင်မှာ ရှိတယ်။']
         ],
         paragraphEN: 'When you travel to a new city, you will often need to ask for directions. Yesterday, I visited a friend in a new town. I did not know the way to his house, so I asked a police officer for help. I said, "Excuse me, how do I get to Rose Street?" He was very kind and gave me clear directions. He told me to go straight along this road for two blocks. Then, I should turn left at the traffic light. The street would be on my right, across from a big bank. I followed his directions carefully, and I found the house easily. Asking for directions is a very useful skill when you travel.',
-        paragraphMM: 'မြို့အသစ်တစ်ခုကို ရောက်တဲ့အခါ လမ်းမေးဖို့ မကြာခဏ လိုအပ်တတ်ပါတယ်။ မနေ့က မြို့သစ်တစ်ခုမှာ သူငယ်ချင်းတစ်ယောက်ဆီ သွားလည်ခဲ့ပါတယ်။ သူ့အိမ်လမ်းကို မသိတဲ့အတွက် ရဲအရာရှိတစ်ယောက်ကို အကူအညီတောင်းခဲ့ပါတယ်။ "တစ်ဆိတ်လောက်ဗျာ၊ နှင်းဆီလမ်းကို ဘယ်လိုသွားရမလဲ" လို့ မေးလိုက်ပါတယ်။ သူက အရမ်းကြင်နာပြီး ရှင်းလင်းတဲ့ လမ်းညွှန်ချက်တွေ ပေးခဲ့ပါတယ်။ ဒီလမ်းအတိုင်း လမ်းနှစ်တုံးစာ တည့်တည့်သွားပါလို့ ပြောပါတယ်။ ပြီးတော့ မီးပွိုင့်မှာ ဘယ်ဘက်ကွေ့ပါလို့ ဆိုပါတယ်။ အဲဒီလမ်းက ဘဏ်ကြီးတစ်ခုရဲ့ မျက်နှာချင်းဆိုင် ညာဘက်မှာ ရှိမယ်တဲ့။ သူပြောတဲ့အတိုင်း ဂရုတစိုက် လိုက်သွားတော့ အိမ်ကို အလွယ်တကူ ရှာတွေ့ပါတယ်။ ခရီးသွားတဲ့အခါ လမ်းမေးတတ်တာက အရမ်းအသုံးဝင်တဲ့ ကျွမ်းကျင်မှုတစ်ခုပါ။',
+        paragraphMM: 'မြို့အသစ်တစ်ခုကို ရောက်တဲ့အခါ လမ်းမေးဖို့ မကြာခဏ လိုအပ်တတ်ပါတယ်။ မနေ့က မြို့သစ်တစ်ခုမှာ သူငယ်ချင်းတစ်ယောက်ဆီ သွားလည်ခဲ့ပါတယ်။ သူ့အိမ်လမ်းကို မသိတဲ့အတွက် ရဲအရာရှိတစ်ယောက်ကို အကူအညီတောင်းခဲ့ပါတယ်။ "တစ်ဆိတ်လောက်ဗျာ၊ နှင်းဆီလမ်းကို ဘယ်လိုသွားရမလဲ" လို့ မေးလိုက်ပါတယ်။ သူက အရမ်းကြင်နာပြီး ရှင်းလင်းတဲ့ လမ်းညွှန်ချက်တွေ ပေးခဲ့ပါတယ်။ ဒီလမ်းအတိုင်း လမ်းနှစ်တုံးစာ တည့်တည့်သွားပါလို့ ပြောပါတယ်။ ပြီးတော့ မီးပွိုင့်မှာ ဘယ်ဘက်ကွေ့ပါလို့ ဆိုပါတယ်။ အဲဒီလမ်းက သင့်ညာဘက်မှာ ရှိမယ်၊ ဘဏ်ကြီးရဲ့ မျက်နှာချင်းဆိုင်မှာ ဆိုပြီး ရှင်းပြခဲ့ပါတယ်။ သူ့လမ်းညွှန်ချက်တွေကို သေချာလိုက်နာပြီး အိမ်ကို အလွယ်တကူ ရှာတွေ့ခဲ့ပါတယ်။ ခရီးသွားတဲ့အခါ လမ်းမေးတာက အရမ်းအသုံးဝင်တဲ့ ကျွမ်းကျင်မှုတစ်ခုပါ။',
         conversation: [
-          ['A','Excuse me, how do I get to the train station?','တစ်ဆိတ်လောက်ဗျာ၊ ရထားဘူတာရုံကို ဘယ်လိုသွားရမလဲ?'],
-          ['B','Go straight along this road and turn right at the corner.','ဒီလမ်းအတိုင်း တည့်တည့်သွားပြီး လမ်းထောင့်မှာ ညာဘက်ကွေ့ပါ။'],
+          ['A','Excuse me, how do I get to the train station?','တစ်ဆိတ်လောက်ဗျာ၊ မီးရထားဘူတာကို ဘယ်လိုသွားရမလဲ?'],
+          ['B','Go straight for two blocks, then turn right.','လမ်းနှစ်တုံး တည့်တည့်သွားပြီး ညာဘက်ကွေ့ပါ။'],
           ['A','Is it far from here?','ဒီကနေ ဝေးလား?'],
-          ['B','No, it is about five minutes on foot.','မဝေးပါဘူး၊ လမ်းလျှောက်ရင် ငါးမိနစ်လောက်ပါ။'],
-          ['A','Is it next to the bank?','ဘဏ်ဘေးမှာလား?'],
-          ['B','Yes, it is across from the bank.','ဟုတ်တယ်၊ ဘဏ်ရဲ့ မျက်နှာချင်းဆိုင်မှာပါ။']
+          ['B','No, it is only a five-minute walk.','မဝေးပါဘူး၊ ငါးမိနစ်လောက် လမ်းလျှောက်ရုံပါ။'],
+          ['A','Thank you so much!','ကျေးဇူးအများကြီးတင်ပါတယ်!'],
+          ['B','You are welcome. Have a nice day!','ရပါတယ်။ ကောင်းသောနေ့လေးဖြစ်ပါစေ!']
         ],
         practical: [
-          ['ဘဏ်ကို ဘယ်လိုသွားရမလဲခင်ဗျာ? ကျွန်တော် ဒီမြို့ကို အသစ်ရောက်တာပါ။', 'How do I get to the bank? I am new to this city.'],
-          ['ဒီလမ်းအတိုင်း နှစ်တုံးစာသွားပြီး မီးပွိုင့်မှာ ဘယ်ဘက်ကွေ့ပါ။', 'Go straight along this road for two blocks and turn left at the traffic light.'],
-          ['ဆေးရုံက ဒီကနေ ဝေးသလား? လမ်းလျှောက်သွားလို့ ရမလား?', 'Is the hospital far from here? Can I walk there?'],
-          ['ခွင့်လွှတ်ပါဦး၊ အနီးဆုံး ဘတ်စ်ကားမှတ်တိုင် ဘယ်မှာရှိလဲ?', 'Excuse me, where is the nearest bus stop?'],
-          ['ဘူတာရုံက ဘဏ်ရဲ့ မျက်နှာချင်းဆိုင်မှာ ရှိပါတယ်၊ အရမ်းရှာရလွယ်ပါတယ်။', 'The station is across from the bank, it is very easy to find.'],
-          ['ကျေးဇူးတင်ပါတယ်၊ သင့်အကူအညီမပါဘဲ ကျွန်တော် လမ်းမတွေ့နိုင်မှာပါ။', 'Thank you, I would not have found the way without your help.']
+          ['တစ်ဆိတ်လောက်ဗျာ၊ အနီးဆုံး ဘဏ်ကို ဘယ်လိုသွားရမလဲ?', 'Excuse me, how do I get to the nearest bank?'],
+          ['လမ်းတစ်တုံးစာ တည့်တည့်သွားပြီး ဘယ်ဘက်ကွေ့ပါ။', 'Go straight for one block and turn left.'],
+          ['ဆေးရုံက ဘဏ်ရဲ့ မျက်နှာချင်းဆိုင်မှာ ရှိတယ်။', 'The hospital is across from the bank.'],
+          ['ဒီကနေ လေဆိပ်ကို ဘယ်လိုသွားရမလဲ?', 'How do I get to the airport from here?'],
+          ['မီးပွိုင့်မှာ ညာဘက်ကွေ့ပြီး နောက်ဆုံးလမ်းထောင့်အထိ လျှောက်ပါ။', 'Turn right at the traffic light and walk to the next corner.'],
+          ['ဒီနေရာက အရမ်းဝေးလား? ကျွန်တော် လမ်းလျှောက်သွားလို့ ရမလား?', 'Is this place far? Can I walk there?']
         ],
         mockTest: [
-          ["'Turn ___ at the traffic light.' (ဘယ်ဘက်)",['left','right','straight','back'],0],
-          ["'Go ___ for two blocks.' (တည့်တည့်)",['left','right','straight','back'],2],
-          ["'It is ___ from the bank.' (မျက်နှာချင်းဆိုင်)",['next','across','behind','under'],1],
-          ["'How do I get ___ the station?'",['to','at','in','by'],0],
-          ["'Is it far ___ here?'",['to','from','at','in'],1]
+          ["'Turn ___ at the traffic light.' (ဘယ်ဘက်)", ['left', 'right', 'straight', 'back'], 0],
+          ["'Go ___ for two blocks.'", ['straight', 'left', 'right', 'back'], 0],
+          ["'The bank is ___ from the school.'", ['across', 'on', 'at', 'by'], 0],
+          ["'Is it ___ from here?'", ['far', 'long', 'away', 'many'], 0],
+          ["'How do I ___ to the station?'", ['get', 'go', 'come', 'arrive'], 0]
         ]
       },
-      // Lesson 12
+      // ---------- Lesson 12 ----------
       {
-        id: 'ele-12', unit: 'Unit 12', title: 'Adverbs of Frequency', titleMM: 'ကြိမ်နှုန်းပြ ကြိယာဝိသေသနများ',
-        explanation: 'always, usually, often, sometimes, never စသည့် ကြိမ်နှုန်းပြ စကားလုံးများကို ဝါကျအတွင်း မည်သည့်နေရာတွင် ထားရှိရမည်ကို လေ့လာပါ။',
+        id: 'ele-12', unit: 'Unit 12', title: 'Wh-Questions', titleMM: 'မေးခွန်းစကားလုံးများ',
+        explanation: 'Who, What, Where, When, Why, How, Which စသည့် Wh-Question Words များကို အသုံးပြု၍ အချက်အလက်များ မေးမြန်းပုံကို လေ့လာပါ။',
         vocab: [
-          ['Always', 'အမြဲတမ်း (၁၀၀%) - ဘယ်တော့မှ မပြောင်းလဲဘဲ ပုံမှန်ဖြစ်ပျက်နေသော အခြေအနေကို ဖော်ပြသည်။'],
-          ['Usually', 'များသောအားဖြင့် (၈၀-၉၀%) - နေ့စဉ်လုပ်ငန်းစဉ်တွင် အများစုလုပ်လေ့ရှိသည့် အလေ့အကျင့်ကို ပြသသည်။'],
-          ['Often', 'မကြာခဏ (၆၀-၇၀%) - တစ်ခါတစ်ရံထက် ပိုပြီး ဖြစ်ပျက်လေ့ရှိသည့် အခြေအနေကို ဖော်ပြသည်။'],
-          ['Sometimes', 'တစ်ခါတစ်ရံ (၃၀-၄၀%) - အမြဲတမ်းမဟုတ်ဘဲ ရံဖန်ရံခါမှသာ ဖြစ်ပျက်လေ့ရှိသည်။'],
-          ['Rarely', 'ရှားရှားပါးပါး (၁၀-၂၀%) - အလွန်နည်းသော အကြိမ်အရေအတွက်တွင်သာ ဖြစ်ပျက်သည်။'],
-          ['Never', 'ဘယ်တော့မှ (၀%) - လုံးဝမဖြစ်ပျက်ဘူးဆိုသည့် အဓိပ္ပာယ်ဖြင့် ငြင်းပယ်ရာတွင် သုံးသည်။'],
-          ['Frequency', 'ကြိမ်နှုန်း - တစ်စုံတစ်ခု ဖြစ်ပျက်သည့် အကြိမ်အရေအတွက်ဖြစ်သည်။'],
-          ['Habit', 'အလေ့အကျင့် - ထပ်ခါတလဲလဲ ပြုလုပ်ရာမှ ဖြစ်ပေါ်လာသော ပုံမှန်အပြုအမူဖြစ်သည်။'],
-          ['Routine', 'ပုံမှန်လုပ်ငန်းစဉ် - နေ့စဉ် သို့မဟုတ် အချိန်မှန် လုပ်လေ့ရှိသည့် အလုပ်များဖြစ်သည်။'],
-          ['Schedule', 'အချိန်ဇယား - လုပ်ဆောင်ရမည့် အစီအစဉ်များကို အချိန်သတ်မှတ်ထားသော ဇယားဖြစ်သည်။']
+          ['Who', 'ဘယ်သူ - လူပုဂ္ဂိုလ်ကို မေးရာတွင် သုံးသည်။'],
+          ['What', 'ဘာ - အရာဝတ္ထု သို့မဟုတ် လုပ်ဆောင်ချက်ကို မေးရာတွင် သုံးသည်။'],
+          ['Where', 'ဘယ်မှာ - နေရာကို မေးရာတွင် သုံးသည်။'],
+          ['When', 'ဘယ်အချိန် - အချိန် သို့မဟုတ် ရက်စွဲကို မေးရာတွင် သုံးသည်။'],
+          ['Why', 'ဘာကြောင့် - အကြောင်းပြချက်ကို မေးရာတွင် သုံးသည်။'],
+          ['How', 'ဘယ်လို - နည်းလမ်း သို့မဟုတ် အခြေအနေကို မေးရာတွင် သုံးသည်။'],
+          ['Which', 'ဘယ်ဟာ - ရွေးချယ်မှု နှစ်ခု သို့မဟုတ် ထို့ထက်ပိုသော အရာများထဲမှ ရွေးရန် မေးသည်။'],
+          ['Whose', 'ဘယ်သူ့ - ပိုင်ဆိုင်မှုကို မေးရာတွင် သုံးသည်။'],
+          ['How many', 'ဘယ်နှခု - ရေတွက်နိုင်သော အရာများအတွက် မေးသည်။'],
+          ['How much', 'ဘယ်လောက် - ရေတွက်မရသော အရာများနှင့် ဈေးနှုန်းအတွက် မေးသည်။']
         ],
         patterns: [
-          ['Subject + adverb + Verb', 'ကြိယာရှေ့တွင် ထားရမည် (ဥပမာ - I always eat breakfast.)'],
-          ['Subject + am/is/are + adverb', 'Verb to be ရှိလျှင် ၎င်း၏ နောက်တွင် ထားရမည် (ဥပမာ - She is always happy.)'],
-          ['How often do you ...?', 'ဘယ်လောက်ကြိမ် ... လုပ်လဲ?'],
-          ['I ... every day.', 'ကျွန်တော် နေ့တိုင်း ... လုပ်တယ်။'],
-          ['I never ...', 'ကျွန်တော် ဘယ်တော့မှ ... မလုပ်ဘူး။']
+          ['Who + Verb?', 'ဘယ်သူလဲ? (ဥပမာ - Who is your teacher?)'],
+          ['What + do/does + Subject + Verb?', 'ဘာလုပ်လဲ? (ဥပမာ - What do you do?)'],
+          ['Where + is/are + Subject?', 'ဘယ်မှာလဲ? (ဥပမာ - Where is the bank?)'],
+          ['When + do/does + Subject + Verb?', 'ဘယ်အချိန်လဲ? (ဥပမာ - When do you start work?)'],
+          ['Why + do/does + Subject + Verb?', 'ဘာကြောင့်လဲ? (ဥပမာ - Why are you late?)']
         ],
-        paragraphEN: 'Adverbs of frequency tell us how often something happens. I always brush my teeth before going to bed. I usually wake up at 6 AM, but sometimes I wake up late on weekends. My brother often plays video games in the evening. He rarely reads books because he prefers playing outside. My parents never drink coffee at night because they cannot sleep well. When we have free time, we sometimes go to the cinema together. How often do you exercise? You should always try to stay healthy. Learning these words helps us talk about our daily routines clearly.',
-        paragraphMM: 'ကြိမ်နှုန်းပြ ကြိယာဝိသေသနတွေက တစ်စုံတစ်ခု ဘယ်လောက်ကြိမ် ဖြစ်ပျက်လဲဆိုတာကို ပြောပြပါတယ်။ ကျွန်တော် အိပ်ရာမဝင်ခင် အမြဲတမ်း သွားတိုက်ပါတယ်။ မနက်ခြောက်နာရီမှာ များသောအားဖြင့် အိပ်ရာနိုးပေမယ့် စနေ၊ တနင်္ဂနွေတွေမှာတော့ တစ်ခါတစ်ရံ နောက်ကျမှ နိုးတတ်ပါတယ်။ ကျွန်တော့်ညီက ညနေတိုင်း ဗီဒီယိုဂိမ်း မကြာခဏ ဆော့လေ့ရှိပါတယ်။ သူက အပြင်မှာ ကစားတာကို ပိုကြိုက်တာမို့ စာဖတ်တာ ရှားရှားပါးပါးပါပဲ။ ကျွန်တော့်မိဘတွေက အိပ်ရေးမဝမှာစိုးတာနဲ့ ညဘက်မှာ ကော်ဖီ ဘယ်တော့မှ မသောက်ကြပါဘူး။ အားလပ်ချိန်ရှိတဲ့အခါ တစ်ခါတစ်ရံ ရုပ်ရှင်ရုံကို အတူတူ သွားကြပါတယ်။ သင် ဘယ်လောက်ကြိမ် လေ့ကျင့်ခန်းလုပ်လဲ? ကျန်းမာနေအောင် အမြဲတမ်း ကြိုးစားသင့်ပါတယ်။ ဒီစကားလုံးတွေ သင်ယူခြင်းက ကျွန်တော်တို့ရဲ့ နေ့စဉ်လုပ်ငန်းစဉ်တွေအကြောင်း ရှင်းရှင်းလင်းလင်း ပြောဆိုနိုင်ဖို့ ကူညီပေးပါတယ်။',
+        paragraphEN: 'Wh-questions are used to ask for specific information. My name is Aung, and I am a student. When people meet me for the first time, they often ask me some questions. They ask, "Where are you from?" and I say, "I am from Yangon." They ask, "What do you do?" and I say, "I am a student." They ask, "When do you finish your studies?" and I reply, "I will finish next year." They ask, "Why did you choose this subject?" and I explain that I love learning new things. They also ask, "Who is your favorite teacher?" and I tell them about my English teacher. Asking and answering questions is a great way to practice speaking.',
+        paragraphMM: 'Wh-မေးခွန်းတွေကို တိကျတဲ့ အချက်အလက်တွေ မေးဖို့ သုံးပါတယ်။ ကျွန်တော့်နာမည်က အောင်ပါ၊ ကျွန်တော်က ကျောင်းသားပါ။ လူတွေက ကျွန်တော့်ကို ပထမဆုံးတွေ့တဲ့အခါ မေးခွန်းတချို့ မေးလေ့ရှိပါတယ်။ "သင်က ဘယ်ကလဲ" လို့ မေးပြီး ကျွန်တော်က "ရန်ကုန်ကပါ" လို့ ဖြေပါတယ်။ "ဘာအလုပ်လုပ်လဲ" လို့ မေးတော့ "ကျောင်းသားပါ" လို့ ဖြေပါတယ်။ "ပညာသင်တာ ဘယ်အချိန်ပြီးမလဲ" လို့ မေးတော့ "နောက်နှစ်ပြီးမှာပါ" လို့ ဖြေပါတယ်။ "ဘာကြောင့် ဒီဘာသာရပ်ကို ရွေးချယ်ခဲ့တာလဲ" လို့ မေးတော့ အရာသစ်တွေ သင်ယူရတာကို နှစ်သက်တဲ့အတွက်လို့ ရှင်းပြပါတယ်။ "သင့်အကြိုက်ဆုံး ဆရာက ဘယ်သူလဲ" လို့လည်း မေးကြပြီး ကျွန်တော့် English ဆရာအကြောင်း ပြောပြပါတယ်။ မေးခွန်းမေးခြင်းနဲ့ ဖြေခြင်းက စကားပြော လေ့ကျင့်ဖို့ နည်းလမ်းကောင်းတစ်ခုပါ။',
         conversation: [
-          ['A','How often do you go to the gym?','သင် အားကစားရုံကို ဘယ်လောက်ကြိမ် သွားလဲ?'],
-          ['B','I usually go three times a week. What about you?','တစ်ပတ်ကို သုံးကြိမ်လောက် များသောအားဖြင့် သွားတယ်။ သင်ကရော?'],
-          ['A','I rarely go to the gym. I prefer running outside.','ကျွန်တော်ကတော့ အားကစားရုံ ရှားရှားပါးပါးပဲ သွားဖြစ်တယ်။ အပြင်မှာ ပြေးတာကို ပိုကြိုက်တယ်။'],
-          ['B','That is good too. Do you always run in the morning?','အဲဒါလည်း ကောင်းတယ်နော်။ မနက်တိုင်း ပြေးလား?'],
-          ['A','No, I sometimes run in the evening.','မဟုတ်ဘူး၊ တစ်ခါတစ်ရံ ညနေမှာ ပြေးတယ်။'],
-          ['B','I never run in the evening because I am too tired.','ငါကတော့ ညနေမှာ ဘယ်တော့မှ မပြေးဘူး၊ အရမ်းပင်ပန်းလို့။']
+          ['A','Where do you live?','သင် ဘယ်မှာ နေလဲ?'],
+          ['B','I live in Yangon.','ကျွန်တော် ရန်ကုန်မှာ နေတယ်။'],
+          ['A','What do you do?','သင် ဘာအလုပ်လုပ်လဲ?'],
+          ['B','I am a teacher.','ကျွန်တော် ဆရာတစ်ယောက်ပါ။'],
+          ['A','Why did you become a teacher?','ဘာကြောင့် ဆရာဖြစ်ခဲ့တာလဲ?'],
+          ['B','Because I love helping students learn.','ကျောင်းသားတွေ သင်ယူတာကို ကူညီပေးရတာကို နှစ်သက်လို့ပါ။']
+        ],
+        practical: [
+          ['သင့်နာမည် ဘယ်လိုခေါ်လဲ? ကျွန်တော့်နာမည် အောင်ပါ။', 'What is your name? My name is Aung.'],
+          ['သင် ဘယ်မှာ နေလဲ? ကျွန်မက မန္တလေးမှာ နေပါတယ်။', 'Where do you live? I live in Mandalay.'],
+          ['ဘာကြောင့် English သင်ယူချင်တာလဲ? အလုပ်အတွက် လိုအပ်လို့ပါ။', 'Why do you want to learn English? Because I need it for my job.'],
+          ['သင် ဘယ်အချိန် အလုပ်ဆင်းလဲ? ညနေ ၆ နာရီမှာ ဆင်းပါတယ်။', 'When do you finish work? I finish at 6 PM.'],
+          ['သင့်အကြိုက်ဆုံး အစားအစာက ဘာလဲ? မုန့်ဟင်းခါးပါ။', 'What is your favorite food? It is Mohinga.'],
+          ['ဒီစာအုပ်က ဘယ်သူ့စာအုပ်လဲ? ကျွန်တော့်ဆရာရဲ့စာအုပ်ပါ။', 'Whose book is this? It is my teacher\'s book.']
+        ],
+        mockTest: [
+          ["'___ is your name?'", ['Who', 'What', 'Where', 'When'], 1],
+          ["'___ do you live?'", ['Who', 'What', 'Where', 'Why'], 2],
+          ["'___ did you come late?'", ['Who', 'What', 'Where', 'Why'], 3],
+          ["'___ do you start work?'", ['Who', 'What', 'When', 'Why'], 2],
+          ["'___ book is this?' (ပိုင်ဆိုင်မှု)", ['Who', 'What', 'Whose', 'Which'], 2]
+        ]
+      },
+      // ---------- Lesson 13 ----------
+      {
+        id: 'ele-13', unit: 'Unit 13', title: 'Adverbs of Frequency', titleMM: 'ဖြစ်ပျက်မှုနှုန်း ကြိယာဝိသေသနများ',
+        explanation: 'Always, usually, often, sometimes, rarely, never စသည့် ဖြစ်ပျက်မှုနှုန်းကို ဖော်ပြသော ကြိယာဝိသေသနများကို ဝါကျအတွင်း နေရာချထားပုံကို လေ့လာပါ။',
+        vocab: [
+          ['Always (100%)', 'အမြဲတမ်း - ရာနှုန်းပြည့် ဖြစ်ပျက်လေ့ရှိသည်။'],
+          ['Usually (90%)', 'များသောအားဖြင့် - အများစုဖြစ်ပျက်လေ့ရှိသည်။'],
+          ['Often (70%)', 'မကြာခဏ - များသောအားဖြင့်ထက် နည်းနည်းလျော့သည်။'],
+          ['Sometimes (50%)', 'တစ်ခါတစ်ရံ - တစ်ဝက်လောက် ဖြစ်ပျက်လေ့ရှိသည်။'],
+          ['Occasionally (30%)', 'ရံဖန်ရံခါ - ကြုံကြိုက်မှ ဖြစ်ပျက်သည်။'],
+          ['Rarely (10%)', 'ရှားရှားပါးပါး - အလွန်နည်းသော အကြိမ်အရေအတွက် ဖြစ်ပျက်သည်။'],
+          ['Never (0%)', 'ဘယ်တော့မှ - လုံးဝ မဖြစ်ပျက်ပါ။'],
+          ['Frequency', 'ဖြစ်ပျက်မှုနှုန်း - အချိန်တစ်ခုအတွင်း ဖြစ်ပျက်သည့် အကြိမ်အရေအတွက်ဖြစ်သည်။'],
+          ['Routine', 'နေ့စဉ်လုပ်ငန်းစဉ် - ပုံမှန် လုပ်လေ့ရှိသော အလုပ်များ။'],
+          ['Occasionally', 'ကြုံကြိုက်တဲ့အခါ - သိပ်မကြာခဏမဟုတ်ဘဲ ရံဖန်ရံခါ ဖြစ်ပျက်ခြင်းဖြစ်သည်။']
+        ],
+        patterns: [
+          ['Subject + adverb + Verb', 'ကြိယာရှေ့တွင် ထားသည် (ဥပမာ - I always eat breakfast.)'],
+          ['Subject + BE + adverb', 'BE ကြိယာနောက်တွင် ထားသည် (ဥပမာ - She is always happy.)'],
+          ['How often do you ...?', 'ဘယ်လောက်ကြိမ် ... လဲ?'],
+          ['I usually + Verb', 'ကျွန်တော် များသောအားဖြင့် ... လုပ်တယ်။'],
+          ['I never + Verb', 'ကျွန်တော် ဘယ်တော့မှ ... မလုပ်ဘူး။']
+        ],
+        paragraphEN: 'Adverbs of frequency tell us how often something happens. My daily routine is quite simple. I always wake up at six in the morning. I usually eat rice and eggs for breakfast. I often go to work by bus, but sometimes I walk if the weather is nice. I rarely take a taxi because it is expensive. I never skip breakfast because it is the most important meal of the day. After work, I usually go to the gym. I occasionally meet my friends for dinner. I always read a book before going to bed. My brother is different. He is always on his phone. He rarely exercises, and he never eats vegetables. I think my habits are healthier than his.',
+        paragraphMM: 'ဖြစ်ပျက်မှုနှုန်း ကြိယာဝိသေသနတွေက တစ်ခုခုက ဘယ်လောက်ကြိမ် ဖြစ်ပျက်လဲဆိုတာ ပြောပြပါတယ်။ ကျွန်တော့်နေ့စဉ်လုပ်ငန်းစဉ်က အတော်လေး ရိုးရှင်းပါတယ်။ ကျွန်တော် မနက်ခြောက်နာရီမှာ အမြဲတမ်း အိပ်ရာနိုးပါတယ်။ မနက်စာအတွက် ထမင်းနဲ့ ကြက်ဥကို များသောအားဖြင့် စားပါတယ်။ ဘတ်စ်ကားနဲ့ အလုပ်သွားလေ့ရှိပေမယ့် ရာသီဥတုကောင်းရင် တစ်ခါတစ်ရံ လမ်းလျှောက်သွားပါတယ်။ တက္ကစီက ဈေးကြီးတာမို့ ရှားရှားပါးပါးပဲ စီးပါတယ်။ မနက်စာက နေ့တစ်နေ့ရဲ့ အရေးအကြီးဆုံး အစားအစာဖြစ်တာမို့ ဘယ်တော့မှ မကျော်ပါဘူး။ အလုပ်ဆင်းပြီးတဲ့အခါ အားကစားခန်းမကို များသောအားဖြင့် သွားပါတယ်။ သူငယ်ချင်းတွေနဲ့ ညစာအတူစားဖို့ ရံဖန်ရံခါ တွေ့ပါတယ်။ အိပ်ရာမဝင်ခင် စာအုပ်တစ်အုပ် အမြဲဖတ်ပါတယ်။ ကျွန်တော့်ညီက မတူဘူး။ သူက ဖုန်းပေါ်မှာ အမြဲတမ်း ရှိနေတယ်။ လေ့ကျင့်ခန်းကို ရှားရှားပါးပါးပဲ လုပ်တယ်၊ ဟင်းသီးဟင်းရွက်ကို ဘယ်တော့မှ မစားဘူး။ ကျွန်တော့်အလေ့အကျင့်တွေက သူ့ထက် ပိုကျန်းမာတယ်လို့ ကျွန်တော်ထင်ပါတယ်။',
+        conversation: [
+          ['A','How often do you exercise?','သင် ဘယ်လောက်ကြိမ် လေ့ကျင့်ခန်းလုပ်လဲ?'],
+          ['B','I usually exercise three times a week.','တစ်ပတ်သုံးခါလောက် လေ့ကျင့်ခန်းလုပ်လေ့ရှိတယ်။'],
+          ['A','Do you ever eat fast food?','သင် အမြန်အစားအစာ စားဖူးလား?'],
+          ['B','Sometimes, but I rarely eat it now.','တစ်ခါတစ်ရံပေါ့၊ ဒါပေမယ့် အခုတော့ ရှားရှားပါးပါးပဲ စားဖြစ်တယ်။'],
+          ['A','Do you always eat breakfast?','မနက်စာကို အမြဲစားလား?'],
+          ['B','Yes, I never skip breakfast.','ဟုတ်တယ်၊ မနက်စာကို ဘယ်တော့မှ မကျော်ဘူး။']
         ],
         practical: [
           ['ကျွန်တော် မနက်တိုင်း အမြဲတမ်း ကော်ဖီတစ်ခွက် သောက်တယ်။', 'I always drink a cup of coffee every morning.'],
-          ['သူမက များသောအားဖြင့် ဘတ်စ်ကားနဲ့ အလုပ်သွားတယ်၊ ဒါပေမယ့် တစ်ခါတစ်ရံ လမ်းလျှောက်တယ်။', 'She usually goes to work by bus, but sometimes she walks.'],
-          ['ကျွန်မတို့ ညနေတွေမှာ မကြာခဏ ရုပ်ရှင်ကြည့်လေ့ရှိတယ်။', 'We often watch movies in the evening.'],
-          ['သူက ဘယ်တော့မှ ညစာမစားဘဲ မအိပ်ဘူး။', 'He never goes to bed without eating dinner.'],
-          ['သင်က ဘယ်လောက်ကြိမ် စာအုပ်ဖတ်လဲ? ကျွန်တော် နေ့တိုင်း ဖတ်တယ်။', 'How often do you read books? I read every day.'],
-          ['ကျွန်တော်တို့ ရှားရှားပါးပါးပဲ ပြင်ပကို ညစာစားထွက်ဖြစ်တယ်။', 'We rarely go out for dinner.']
+          ['သူမက များသောအားဖြင့် ညနေမှာ တီဗီကြည့်တယ်၊ ဒါပေမယ့် ရံဖန်ရံခါ စာဖတ်တယ်။', 'She usually watches TV in the evening, but occasionally she reads.'],
+          ['သင်က ဘယ်လောက်ကြိမ် ရုပ်ရှင်သွားကြည့်လဲ? တစ်လတစ်ခါလောက်ပါ။', 'How often do you go to the movies? About once a month.'],
+          ['ကျွန်မ ဘယ်တော့မှ ဆေးလိပ်မသောက်ဘူး၊ ဒါပေမယ့် ကျွန်တော့်သူငယ်ချင်းက မကြာခဏ သောက်တယ်။', 'I never smoke, but my friend often smokes.'],
+          ['သူက ရှားရှားပါးပါးပဲ အိမ်ပြန်ရောက်တယ်၊ သူက အလုပ်အရမ်းများနေလို့။', 'He rarely comes home; he is very busy with work.'],
+          ['ကျွန်မတို့ မိသားစုက တနင်္ဂနွေတိုင်း အမြဲတမ်း အတူတူ ညစာစားတယ်။', 'My family always has dinner together every Sunday.']
         ],
         mockTest: [
-          ["'I ___ wake up at 6 AM.' (၁၀၀%)",['always','usually','sometimes','never'],0],
-          ["'She ___ goes to the gym.' (၀%)",['always','usually','sometimes','never'],3],
-          ["'How ___ do you play football?'",['much','many','often','long'],2],
-          ["'I ___ watch TV.' (ရံဖန်ရံခါ)",['always','usually','sometimes','never'],2],
-          ["'He ___ eats breakfast.' (၈၀-၉၀%)",['always','usually','sometimes','never'],1]
+          ["'I ___ wake up at 6 AM.' (100%)", ['sometimes', 'always', 'never', 'rarely'], 1],
+          ["'She ___ eats meat.' (0%)", ['always', 'usually', 'never', 'often'], 2],
+          ["'___ often do you exercise?'", ['What', 'How', 'Why', 'Which'], 1],
+          ["'I ___ go to the gym.' (30%)", ['always', 'occasionally', 'never', 'usually'], 1],
+          ["'He is ___ late.' (90%)", ['never', 'rarely', 'usually', 'sometimes'], 2]
         ]
       },
-      // Lesson 13
+      // ---------- Lesson 14 ----------
       {
-        id: 'ele-13', unit: 'Unit 13', title: 'Future Plans & Predictions', titleMM: 'အနာဂတ် အစီအစဉ်များနှင့် ခန့်မှန်းချက်များ',
-        explanation: 'အနာဂတ်တွင် လုပ်ဆောင်ရန် စီစဉ်ထားသော အစီအစဉ်များ (Going to) နှင့် ချက်ချင်းဆုံးဖြတ်လိုက်သော အရာများ၊ ကတိများ (Will) ကို ဖော်ပြပုံကို လေ့လာပါ။',
+        id: 'ele-14', unit: 'Unit 14', title: 'Past Continuous vs Simple Past', titleMM: 'အတိတ် ဆက်လက်ကာလနှင့် ရိုးရိုးကာလ',
+        explanation: 'အတိတ်မှာ ဖြစ်ပျက်နေဆဲ အခြေအနေတစ်ခု (Past Continuous) နှင့် ၎င်းကို ပြတ်တောက်စေသော ဖြစ်ရပ်တစ်ခု (Simple Past) ကို တွဲဖက် ပြောဆိုပုံကို လေ့လာပါ။',
         vocab: [
-          ['Tomorrow', 'မနက်ဖြန် - ဒီနေ့၏ နောက်တစ်နေ့ကို ရည်ညွှန်းသည်။'],
-          ['Next week', 'လာမည့်အပတ် - ယခုအပတ် ကုန်ဆုံးပြီးနောက် ရောက်လာမည့် အပတ်ဖြစ်သည်။'],
-          ['Plan', 'အစီအစဉ် - တစ်စုံတစ်ခုကို မလုပ်မီ ကြိုတင်စီစဉ်ထားခြင်းဖြစ်သည်။'],
-          ['Promise', 'ကတိ - တစ်စုံတစ်ခုကို သေချာပေါက် လုပ်ဆောင်ပေးမည်ဟု ဖြေကြားခြင်းဖြစ်သည်။'],
-          ['Predict', 'ခန့်မှန်းသည် - အနာဂတ်တွင် ဖြစ်ပျက်လာမည့် အရာများကို ကြိုတင်ခန့်မှန်းခြင်းဖြစ်သည်။'],
-          ['Decide', 'ဆုံးဖြတ်သည် - ရွေးချယ်မှုတစ်ခုကို ချမှတ်ခြင်းဖြစ်သည်။'],
-          ['Visit', 'သွားရောက်လည်ပတ်သည် - တစ်နေရာသို့ သို့မဟုတ် တစ်ဦးဦးထံ သွားရောက်တွေ့ဆုံခြင်းဖြစ်သည်။'],
-          ['Travel', 'ခရီးသွားသည် - တစ်နေရာမှ တစ်နေရာသို့ သွားလာခြင်းဖြစ်သည်။'],
-          ['Start', 'စတင်သည် - အစီအစဉ်တစ်ခုကို စတင်လုပ်ဆောင်ခြင်းဖြစ်သည်။'],
-          ['Finish', 'ပြီးဆုံးသည် - လုပ်ဆောင်နေသည့် အရာတစ်ခု အဆုံးသတ်သွားခြင်းဖြစ်သည်။']
+          ['While', 'စဉ်တွင် - ဖြစ်ပျက်နေဆဲ အခြေအနေနှစ်ခုကို ချိတ်ဆက်ရာတွင် သုံးသည်။'],
+          ['When', 'သောအခါ - ဖြစ်ရပ်တစ်ခု ဖြစ်ပျက်သောအချိန်ကို ဖော်ပြရာတွင် သုံးသည်။'],
+          ['Suddenly', 'ရုတ်တရက် - မမျှော်လင့်ဘဲ ချက်ချင်း ဖြစ်ပျက်သွားခြင်းဖြစ်သည်။'],
+          ['Interrupt', 'အနှောင့်အယှက်ပေးသည် - ဖြစ်ပျက်နေဆဲ အရာတစ်ခုကို ရပ်တန့်စေခြင်းဖြစ်သည်။'],
+          ['Background', 'နောက်ခံ - ဖြစ်ရပ်တစ်ခု ဖြစ်ပျက်နေစဉ် ရှိနေသော အခြေအနေဖြစ်သည်။'],
+          ['Ongoing', 'ဆက်လက်ဖြစ်ပျက်နေသော - ရပ်တန့်ခြင်းမရှိဘဲ ဆက်လက်ဖြစ်ပေါ်နေခြင်းဖြစ်သည်။'],
+          ['Action', 'လုပ်ဆောင်ချက် - တစ်စုံတစ်ခုကို ပြုလုပ်ခြင်းဖြစ်သည်။'],
+          ['Event', 'ဖြစ်ရပ် - ဖြစ်ပျက်သွားသော အခြေအနေတစ်ခုဖြစ်သည်။'],
+          ['During', 'ကာလအတွင်း - အချိန်တစ်ခုအတွင်း ဖြစ်ပျက်ခြင်းဖြစ်သည်။'],
+          ['Meanwhile', 'တစ်ချိန်တည်းမှာပင် - အခြားအရာတစ်ခု ဖြစ်ပျက်နေစဉ် တစ်ပြိုင်နက်တည်း ဖြစ်ပျက်ခြင်းဖြစ်သည်။']
         ],
         patterns: [
-          ['Subject + am/is/are + going to + Verb 1', 'ကြိုတင်စီစဉ်ထားသော အနာဂတ်အစီအစဉ် (ဥပမာ - I am going to visit my aunt.)'],
-          ['Subject + will + Verb 1', 'ချက်ချင်းဆုံးဖြတ်ချက် သို့မဟုတ် ကတိ (ဥပမာ - I will help you.)'],
-          ['What are you going to do?', 'သင်ဘာလုပ်ဖို့ စီစဉ်ထားလဲ?'],
-          ['Will you ...?', 'သင်လုပ်ပေးမလား? (တောင်းဆိုခြင်း)'],
-          ['I think it will ...', 'ငါထင်တယ် အဲဒါ ဖြစ်လာမယ် (ခန့်မှန်းခြင်း)']
+          ['Subject + was/were + Verb-ing', 'အတိတ်မှာ ဖြစ်ပျက်နေဆဲ (ဥပမာ - I was reading a book.)'],
+          ['While + Past Continuous, Simple Past', 'တစ်ခုဖြစ်နေစဉ် နောက်တစ်ခု ဖြစ်လာသည် (ဥပမာ - While I was cooking, the phone rang.)'],
+          ['When + Simple Past, Past Continuous', 'ဖြစ်ရပ်တစ်ခု ဖြစ်သောအခါ နောက်တစ်ခု ဖြစ်နေဆဲ (ဥပမာ - When she arrived, I was sleeping.)'],
+          ['Two Past Continuous with While', 'တစ်ပြိုင်နက် ဖြစ်ပျက်နေသော အရာနှစ်ခု (ဥပမာ - I was cooking while she was cleaning.)'],
+          ['Subject + was/were + not + Verb-ing', 'ငြင်းပယ်ပုံစံ (ဥပမာ - I was not sleeping.)']
         ],
-        paragraphEN: 'Next month, I am going to travel to Thailand with my friends. We have already booked our flights and hotels. I am going to visit Bangkok and Phuket. I think it will be a wonderful trip. We are going to try delicious Thai food and go to the beach. I am a little worried because I cannot speak Thai, but my friend says she will help me. I promise I will take a lot of photos. After I come back, I am going to start a new English course. I will study hard to improve my speaking skills. What are your plans for next month?',
-        paragraphMM: 'နောက်လမှာ ကျွန်တော်နဲ့ သူငယ်ချင်းတွေ ထိုင်းနိုင်ငံကို ခရီးသွားဖို့ စီစဉ်ထားပါတယ်။ လေယာဉ်လက်မှတ်နဲ့ ဟိုတယ်တွေ ကြိုတင်မှာထားပြီးပါပြီ။ ဘန်ကောက်နဲ့ ဖူကက်ကို သွားလည်ဖို့ ရည်ရွယ်ထားပါတယ်။ အရမ်းကောင်းတဲ့ ခရီးစဉ်လေးဖြစ်လာမယ်လို့ ကျွန်တော်ထင်ပါတယ်။ ထိုင်းအစားအစာ အရသာရှိရှိတွေ စားဖို့နဲ့ ကမ်းခြေကို သွားဖို့ စီစဉ်ထားပါတယ်။ ကျွန်တော် ထိုင်းစကား မပြောတတ်တာမို့ နည်းနည်းတော့ စိုးရိမ်မိပါတယ်၊ ဒါပေမယ့် သူငယ်ချင်းက ကူညီပေးမယ်လို့ ပြောပါတယ်။ ဓာတ်ပုံတွေ အများကြီး ရိုက်ယူမယ်လို့ ကတိပေးထားပါတယ်။ ပြန်ရောက်ပြီးတဲ့အခါ English သင်တန်းအသစ်တစ်ခုကို စတင်ဖို့ စီစဉ်ထားပါတယ်။ စကားပြောစွမ်းရည် တိုးတက်လာအောင် ကြိုးစားလေ့လာသွားမှာပါ။ နောက်လမှာ သင့်ရဲ့ အစီအစဉ်တွေက ဘာလဲ?',
+        paragraphEN: 'Yesterday was an interesting day for me. At 3 PM, I was sitting in my living room and watching TV. While I was watching a movie, my phone suddenly rang. It was my best friend, Su Su. She said she was nearby and asked to visit me. While I was waiting for her, I cleaned my room and made some tea. At 4 PM, when Su Su arrived, I was still making tea. We sat down and started talking. While we were talking, it started raining heavily outside. We were laughing and sharing stories when my mother called us for dinner. It was a wonderful afternoon. While we were eating, we decided to meet again next weekend.',
+        paragraphMM: 'မနေ့က ကျွန်တော့်အတွက် စိတ်ဝင်စားစရာနေ့တစ်နေ့ပါ။ ညနေ ၃ နာရီမှာ ကျွန်တော် ဧည့်ခန်းမှာ ထိုင်ပြီး တီဗီကြည့်နေပါတယ်။ ရုပ်ရှင်တစ်ခု ကြည့်နေစဉ်မှာ ဖုန်းက ရုတ်တရက် မြည်လာပါတယ်။ အဲဒါက ကျွန်တော့်ရဲ့ အကောင်းဆုံးသူငယ်ချင်း စုစုပါ။ သူမက အနီးနားမှာ ရှိတယ်လို့ ပြောပြီး လာလည်ချင်တယ်လို့ မေးပါတယ်။ သူမကို စောင့်နေစဉ်မှာ ကျွန်တော် အခန်းကို ရှင်းပြီး လက်ဖက်ရည်လည်း ပြင်ဆင်ပါတယ်။ ညနေ ၄ နာရီမှာ စုစု ရောက်လာတဲ့အခါ ကျွန်တော် လက်ဖက်ရည် ပြင်ဆင်နေတုန်းပါ။ ကျွန်တော်တို့ ထိုင်ပြီး စကားပြောစပါတယ်။ စကားပြောနေစဉ်မှာ အပြင်မှာ မိုးအရမ်းရွာလာပါတယ်။ ကျွန်တော်တို့ ရယ်မောပြီး ပုံပြင်တွေ မျှဝေနေစဉ် အမေက ညစာအတွက် ခေါ်ပါတယ်။ အရမ်းကောင်းတဲ့ မွန်းလွဲချိန်လေးပါ။ ညစာစားနေစဉ်မှာ နောက်တစ်ပတ် ထပ်တွေ့ဖို့ ဆုံးဖြတ်ခဲ့ကြပါတယ်။',
         conversation: [
-          ['A','What are you going to do this weekend?','ဒီစနေ၊ တနင်္ဂနွေမှာ ဘာလုပ်ဖို့ စီစဉ်ထားလဲ?'],
-          ['B','I am going to visit my cousin. What about you?','ကျွန်တော့်ဝမ်းကွဲဆီ သွားလည်ဖို့ စီစဉ်ထားတယ်။ သင်ကရော?'],
-          ['A','I am going to study for the exam.','ကျွန်မ စာမေးပွဲအတွက် စာကျက်ဖို့ စီစဉ်ထားတယ်။'],
-          ['B','That sounds boring. I will bring you some snacks.','ပျင်းစရာကြီးပဲ။ ငါ မင်းအတွက် မုန့်လေးတွေ ယူလာခဲ့မယ်နော်။'],
-          ['A','Thank you! I will wait for you.','ကျေးဇူးတင်တယ်! ငါ မင်းကို စောင့်နေမယ်နော်။'],
-          ['B','Okay, I promise I will come.','အိုကေ၊ ငါလာမယ်လို့ ကတိပေးတယ်။']
+          ['A','What were you doing at 8 PM last night?','မနေ့ည ၈ နာရီမှာ ဘာလုပ်နေခဲ့လဲ?'],
+          ['B','I was studying for my exam. What about you?','ကျွန်မ စာမေးပွဲအတွက် စာကျက်နေခဲ့တယ်။ သင်ကရော?'],
+          ['A','I was watching a movie when the power went out.','ငါ ရုပ်ရှင်ကြည့်နေတုန်း မီးပျက်သွားတယ်။'],
+          ['B','Oh no! What did you do then?','အိုး မဟုတ်ဘူး! ပြီးတော့ ဘာလုပ်ခဲ့လဲ?'],
+          ['A','While I was waiting for the power, I fell asleep.','မီးပြန်လာဖို့ စောင့်နေတုန်း ငါ အိပ်ပျော်သွားတယ်။'],
+          ['B','That sounds like a strange night!','ထူးဆန်းတဲ့ ညတစ်ညပဲ!']
         ],
         practical: [
-          ['ငါ မနက်ဖြန် ရုပ်ရှင်သွားကြည့်ဖို့ စီစဉ်ထားတယ်။', 'I am going to watch a movie tomorrow.'],
-          ['ငါ မင်းကို ဒီစာအုပ်လေး ငှားပေးမယ်လို့ ကတိပေးတယ်။', 'I promise I will lend you this book.'],
-          ['သင် ဘာလုပ်ဖို့ စီစဉ်ထားလဲ? ခရီးသွားမလား?', 'What are you going to do? Are you going to travel?'],
-          ['ငါထင်တယ် မနက်ဖြန် မိုးရွာမယ်။', 'I think it will rain tomorrow.'],
-          ['ကျွန်မတို့ လာမည့်နှစ်မှာ အိမ်အသစ်တစ်လုံး ဝယ်ဖို့ စီစဉ်ထားတယ်။', 'We are going to buy a new house next year.'],
-          ['မင်း ငါ့ကို ကူညီပေးမလား? ငါ အရမ်းအလုပ်များနေလို့။', 'Will you help me? I am very busy.']
+          ['ကျွန်တော် ရေချိုးနေတုန်း ဖုန်းမြည်လာတယ်။', 'While I was taking a shower, the phone rang.'],
+          ['သူမ ချက်ပြုတ်နေတုန်း သူမရဲ့ ခင်ပွန်း အိမ်ပြန်ရောက်လာတယ်။', 'While she was cooking, her husband came home.'],
+          ['ကျွန်မတို့ ပန်းခြံမှာ လမ်းလျှောက်နေတုန်း မိုးရွာလာတယ်။', 'While we were walking in the park, it started to rain.'],
+          ['ညနေ ၇ နာရီမှာ သင် ဘာလုပ်နေခဲ့လဲ? ကျွန်တော် ညစာစားနေခဲ့တယ်။', 'What were you doing at 7 PM? I was having dinner.'],
+          ['ကျွန်တော် စာဖတ်နေတုန်း ကျွန်တော့်ညီက ဂိမ်းဆော့နေတယ်။', 'While I was reading, my brother was playing games.'],
+          ['သူမ အိပ်နေတုန်း အိမ်ဖုန်းက မြည်လာတယ်။', 'While she was sleeping, the house phone rang.']
         ],
         mockTest: [
-          ["'I ___ going to visit my aunt tomorrow.'",['am','is','are','be'],0],
-          ["'She ___ help you with your homework.' (ကတိ)",['will','is','are','going'],0],
-          ["'What ___ you going to do?'",['am','is','are','be'],2],
-          ["'We ___ going to travel next month.'",['am','is','are','be'],2],
-          ["'I think it ___ rain tonight.'",['will','is','are','going'],0]
-        ]
-      },
-      // Lesson 14
-      {
-        id: 'ele-14', unit: 'Unit 14', title: 'Review & Everyday Conversation', titleMM: 'ပြန်လည်လေ့ကျင့်ခြင်းနှင့် နေ့စဉ်သုံး စကားပြော',
-        explanation: 'သင်ခန်းစာ ၁ မှ ၁၃ အထိ သင်ယူခဲ့သမျှကို ပြန်လည်လေ့ကျင့်ပြီး နေ့စဉ်သုံး အခြေခံ စကားပြောများကို ပေါင်းစပ်လေ့ကျင့်ပါ။',
-        vocab: [
-          ['Speak', 'ပြောဆိုသည် - စကားလုံးများဖြင့် ဆက်သွယ်ပြောဆိုခြင်းဖြစ်သည်။'],
-          ['Understand', 'နားလည်သည် - အကြောင်းအရာတစ်ခု၏ အဓိပ္ပာယ်ကို သဘောပေါက်ခြင်းဖြစ်သည်။'],
-          ['Learn', 'သင်ယူသည် - ဗဟုသုတ သို့မဟုတ် ကျွမ်းကျင်မှုအသစ်များ ရယူခြင်းဖြစ်သည်။'],
-          ['Practice', 'လေ့ကျင့်သည် - ကျွမ်းကျင်လာစေရန် ထပ်ခါတလဲလဲ ပြုလုပ်ခြင်းဖြစ်သည်။'],
-          ['Remember', 'မှတ်မိသည် - အတိတ်က အကြောင်းအရာများကို ဦးနှောက်ထဲမှ ပြန်လည်စဉ်းစားနိုင်ခြင်းဖြစ်သည်။'],
-          ['Question', 'မေးခွန်း - အချက်အလက်များ သိရှိလိုသည့်အခါ မေးမြန်းသော စကားစုဖြစ်သည်။'],
-          ['Answer', 'အဖြေ - မေးခွန်းတစ်ခုအတွက် ပြန်လည်ဖြေကြားသော စကားစုဖြစ်သည်။'],
-          ['Help', 'ကူညီသည် - တစ်စုံတစ်ယောက်ကို လိုအပ်နေချိန်တွင် ပံ့ပိုးပေးခြင်းဖြစ်သည်။'],
-          ['Easy', 'လွယ်ကူသည် - လုပ်ဆောင်ရ ခက်ခဲမှုမရှိခြင်းဖြစ်သည်။'],
-          ['Difficult', 'ခက်ခဲသည် - လုပ်ဆောင်ရ ကြိုးစားအားထုတ်ရခြင်းဖြစ်သည်။']
-        ],
-        patterns: [
-          ['Can you help me?', 'ကျွန်တော့်ကို ကူညီနိုင်လား?'],
-          ['I do not understand.', 'ကျွန်တော် နားမလည်ဘူး။'],
-          ['Can you repeat that, please?', 'ကျေးဇူးပြုပြီး ထပ်ပြောပေးလို့ရမလား?'],
-          ['How do you say [word] in English?', '[စကားလုံး] ကို English လို ဘယ်လိုပြောလဲ?'],
-          ['Learning English is fun.', 'English သင်ယူရတာ ပျော်စရာကောင်းတယ်။']
-        ],
-        paragraphEN: 'Hello my friend! Today is our last lesson in the Elementary level. You have learned many new grammar rules and sentence structures. Now you can talk about the past, the present, and the future. You can also compare things and give advice. Learning a new language is not always easy, but you are doing a great job. If you do not understand a word, you can ask a question. Always practice speaking English every day. Do not be afraid to make mistakes because mistakes help you learn. Remember, the more you practice, the better you become. I am very happy to help you learn. Keep going and never give up!',
-        paragraphMM: 'မင်္ဂလာပါ သူငယ်ချင်း! ဒီနေ့က Elementary level ရဲ့ နောက်ဆုံးသင်ခန်းစာပါ။ သင်ဟာ သဒ္ဒါစည်းမျဉ်းအသစ်တွေနဲ့ ဝါကျဖွဲ့စည်းပုံတွေ အများကြီး သင်ယူခဲ့ပြီးပါပြီ။ အခုဆိုရင် အတိတ်၊ ပစ္စုပ္ပန်နဲ့ အနာဂတ်အကြောင်း ပြောဆိုနိုင်ပါပြီ။ အရာဝတ္ထုတွေကို နှိုင်းယှဉ်တာနဲ့ အကြံပြုချက်ပေးတာတွေလည်း လုပ်နိုင်ပါပြီ။ ဘာသာစကားအသစ်တစ်ခု သင်ယူတာက အမြဲတမ်း မလွယ်ကူပေမယ့် သင်က အရမ်းကောင်းကောင်း လုပ်နေပါတယ်။ စကားလုံးတစ်လုံး နားမလည်ရင် မေးခွန်းမေးနိုင်ပါတယ်။ နေ့တိုင်း English စကားပြောဖို့ အမြဲလေ့ကျင့်ပါ။ အမှားလုပ်မိမှာ မကြောက်ပါနဲ့၊ အမှားတွေက သင်ယူဖို့ ကူညီပေးလို့ပါ။ လေ့ကျင့်လေ ပိုတော်လာလေပဲဆိုတာ မှတ်ထားပါ။ သင်ယူဖို့ ကူညီပေးရတာ ကျွန်တော် အရမ်းဝမ်းသာပါတယ်။ ဆက်လက်ကြိုးစားပါ၊ ဘယ်တော့မှ လက်မလျှော့ပါနဲ့!',
-        conversation: [
-          ['A','Excuse me, can you help me?','တစ်ဆိတ်လောက်ဗျာ၊ ကျွန်တော့်ကို ကူညီနိုင်လား?'],
-          ['B','Sure. What do you need?','ဟုတ်ကဲ့။ ဘာလိုအပ်လဲ?'],
-          ['A','I do not understand this word. How do you say "Mingalar" in English?','ဒီစကားလုံး နားမလည်ဘူး။ "မင်္ဂလာ" ကို English လို ဘယ်လိုပြောလဲ?'],
-          ['B','We say "Hello" or "Good morning".','"Hello" ဒါမှမဟုတ် "Good morning" လို့ ပြောပါတယ်။'],
-          ['A','Thank you. Can you repeat that, please?','ကျေးဇူးတင်ပါတယ်။ ထပ်ပြောပေးလို့ ရမလား?'],
-          ['B','Yes, "Hello". Learning English is fun!','ဟုတ်ကဲ့၊ "Hello"။ English သင်ယူရတာ ပျော်စရာကောင်းတယ်!']
-        ],
-        practical: [
-          ['ကျွန်တော် ဒီစကားလုံးကို နားမလည်ပါဘူး။ ကူညီပေးလို့ရမလား?', 'I do not understand this word. Can you help me?'],
-          ['ကျေးဇူးပြုပြီး အဲဒါကို ဖြည်းဖြည်းချင်း ထပ်ပြောပေးလို့ ရမလား?', 'Could you please repeat that slowly?'],
-          ['English သင်ယူရတာ ခက်ခဲပေမယ့် ကျွန်တော် နေ့တိုင်း လေ့ကျင့်ပါတယ်။', 'Learning English is difficult, but I practice every day.'],
-          ['အမှားလုပ်မိမှာ မကြောက်ပါနဲ့၊ အမှားတွေက သင်ယူဖို့ ကူညီပေးပါတယ်။', 'Do not be afraid to make mistakes, mistakes help you learn.'],
-          ['သင့်ရဲ့ Elementary level သင်ခန်းစာတွေ အားလုံးပြီးသွားတဲ့အတွက် ဂုဏ်ယူပါတယ်။', 'Congratulations on completing all your Elementary level lessons.'],
-          ['ကျွန်မတို့ နောက် Level ဖြစ်တဲ့ Intermediate မှာ ပြန်တွေ့ကြရအောင်နော်။', 'Let us meet again in the next level, Intermediate.']
-        ],
-        mockTest: [
-          ["'Understand' ရဲ့ အဓိပ္ပာယ်?",['နားလည်သည်','မေးသည်','ဖြေသည်','ပြောသည်'],0],
-          ["'Can you ___ that?' (ထပ်ပြောပေးလို့ရမလား)",['repeat','say','speak','tell'],0],
-          ["'Help' ရဲ့ အဓိပ္ပာယ်?",['ကူညီသည်','ငြင်းသည်','သွားသည်','လာသည်'],0],
-          ["'Learning English is ___ .' (ပျော်စရာ)",['fun','sad','bad','angry'],0],
-          ["'I do not ___ .' (နားမလည်ဘူး)",['understand','know','see','look'],0]
+          ["'I ___ reading when she called.'", ['was', 'were', 'am', 'is'], 0],
+          ["'While I was cooking, the phone ___ .'", ['ring', 'rang', 'rings', 'ringing'], 1],
+          ["'They ___ playing football at 5 PM.'", ['was', 'were', 'am', 'is'], 1],
+          ["'When she arrived, I ___ sleeping.'", ['was', 'were', 'am', 'is'], 0],
+          ["'He ___ TV when the lights went out.'", ['watch', 'was watching', 'watched', 'watches'], 1]
         ]
       }
     ];
 
-    let currentLessonId = null;
+    var currentLessonId = null;
 
     // ==========================================
-    // 3. UI RENDERING FUNCTIONS
+    // 5. RENDERING
     // ==========================================
     function renderGrid() {
-      const grid = document.getElementById('lessonGrid');
+      var grid = document.getElementById('lessonGrid');
       grid.innerHTML = '';
-      
-      const completed = state.completedLessons || [];
-      let doneCount = 0;
 
-      lessonsData.forEach((lesson, index) => {
-        const isDone = completed.includes(lesson.id);
+      var completed = state.completedLessons || [];
+      var doneCount = 0;
+
+      lessonsData.forEach(function(lesson, index) {
+        var isDone = completed.indexOf(lesson.id) !== -1;
         if (isDone) doneCount++;
 
-        const cardHTML = `
-          <div onclick="openLesson('${lesson.id}')" 
-               class="bg-white rounded-2xl p-5 border-2 ${isDone ? 'border-blue-200 bg-blue-50/30' : 'border-slate-200 hover:border-blue-400'} shadow-sm hover:shadow-lg transition-all cursor-pointer group relative overflow-hidden flex flex-col justify-between min-h-[160px]">
-            ${isDone ? '<div class="absolute top-0 right-0 bg-blue-500 text-white text-[10px] font-bold px-3 py-1 rounded-bl-lg">✓ ပြီးစီး</div>' : ''}
-            
-            <div>
-              <span class="text-xs font-bold font-mono bg-blue-50 text-blue-700 px-2.5 py-1 rounded-md inline-block mb-3">${lesson.unit}</span>
-              <h3 class="font-bold text-slate-900 text-base leading-tight group-hover:text-blue-700 transition-colors">${lesson.title}</h3>
-              <p class="text-xs text-slate-500 mt-1">${lesson.titleMM}</p>
-            </div>
-            
-            <div class="mt-4 flex items-center justify-between border-t border-slate-100 pt-3">
-              <span class="text-xs text-slate-400 font-medium">Lesson ${index + 1}</span>
-              <div class="w-7 h-7 rounded-full bg-slate-50 group-hover:bg-blue-100 flex items-center justify-center transition-colors">
-                <span class="text-slate-400 group-hover:text-blue-700 font-bold text-xs">→</span>
-              </div>
-            </div>
-          </div>
-        `;
+        var cardHTML =
+          '<div onclick="openLesson(\'' + lesson.id + '\')" ' +
+          'class="bg-white rounded-2xl p-5 border-2 ' + (isDone ? 'border-emerald-200 bg-emerald-50/30' : 'border-slate-200 hover:border-blue-400') + ' shadow-sm hover:shadow-lg transition-all cursor-pointer group relative overflow-hidden flex flex-col justify-between min-h-[160px]">' +
+            (isDone ? '<div class="absolute top-0 right-0 bg-emerald-500 text-white text-[10px] font-bold px-3 py-1 rounded-bl-lg">✓ ပြီးစီး</div>' : '') +
+            '<div>' +
+              '<span class="text-xs font-bold font-mono bg-blue-50 text-blue-700 px-2.5 py-1 rounded-md inline-block mb-3">' + lesson.unit + '</span>' +
+              '<h3 class="font-bold text-slate-900 text-base leading-tight group-hover:text-blue-700 transition-colors">' + lesson.title + '</h3>' +
+              '<p class="text-xs text-slate-500 mt-1">' + lesson.titleMM + '</p>' +
+            '</div>' +
+            '<div class="mt-4 flex items-center justify-between border-t border-slate-100 pt-3">' +
+              '<span class="text-xs text-slate-400 font-medium">Lesson ' + (index + 1) + '</span>' +
+              '<div class="w-7 h-7 rounded-full bg-slate-50 group-hover:bg-blue-100 flex items-center justify-center transition-colors">' +
+                '<span class="text-slate-400 group-hover:text-blue-700 font-bold text-xs">→</span>' +
+              '</div>' +
+            '</div>' +
+          '</div>';
         grid.insertAdjacentHTML('beforeend', cardHTML);
       });
 
-      document.getElementById('heroProgressText').innerText = `${doneCount} / 14`;
-      document.getElementById('heroProgressBar').style.width = `${(doneCount / 14) * 100}%`;
+      document.getElementById('heroProgressText').innerText = doneCount + ' / 14';
+      document.getElementById('heroProgressBar').style.width = ((doneCount / 14) * 100) + '%';
     }
 
     function openLesson(id) {
-      const lesson = lessonsData.find(l => l.id === id);
+      var lesson = null;
+      for (var i = 0; i < lessonsData.length; i++) {
+        if (lessonsData[i].id === id) { lesson = lessonsData[i]; break; }
+      }
       if (!lesson) return;
-      
+
       currentLessonId = id;
       document.getElementById('gridView').classList.add('hidden');
       document.getElementById('detailView').classList.remove('hidden');
@@ -923,87 +966,92 @@
       document.getElementById('dExplanation').innerText = lesson.explanation;
 
       // Vocab
-      document.getElementById('dVocabGrid').innerHTML = lesson.vocab.map(v => `
-        <div class="p-4 bg-slate-50 rounded-xl border border-slate-200 flex flex-col justify-between group">
-          <div class="flex items-start justify-between gap-2 mb-2">
-            <p class="font-extrabold text-blue-900 text-lg">${v[0]}</p>
-            <button onclick="speakText('${v[0]}')" class="shrink-0 w-8 h-8 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center text-sm audio-btn hover:bg-blue-200 transition-colors">🔊</button>
-          </div>
-          <p class="text-sm text-slate-700 leading-relaxed">${v[1]}</p>
-        </div>
-      `).join('');
+      document.getElementById('dVocabGrid').innerHTML = lesson.vocab.map(function(v) {
+        return '<div class="p-4 bg-slate-50 rounded-xl border border-slate-200 flex flex-col justify-between group">' +
+          '<div class="flex items-start justify-between gap-2 mb-2">' +
+            '<p class="font-extrabold text-blue-900 text-lg">' + v[0] + '</p>' +
+            '<button onclick="speakText(\'' + v[0].replace(/'/g, "\\'") + '\')" class="shrink-0 w-8 h-8 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center text-sm audio-btn hover:bg-blue-200 transition-colors">🔊</button>' +
+          '</div>' +
+          '<p class="text-sm text-slate-700 leading-relaxed">' + v[1] + '</p>' +
+        '</div>';
+      }).join('');
 
       // Patterns
-      document.getElementById('dPatternList').innerHTML = lesson.patterns.map(p => `
-        <div class="p-4 bg-blue-50 rounded-xl border border-blue-100 flex items-start justify-between gap-3">
-          <div>
-            <p class="font-bold text-slate-900 text-base">${p[0]}</p>
-            <p class="text-sm text-slate-600 mt-1">${p[1]}</p>
-          </div>
-          <button onclick="speakText('${p[0].replace(/'/g, "\\'")}')" class="shrink-0 w-9 h-9 rounded-lg bg-blue-800 text-white flex items-center justify-center shadow-sm audio-btn hover:bg-blue-900">🔊</button>
-        </div>
-      `).join('');
+      document.getElementById('dPatternList').innerHTML = lesson.patterns.map(function(p) {
+        return '<div class="p-4 bg-blue-50 rounded-xl border border-blue-100 flex items-start justify-between gap-3">' +
+          '<div>' +
+            '<p class="font-bold text-slate-900 text-base">' + p[0] + '</p>' +
+            '<p class="text-sm text-slate-600 mt-1">' + p[1] + '</p>' +
+          '</div>' +
+          '<button onclick="speakText(\'' + p[0].replace(/'/g, "\\'") + '\')" class="shrink-0 w-9 h-9 rounded-lg bg-blue-800 text-white flex items-center justify-center shadow-sm audio-btn hover:bg-blue-900">🔊</button>' +
+        '</div>';
+      }).join('');
 
       // Paragraph
       document.getElementById('dParaEN').innerText = lesson.paragraphEN;
       document.getElementById('dParaMM').innerText = lesson.paragraphMM;
 
       // Conversation
-      document.getElementById('dConversationList').innerHTML = lesson.conversation.map(c => `
-        <div class="p-4 rounded-xl flex gap-3 ${c[0] === 'A' ? 'bg-indigo-50 border border-indigo-100' : 'bg-blue-50 border border-blue-100'}">
-          <span class="w-8 h-8 rounded-full ${c[0] === 'A' ? 'bg-indigo-600' : 'bg-blue-600'} text-white text-sm font-bold flex items-center justify-center shrink-0">${c[0]}</span>
-          <div class="flex-1">
-            <p class="font-bold text-slate-900 text-base">${c[1]}</p>
-            <p class="text-sm text-slate-600 mt-0.5">${c[2]}</p>
-          </div>
-          <button onclick="speakText('${c[1].replace(/'/g, "\\'")}')" class="shrink-0 w-8 h-8 rounded-lg bg-white border border-slate-200 text-slate-500 hover:text-blue-700 shadow-sm audio-btn">🔊</button>
-        </div>
-      `).join('');
+      document.getElementById('dConversationList').innerHTML = lesson.conversation.map(function(c) {
+        var isA = c[0] === 'A';
+        return '<div class="flex items-start gap-3 ' + (isA ? '' : 'flex-row-reverse') + '">' +
+          '<div class="shrink-0 w-9 h-9 rounded-full flex items-center justify-center font-bold text-sm ' + (isA ? 'bg-blue-100 text-blue-700' : 'bg-emerald-100 text-emerald-700') + '">' + c[0] + '</div>' +
+          '<div class="flex-1 ' + (isA ? 'text-left' : 'text-right') + '">' +
+            '<div class="inline-block p-3 rounded-2xl ' + (isA ? 'bg-blue-50 border border-blue-100 text-left' : 'bg-emerald-50 border border-emerald-100 text-left') + '">' +
+              '<p class="font-semibold text-slate-900 text-sm">' + c[1] + '</p>' +
+              '<p class="text-xs text-slate-500 mt-1">' + c[2] + '</p>' +
+            '</div>' +
+            '<div class="mt-1 ' + (isA ? 'text-left' : 'text-right') + '">' +
+              '<button onclick="speakText(\'' + c[1].replace(/'/g, "\\'") + '\')" class="text-xs text-blue-600 font-bold hover:underline">🔊 Listen</button>' +
+            '</div>' +
+          '</div>' +
+        '</div>';
+      }).join('');
 
       // Practical
-      document.getElementById('dPracticalList').innerHTML = lesson.practical.map((p, i) => `
-        <div class="p-5 bg-slate-50 rounded-xl border border-slate-200">
-          <p class="font-bold text-slate-900 text-base mb-3">🇲🇲 ${p[0]}</p>
-          <div class="flex flex-wrap gap-2 mb-3">
-            <button onclick="speakText('${p[0]}', 'my-MM')" class="px-4 py-2 rounded-lg bg-blue-800 text-white text-xs font-bold shadow-sm hover:bg-blue-900 flex items-center gap-1">
-              🔊 AI ဖတ်ပြမည် (မြန်မာ)
-            </button>
-            <button onclick="document.getElementById('ans-box-${i}').classList.toggle('hidden')" class="px-4 py-2 rounded-lg bg-blue-600 text-white text-xs font-bold shadow-sm hover:bg-blue-700">
-              👁️ Show Answer
-            </button>
-            <button onclick="startSpeech(${i})" class="px-4 py-2 rounded-lg bg-amber-500 text-white text-xs font-bold shadow-sm hover:bg-amber-600">
-              🎤 ငါပြောမည်
-            </button>
-          </div>
-          <div id="ans-box-${i}" class="hidden p-4 rounded-lg bg-blue-100 border border-blue-200">
-            <p class="font-bold text-blue-900 text-base">✅ ${p[1]}</p>
-            <button onclick="speakText('${p[1].replace(/'/g, "\\'")}')" class="mt-2 text-xs text-blue-700 font-bold underline flex items-center gap-1">
-              🔊 အသံနားထောင်
-            </button>
-          </div>
-          <p id="user-speak-${i}" class="text-sm text-amber-700 italic mt-2"></p>
-        </div>
-      `).join('');
+      document.getElementById('dPracticalList').innerHTML = lesson.practical.map(function(p, i) {
+        return '<div class="p-5 bg-slate-50 rounded-xl border border-slate-200">' +
+          '<p class="font-bold text-slate-900 text-base mb-3">🇲🇲 ' + p[0] + '</p>' +
+          '<div class="flex flex-wrap gap-2 mb-3">' +
+            '<button onclick="speakText(\'' + p[0].replace(/'/g, "\\'") + '\', \'my-MM\')" class="px-4 py-2 rounded-lg bg-blue-800 text-white text-xs font-bold shadow-sm hover:bg-blue-900 flex items-center gap-1">' +
+              '🔊 AI ဖတ်ပြမည် (မြန်မာ)' +
+            '</button>' +
+            '<button onclick="document.getElementById(\'ans-box-' + i + '\').classList.toggle(\'hidden\')" class="px-4 py-2 rounded-lg bg-emerald-600 text-white text-xs font-bold shadow-sm hover:bg-emerald-700">' +
+              '👁️ Show Answer' +
+            '</button>' +
+            '<button onclick="startSpeech(' + i + ')" class="px-4 py-2 rounded-lg bg-amber-500 text-white text-xs font-bold shadow-sm hover:bg-amber-600">' +
+              '🎤 ငါပြောမည်' +
+            '</button>' +
+          '</div>' +
+          '<div id="ans-box-' + i + '" class="hidden p-4 rounded-lg bg-blue-100 border border-blue-200">' +
+            '<p class="font-bold text-blue-900 text-base">✅ ' + p[1] + '</p>' +
+            '<button onclick="speakText(\'' + p[1].replace(/'/g, "\\'") + '\')" class="mt-2 text-xs text-blue-700 font-bold underline flex items-center gap-1">' +
+              '🔊 အသံနားထောင်' +
+            '</button>' +
+          '</div>' +
+          '<p id="user-speak-' + i + '" class="text-sm text-amber-700 italic mt-2"></p>' +
+        '</div>';
+      }).join('');
 
       // Mock Test
-      document.getElementById('dMockTestList').innerHTML = lesson.mockTest.map((q, qi) => `
-        <div class="p-5 bg-white rounded-xl border border-slate-200 shadow-sm">
-          <p class="font-bold text-slate-900 mb-3 text-base">${qi + 1}. ${q[0]}</p>
-          <div class="space-y-2">
-            ${q[1].map((opt, oi) => `
-              <label class="flex items-center gap-3 p-3 rounded-lg border border-slate-200 hover:bg-blue-50 cursor-pointer transition-colors">
-                <input type="radio" name="mock_${currentLessonId}_${qi}" value="${oi}" data-correct="${q[2]}" class="w-4 h-4 text-blue-600">
-                <span class="text-sm text-slate-700">${opt}</span>
-              </label>
-            `).join('')}
-          </div>
-        </div>
-      `).join('');
-      
+      document.getElementById('dMockTestList').innerHTML = lesson.mockTest.map(function(q, qi) {
+        return '<div class="p-5 bg-white rounded-xl border border-slate-200 shadow-sm">' +
+          '<p class="font-bold text-slate-900 mb-3 text-base">' + (qi + 1) + '. ' + q[0] + '</p>' +
+          '<div class="space-y-2">' +
+            q[1].map(function(opt, oi) {
+              return '<label class="flex items-center gap-3 p-3 rounded-lg border border-slate-200 hover:bg-blue-50 cursor-pointer transition-colors">' +
+                '<input type="radio" name="mock_' + currentLessonId + '_' + qi + '" value="' + oi + '" data-correct="' + q[2] + '" class="w-4 h-4 text-blue-600">' +
+                '<span class="text-sm text-slate-700">' + opt + '</span>' +
+              '</label>';
+            }).join('') +
+          '</div>' +
+        '</div>';
+      }).join('');
+
       document.getElementById('mockResultBox').classList.add('hidden');
-      
-      const isDone = (state.completedLessons || []).includes(id);
-      const btn = document.getElementById('completeBtn');
+
+      var isDone = (state.completedLessons || []).indexOf(id) !== -1;
+      var btn = document.getElementById('completeBtn');
       if (isDone) {
         btn.className = "px-10 py-4 rounded-2xl bg-slate-300 text-slate-600 font-bold text-lg cursor-not-allowed";
         btn.innerText = "✓ ဒီသင်ခန်းစာ ပြီးစီးပြီးဖြစ်သည်";
@@ -1022,59 +1070,64 @@
     }
 
     function submitMockTest() {
-      const lesson = lessonsData.find(l => l.id === currentLessonId);
-      let correct = 0;
-      const total = lesson.mockTest.length;
-      
-      lesson.mockTest.forEach((q, qi) => {
-        const selected = document.querySelector(`input[name="mock_${currentLessonId}_${qi}"]:checked`);
+      var lesson = null;
+      for (var i = 0; i < lessonsData.length; i++) {
+        if (lessonsData[i].id === currentLessonId) { lesson = lessonsData[i]; break; }
+      }
+      if (!lesson) return;
+
+      var correct = 0;
+      var total = lesson.mockTest.length;
+
+      lesson.mockTest.forEach(function(q, qi) {
+        var selected = document.querySelector('input[name="mock_' + currentLessonId + '_' + qi + '"]:checked');
         if (selected && parseInt(selected.value) === q[2]) {
           correct++;
         }
       });
 
-      const pass = correct >= Math.ceil(total * 0.7);
-      const resBox = document.getElementById('mockResultBox');
+      var pass = correct >= Math.ceil(total * 0.7);
+      var resBox = document.getElementById('mockResultBox');
       resBox.classList.remove('hidden');
-      
+
       if (pass) {
-        resBox.className = "mt-4 p-5 rounded-2xl text-center bg-blue-50 border border-blue-200 text-blue-800 fade-in";
-        resBox.innerHTML = `<p class="text-2xl font-bold mb-1">🎉 အောင်မြင်ပါသည်!</p><p class="text-lg">ရမှတ်: ${correct} / ${total}</p>`;
-        
-        if (!state.awards.includes(`Mock Pass: ${currentLessonId}`)) {
+        resBox.className = "mt-4 p-5 rounded-2xl text-center bg-emerald-50 border border-emerald-200 text-emerald-800 fade-in";
+        resBox.innerHTML = '<p class="text-2xl font-bold mb-1">🎉 အောင်မြင်ပါသည်!</p><p class="text-lg">ရမှတ်: ' + correct + ' / ' + total + '</p>';
+
+        var awardKey = 'Mock Pass: ' + currentLessonId;
+        if (state.awards.indexOf(awardKey) === -1) {
           state.xp = (state.xp || 0) + 15;
-          state.awards.push(`Mock Pass: ${currentLessonId}`);
-          localStorage.setItem('englishPlatformState', JSON.stringify(state));
-          document.getElementById('xpBadge').innerText = `⚡ ${state.xp} XP`;
+          state.awards.push(awardKey);
+          saveState();
+          document.getElementById('xpBadge').innerText = '⚡ ' + state.xp + ' XP';
         }
       } else {
         resBox.className = "mt-4 p-5 rounded-2xl text-center bg-rose-50 border border-rose-200 text-rose-800 fade-in";
-        resBox.innerHTML = `<p class="text-2xl font-bold mb-1">📚 ထပ်ကြိုးစားပါ!</p><p class="text-lg">ရမှတ်: ${correct} / ${total}</p>`;
+        resBox.innerHTML = '<p class="text-2xl font-bold mb-1">📚 ထပ်ကြိုးစားပါ!</p><p class="text-lg">ရမှတ်: ' + correct + ' / ' + total + '</p>';
       }
     }
 
     function completeLesson() {
       if (!state.completedLessons) state.completedLessons = [];
-      
-      if (!state.completedLessons.includes(currentLessonId)) {
+
+      if (state.completedLessons.indexOf(currentLessonId) === -1) {
         state.completedLessons.push(currentLessonId);
         state.xp = (state.xp || 0) + 50;
-        
         if (!state.awards) state.awards = [];
-        state.awards.push(`Lesson Done: ${currentLessonId}`);
-        
-        localStorage.setItem('englishPlatformState', JSON.stringify(state));
+        state.awards.push('Lesson Done: ' + currentLessonId);
+
+        saveState();
         alert('✅ သင်ခန်းစာ ပြီးစီးပါပြီ! +50 XP ရရှိပါသည်။');
-        
+
         renderGrid();
         closeLesson();
       }
     }
 
     function logout() {
-      if (confirm('အကောင့်မှ ထွက်မှာ သေချာလား?')) {
-        localStorage.removeItem('englishPlatformState');
-        window.location.href = 'index.html';
+      if (confirm('Logout လုပ်ရန် သေချာပါသလား?')) {
+        localStorage.removeItem('mept_session');
+        window.location.href = 'login.html';
       }
     }
 
