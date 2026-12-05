@@ -3,8 +3,27 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>အပြောလေ့ကျင့်ခန်း (Travel English) - English လေ့လာရေး</title>
-  
+  <meta name="theme-color" content="#050b18">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Speaking Practice (General English & Maritime) — MEPT Master Hub</title>
+
+  <!-- ============================================================
+       LOGIN GUARD (MEPT Standard)
+       ============================================================ -->
+  <script>
+  (function() {
+    document.documentElement.style.visibility = 'hidden';
+    var raw = localStorage.getItem('mept_session');
+    var session = null;
+    try { session = raw ? JSON.parse(raw) : null; } catch (e) {}
+    if (!session || !session.username) {
+      window.location.replace('login.html');
+    } else {
+      document.documentElement.style.visibility = 'visible';
+    }
+  })();
+  </script>
+
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script>
@@ -33,9 +52,10 @@
         <a href="dashboard.html" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition-colors flex items-center gap-2">
           <span>←</span> Dashboard
         </a>
-        <span class="font-bold text-slate-900 hidden sm:block">🗣️ Travel English (အပြောလေ့ကျင့်ခန်း)</span>
+        <span class="font-bold text-slate-900 hidden sm:block">🗣️ Speaking (General English & Maritime)</span>
       </div>
       <div class="flex items-center gap-3">
+        <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200" id="userChip">👤 Guest</span>
         <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-sky-100 text-sky-800" id="xpBadge">⚡ 0 XP</span>
         <button onclick="logout()" class="text-sm font-bold text-slate-500 hover:text-rose-600 transition-colors">ထွက်မည်</button>
       </div>
@@ -44,26 +64,26 @@
 
   <!-- VIEW 1: LESSON GRID -->
   <main id="gridView" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 fade-in">
-    
-    <!-- Hero Banner (Sky Blue Theme) -->
-    <div class="rounded-3xl p-8 sm:p-12 mb-10 text-white shadow-xl relative overflow-hidden bg-gradient-to-r from-sky-600 to-teal-500">
+
+    <!-- Hero Banner -->
+    <div class="rounded-3xl p-8 sm:p-12 mb-10 text-white shadow-xl relative overflow-hidden bg-gradient-to-r from-sky-600 via-cyan-600 to-teal-500">
       <div class="absolute top-0 right-0 -mr-16 -mt-16 w-64 h-64 rounded-full bg-white opacity-10"></div>
       <div class="absolute bottom-0 right-32 -mb-10 w-32 h-32 rounded-full bg-white opacity-10"></div>
-      
+
       <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div>
           <div class="flex items-center gap-3 mb-3">
-            <span class="text-4xl">✈️</span>
-            <span class="px-3 py-1 rounded-full text-xs font-bold bg-white/20 border border-white/30">For Travelers</span>
+            <span class="text-4xl">🗣️</span>
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-white/20 border border-white/30">General English + Maritime</span>
           </div>
-          <h1 class="text-3xl sm:text-4xl font-bold mb-2">နိုင်ငံခြားသွားရောက်မည့်သူများအတွက် စကားပြော</h1>
+          <h1 class="text-3xl sm:text-4xl font-bold mb-2">Speaking Practice</h1>
           <p class="text-sm sm:text-base opacity-90 max-w-2xl leading-relaxed">
-            လေဆိပ်၊ ဟိုတယ်၊ စားသောက်ဆိုင်၊ ဈေးဝယ်ခြင်းနှင့် အရေးပေါ်အခြေအနေများတွင် မဖြစ်မနေ သုံးရမည့် စကားပြော (၁၄) ခန်း။ AI အသံဖြင့် နားထောင်ပြီး ကိုယ်တိုင် အသံထွက် လေ့ကျင့်နိုင်ပါသည်။
+            ခရီးသွား စကားပြော၊ ဆိပ်ကမ်းဝန်ထမ်းများနှင့် ဆက်သွယ်ခြင်း၊ နိုင်ငံတကာ သင်္ဘောသားများနှင့် ဆက်သွယ်ခြင်း — ခန်း (၂၀) ပါဝင်သည်။ AI အသံဖြင့် နားထောင်ပြီး ကိုယ်တိုင် အသံထွက် လေ့ကျင့်နိုင်ပါသည်။
           </p>
         </div>
         <div class="bg-white/10 backdrop-blur-md border border-white/20 p-5 rounded-2xl min-w-[200px] text-center">
           <p class="text-sm font-bold mb-1">တိုးတက်မှု</p>
-          <p class="text-3xl font-extrabold" id="heroProgressText">0 / 14</p>
+          <p class="text-3xl font-extrabold" id="heroProgressText">0 / 20</p>
           <div class="w-full bg-black/20 h-2 rounded-full mt-3 overflow-hidden">
             <div id="heroProgressBar" class="bg-white h-2 rounded-full transition-all duration-700" style="width: 0%"></div>
           </div>
@@ -71,8 +91,22 @@
       </div>
     </div>
 
-    <h2 class="text-xl font-bold text-slate-900 mb-6 flex items-center gap-2">🎧 သင်ခန်းစာများ</h2>
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5" id="lessonGrid"></div>
+    <!-- Section: General English (Travel) -->
+    <div class="flex items-center gap-3 mb-5">
+      <div class="w-1.5 h-8 bg-sky-500 rounded-full"></div>
+      <h2 class="text-xl font-bold text-slate-900">✈️ General English (Travel)</h2>
+      <span class="text-xs font-bold px-2 py-1 rounded-lg bg-sky-100 text-sky-700">Lessons 1–14</span>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 mb-10" id="travelGrid"></div>
+
+    <!-- Section: Maritime & Port -->
+    <div class="flex items-center gap-3 mb-5">
+      <div class="w-1.5 h-8 bg-teal-500 rounded-full"></div>
+      <h2 class="text-xl font-bold text-slate-900">⚓ Maritime & Port</h2>
+      <span class="text-xs font-bold px-2 py-1 rounded-lg bg-teal-100 text-teal-700">Lessons 15–20</span>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5" id="maritimeGrid"></div>
+
   </main>
 
   <!-- VIEW 2: LESSON DETAIL -->
@@ -89,13 +123,13 @@
       <p class="text-slate-700 leading-relaxed text-sm" id="dExplanation">Explanation...</p>
     </div>
 
-    <!-- 1. Essential Vocabulary -->
+    <!-- 1. Vocabulary -->
     <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm mb-8">
       <h2 class="text-xl font-bold text-slate-900 mb-4 flex items-center gap-2">📝 ၁။ မဖြစ်မနေ သိထားရမည့် စကားလုံးများ</h2>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="dVocabGrid"></div>
     </div>
 
-    <!-- 2. Speaking Patterns -->
+    <!-- 2. Patterns -->
     <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm mb-8">
       <h2 class="text-xl font-bold text-slate-900 mb-4 flex items-center gap-2">💬 ၂။ အသုံးများသော စကားပြော Patterns</h2>
       <div class="space-y-3" id="dPatternList"></div>
@@ -115,7 +149,7 @@
       </div>
     </div>
 
-    <!-- 4. Practical Exercise (Mic Practice) -->
+    <!-- 4. Practical Exercise -->
     <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm mb-8">
       <h2 class="text-xl font-bold text-slate-900 mb-2 flex items-center gap-2">🎯 ၄။ Practical Exercise (အသံထွက် လေ့ကျင့်ရန်)</h2>
       <p class="text-sm text-slate-500 mb-6">မြန်မာစာကြောင်းကို AI ဖတ်ပြမည်။ သင်က English လို ပြောကြည့်ပါ။ ပြီးလျှင် Show Answer နှိပ်ပါ။</p>
@@ -142,45 +176,69 @@
 
   <script>
     // ==========================================
-    // 1. AUTHENTICATION & GLOBAL FUNCTIONS
+    // 1. AUTHENTICATION (MEPT Login System)
     // ==========================================
-    const stateData = localStorage.getItem('englishPlatformState');
-    if (!stateData) {
-      alert('ဤစာမျက်နှာကို ကြည့်ရှုရန် ဦးစွာ Key ID ဖြင့် ဝင်ရောက်ပါ။');
-      window.location.href = 'login.html';
+    var sessionRaw = localStorage.getItem('mept_session');
+    var session = null;
+    try { session = sessionRaw ? JSON.parse(sessionRaw) : null; } catch (e) {}
+    if (!session || !session.username) {
+      window.location.replace('login.html');
     }
-    let state = JSON.parse(stateData);
-    document.getElementById('xpBadge').innerText = `⚡ ${state.xp || 0} XP`;
 
-    function speakText(text, lang = 'en-US') {
+    // Display username
+    var userChip = document.getElementById('userChip');
+    if (userChip) userChip.innerHTML = '👤 ' + session.username;
+
+    // ==========================================
+    // 2. PROGRESS STATE (separate from session)
+    // ==========================================
+    var STATE_KEY = 'mept_speaking_state';
+    var stateRaw = localStorage.getItem(STATE_KEY);
+    var state = stateRaw ? JSON.parse(stateRaw) : { xp: 0, completedLessons: [], awards: [] };
+    if (!state.awards) state.awards = [];
+    if (!state.completedLessons) state.completedLessons = [];
+    if (typeof state.xp !== 'number') state.xp = 0;
+
+    function saveState() {
+      localStorage.setItem(STATE_KEY, JSON.stringify(state));
+    }
+
+    document.getElementById('xpBadge').innerText = '⚡ ' + (state.xp || 0) + ' XP';
+
+    // ==========================================
+    // 3. GLOBAL FUNCTIONS
+    // ==========================================
+    function speakText(text, lang) {
+      lang = lang || 'en-US';
       if (!('speechSynthesis' in window)) return alert('Browser တွင် AI အသံ မပံ့ပိုးပါ။');
       window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(text);
+      var u = new SpeechSynthesisUtterance(text);
       u.lang = lang;
       u.rate = 0.9;
       window.speechSynthesis.speak(u);
     }
 
     function startSpeech(index) {
-      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (!SR) return alert('Speech Recognition မပံ့ပိုးပါ။ (Chrome/Edge ကို သုံးပါ)');
-      const rec = new SR();
+      var rec = new SR();
       rec.lang = 'en-US';
-      rec.onresult = (e) => {
-        document.getElementById(`user-speak-${index}`).innerText = `🗣️ သင်ပြောသည်: "${e.results[0][0].transcript}"`;
-        document.getElementById(`ans-box-${index}`).classList.remove('hidden');
+      rec.onresult = function(e) {
+        document.getElementById('user-speak-' + index).innerText = '🗣️ သင်ပြောသည်: "' + e.results[0][0].transcript + '"';
+        document.getElementById('ans-box-' + index).classList.remove('hidden');
       };
       rec.start();
       alert('🎤 ပြောပါ...');
     }
 
     // ==========================================
-    // 2. DATA FOR 14 TRAVEL ENGLISH LESSONS
+    // 4. LESSON DATA (20 Lessons)
     // ==========================================
-    const lessonsData = [
-      // Lesson 1
+    var lessonsData = [
+
+      /* ==================== TRAVEL (1-14) ==================== */
       {
-        id: 'spk-1', unit: 'Lesson 1', title: 'At the Airport', titleMM: 'လေဆိပ်တွင် (Check-in & Boarding)',
+        id: 'spk-1', unit: 'Lesson 1', title: 'At the Airport', titleMM: 'လေဆိပ်တွင် (Check-in & Boarding)', category: 'travel',
         explanation: 'လေဆိပ်မှာ Check-in လုပ်တဲ့အခါ၊ ထိုင်ခုံရွေးတဲ့အခါနဲ့ Boarding Gate ရှာတဲ့အခါ သုံးရမယ့် စကားပြောတွေဖြစ်ပါတယ်။',
         vocab: [
           ['Boarding Pass', 'Boarding လက်မှတ် - လေယာဉ်ပေါ်တက်ခွင့်ပြုတဲ့ လက်မှတ်။'],
@@ -212,24 +270,23 @@
           ['ကျွန်တော့်ရဲ့ ခရီးဆောင်အိတ် ပျောက်သွားပါတယ်။', 'I lost my luggage.']
         ],
         mockTest: [
-          ["'Where is the check-in ___?'",['counter','desk','table','room'],0],
-          ["'I would like a window ___ .'",['seat','chair','place','spot'],0],
-          ["'Is the flight ___ ?'",['delayed','late','slow','wait'],0],
-          ["'May I see your ___ ?'",['passport','paper','book','card'],0],
-          ["'Your flight ___ at Gate 12.'",['boards','goes','leaves','sits'],0]
+          ["'Where is the check-in ___?'", ['counter', 'desk', 'table', 'room'], 0],
+          ["'I would like a window ___ .'", ['seat', 'chair', 'place', 'spot'], 0],
+          ["'Is the flight ___ ?'", ['delayed', 'late', 'slow', 'wait'], 0],
+          ["'May I see your ___ ?'", ['passport', 'paper', 'book', 'card'], 0],
+          ["'Your flight ___ at Gate 12.'", ['boards', 'goes', 'leaves', 'sits'], 0]
         ]
       },
-      // Lesson 2
       {
-        id: 'spk-2', unit: 'Lesson 2', title: 'Immigration & Customs', titleMM: 'လူဝင်မှုကြီးကြပ်ရေးနှင့် အကောက်ခွန်',
+        id: 'spk-2', unit: 'Lesson 2', title: 'Immigration & Customs', titleMM: 'လူဝင်မှုကြီးကြပ်ရေးနှင့် အကောက်ခွန်', category: 'travel',
         explanation: 'နိုင်ငံခြားရောက်တာနဲ့ ရင်ဆိုင်ရမယ့် လူဝင်မှုကြီးကြပ်ရေး (Immigration) နဲ့ အကောက်ခွန် (Customs) မှာ မေးလေ့ရှိတဲ့ မေးခွန်းတွေနဲ့ ဖြေပုံကို လေ့လာပါမယ်။',
         vocab: [
           ['Purpose of visit', 'ခရီးသွားရခြင်း ရည်ရွယ်ချက်။'],
           ['Tourism', 'ခရီးသွား လည်ပတ်ခြင်း။'],
           ['Business', 'စီးပွားရေး ကိစ္စ။'],
-          ['Duration', 'ကြာချိန် - ဘယ်လောက်ကြာကြာ နေမလဲ။'],
+          ['Duration', 'ကြာချိန်။'],
           ['Customs', 'အကောက်ခွန်။'],
-          ['Declare', 'ကြေညာခြင်း - ပစ္စည်းတွေအကြောင်း အကောက်ခွန်မှာ အသိပေးခြင်း။'],
+          ['Declare', 'ကြေညာခြင်း။'],
           ['Return ticket', 'အပြန်လက်မှတ်။'],
           ['Hotel booking', 'ဟိုတယ် ကြိုတင်မှာထားမှု။'],
           ['Nothing to declare', 'ကြေညာစရာ မရှိပါ။'],
@@ -253,31 +310,30 @@
           ['ကျွန်တော့်ရဲ့ ခရီးစဉ် ရည်ရွယ်ချက်က စီးပွားရေးပါ။', 'The purpose of my visit is business.']
         ],
         mockTest: [
-          ["'What is the ___ of your visit?'",['purpose','reason','why','cause'],0],
-          ["'I am here for ___ .'",['tourism','tour','travel','trip'],0],
-          ["'How long will you ___ ?'",['stay','live','sit','stand'],0],
-          ["'Do you have anything to ___ ?'",['declare','say','speak','tell'],0],
-          ["'I have nothing to ___ .'",['declare','show','give','bring'],0]
+          ["'What is the ___ of your visit?'", ['purpose', 'reason', 'why', 'cause'], 0],
+          ["'I am here for ___ .'", ['tourism', 'tour', 'travel', 'trip'], 0],
+          ["'How long will you ___ ?'", ['stay', 'live', 'sit', 'stand'], 0],
+          ["'Do you have anything to ___ ?'", ['declare', 'say', 'speak', 'tell'], 0],
+          ["'I have nothing to ___ .'", ['declare', 'show', 'give', 'bring'], 0]
         ]
       },
-      // Lesson 3
       {
-        id: 'spk-3', unit: 'Lesson 3', title: 'Taking a Taxi', titleMM: 'တက္ကစီ ငှားခြင်း',
+        id: 'spk-3', unit: 'Lesson 3', title: 'Taking a Taxi', titleMM: 'တက္ကစီ ငှားခြင်း', category: 'travel',
         explanation: 'ခရီးဆုံးနေရာကို ရောက်ဖို့ တက္ကစီငှားတဲ့အခါ သုံးရမယ့် စကားပြောတွေပါ။',
         vocab: [
           ['Taxi stand', 'တက္ကစီ မှတ်တိုင်။'],
           ['Fare', 'ခရီးစရိတ် / တက္ကစီခ။'],
-          ['Meter', 'မီတာ - ခရီးအကွာအဝေးနဲ့ ခရီးစရိတ်တွက်တဲ့ စက်။'],
+          ['Meter', 'မီတာ။'],
           ['Destination', 'ခရီးဆုံးနေရာ။'],
           ['Address', 'လိပ်စာ။'],
           ['Keep the change', 'ကျန်တဲ့ငွေကို ယူထားပါ။'],
-          ['Trunk', 'ကားနောက်ခန်း (အိတ်ထည့်တဲ့နေရာ)။'],
+          ['Trunk', 'ကားနောက်ခန်း။'],
           ['Traffic jam', 'ယာဉ်ကြော ပိတ်ဆို့မှု။'],
           ['Route', 'လမ်းကြောင်း။'],
           ['Drop off', 'ချပေးသည်။']
         ],
         patterns: [
-          ['Please take me to [address/place].', 'ကျေးဇူးပြုပြီး [လိပ်စာ] ကို ခေါ်သွားပေးပါ။'],
+          ['Please take me to [address/place].', '[လိပ်စာ] ကို ခေါ်သွားပေးပါ။'],
           ['How much is the fare to [place]?', '[နေရာ] ကို ဘယ်လောက် ကျမလဲ?'],
           ['Can you turn on the meter, please?', 'မီတာ ဖွင့်ပေးလို့ ရမလား?'],
           ['Could you stop here, please?', 'ဒီမှာ ရပ်ပေးလို့ ရမလား?'],
@@ -294,16 +350,15 @@
           ['ကျွန်တော် အလောတော်ဖြစ်နေလို့ မြန်မြန်မောင်းပေးပါ။', 'I am in a hurry, so please drive fast.']
         ],
         mockTest: [
-          ["'Please take me to this ___ .'",['address','place','road','street'],0],
-          ["'How much is the ___ ?'",['fare','money','cost','price'],0],
-          ["'Turn on the ___ , please.'",['meter','machine','clock','radio'],0],
-          ["'Can you stop ___ ?'",['here','there','where','everywhere'],0],
-          ["'Keep the ___ .'",['change','money','cash','bill'],0]
+          ["'Please take me to this ___ .'", ['address', 'place', 'road', 'street'], 0],
+          ["'How much is the ___ ?'", ['fare', 'money', 'cost', 'price'], 0],
+          ["'Turn on the ___ , please.'", ['meter', 'machine', 'clock', 'radio'], 0],
+          ["'Can you stop ___ ?'", ['here', 'there', 'where', 'everywhere'], 0],
+          ["'Keep the ___ .'", ['change', 'money', 'cash', 'bill'], 0]
         ]
       },
-      // Lesson 4
       {
-        id: 'spk-4', unit: 'Lesson 4', title: 'Hotel Check-in', titleMM: 'ဟိုတယ် စတင်ဝင်ရောက်ခြင်း',
+        id: 'spk-4', unit: 'Lesson 4', title: 'Hotel Check-in', titleMM: 'ဟိုတယ် စတင်ဝင်ရောက်ခြင်း', category: 'travel',
         explanation: 'ဟိုတယ်ရောက်တာနဲ့ ကြိုတင်မှာထားတဲ့ အခန်းတောင်းတာ၊ ဝင်ရောက်တာ၊ Wi-Fi မေးတာတွေကို လေ့လာပါမယ်။',
         vocab: [
           ['Reservation', 'ကြိုတင်မှာယူထားမှု။'],
@@ -335,23 +390,22 @@
           ['ကျွန်တော့်အိတ်တွေကို ဒီမှာ သိမ်းထားလို့ ရမလား?', 'Can I store my luggage here?']
         ],
         mockTest: [
-          ["'I have a ___ under the name of Aung.'",['reservation','book','room','ticket'],0],
-          ["'Is breakfast ___ ?'",['included','free','inside','with'],0],
-          ["'What time is ___ ?'",['check-out','check-in','leave','go'],0],
-          ["'What is the Wi-Fi ___ ?'",['password','code','number','key'],0],
-          ["'My room is on the third ___ .'",['floor','level','story','layer'],0]
+          ["'I have a ___ under the name of Aung.'", ['reservation', 'book', 'room', 'ticket'], 0],
+          ["'Is breakfast ___ ?'", ['included', 'free', 'inside', 'with'], 0],
+          ["'What time is ___ ?'", ['check-out', 'check-in', 'leave', 'go'], 0],
+          ["'What is the Wi-Fi ___ ?'", ['password', 'code', 'number', 'key'], 0],
+          ["'My room is on the third ___ .'", ['floor', 'level', 'story', 'layer'], 0]
         ]
       },
-      // Lesson 5
       {
-        id: 'spk-5', unit: 'Lesson 5', title: 'Asking for Directions', titleMM: 'လမ်းမေးခြင်း',
+        id: 'spk-5', unit: 'Lesson 5', title: 'Asking for Directions', titleMM: 'လမ်းမေးခြင်း', category: 'travel',
         explanation: 'မြို့ထဲမှာ လမ်းပျောက်တဲ့အခါ လူတွေကို လမ်းမေးပြီး ဘယ်လိုသွားရမလဲဆိုတာ နားလည်အောင် လေ့လာပါမယ်။',
         vocab: [
           ['Turn left/right', 'ဘယ်ဘက်/ညာဘက် ကွေ့သည်။'],
           ['Go straight', 'တည့်တည့် သွားပါ။'],
           ['Intersection', 'လမ်းဆုံ။'],
           ['Traffic light', 'မီးပွိုင့်။'],
-          ['Block', 'လမ်းတုံး (အဆောက်အအုံတစ်ခုနဲ့တစ်ခုကြား အကွာအဝေး)။'],
+          ['Block', 'လမ်းတုံး။'],
           ['Across from', 'မျက်နှာချင်းဆိုင်။'],
           ['Next to', 'ဘေးမှာ။'],
           ['Corner', 'လမ်းထောင့်။'],
@@ -359,7 +413,7 @@
           ['Far', 'ဝေးသည်။']
         ],
         patterns: [
-          ['Excuse me, how do I get to [place]?', 'တစ်ဆိတ်လောက်ဗျာ၊ [နေရာ] ကို ဘယ်လိုသွားရမလဲ?'],
+          ['Excuse me, how do I get to [place]?', '[နေရာ] ကို ဘယ်လိုသွားရမလဲ?'],
           ['Is it far from here?', 'ဒီကနေ ဝေးလား?'],
           ['Go straight for two blocks and turn left.', 'လမ်းနှစ်တုံးစာ တည့်တည့်သွားပြီး ဘယ်ဘက်ကွေ့ပါ။'],
           ['It is across from the bank.', 'ဘဏ်ရဲ့ မျက်နှာချင်းဆိုင်မှာ ရှိတယ်။'],
@@ -376,16 +430,15 @@
           ['အနီးဆုံး ဘတ်စ်ကားမှတ်တိုင် ဘယ်မှာလဲ?', 'Where is the nearest bus stop?']
         ],
         mockTest: [
-          ["'Go ___ for two blocks.'",['straight','left','right','back'],0],
-          ["'Turn ___ at the traffic light.'",['left','straight','back','stop'],0],
-          ["'Is it ___ from here?'",['far','long','away','much'],0],
-          ["'It is ___ from the bank.'",['across','next','near','behind'],0],
-          ["'How do I get ___ the museum?'",['to','at','in','by'],0]
+          ["'Go ___ for two blocks.'", ['straight', 'left', 'right', 'back'], 0],
+          ["'Turn ___ at the traffic light.'", ['left', 'straight', 'back', 'stop'], 0],
+          ["'Is it ___ from here?'", ['far', 'long', 'away', 'much'], 0],
+          ["'It is ___ from the bank.'", ['across', 'next', 'near', 'behind'], 0],
+          ["'How do I get ___ the museum?'", ['to', 'at', 'in', 'by'], 0]
         ]
       },
-      // Lesson 6
       {
-        id: 'spk-6', unit: 'Lesson 6', title: 'At a Restaurant', titleMM: 'စားသောက်ဆိုင်တွင်',
+        id: 'spk-6', unit: 'Lesson 6', title: 'At a Restaurant', titleMM: 'စားသောက်ဆိုင်တွင်', category: 'travel',
         explanation: 'စားသောက်ဆိုင်မှာ ထိုင်ခုံရှာတာ၊ ဟင်းပွဲမှာတာ၊ ငွေရှင်းတာတွေအတွက် လိုအပ်တဲ့ စကားပြောတွေပါ။',
         vocab: [
           ['Menu', 'ဟင်းလျာစာရင်း။'],
@@ -417,16 +470,15 @@
           ['ကတ်နဲ့ ရှင်းလို့ ရမလား?', 'Can I pay by card?']
         ],
         mockTest: [
-          ["'A table ___ two, please.'",['for','to','at','in'],0],
-          ["'Can I see the ___ ?'",['menu','bill','food','water'],0],
-          ["'What do you ___ ?'",['recommend','say','tell','speak'],0],
-          ["'Can I have the ___ ?'",['bill','menu','water','table'],0],
-          ["'Keep the ___ .'",['change','money','bill','cash'],0]
+          ["'A table ___ two, please.'", ['for', 'to', 'at', 'in'], 0],
+          ["'Can I see the ___ ?'", ['menu', 'bill', 'food', 'water'], 0],
+          ["'What do you ___ ?'", ['recommend', 'say', 'tell', 'speak'], 0],
+          ["'Can I have the ___ ?'", ['bill', 'menu', 'water', 'table'], 0],
+          ["'Keep the ___ .'", ['change', 'money', 'bill', 'cash'], 0]
         ]
       },
-      // Lesson 7
       {
-        id: 'spk-7', unit: 'Lesson 7', title: 'Shopping & Bargaining', titleMM: 'ဈေးဝယ်ခြင်းနှင့် ဈေးဆစ်ခြင်း',
+        id: 'spk-7', unit: 'Lesson 7', title: 'Shopping & Bargaining', titleMM: 'ဈေးဝယ်ခြင်းနှင့် ဈေးဆစ်ခြင်း', category: 'travel',
         explanation: 'အဝတ်အစား ဝယ်တဲ့အခါ အရွယ်အစား မေးတာ၊ ဈေးဆစ်တာနဲ့ ငွေရှင်းတာတွေကို လေ့လာပါမယ်။',
         vocab: [
           ['Size', 'အရွယ်အစား။'],
@@ -454,25 +506,24 @@
           ['အရွယ်အစား ပိုကြီးတာ ရှိလား?', 'Do you have this in a larger size?'],
           ['ဝတ်ကြည့်လို့ ရမလား?', 'Can I try this on?'],
           ['ဈေးနည်းနည်း လျှော့ပေးလို့ ရမလား?', 'Can you give me a discount?'],
-          ['ငွေသားနဲ့ ရှင်းမှာလား ကတ်နဲ့ ရှင်းမှာလား?', 'Will you pay by cash or card?'],
-          ['ဒါကို ယူလိုက်ပါမယ်။', 'I will take it.']
+          ['ဒါကို ယူလိုက်ပါမယ်။', 'I will take it.'],
+          ['ကတ်နဲ့ ရှင်းလို့ ရမလား?', 'Can I pay by card?']
         ],
         mockTest: [
-          ["'How much ___ this?'",['is','are','am','be'],0],
-          ["'Can I try this ___ ?'",['on','in','at','out'],0],
-          ["'Do you have a ___ ?'",['discount','cheap','money','price'],0],
-          ["'I will ___ it.'",['take','buy','get','bring'],0],
-          ["'Can I pay by ___ card?'",['credit','money','cash','bank'],0]
+          ["'How much ___ this?'", ['is', 'are', 'am', 'be'], 0],
+          ["'Can I try this ___ ?'", ['on', 'in', 'at', 'out'], 0],
+          ["'Do you have a ___ ?'", ['discount', 'cheap', 'money', 'price'], 0],
+          ["'I will ___ it.'", ['take', 'buy', 'get', 'bring'], 0],
+          ["'Can I pay by ___ card?'", ['credit', 'money', 'cash', 'bank'], 0]
         ]
       },
-      // Lesson 8
       {
-        id: 'spk-8', unit: 'Lesson 8', title: 'Public Transport', titleMM: 'အများသုံးယာဉ် (ဘတ်စ်ကား/ရထား)',
+        id: 'spk-8', unit: 'Lesson 8', title: 'Public Transport', titleMM: 'အများသုံးယာဉ် (ဘတ်စ်ကား/ရထား)', category: 'travel',
         explanation: 'ဘတ်စ်ကား ဒါမှမဟုတ် ရထားစီးတဲ့အခါ လက်မှတ်ဝယ်တာ၊ ဘယ် platform မှာ စောင့်ရမလဲ မေးတာတွေကို လေ့လာပါမယ်။',
         vocab: [
           ['Ticket', 'လက်မှတ်။'],
           ['Subway/Train', 'မြေအောက်ရထား/ရထား။'],
-          ['Platform', 'ပလက်ဖောင်း - ရထားတက်ရမည့်နေရာ။'],
+          ['Platform', 'ပလက်ဖောင်း။'],
           ['Stop', 'မှတ်တိုင်။'],
           ['Route', 'လမ်းကြောင်း။'],
           ['One-way ticket', 'တစ်လမ်းသွား လက်မှတ်။'],
@@ -499,16 +550,15 @@
           ['ကျွန်တော် နောက်ဘူတာမှာ လဲစီးရမှာလား?', 'Do I need to transfer at the next station?']
         ],
         mockTest: [
-          ["'Where can I buy a ___ ?'",['ticket','book','card','money'],0],
-          ["'Which ___ does the train leave from?'",['platform','station','stop','road'],0],
-          ["'Does this bus go ___ the airport?'",['to','at','in','by'],0],
-          ["'You need to ___ at the next station.'",['transfer','change','stop','get'],0],
-          ["'How many ___ are left?'",['stops','roads','ways','lines'],0]
+          ["'Where can I buy a ___ ?'", ['ticket', 'book', 'card', 'money'], 0],
+          ["'Which ___ does the train leave from?'", ['platform', 'station', 'stop', 'road'], 0],
+          ["'Does this bus go ___ the airport?'", ['to', 'at', 'in', 'by'], 0],
+          ["'You need to ___ at the next station.'", ['transfer', 'change', 'stop', 'get'], 0],
+          ["'How many ___ are left?'", ['stops', 'roads', 'ways', 'lines'], 0]
         ]
       },
-      // Lesson 9
       {
-        id: 'spk-9', unit: 'Lesson 9', title: 'Sightseeing & Tours', titleMM: 'အထင်ကရနေရာများ လည်ပတ်ခြင်း',
+        id: 'spk-9', unit: 'Lesson 9', title: 'Sightseeing & Tours', titleMM: 'အထင်ကရနေရာများ လည်ပတ်ခြင်း', category: 'travel',
         explanation: 'ခရီးသွား နေရာတွေမှာ လက်မှတ်ဝယ်တာ၊ ဓာတ်ပုံကူရိုက်ပေးတာ၊ နေရာတွေအကြောင်း မေးတာတွေကို လေ့လာပါမယ်။',
         vocab: [
           ['Tour', 'ခရီးစဉ်။'],
@@ -530,7 +580,7 @@
           ['Is there an English guide?', 'English လမ်းညွှန် ရှိလား?']
         ],
         paragraphEN: 'You: Excuse me, how much is a ticket for the city tour?\nStaff: It is 30 dollars per person.\nYou: Two tickets, please. What time does the tour start?\nStaff: It starts at 9 AM from this spot.\nYou: Great. Is there an English-speaking guide?\nStaff: Yes, there is. The guide will be holding a red flag.\nYou: Thank you. (Later) Excuse me, could you take a photo of us, please?\nStranger: Sure, no problem. Say cheese!\nYou: Thank you so much!',
-        paragraphMM: 'သင်: တစ်ဆိတ်လောက်ဗျာ၊ မြို့လည်ပတ် ခရီးစဉ်အတွက် လက်မှတ်က ဘယ်လောက်လဲ?\nဝန်ထမ်း: တစ်ယောက်ကို ၃၀ ဒေါ်လာပါ။\nသင်: နှစ်စောင် ပေးပါ။ ခရီးစဉ်က ဘယ်အချိန် စတင်လဲ?\nဝန်ထမ်း: မနက် ၉ နာရီမှာ ဒီနေရာကနေ စပါတယ်။\nသင်: ကောင်းတယ်။ English ပြောတဲ့ လမ်းညွှန် ပါလား?\nဝန်ထမ်း: ဟုတ်ကဲ့၊ ပါပါတယ်။ လမ်းညွှန်က အနီရောင်အလံ ကိုင်ထားပါလိမ့်မယ်။\nသင်: ကျေးဇူးတင်ပါတယ်။ (နောက်ပိုင်း) တစ်ဆိတ်လောက်ဗျာ၊ ကျွန်တော်တို့ကို ဓာတ်ပုံလေး ကူရိုက်ပေးလို့ ရမလား?\n stranger: ဟုတ်ကဲ့၊ ရပါတယ်။ ပြုံးပါဦး!\nသင်: အရမ်းကျေးဇူးတင်ပါတယ်!',
+        paragraphMM: 'သင်: တစ်ဆိတ်လောက်ဗျာ၊ မြို့လည်ပတ် ခရီးစဉ်အတွက် လက်မှတ်က ဘယ်လောက်လဲ?\nဝန်ထမ်း: တစ်ယောက်ကို ၃၀ ဒေါ်လာပါ။\nသင်: နှစ်စောင် ပေးပါ။ ခရီးစဉ်က ဘယ်အချိန် စတင်လဲ?\nဝန်ထမ်း: မနက် ၉ နာရီမှာ ဒီနေရာကနေ စပါတယ်။\nသင်: ကောင်းတယ်။ English ပြောတဲ့ လမ်းညွှန် ပါလား?\nဝန်ထမ်း: ဟုတ်ကဲ့၊ ပါပါတယ်။ လမ်းညွှန်က အနီရောင်အလံ ကိုင်ထားပါလိမ့်မယ်။\nသင်: ကျေးဇူးတင်ပါတယ်။ (နောက်ပိုင်း) တစ်ဆိတ်လောက်ဗျာ၊ ကျွန်တော်တို့ကို ဓာတ်ပုံလေး ကူရိုက်ပေးလို့ ရမလား?\nသူစိမ်း: ဟုတ်ကဲ့၊ ရပါတယ်။ ပြုံးပါဦး!\nသင်: အရမ်းကျေးဇူးတင်ပါတယ်!',
         practical: [
           ['ခရီးစဉ်အတွက် လက်မှတ်နှစ်စောင် လိုချင်ပါတယ်။', 'I would like two tickets for the tour, please.'],
           ['ဝင်ကြေး ဘယ်လောက်လဲခင်ဗျာ?', 'How much is the entrance fee?'],
@@ -540,16 +590,15 @@
           ['အမှတ်တရ ပစ္စည်းတွေ ဘယ်မှာဝယ်ရမလဲ?', 'Where can I buy souvenirs?']
         ],
         mockTest: [
-          ["'Two ___ for the tour, please.'",['tickets','books','cards','seats'],0],
-          ["'How much is the ___ fee?'",['entrance','enter','in','out'],0],
-          ["'Can you take a ___ for me?'",['photo','picture','camera','image'],0],
-          ["'What time does it ___ ?'",['close','closed','closing','closes'],0],
-          ["'Is there an English ___ ?'",['guide','book','map','tour'],0]
+          ["'Two ___ for the tour, please.'", ['tickets', 'books', 'cards', 'seats'], 0],
+          ["'How much is the ___ fee?'", ['entrance', 'enter', 'in', 'out'], 0],
+          ["'Can you take a ___ for me?'", ['photo', 'picture', 'camera', 'image'], 0],
+          ["'What time does it ___ ?'", ['close', 'closed', 'closing', 'closes'], 0],
+          ["'Is there an English ___ ?'", ['guide', 'book', 'map', 'tour'], 0]
         ]
       },
-      // Lesson 10
       {
-        id: 'spk-10', unit: 'Lesson 10', title: 'Emergencies & Help', titleMM: 'အရေးပေါ် အခြေအနေများနှင့် အကူအညီတောင်းခံခြင်း',
+        id: 'spk-10', unit: 'Lesson 10', title: 'Emergencies & Help', titleMM: 'အရေးပေါ် အခြေအနေများ', category: 'travel',
         explanation: 'ပစ္စည်းပျောက်တာ၊ ခိုးခံရတာ ဒါမှမဟုတ် ရောဂါဖြစ်တဲ့အခါ အကူအညီတောင်းတဲ့ စကားပြောတွေပါ။',
         vocab: [
           ['Help', 'အကူအညီ။'],
@@ -568,11 +617,10 @@
           ['I lost my passport/wallet.', 'ကျွန်တော့် နိုင်ငံကူးလက်မှတ်/ပိုက်ဆံအိတ် ပျောက်သွားပါတယ်။'],
           ['My bag was stolen.', 'ကျွန်တော့်အိတ် ခိုးခံလိုက်ရပါတယ်။'],
           ['I need a doctor.', 'ကျွန်တော် ဆရာဝန် လိုအပ်ပါတယ်။'],
-          ['Call an ambulance!', 'လူနာတင်ကား ခေါ်ပါ!'],
           ['Where is the nearest police station?', 'အနီးဆုံး ရဲစခန်း ဘယ်မှာလဲ?']
         ],
-        paragraphEN: 'You: Excuse me, I need help. I lost my wallet.\nPolice: Where did you lose it?\nYou: I think I left it in the taxi. It has my credit cards and some cash.\nPolice: Do you remember the taxi number?\nYou: No, I do not. But I have the receipt from the taxi.\nPolice: Okay, we will try to track it down. You should also call your embassy to cancel your cards.\nYou: Thank you. Where is the nearest embassy?\nPolice: It is about two blocks from here. Do you need a police report for your insurance?\nYou: Yes, please.',
-        paragraphMM: 'သင်: တစ်ဆိတ်လောက်ဗျာ၊ အကူအညီလိုပါတယ်။ ကျွန်တော့်ပိုက်ဆံအိတ် ပျောက်သွားလို့ပါ။\nရဲ: ဘယ်မှာ ပျောက်သွားတာလဲ?\nသင်: တက္ကစီပေါ်မှာ ကျန်ခဲ့တယ်လို့ ထင်ပါတယ်။ ကျွန်တော့်ရဲ့ အကြွေးဝယ်ကတ်တွေနဲ့ ပိုက်ဆံတချို့ ပါပါတယ်။\nရဲ: တက္ကစီ နံပါတ်ကို မှတ်မိလား?\nသင်: မမှတ်မိပါဘူး။ ဒါပေမယ့် တက္ကစီငွေရှင်းလက်မှတ် ရှိပါတယ်။\nရဲ: အိုကေ၊ ရှာဖွေပေးပါမယ်။ သင့်ရဲ့ ကတ်တွေ ပယ်ဖျက်ဖို့ သံရုံးကို ဖုန်းဆက်သင့်ပါတယ်။\nသင်: ကျေးဇူးတင်ပါတယ်။ အနီးဆုံး သံရုံး ဘယ်မှာလဲ?\nရဲ: ဒီကနေ လမ်းနှစ်တုံးလောက်ပါ။ အာမခံအတွက် ရဲစခန်း အစီရင်ခံစာ လိုပါသလား?\nသင်: လိုပါတယ်။',
+        paragraphEN: 'You: Excuse me, I need help. I lost my wallet.\nPolice: Where did you lose it?\nYou: I think I left it in the taxi. It has my credit cards and some cash.\nPolice: Do you remember the taxi number?\nYou: No, I do not. But I have the receipt from the taxi.\nPolice: Okay, we will try to track it down. You should also call your embassy to cancel your cards.\nYou: Thank you. Where is the nearest embassy?\nPolice: It is about two blocks from here.',
+        paragraphMM: 'သင်: တစ်ဆိတ်လောက်ဗျာ၊ အကူအညီလိုပါတယ်။ ကျွန်တော့်ပိုက်ဆံအိတ် ပျောက်သွားလို့ပါ။\nရဲ: ဘယ်မှာ ပျောက်သွားတာလဲ?\nသင်: တက္ကစီပေါ်မှာ ကျန်ခဲ့တယ်လို့ ထင်ပါတယ်။ ကျွန်တော့်ရဲ့ အကြွေးဝယ်ကတ်တွေနဲ့ ပိုက်ဆံတချို့ ပါပါတယ်။\nရဲ: တက္ကစီ နံပါတ်ကို မှတ်မိလား?\nသင်: မမှတ်မိပါဘူး။ ဒါပေမယ့် တက္ကစီငွေရှင်းလက်မှတ် ရှိပါတယ်။\nရဲ: အိုကေ၊ ရှာဖွေပေးပါမယ်။ သင့်ရဲ့ ကတ်တွေ ပယ်ဖျက်ဖို့ သံရုံးကို ဖုန်းဆက်သင့်ပါတယ်။\nသင်: ကျေးဇူးတင်ပါတယ်။ အနီးဆုံး သံရုံး ဘယ်မှာလဲ?\nရဲ: ဒီကနေ လမ်းနှစ်တုံးလောက်ပါ။',
         practical: [
           ['ကူညီပါဦး! ကျွန်တော့်ပိုက်ဆံအိတ် ပျောက်သွားလို့ပါ။', 'Help me, please! I lost my wallet.'],
           ['ကျွန်မ အိတ် ခိုးခံလိုက်ရပါတယ်။', 'My bag was stolen.'],
@@ -582,16 +630,15 @@
           ['ကျွန်တော့်ရဲ့ နိုင်ငံကူးလက်မှတ် ပျောက်သွားပါတယ်။', 'I lost my passport.']
         ],
         mockTest: [
-          ["'I need ___ .'",['help','save','aid','care'],0],
-          ["'I ___ my wallet.'",['lost','lose','losing','loses'],0],
-          ["'Call an ___ !'",['ambulance','police','doctor','hospital'],0],
-          ["'Where is the police ___ ?'",['station','office','room','house'],0],
-          ["'My bag was ___ .'",['stolen','steal','stealing','steals'],0]
+          ["'I need ___ .'", ['help', 'save', 'aid', 'care'], 0],
+          ["'I ___ my wallet.'", ['lost', 'lose', 'losing', 'loses'], 0],
+          ["'Call an ___ !'", ['ambulance', 'police', 'doctor', 'hospital'], 0],
+          ["'Where is the police ___ ?'", ['station', 'office', 'room', 'house'], 0],
+          ["'My bag was ___ .'", ['stolen', 'steal', 'stealing', 'steals'], 0]
         ]
       },
-      // Lesson 11
       {
-        id: 'spk-11', unit: 'Lesson 11', title: 'At the Pharmacy/Doctor', titleMM: 'ဆေးဆိုင် နှင့် ဆရာဝန်',
+        id: 'spk-11', unit: 'Lesson 11', title: 'At the Pharmacy/Doctor', titleMM: 'ဆေးဆိုင် နှင့် ဆရာဝန်', category: 'travel',
         explanation: 'ခရီးသွားရင်း နေမကောင်းဖြစ်တဲ့အခါ ဆေးဆိုင်မှာ ဆေးဝယ်တာ၊ ဆရာဝန်နဲ့ ပြတာတွေကို လေ့လာပါမယ်။',
         vocab: [
           ['Medicine', 'ဆေး။'],
@@ -623,16 +670,15 @@
           ['ကျွန်တော့်ဗိုက်နာနေလို့ ဆရာဝန်နဲ့ ပြချင်ပါတယ်။', 'I have a stomachache and I want to see a doctor.']
         ],
         mockTest: [
-          ["'I have a ___ .' (ခေါင်းကိုက်)",['headache','fever','cough','pain'],0],
-          ["'Do I need a ___ ?'",['prescription','medicine','doctor','hospital'],0],
-          ["'I am ___ to this medicine.'",['allergic','allergy','allergies','allergen'],0],
-          ["'How often should I ___ this?'",['take','eat','drink','use'],0],
-          ["'You should see a ___ .'",['doctor','nurse','pharmacist','dentist'],0]
+          ["'I have a ___ .' (ခေါင်းကိုက်)", ['headache', 'fever', 'cough', 'pain'], 0],
+          ["'Do I need a ___ ?'", ['prescription', 'medicine', 'doctor', 'hospital'], 0],
+          ["'I am ___ to this medicine.'", ['allergic', 'allergy', 'allergies', 'allergen'], 0],
+          ["'How often should I ___ this?'", ['take', 'eat', 'drink', 'use'], 0],
+          ["'You should see a ___ .'", ['doctor', 'nurse', 'pharmacist', 'dentist'], 0]
         ]
       },
-      // Lesson 12
       {
-        id: 'spk-12', unit: 'Lesson 12', title: 'Making Friends & Small Talk', titleMM: 'မိတ်ဆွေဖွဲ့ခြင်းနှင့် စကားစမြည်ပြောခြင်း',
+        id: 'spk-12', unit: 'Lesson 12', title: 'Making Friends & Small Talk', titleMM: 'မိတ်ဆွေဖွဲ့ခြင်းနှင့် စကားစမြည်', category: 'travel',
         explanation: 'ခရီးသွားရင်း လူတွေနဲ့ မိတ်ဆွေဖွဲ့တဲ့အခါ ရိုးရှင်းတဲ့ စကားစမြည်တွေ ပြောတတ်ဖို့ လိုပါတယ်။',
         vocab: [
           ['Hometown', 'ဇာတိမြို့။'],
@@ -654,7 +700,7 @@
           ['Nice to meet you. Let us keep in touch.', 'တွေ့ရတာ ဝမ်းသာပါတယ်။ အဆက်အသွယ် မပြတ်ရအောင်နော်။']
         ],
         paragraphEN: 'Stranger: Hi! Are you traveling alone?\nYou: Yes, I am. I am visiting from Myanmar.\nStranger: Oh, Myanmar! Welcome. Is this your first time in Paris?\nYou: Yes, it is. I am very excited to be here.\nStranger: How do you like it so far?\nYou: I love it. The architecture is beautiful. But the weather is a bit cold for me.\nStranger: Yes, it can be chilly. Do you have any plans for today?\nYou: I am going to visit the Eiffel Tower. Do you have any recommendations for good local food?\nStranger: You must try the croissants at the bakery down the street. They are amazing!\nYou: Thanks for the tip. Nice to meet you!',
-        paragraphMM: ' stranger: ဟိုင်း! တစ်ယောက်တည်း ခရီးသွားနေတာလား?\nသင်: ဟုတ်တယ်။ မြန်မာကနေ လာလည်တာပါ။\n stranger: အိုး၊ မြန်မာလား! ကြိုဆိုပါတယ်။ ပါရီကို ပထမဆုံး ရောက်တာလား?\nသင်: ဟုတ်တယ်။ ဒီကို ရောက်ရတာ အရမ်းစိတ်လှုပ်ရှားနေတယ်။\n stranger: အခုထိ ဘယ်လိုနေလဲ/သဘောကျလား?\nသင်: အရမ်းသဘောကျတယ်။ အဆောက်အအုံတွေက လှပါတယ်။ ဒါပေမယ့် ရာသီဥတုက ကျွန်တော့်အတွက် နည်းနည်းအေးတယ်။\n stranger: ဟုတ်တယ်၊ အေးတတ်ပါတယ်။ ဒီနေ့ အစီအစဉ် ရှိလား?\nသင်: ကျွန်တော် Eiffel Tower သွားလည်မလို့။ ဒေသခံ အစားအစာ ကောင်းကောင်းတွေအတွက် အကြံပြုချက် ရှိလား?\n stranger: ဒီလမ်းပေါ်က မုန့်ဆိုင်က croissants ကို မဖြစ်မနေ စမ်းကြည့်ပါ။ အရမ်းကောင်းပါတယ်!\nသင်: အကြံပြုချက်အတွက် ကျေးဇူးတင်ပါတယ်။ တွေ့ရတာ ဝမ်းသာပါတယ်!',
+        paragraphMM: 'သူစိမ်း: ဟိုင်း! တစ်ယောက်တည်း ခရီးသွားနေတာလား?\nသင်: ဟုတ်တယ်။ မြန်မာကနေ လာလည်တာပါ။\nသူစိမ်း: အိုး၊ မြန်မာလား! ကြိုဆိုပါတယ်။ ပါရီကို ပထမဆုံး ရောက်တာလား?\nသင်: ဟုတ်တယ်။ ဒီကို ရောက်ရတာ အရမ်းစိတ်လှုပ်ရှားနေတယ်။\nသူစိမ်း: အခုထိ ဘယ်လိုနေလဲ/သဘောကျလား?\nသင်: အရမ်းသဘောကျတယ်။ အဆောက်အအုံတွေက လှပါတယ်။ ဒါပေမယ့် ရာသီဥတုက ကျွန်တော့်အတွက် နည်းနည်းအေးတယ်။\nသူစိမ်း: ဟုတ်တယ်၊ အေးတတ်ပါတယ်။ ဒီနေ့ အစီအစဉ် ရှိလား?\nသင်: ကျွန်တော် Eiffel Tower သွားလည်မလို့။ ဒေသခံ အစားအစာ ကောင်းကောင်းတွေအတွက် အကြံပြုချက် ရှိလား?\nသူစိမ်း: ဒီလမ်းပေါ်က မုန့်ဆိုင်က croissants ကို မဖြစ်မနေ စမ်းကြည့်ပါ။ အရမ်းကောင်းပါတယ်!\nသင်: အကြံပြုချက်အတွက် ကျေးဇူးတင်ပါတယ်။ တွေ့ရတာ ဝမ်းသာပါတယ်!',
         practical: [
           ['သင်က ဘယ်ကလဲ?', 'Where are you from?'],
           ['ဒီကို ပထမဆုံး ရောက်တာလား?', 'Is this your first time here?'],
@@ -664,23 +710,22 @@
           ['တွေ့ရတာ ဝမ်းသာပါတယ်။ အဆက်အသွယ် မပြတ်ရအောင်နော်။', 'Nice to meet you. Let us keep in touch.']
         ],
         mockTest: [
-          ["'Where are you ___ ?'",['from','to','at','in'],0],
-          ["'Is this your ___ time here?'",['first','one','two','last'],0],
-          ["'How do you ___ it here?'",['like','love','enjoy','want'],0],
-          ["'Do you have any ___ ?'",['recommendations','advice','tips','ideas'],0],
-          ["'Let us keep in ___ .'",['touch','contact','talk','speak'],0]
+          ["'Where are you ___ ?'", ['from', 'to', 'at', 'in'], 0],
+          ["'Is this your ___ time here?'", ['first', 'one', 'two', 'last'], 0],
+          ["'How do you ___ it here?'", ['like', 'love', 'enjoy', 'want'], 0],
+          ["'Do you have any ___ ?'", ['recommendations', 'advice', 'tips', 'ideas'], 0],
+          ["'Let us keep in ___ .'", ['touch', 'contact', 'talk', 'speak'], 0]
         ]
       },
-      // Lesson 13
       {
-        id: 'spk-13', unit: 'Lesson 13', title: 'Money Exchange & ATM', titleMM: 'ငွေလဲလှယ်ခြင်းနှင့် ATM အသုံးပြုခြင်း',
+        id: 'spk-13', unit: 'Lesson 13', title: 'Money Exchange & ATM', titleMM: 'ငွေလဲလှယ်ခြင်းနှင့် ATM', category: 'travel',
         explanation: 'နိုင်ငံခြားငွေကို ဒေသခံငွေလဲတာ၊ ATM ကနေ ပိုက်ဆံထုတ်တာတွေကို လေ့လာပါမယ်။',
         vocab: [
           ['Exchange rate', 'ငွေလဲလှယ်နှုန်း။'],
           ['Currency', 'ငွေကြေး။'],
           ['Cash', 'ငွေသား။'],
           ['Bank', 'ဘဏ်။'],
-          ['Commission', 'ကော်မရှင် (လဲလှယ်ခ)။'],
+          ['Commission', 'ကော်မရှင်။'],
           ['Withdraw', 'ငွေထုတ်သည်။'],
           ['PIN code', 'လျှို့ဝှက်နံပါတ်။'],
           ['Receipt', 'ငွေလဲလက်မှတ်။'],
@@ -694,8 +739,8 @@
           ['Where is the nearest ATM?', 'အနီးဆုံး ATM ဘယ်မှာလဲ?'],
           ['The ATM kept my card.', 'ATM က ကျွန်တော့်ကတ်ကို မျိုထားတယ်။']
         ],
-        paragraphEN: 'You: Excuse me, I would like to exchange 100 US dollars to Euros.\nBank Teller: Sure. May I see your passport, please?\nYou: Here you go. What is the exchange rate today?\nBank Teller: It is 1 dollar to 0.92 euros. Is there a commission fee?\nBank Teller: No, we do not charge a commission. Here is your money and the receipt.\nYou: Thank you. Also, where is the nearest ATM? I need to withdraw some cash.\nBank Teller: There is one right outside the bank, on your left.\nYou: Great. Does it accept foreign cards?\nBank Teller: Yes, it does. Have a good day!',
-        paragraphMM: 'သင်: တစ်ဆိတ်လောက်ဗျာ၊ အမေရိကန်ဒေါ်လာ ၁၀၀ ကို ယူရိုငွေလဲချင်ပါတယ်။\nဘဏ်ဝန်ထမ်း: ဟုတ်ကဲ့။ နိုင်ငံကူးလက်မှတ် ကြည့်လို့ရမလား?\nသင်: ဒီမှာပါ။ ဒီနေ့ ငွေလဲလှယ်နှုန်း ဘယ်လောက်လဲ?\nဘဏ်ဝန်ထမ်း: ၁ ဒေါ်လာကို ၀.၉၂ ယူရိုပါ။ ကော်မရှင် ကောက်ခံပါသလား?\nဘဏ်ဝန်ထမ်း: မကောက်ပါဘူး။ ဒါက သင့်ငွေနဲ့ လက်မှတ်ပါ။\nသင်: ကျေးဇူးတင်ပါတယ်။ အနီးဆုံး ATM ဘယ်မှာလဲ? ပိုက်ဆံထုတ်ချင်လို့ပါ။\nဘဏ်ဝန်ထမ်း: ဘဏ်အပြင်မှာ တစ်လုံးရှိပါတယ်၊ သင့်ဘယ်ဘက်မှာပါ။\nသင်: ကောင်းတယ်။ နိုင်ငံခြားကတ်တွေ လက်ခံပါသလား?\nဘဏ်ဝန်ထမ်း: ဟုတ်ကဲ့၊ လက်ခံပါတယ်။ ကောင်းသောနေ့လေးဖြစ်ပါစေ!',
+        paragraphEN: 'You: Excuse me, I would like to exchange 100 US dollars to Euros.\nBank Teller: Sure. May I see your passport, please?\nYou: Here you go. What is the exchange rate today?\nBank Teller: It is 1 dollar to 0.92 euros. No, we do not charge a commission.\nYou: Thank you. Also, where is the nearest ATM?\nBank Teller: There is one right outside the bank, on your left.\nYou: Does it accept foreign cards?\nBank Teller: Yes, it does. Have a good day!',
+        paragraphMM: 'သင်: တစ်ဆိတ်လောက်ဗျာ၊ အမေရိကန်ဒေါ်လာ ၁၀၀ ကို ယူရိုငွေလဲချင်ပါတယ်။\nဘဏ်ဝန်ထမ်း: ဟုတ်ကဲ့။ နိုင်ငံကူးလက်မှတ် ကြည့်လို့ရမလား?\nသင်: ဒီမှာပါ။ ဒီနေ့ ငွေလဲလှယ်နှုန်း ဘယ်လောက်လဲ?\nဘဏ်ဝန်ထမ်း: ၁ ဒေါ်လာကို ၀.၉၂ ယူရိုပါ။ ကော်မရှင် မကောက်ပါဘူး။\nသင်: ကျေးဇူးတင်ပါတယ်။ အနီးဆုံး ATM ဘယ်မှာလဲ?\nဘဏ်ဝန်ထမ်း: ဘဏ်အပြင်မှာ တစ်လုံးရှိပါတယ်၊ သင့်ဘယ်ဘက်မှာပါ။\nသင်: နိုင်ငံခြားကတ်တွေ လက်ခံပါသလား?\nဘဏ်ဝန်ထမ်း: ဟုတ်ကဲ့၊ လက်ခံပါတယ်။ ကောင်းသောနေ့လေးဖြစ်ပါစေ!',
         practical: [
           ['ဒေါ်လာ ၁၀၀ ကို ဒေသခံငွေ လဲချင်ပါတယ်။', 'I would like to exchange 100 dollars to local currency.'],
           ['ဒီနေ့ ငွေလဲလှယ်နှုန်း ဘယ်လောက်လဲ?', 'What is the exchange rate today?'],
@@ -705,25 +750,24 @@
           ['ATM က ကျွန်တော့်ကတ်ကို မျိုထားပါတယ်။', 'The ATM kept my card.']
         ],
         mockTest: [
-          ["'I would like to ___ 100 dollars.'",['exchange','change','swap','turn'],0],
-          ["'What is the exchange ___ ?'",['rate','price','money','cost'],0],
-          ["'Is there a ___ fee?'",['commission','tax','service','pay'],0],
-          ["'Where is the nearest ___ ?'",['ATM','bank','shop','store'],0],
-          ["'I need to ___ some cash.'",['withdraw','take','get','bring'],0]
+          ["'I would like to ___ 100 dollars.'", ['exchange', 'change', 'swap', 'turn'], 0],
+          ["'What is the exchange ___ ?'", ['rate', 'price', 'money', 'cost'], 0],
+          ["'Is there a ___ fee?'", ['commission', 'tax', 'service', 'pay'], 0],
+          ["'Where is the nearest ___ ?'", ['ATM', 'bank', 'shop', 'store'], 0],
+          ["'I need to ___ some cash.'", ['withdraw', 'take', 'get', 'bring'], 0]
         ]
       },
-      // Lesson 14
       {
-        id: 'spk-14', unit: 'Lesson 14', title: 'Travel Problems', titleMM: 'ခရီးသွား အခက်အခဲများ (ပျောက်ဆုံး/နောက်ကျ)',
+        id: 'spk-14', unit: 'Lesson 14', title: 'Travel Problems', titleMM: 'ခရီးသွား အခက်အခဲများ', category: 'travel',
         explanation: 'ခရီးစဉ်မှာ လေယာဉ်နောက်ကျတာ၊ အိတ်ပျောက်တာ စတဲ့ ပြဿနာတွေ ကြုံရတဲ့အခါ ဘယ်လို ဖြေရှင်းရမလဲ လေ့လာပါမယ်။',
         vocab: [
           ['Missed flight', 'လေယာဉ် လွတ်သွားခြင်း။'],
           ['Canceled', 'ဖျက်သိမ်းခြင်း။'],
           ['Delayed', 'နောက်ကျခြင်း။'],
-          ['Lost luggage', 'ပျောက်ဆုံးသွားသော ခရီးဆောင်အိတ်။'],
+          ['Lost luggage', 'ပျောက်ဆုံးသွားသော အိတ်။'],
           ['Claim', 'တောင်းခံသည်။'],
           ['Refund', 'ငွေပြန်အမ်းခြင်း။'],
-          ['Compensation', 'လျော်ကြေးပေးခြင်း။'],
+          ['Compensation', 'လျော်ကြေး။'],
           ['Re-book', 'ပြန်လည် မှာယူသည်။'],
           ['Connecting flight', 'ဆက်စပ် လေယာဉ်ခရီးစဉ်။'],
           ['Information desk', 'သတင်းအချက်အလက် ကောင်တာ။']
@@ -735,8 +779,8 @@
           ['Where is the lost and found?', 'ပျောက်ဆုံးပစ္စည်း ရှာဖွေရေးဌာန ဘယ်မှာလဲ?'],
           ['Can I get a refund?', 'ငွေပြန်အမ်းလို့ ရမလား?']
         ],
-        paragraphEN: 'You: Excuse me, I need help. My flight to London was canceled. What should I do?\nStaff: I am sorry for the inconvenience. Let me check your ticket. Yes, the flight was canceled due to bad weather. We can re-book you on the next flight tomorrow morning.\nYou: But I have a connecting flight to New York. I will miss it!\nStaff: Do not worry. We will contact the airline and arrange a new connection for you.\nYou: Will I get a hotel for the night?\nStaff: Yes, we will provide a hotel and meals for tonight. Here is your voucher.\nYou: Thank you. Also, my checked bag is still at the previous airport.\nStaff: We will track your bag and deliver it to your hotel. Please fill out this form.',
-        paragraphMM: 'သင်: တစ်ဆိတ်လောက်ဗျာ၊ အကူအညီလိုပါတယ်။ လန်ဒန်သွား ကျွန်တော့်လေယာဉ် ဖျက်သိမ်းလိုက်ပါတယ်။ ဘာလုပ်ရမလဲ?\nဝန်ထမ်း: အဆင်မပြေဖြစ်တဲ့အတွက် တောင်းပန်ပါတယ်။ လက်မှတ် စစ်ကြည့်ပါမယ်။ ဟုတ်တယ်၊ ရာသီဥတုဆိုးလို့ လေယာဉ်ဖျက်သိမ်းခဲ့တာပါ။ မနက်ဖြန် မနက်ခင်း လေယာဉ်နဲ့ ပြန်မှာပေးလို့ရပါတယ်။\nသင်: ဒါပေမယ့် နယူးယောက်ကို ဆက်စပ်လေယာဉ်နဲ့ သွားရမှာပါ။ အဲဒါ လွတ်သွားမှာပဲ!\nဝန်ထမ်း: စိတ်မပူပါနဲ့။ လေကြောင်းလိုင်းကို ဆက်သွယ်ပြီး ခရီးစဉ်အသစ် စီစဉ်ပေးပါမယ်။\nသင်: ဒီညအတွက် ဟိုတယ်ရမလား?\nဝန်ထမ်း: ဟုတ်ကဲ့၊ ဒီညအတွက် ဟိုတယ်နဲ့ အစားအသောက်တွေ စီစဉ်ပေးပါမယ်။ ဒါက သင့်ဘောက်ချာပါ။\nသင်: ကျေးဇူးတင်ပါတယ်။ ပြီးတော့ ကျွန်တော့်ရဲ့ အိတ်က အရင်လေဆိပ်မှာ ရှိနေတုန်းပါ။\nဝန်ထမ်း: သင့်အိတ်ကို ရှာပြီး ဟိုတယ်ကို ပို့ပေးပါမယ်။ ဒီဖောင်လေး ဖြည့်ပေးပါ။',
+        paragraphEN: 'You: Excuse me, I need help. My flight to London was canceled. What should I do?\nStaff: I am sorry for the inconvenience. Let me check your ticket. Yes, the flight was canceled due to bad weather. We can re-book you on the next flight tomorrow morning.\nYou: But I have a connecting flight to New York. I will miss it!\nStaff: Do not worry. We will contact the airline and arrange a new connection for you.\nYou: Will I get a hotel for the night?\nStaff: Yes, we will provide a hotel and meals for tonight. Here is your voucher.\nYou: Thank you. Also, my checked bag is still at the previous airport.',
+        paragraphMM: 'သင်: တစ်ဆိတ်လောက်ဗျာ၊ အကူအညီလိုပါတယ်။ လန်ဒန်သွား ကျွန်တော့်လေယာဉ် ဖျက်သိမ်းလိုက်ပါတယ်။ ဘာလုပ်ရမလဲ?\nဝန်ထမ်း: အဆင်မပြေဖြစ်တဲ့အတွက် တောင်းပန်ပါတယ်။ လက်မှတ် စစ်ကြည့်ပါမယ်။ ဟုတ်တယ်၊ ရာသီဥတုဆိုးလို့ လေယာဉ်ဖျက်သိမ်းခဲ့တာပါ။ မနက်ဖြန် မနက်ခင်း လေယာဉ်နဲ့ ပြန်မှာပေးလို့ရပါတယ်။\nသင်: ဒါပေမယ့် နယူးယောက်ကို ဆက်စပ်လေယာဉ်နဲ့ သွားရမှာပါ။ အဲဒါ လွတ်သွားမှာပဲ!\nဝန်ထမ်း: စိတ်မပူပါနဲ့။ လေကြောင်းလိုင်းကို ဆက်သွယ်ပြီး ခရီးစဉ်အသစ် စီစဉ်ပေးပါမယ်။\nသင်: ဒီညအတွက် ဟိုတယ်ရမလား?\nဝန်ထမ်း: ဟုတ်ကဲ့၊ ဒီညအတွက် ဟိုတယ်နဲ့ အစားအသောက်တွေ စီစဉ်ပေးပါမယ်။ ဒါက သင့်ဘောက်ချာပါ။\nသင်: ကျေးဇူးတင်ပါတယ်။ ပြီးတော့ ကျွန်တော့်ရဲ့ အိတ်က အရင်လေဆိပ်မှာ ရှိနေတုန်းပါ။',
         practical: [
           ['ကျွန်တော့်လေယာဉ် နောက်ကျနေပါတယ်။', 'My flight is delayed.'],
           ['ကျွန်တော် ဆက်စပ်လေယာဉ် လွတ်သွားပါတယ်။', 'I missed my connecting flight.'],
@@ -746,61 +790,311 @@
           ['ကျွန်တော့်ကို လေယာဉ်အသစ် ပြန်စီစဉ်ပေးလို့ ရမလား?', 'Can you re-book me on a new flight?']
         ],
         mockTest: [
-          ["'My flight was ___ .'",['canceled','cancel','canceling','cancels'],0],
-          ["'I ___ my connecting flight.'",['missed','miss','missing','misses'],0],
-          ["'My luggage did not ___ .'",['arrive','come','go','get'],0],
-          ["'Where is the lost and ___ ?'",['found','find','findings','finds'],0],
-          ["'Can I get a ___ ?'",['refund','money','pay','back'],0]
+          ["'My flight was ___ .'", ['canceled', 'cancel', 'canceling', 'cancels'], 0],
+          ["'I ___ my connecting flight.'", ['missed', 'miss', 'missing', 'misses'], 0],
+          ["'My luggage did not ___ .'", ['arrive', 'come', 'go', 'get'], 0],
+          ["'Where is the lost and ___ ?'", ['found', 'find', 'findings', 'finds'], 0],
+          ["'Can I get a ___ ?'", ['refund', 'money', 'pay', 'back'], 0]
+        ]
+      },
+
+      /* ==================== MARITIME & PORT (15-20) ==================== */
+      {
+        id: 'spk-15', unit: 'Lesson 15', title: 'Port Authority & Formalities', titleMM: 'ဆိပ်ကမ်း အာဏာပိုင်နှင့် ဝင်ပေါက်လုပ်ထုံးလုပ်နည်းများ', category: 'maritime',
+        explanation: 'သင်္ဘောဆိပ်ကမ်းရောက်တဲ့အခါ အာဏာပိုင်၊ လူဝင်မှုကြီးကြပ်ရေးနဲ့ ဆိပ်ကမ်းတာဝန်ရှိသူများနဲ့ ပြောဆိုရမယ့် စကားတွေပါ။ ဆိပ်ကမ်းဝန်ထမ်းများနှင့် ပြောဆိုပုံကို လေ့လာပါမယ်။',
+        vocab: [
+          ['Port Authority', 'ဆိပ်ကမ်း အာဏာပိုင်။'],
+          ['Clearance', 'ခွင့်ပြုချက် (သင်္ဘောထွက်ခွာခွင့်)။'],
+          ['Manifest', 'ကုန်တင်စာရင်း။'],
+          ['Gangway', 'သင်္ဘောနှင့် ကမ်းကြား တံတား။'],
+          ['Quarantine', 'သီးသန့်ခွဲခြားထိန်းသိမ်းရေး။'],
+          ['Pilot Station', 'ရေကြောင်းလမ်းညွှန် ဘူတာ။'],
+          ['Berth', 'သင်္ဘောဆိုက်ကပ်ရာ နေရာ။'],
+          ['Crew List', 'သင်္ဘောသားစာရင်း။'],
+          ['Port State Control', 'ဆိပ်ကမ်း ထိန်းချုပ်ရေး။'],
+          ['Ship\'s Particulars', 'သင်္ဘော အချက်အလက်။']
+        ],
+        patterns: [
+          ['Good morning, this is the port authority officer.', 'မင်္ဂလာနံနက်ခင်းပါ၊ ဆိပ်ကမ်းအာဏာပိုင် အရာရှိပါ။'],
+          ['Please present the crew list and passports.', 'သင်္ဘောသားစာရင်းနဲ့ နိုင်ငံကူးလက်မှတ်တွေ ပြပါ။'],
+          ['When did you depart from your last port?', 'နောက်ဆုံးဆိပ်ကမ်းကနေ ဘယ်အချိန် ထွက်ခွာခဲ့လဲ?'],
+          ['Are there any sick crew members on board?', 'သင်္ဘောပေါ်မှာ နေမကောင်းတဲ့ သင်္ဘောသား ရှိလား?'],
+          ['You may proceed with cargo operations.', 'ကုန်တင်ကုန်ချ လုပ်ငန်းတွေ ဆက်လုပ်နိုင်ပါပြီ။']
+        ],
+        paragraphEN: 'Officer: Good morning. I am from the port authority. May I come on board?\nYou: Good morning, officer. Please come up the gangway. I am the chief officer.\nOfficer: Thank you. Please present the ship\'s particulars, crew list, and the last port clearance.\nYou: Here they are, officer. Everything is prepared.\nOfficer: Thank you. When did you depart from Singapore?\nYou: We departed three days ago.\nOfficer: Are there any sick crew members on board?\nYou: No, all crew are healthy.\nOfficer: Good. After the inspection, you may proceed with cargo operations. Welcome to our port.',
+        paragraphMM: 'အရာရှိ: မင်္ဂလာနံနက်ခင်းပါ။ ကျွန်တော် ဆိပ်ကမ်းအာဏာပိုင်ကပါ။ သင်္ဘောပေါ် တက်လို့ ရမလား?\nသင်: မင်္ဂလာပါ အရာရှိ။ တံတားကနေ တက်လာပါ။ ကျွန်တော် ခေါင်းအုပ်အရာရှိပါ။\nအရာရှိ: ကျေးဇူးတင်ပါတယ်။ သင်္ဘောအချက်အလက်၊ သင်္ဘောသားစာရင်းနဲ့ နောက်ဆုံးဆိပ်ကမ်း ခွင့်ပြုချက်တွေ ပြပါ။\nသင်: ဒီမှာပါ အရာရှိ။ အားလုံး အဆင်သင့်ဖြစ်ပါတယ်။\nအရာရှိ: ကျေးဇူးတင်ပါတယ်။ စင်္ကာပူကနေ ဘယ်အချိန် ထွက်ခွာခဲ့လဲ?\nသင်: သုံးရက်က ထွက်ခွာခဲ့ပါတယ်။\nအရာရှိ: သင်္ဘောပေါ်မှာ နေမကောင်းတဲ့ သင်္ဘောသား ရှိလား?\nသင်: မရှိပါဘူး၊ သင်္ဘောသားအားလုံး ကျန်းမာပါတယ်။\nအရာရှိ: ကောင်းပါတယ်။ စစ်ဆေးမှု ပြီးရင် ကုန်တင်ကုန်ချ လုပ်ငန်းတွေ ဆက်လုပ်နိုင်ပါပြီ။ ကျွန်တော်တို့ဆိပ်ကမ်းကို ကြိုဆိုပါတယ်။',
+        practical: [
+          ['မင်္ဂလာပါ၊ ကျွန်တော် သင်္ဘောရဲ့ ခေါင်းအုပ်အရာရှိပါ။', 'Good morning, I am the chief officer of the vessel.'],
+          ['သင်္ဘောသားစာရင်းနဲ့ နိုင်ငံကူးလက်မှတ်တွေ ဒီမှာပါ။', 'Here is the crew list and passports.'],
+          ['ကျွန်တော်တို့ နောက်ဆုံး ဆိပ်ကမ်းကနေ သုံးရက်က ထွက်ခွာခဲ့ပါတယ်။', 'We departed from our last port three days ago.'],
+          ['သင်္ဘောပေါ်မှာ နေမကောင်းတဲ့သူ မရှိပါဘူး။', 'There are no sick crew members on board.'],
+          ['ကုန်တင်ကုန်ချ ဘယ်အချိန် စနိုင်မလဲ?', 'When can we begin cargo operations?'],
+          ['ဆိပ်ကမ်းထွက်ခွာခွင့် ဘယ်အချိန် ရမလဲ?', 'When will we receive the port clearance?']
+        ],
+        mockTest: [
+          ["'Please present the crew ___ .'", ['list', 'book', 'paper', 'note'], 0],
+          ["'Are there any ___ crew members?'", ['sick', 'ill', 'bad', 'weak'], 0],
+          ["'When did you ___ from your last port?'", ['depart', 'leave', 'go', 'start'], 0],
+          ["'You may proceed with ___ operations.'", ['cargo', 'ship', 'work', 'load'], 0],
+          ["'Welcome to our ___ .'", ['port', 'ship', 'town', 'country'], 0]
+        ]
+      },
+      {
+        id: 'spk-16', unit: 'Lesson 16', title: 'Crew Change & Signing On', titleMM: 'သင်္ဘောသား အစားထိုးခြင်းနှင့် တာဝန်ထမ်းဆောင်ခြင်း', category: 'maritime',
+        explanation: 'သင်္ဘောပေါ် အသစ်ရောက်လာတဲ့ သင်္ဘောသားတွေ၊ တာဝန်ပြောင်းတဲ့ သင်္ဘောသားတွေနဲ့ ပြောဆိုရမယ့် စကားတွေပါ။ ဆိပ်ကမ်းမှာ တာဝန်လွှဲပြောင်းတဲ့အခါ သုံးရမယ့် စကားပြောတွေကို လေ့လာပါမယ်။',
+        vocab: [
+          ['Sign On', 'သင်္ဘောပေါ် တာဝန်စတင်ထမ်းဆောင်ခြင်း။'],
+          ['Sign Off', 'တာဝန်ပြီးဆုံး၍ သင်္ဘောမှ ဆင်းခြင်း။'],
+          ['Handover', 'တာဝန် လွှဲပြောင်းခြင်း။'],
+          ['Articles of Agreement', 'အလုပ်စာချုပ်။'],
+          ['Seaman\'s Book', 'သင်္ဘောသား မှတ်ပုံတင်။'],
+          ['Medical Certificate', 'ကျန်းမာရေး လက်မှတ်။'],
+          ['Joining', 'သင်္ဘောပေါ် စတင်ဝင်ရောက်ခြင်း။'],
+          ['Relieving', 'တာဝန် အစားထိုးခြင်း။'],
+          ['Repatriation', 'ဇာတိမြို့ ပြန်ပို့ခြင်း။'],
+          ['Signing Ceremony', 'လက်မှတ်ထိုး ပွဲ။']
+        ],
+        patterns: [
+          ['I am joining the vessel today as the third engineer.', 'ဒီနေ့ သင်္ဘောပေါ် တတိယအင်ဂျင်နီယာအဖြစ် တာဝန်ထမ်းဆောင်ဖို့ ရောက်လာတာပါ။'],
+          ['I am here to relieve the second officer.', 'ဒုတိယအရာရှိကို အစားထိုးဖို့ ရောက်လာတာပါ။'],
+          ['Here are my documents and medical certificate.', 'ဒါတွေက ကျွန်တော့်စာရွက်စာတမ်းတွေနဲ့ ကျန်းမာရေးလက်မှတ်ပါ။'],
+          ['Let me hand over my duties before I sign off.', 'မဆင်းခင် ကျွန်တော့်တာဝန်တွေ လွှဲပြောင်းပေးပါရစေ။'],
+          ['When is the next port of call?', 'နောက်ဆိုက်ကပ်မယ့် ဆိပ်ကမ်းက ဘယ်ဟာလဲ?']
+        ],
+        paragraphEN: 'New Engineer: Good afternoon, Captain. I am Aung, the new third engineer. I am joining the vessel today.\nCaptain: Welcome aboard, Aung. Do you have your documents?\nNew Engineer: Yes, sir. Here are my passport, seaman\'s book, medical certificate, and articles of agreement.\nCaptain: Good. The chief engineer will show you to your cabin and explain your duties. The engineer you are relieving will hand over to you before he signs off tomorrow.\nNew Engineer: Thank you, Captain. When is our next port of call?\nCaptain: We sail to Singapore in two days. Please use this time to familiarize yourself with the engine room.\nNew Engineer: Understood, Captain. I will do my best.',
+        paragraphMM: 'အင်ဂျင်နီယာအသစ်: မင်္ဂလာနေ့လယ်ပါ ကပ္ပတိန်။ ကျွန်တော် အောင်ပါ၊ တတိယအင်ဂျင်နီယာအသစ်ပါ။ ဒီနေ့ သင်္ဘောပေါ် တာဝန်ထမ်းဆောင်ဖို့ ရောက်လာတာပါ။\nကပ္ပတိန်: ကြိုဆိုပါတယ် အောင်။ စာရွက်စာတမ်းတွေ ရှိလား?\nအင်ဂျင်နီယာအသစ်: ရှိပါတယ် ဆရာ။ ဒါတွေက ကျွန်တော့်နိုင်ငံကူးလက်မှတ်၊ သင်္ဘောသားမှတ်ပုံတင်၊ ကျန်းမာရေးလက်မှတ်နဲ့ အလုပ်စာချုပ်တွေပါ။\nကပ္ပတိန်: ကောင်းပါတယ်။ ခေါင်းအုပ်အင်ဂျင်နီယာက သင့်အခန်း ပြပေးပြီး တာဝန်တွေ ရှင်းပြပါလိမ့်မယ်။ သင်အစားထိုးမယ့် အင်ဂျင်နီယာက မနက်ဖြန် မဆင်ခင် သင့်ကို တာဝန်လွှဲပေးပါလိမ့်မယ်။\nအင်ဂျင်နီယာအသစ်: ကျေးဇူးတင်ပါတယ် ကပ္ပတိန်။ နောက်ဆိုက်ကပ်မယ့် ဆိပ်ကမ်းက ဘယ်ဟာလဲ?\nကပ္ပတိန်: နှစ်ရက်အတွင်း စင်္ကာပူကို ထွက်ခွာပါမယ်။ ဒီအချိန်ကို အသုံးချပြီး အင်ဂျင်ခန်းနဲ့ ရင်းနှီးအောင် လုပ်ပါ။\nအင်ဂျင်နီယာအသစ်: နားလည်ပါတယ် ကပ္ပတိန်။ အတတ်နိုင်ဆုံး ကြိုးစားပါမယ်။',
+        practical: [
+          ['ကျွန်တော် ဒီနေ့ သင်္ဘောပေါ် တာဝန်ထမ်းဆောင်ဖို့ ရောက်လာတာပါ။', 'I am joining the vessel today.'],
+          ['ကျွန်တော် ဒုတိယအရာရှိကို အစားထိုးဖို့ ရောက်လာတာပါ။', 'I am here to relieve the second officer.'],
+          ['ဒါတွေက ကျွန်တော့်စာရွက်စာတမ်းတွေ ဖြစ်ပါတယ်။', 'Here are my documents.'],
+          ['မဆင်းခင် တာဝန်တွေ လွှဲပြောင်းပေးပါရစေ။', 'Let me hand over my duties before I sign off.'],
+          ['ကျွန်တော့်အခန်း ဘယ်မှာလဲ?', 'Where is my cabin?'],
+          ['နောက်ဆိုက်ကပ်မယ့် ဆိပ်ကမ်းက ဘယ်ဟာလဲ?', 'What is the next port of call?']
+        ],
+        mockTest: [
+          ["'I am ___ the vessel today.'", ['joining', 'join', 'joins', 'joined'], 0],
+          ["'I am here to ___ the second officer.'", ['relieve', 'replace', 'take', 'help'], 0],
+          ["'Here are my ___ and medical certificate.'", ['documents', 'papers', 'books', 'cards'], 0],
+          ["'Let me ___ over my duties.'", ['hand', 'give', 'pass', 'send'], 0],
+          ["'When is the next port of ___ ?'", ['call', 'stop', 'visit', 'stay'], 0]
+        ]
+      },
+      {
+        id: 'spk-17', unit: 'Lesson 17', title: 'Multinational Crew Communication', titleMM: 'နိုင်ငံတကာ သင်္ဘောသားများနှင့် ဆက်သွယ်ခြင်း', category: 'maritime',
+        explanation: 'နိုင်ငံတကာ သင်္ဘောသားတွေနဲ့ အလုပ်လုပ်တဲ့အခါ ယဉ်ကျေးမှုကွဲပြားမှုကို နားလည်ပြီး ထိရောက်စွာ ဆက်သွယ်နိုင်ဖို့ လိုပါတယ်။ ဖိလစ်ပိုင်၊ အိန္ဒိယ၊ ယူကရိန်း စတဲ့ နိုင်ငံအသီးသီးက သင်္ဘောသားတွေနဲ့ ဘယ်လို ပြောဆိုရမလဲ လေ့လာပါမယ်။',
+        vocab: [
+          ['Nationality', 'နိုင်ငံသား။'],
+          ['Mother tongue', 'မိခင်ဘာသာစကား။'],
+          ['Working language', 'အလုပ်သုံး ဘာသာစကား။'],
+          ['Culture', 'ယဉ်ကျေးမှု။'],
+          ['Accommodation', 'နေရာထိုင်ခုံ (အခန်း)။'],
+          ['Shift', 'အလုပ်ချိန် အလှည့်။'],
+          ['Mess room', 'အစားအသောက်ခန်း။'],
+          ['Teamwork', 'အဖွဲ့လိုက် လုပ်ဆောင်မှု။'],
+          ['Respect', 'လေးစားမှု။'],
+          ['Accent', 'အသံထွက် လေယူလေသိမ်း။']
+        ],
+        patterns: [
+          ['Where are you from?', 'သင်က ဘယ်ကလဲ?'],
+          ['How long have you been sailing?', 'သင်္ဘောပေါ် ဘယ်လောက်ကြာကြာ လုပ်ခဲ့ပြီးလဲ?'],
+          ['This is my first contract.', 'ဒါက ကျွန်တော့်ရဲ့ ပထမဆုံး အလုပ်စာချုပ်ပါ။'],
+          ['Please speak slowly. English is not my first language.', 'ဖြည်းဖြည်း ပြောပေးပါ။ အင်္ဂလိပ်စာက ကျွန်တော့်ရဲ့ မိခင်ဘာသာစကား မဟုတ်လို့ပါ။'],
+          ['Do you understand? / Could you repeat that, please?', 'နားလည်လား? / ထပ်ပြောပေးလို့ ရမလား?']
+        ],
+        paragraphEN: 'You: Hi, I am Aung from Myanmar. Are you new here too?\nCrew: Hello! Yes, I am Juan from the Philippines. I joined yesterday as an able seaman.\nYou: Nice to meet you, Juan. How long have you been sailing?\nCrew: This is my first contract. I am a bit nervous. How about you?\nYou: I have been sailing for three years. This is my third ship. Do not worry, the crew is friendly.\nCrew: That is good to hear. I am still getting used to the working language. Sometimes I do not understand when the officers speak fast.\nYou: I understand. If you do not understand something, just ask them to repeat. That is not a problem at all. We all learn from each other.\nCrew: Thank you, Aung. I am happy to work with you.\nYou: Me too. Let us do our best together.',
+        paragraphMM: 'သင်: ဟိုင်း၊ ကျွန်တော် မြန်မာက အောင်ပါ။ သင်လည်း အသစ်ရောက်တာလား?\nသင်္ဘောသား: မင်္ဂလာပါ! ဟုတ်တယ်၊ ကျွန်တော် ဖိလစ်ပိုင်က ဂျူအန်ပါ။ မနေ့က able seaman အဖြစ် ရောက်လာတာပါ။\nသင်: တွေ့ရတာ ဝမ်းသာပါတယ် ဂျူအန်။ သင်္ဘောပေါ် ဘယ်လောက်ကြာကြာ လုပ်ခဲ့ပြီးလဲ?\nသင်္ဘောသား: ဒါက ကျွန်တော့်ရဲ့ ပထမဆုံး အလုပ်စာချုပ်ပါ။ နည်းနည်း စိတ်လှုပ်ရှားနေတယ်။ သင်ကရော?\nသင်: ကျွန်တော် သုံးနှစ်လောက် သင်္ဘောပေါ် လုပ်ခဲ့ပြီးပါပြီ။ ဒါက တတိယသင်္ဘောပါ။ စိတ်မပူပါနဲ့၊ သင်္ဘောသားတွေက ဖော်ရွေပါတယ်။\nသင်္ဘောသား: အဲဒါ ကြားရတာ ကောင်းပါတယ်။ အလုပ်သုံးဘာသာစကားနဲ့ ရင်းနှီးအောင် လုပ်နေတုန်းပါ။ တခါတလေ အရာရှိတွေ မြန်မြန်ပြောတဲ့အခါ နားမလည်တတ်ဘူး။\nသင်: နားလည်ပါတယ်။ တစ်ခုခု နားမလည်ရင် ထပ်ပြောပေးဖို့ တောင်းဆိုလိုက်ပါ။ အဲဒါ ပြဿနာ မဟုတ်ပါဘူး။ ငါတို့အားလုံး တစ်ယောက်ဆီက တစ်ယောက် သင်ယူနေကြတာပါ။\nသင်္ဘောသား: ကျေးဇူးတင်ပါတယ် အောင်။ သင့်နဲ့ အတူတွဲလုပ်ရတာ ဝမ်းသာပါတယ်။\nသင်: ကျွန်တော်လည်း ပါ။ အတူတကွ အကောင်းဆုံး ကြိုးစားကြရအောင်။',
+        practical: [
+          ['သင်က ဘယ်ကလဲ?', 'Where are you from?'],
+          ['သင်္ဘောပေါ် ဘယ်လောက်ကြာကြာ လုပ်ခဲ့ပြီးလဲ?', 'How long have you been sailing?'],
+          ['ဒါက ကျွန်တော့်ရဲ့ ပထမဆုံး အလုပ်စာချုပ်ပါ။', 'This is my first contract.'],
+          ['ဖြည်းဖြည်း ပြောပေးပါ။ အင်္ဂလိပ်စာက ကျွန်တော့်ရဲ့ မိခင်ဘာသာစကား မဟုတ်ပါဘူး။', 'Please speak slowly. English is not my first language.'],
+          ['ထပ်ပြောပေးလို့ ရမလား?', 'Could you repeat that, please?'],
+          ['ကျွန်တော် နားမလည်လို့ ရှင်းပြပေးလို့ ရမလား?', 'I do not understand. Could you explain, please?']
+        ],
+        mockTest: [
+          ["'Where are you ___ ?'", ['from', 'to', 'at', 'in'], 0],
+          ["'How long have you been ___ ?'", ['sailing', 'sail', 'sailed', 'sails'], 0],
+          ["'This is my first ___ .'", ['contract', 'job', 'work', 'ship'], 0],
+          ["'Please speak ___ .'", ['slowly', 'slow', 'quickly', 'fast'], 0],
+          ["'Could you ___ that, please?'", ['repeat', 'say', 'tell', 'speak'], 0]
+        ]
+      },
+      {
+        id: 'spk-18', unit: 'Lesson 18', title: 'VHF Radio & Ship-to-Ship', titleMM: 'VHF ရေဒီယိုနှင့် သင်္ဘောချင်း ဆက်သွယ်ခြင်း', category: 'maritime',
+        explanation: 'သင်္ဘောမှ သင်္ဘောသို့၊ သင်္ဘောမှ ဆိပ်ကမ်းထိန်းချုပ်ရေးသို့ VHF ရေဒီယိုဖြင့် ဆက်သွယ်တဲ့အခါ သုံးရမယ့် စံစကားလုံးတွေ၊ လုပ်ထုံးလုပ်နည်းတွေကို လေ့လာပါမယ်။',
+        vocab: [
+          ['VHF', 'အလွန်မြင့်မားသော ကြိမ်နှုန်း ရေဒီယို။'],
+          ['Channel', 'ရေဒီယို လိုင်း။'],
+          ['Over', 'ပြောပြီးပါပြီ (သင်ပြောပါ)။'],
+          ['Roger', 'နားလည်ပါပြီ။'],
+          ['Mayday', 'အရေးပေါ် အသက်အန္တရာယ် အချက်ပြ။'],
+          ['Pan-Pan', 'အရေးကြီး သတိပေးချက် (အသက်အန္တရာယ် မဟုတ်)။'],
+          ['Securite', 'ဘေးကင်းရေး သတင်းပို့ချက်။'],
+          ['Position', 'တည်နေရာ။'],
+          ['Heading', 'ဦးတည်ချက်။'],
+          ['VTS', 'သင်္ဘောလမ်းကြောင်း ဝန်ဆောင်မှု။']
+        ],
+        patterns: [
+          ['XXX calling YYY, over.', 'XXX မှ YYY ကို ခေါ်နေပါတယ်၊ ပြောပါ။'],
+          ['This is XXX on channel 16, over.', 'ဒါက ချန်နယ် ၁၆ ပေါ်က XXX ပါ၊ ပြောပါ။'],
+          ['Roger, roger. Switching to channel 12.', 'နားလည်ပါပြီ။ ချန်နယ် ၁၂ ကို ပြောင်းလိုက်ပါမယ်။'],
+          ['Mayday, mayday, mayday. This is vessel XXX.', 'မေးဒေး၊ မေးဒေး၊ မေးဒေး။ ဒါက သင်္ဘော XXX ပါ။'],
+          ['My position is latitude X, longitude Y.', 'ကျွန်တော့်တည်နေရာက လတ္တီကျု X၊ လောင်ဂျီကျု Y ပါ။']
+        ],
+        paragraphEN: 'VTS: Motor vessel Aurora, motor vessel Aurora, this is Port Control, over.\nYou: Port Control, this is motor vessel Aurora. Good morning, over.\nVTS: Good morning, Aurora. Please report your position, course, and speed, over.\nYou: Port Control, this is Aurora. My position is 3 nautical miles south of the harbor entrance, heading 045, speed 8 knots, over.\nVTS: Roger, Aurora. Please switch to channel 12 and contact the pilot station, over.\nYou: Roger, roger. Switching to channel 12. Aurora out.\nVTS: Port Control out.',
+        paragraphMM: 'VTS: မော်တာသင်္ဘော Aurora၊ မော်တာသင်္ဘော Aurora၊ ဒါက ဆိပ်ကမ်းထိန်းချုပ်ရေးပါ၊ ပြောပါ။\nသင်: ဆိပ်ကမ်းထိန်းချုပ်ရေး၊ ဒါက မော်တာသင်္ဘော Aurora ပါ။ မင်္ဂလာနံနက်ခင်းပါ၊ ပြောပါ။\nVTS: မင်္ဂလာပါ Aurora။ သင့်တည်နေရာ၊ သွားနေတဲ့ဦးတည်ချက်နဲ့ အမြန်နှုန်းကို အစီရင်ခံပါ၊ ပြောပါ။\nသင်: ဆိပ်ကမ်းထိန်းချုပ်ရေး၊ ဒါက Aurora ပါ။ ကျွန်တော့်တည်နေရာက ဆိပ်ကမ်းဝင်ပေါက်ရဲ့ တောင်ဘက် ၃ မိုင်၊ ဦးတည်ချက် ၀၄၅၊ အမြန်နှုန်း ၈ knot ပါ၊ ပြောပါ။\nVTS: နားလည်ပါပြီ Aurora။ ချန်နယ် ၁၂ ကို ပြောင်းပြီး ရေကြောင်းလမ်းညွှန်ဘူတာကို ဆက်သွယ်ပါ၊ ပြောပါ။\nသင်: နားလည်ပါပြီ။ ချန်နယ် ၁၂ ကို ပြောင်းလိုက်ပါမယ်။ Aurora ပြောပြီးပါပြီ။\nVTS: ဆိပ်ကမ်းထိန်းချုပ်ရေး ပြောပြီးပါပြီ။',
+        practical: [
+          ['ဒါက ချန်နယ် ၁၆ ပေါ်က သင်္ဘော Aurora ပါ။', 'This is vessel Aurora on channel 16.'],
+          ['ကျွန်တော့်တည်နေရာက ဆိပ်ကမ်းဝင်ပေါက်ရဲ့ တောင်ဘက် ၃ မိုင်ပါ။', 'My position is 3 miles south of the harbor entrance.'],
+          ['ချန်နယ် ၁၂ ကို ပြောင်းလိုက်ပါမယ်။', 'I am switching to channel 12.'],
+          ['နားလည်ပါပြီ။', 'Roger, roger.'],
+          ['အရေးပေါ်! သင်္ဘောနစ်မြုပ်နေပါတယ်။', 'Mayday, mayday, mayday! We are sinking!'],
+          ['ကျွန်တော့်ရဲ့ ဦးတည်ချက်က ၀၄၅ ဒီဂရီပါ။', 'My heading is 045 degrees.']
+        ],
+        mockTest: [
+          ["'XXX calling YYY, ___ .'", ['over', 'out', 'end', 'done'], 0],
+          ["'This is vessel Aurora on channel ___ .'", ['16', '12', '10', '06'], 0],
+          ["'___ , roger. Switching to channel 12.'", ['Roger', 'Copy', 'Yes', 'OK'], 0],
+          ["'My position is 3 miles ___ of the harbor.'", ['south', 'north', 'east', 'west'], 0],
+          ["'Mayday, mayday, mayday. We are ___ !'", ['sinking', 'sink', 'sank', 'sinks'], 0]
+        ]
+      },
+      {
+        id: 'spk-19', unit: 'Lesson 19', title: 'Shore Leave & Local Interaction', titleMM: 'ကမ်းပေါ်ခွင့်နှင့် ဒေသခံများနှင့် ဆက်ဆံခြင်း', category: 'maritime',
+        explanation: 'သင်္ဘောသားတွေ ဆိပ်ကမ်းရောက်တဲ့အခါ ကမ်းပေါ် ခေတ္တဆင်းခွင့်ရတဲ့အခါ ကပ္ပတိန်ကို ခွင့်တောင်းတာ၊ ဒေသခံတွေနဲ့ ဆက်ဆံတာတွေကို လေ့လာပါမယ်။ ဆိပ်ကမ်းဝန်ထမ်းတွေ၊ တက္ကစီမောင်းသူတွေ၊ ဈေးရောင်းသူတွေနဲ့ ပြောဆိုပုံကို လေ့ကျင့်ပါမယ်။',
+        vocab: [
+          ['Shore Leave', 'ကမ်းပေါ် ခေတ္တဆင်းခွင့်။'],
+          ['Shore Pass', 'ကမ်းပေါ်ဆင်းခွင့် ကတ်။'],
+          ['All Aboard', 'အားလုံး သင်္ဘောပေါ် ပြန်တက်ရန် အချိန်။'],
+          ['Curfew', 'သတ်မှတ်ချိန် ကျော်လွန်၍ မနေရ။'],
+          ['Taxi', 'တက္ကစီ။'],
+          ['Currency Exchange', 'ငွေလဲလှယ်ရေး။'],
+          ['Souvenir', 'အမှတ်တရ ပစ္စည်း။'],
+          ['Local Market', 'ဒေသခံ ဈေး။'],
+          ['Tourist Spot', 'ခရီးသွား ဆွဲဆောင်ရာ နေရာ။'],
+          ['Duty-Free Shop', 'အခွန်ကင်းလွတ် ဆိုင်။']
+        ],
+        patterns: [
+          ['May I have shore leave today, Captain?', 'ကပ္ပတိန်၊ ဒီနေ့ ကမ်းပေါ်ဆင်းခွင့် ရနိုင်မလား?'],
+          ['What time is all aboard?', 'ဘယ်အချိန် သင်္ဘောပေါ် ပြန်တက်ရမလဲ?'],
+          ['How do I get to the city center?', 'မြို့လယ်ကို ဘယ်လိုသွားရမလဲ?'],
+          ['Where can I exchange money?', 'ငွေ ဘယ်မှာ လဲလှယ်နိုင်မလဲ?'],
+          ['I must return to the ship before 20:00.', 'ည ၈ နာရီမတိုင်ခင် သင်္ဘောပေါ် ပြန်ရောက်ရမယ်။']
+        ],
+        paragraphEN: 'You: Captain, may I have shore leave this afternoon?\nCaptain: Yes, you may. But remember, all aboard is at 20:00. Do not be late.\nYou: Understood, Captain. Thank you.\n(Later, on shore)\nYou: Excuse me, how do I get to the local market?\nLocal: Walk two blocks and turn right. It is across from the bank.\nYou: Thank you. Also, where can I exchange money?\nLocal: There is a currency exchange near the market entrance. The rates are good.\nYou: Great. One more question — where can I buy souvenirs for my family?\nLocal: The market has many shops with traditional handicrafts. You will find nice gifts there.\nYou: Thank you so much for your help!',
+        paragraphMM: 'သင်: ကပ္ပတိန်၊ ဒီနေ့မွန်းလွဲ ကမ်းပေါ်ဆင်းခွင့် ရနိုင်မလား?\nကပ္ပတိန်: ဟုတ်ကဲ့၊ ရပါတယ်။ ဒါပေမယ့် သတိရပါ၊ ည ၈ နာရီမှာ သင်္ဘောပေါ် အားလုံးပြန်တက်ရပါမယ်။ မနောက်ကျပါနဲ့။\nသင်: နားလည်ပါတယ် ကပ္ပတိန်။ ကျေးဇူးတင်ပါတယ်။\n(နောက်ပိုင်း ကမ်းပေါ်မှာ)\nသင်: တစ်ဆိတ်လောက်ဗျာ၊ ဒေသခံဈေးကို ဘယ်လိုသွားရမလဲ?\nဒေသခံ: လမ်းနှစ်တုံး လျှောက်ပြီး ညာဘက်ကွေ့ပါ။ ဘဏ်ရဲ့ မျက်နှာချင်းဆိုင်မှာ ရှိတယ်။\nသင်: ကျေးဇူးတင်ပါတယ်။ ပြီးတော့ ငွေ ဘယ်မှာ လဲလှယ်နိုင်မလဲ?\nဒေသခံ: ဈေးဝင်ပေါက်နားမှာ ငွေလဲလှယ်တဲ့နေရာ ရှိတယ်။ နှုန်းက ကောင်းတယ်။\nသင်: ကောင်းတယ်။ နောက်တစ်ခု မေးချင်တာက မိသားစုအတွက် အမှတ်တရ ပစ္စည်းတွေ ဘယ်မှာဝယ်ရမလဲ?\nဒေသခံ: ဈေးထဲမှာ ရိုးရာလက်မှုပညာ ဆိုင်တွေ အများကြီး ရှိတယ်။ ကောင်းတဲ့ လက်ဆောင်တွေ တွေ့ပါလိမ့်မယ်။\nသင်: ကူညီပေးတဲ့အတွက် အရမ်းကျေးဇူးတင်ပါတယ်!',
+        practical: [
+          ['ကပ္ပတိန်၊ ဒီနေ့ ကမ်းပေါ်ဆင်းခွင့် ရနိုင်မလား?', 'Captain, may I have shore leave today?'],
+          ['သင်္ဘောပေါ် ဘယ်အချိန် ပြန်တက်ရမလဲ?', 'What time is all aboard?'],
+          ['မြို့လယ်ကို ဘယ်လိုသွားရမလဲ?', 'How do I get to the city center?'],
+          ['ငွေ ဘယ်မှာ လဲလှယ်နိုင်မလဲ?', 'Where can I exchange money?'],
+          ['ကျွန်တော် ည ၈ နာရီမတိုင်ခင် ပြန်ရောက်ရမယ်။', 'I must return before 8 PM.'],
+          ['ဒေသခံဈေးက ဘယ်မှာလဲ?', 'Where is the local market?']
+        ],
+        mockTest: [
+          ["'May I have ___ leave today?'", ['shore', 'land', 'sea', 'port'], 0],
+          ["'What time is all ___ ?'", ['aboard', 'board', 'boards', 'boarding'], 0],
+          ["'How do I ___ to the city center?'", ['get', 'go', 'come', 'reach'], 0],
+          ["'Where can I ___ money?'", ['exchange', 'change', 'swap', 'turn'], 0],
+          ["'Do not be ___ .'", ['late', 'later', 'lately', 'lateness'], 0]
+        ]
+      },
+      {
+        id: 'spk-20', unit: 'Lesson 20', title: 'Ship Security & Emergency', titleMM: 'သင်္ဘော လုံခြုံရေးနှင့် အရေးပေါ် ဆက်သွယ်ရေး', category: 'maritime',
+        explanation: 'သင်္ဘောပေါ်မှာ လုံခြုံရေးအဆင့်၊ အရေးပေါ် အခြေအနေနဲ့ လေ့ကျင့်ခန်းတွေ ပြုလုပ်တဲ့အခါ သုံးရမယ့် စကားတွေပါ။ အရေးပေါ် အခြေအနေမှာ သင်္ဘောသားတွေကြား ထိရောက်စွာ ဆက်သွယ်နိုင်ဖို့ လိုပါတယ်။',
+        vocab: [
+          ['ISPS', 'သင်္ဘောနှင့် ဆိပ်ကမ်း လုံခြုံရေး ကုဒ်။'],
+          ['Security Level', 'လုံခြုံရေး အဆင့် (၁၊ ၂၊ ၃)။'],
+          ['Drill', 'လေ့ကျင့်ခန်း။'],
+          ['Muster Station', 'စုရုံးရေး နေရာ။'],
+          ['Abandon Ship', 'သင်္ဘောစွန့်ခွာရန် အမိန့်။'],
+          ['Fire Alarm', 'မီးဘေး အချက်ပြ။'],
+          ['Man Overboard', 'လူ ရေထဲကျကျ။'],
+          ['Life Jacket', 'အသက်ကယ် အင်္ကျီ။'],
+          ['Lifeboat', 'အသက်ကယ် လှေ။'],
+          ['Emergency Exit', 'အရေးပေါ် ထွက်ပေါက်။']
+        ],
+        patterns: [
+          ['This is a drill, this is a drill.', 'ဒါက လေ့ကျင့်ခန်းပါ၊ လေ့ကျင့်ခန်းပါ။'],
+          ['All crew must proceed to the muster station.', 'သင်္ဘောသားအားလုံး စုရုံးရေးနေရာကို သွားရပါမယ်။'],
+          ['Man overboard on the starboard side!', 'ညာဘက်ခြမ်းမှာ လူရေထဲကျသွားတယ်!'],
+          ['Fire in the engine room!', 'အင်ဂျင်ခန်းမှာ မီးလောင်နေတယ်!'],
+          ['Please put on your life jacket.', 'အသက်ကယ်အင်္ကျီ ဝတ်ပါ။']
+        ],
+        paragraphEN: 'Captain: Attention all crew, attention all crew. This is a drill, this is a drill. Fire in the engine room. All crew proceed to the muster station on the boat deck.\nYou (as chief officer): Copy, Captain. All crew are proceeding to the muster station.\nDeckhand: Sir, the fire team is ready with extinguishers and hoses.\nYou: Good. Head count at the muster station, please. Report any missing persons.\nDeckhand: Sir, all crew are accounted for. No one is missing.\nYou: Excellent. Captain, all crew are at the muster station. The fire team is ready. Awaiting your orders.\nCaptain: Very good. Fire team, proceed with the drill. Simulate firefighting on the port side of the engine room.\nYou: Fire team, proceed with the drill. Stay safe.',
+        paragraphMM: 'ကပ္ပတိန်: သင်္ဘောသားအားလုံး အာရုံပြုပါ။ ဒါက လေ့ကျင့်ခန်းပါ၊ လေ့ကျင့်ခန်းပါ။ အင်ဂျင်ခန်းမှာ မီးလောင်နေတယ်။ သင်္ဘောသားအားလုံး လှေကုန်းပတ်ပေါ်က စုရုံးရေးနေရာကို သွားပါ။\nသင် (ခေါင်းအုပ်အရာရှိအနေနဲ့): နားလည်ပါတယ် ကပ္ပတိန်။ သင်္ဘောသားအားလုံး စုရုံးရေးနေရာကို သွားနေပါတယ်။\nသင်္ဘောသား: ဆရာ၊ မီးသတ်အဖွဲ့က မီးသတ်ဆေးဘူးတွေနဲ့ ရေပိုက်တွေ အဆင်သင့်ဖြစ်နေပါပြီ။\nသင်: ကောင်းပါတယ်။ စုရုံးရေးနေရာမှာ လူရေတွက်ပါ။ ပျောက်နေသူရှိရင် အစီရင်ခံပါ။\nသင်္ဘောသား: ဆရာ၊ သင်္ဘောသားအားလုံး စာရင်းညီပါတယ်။ ပျောက်နေသူ မရှိပါဘူး။\nသင်: အလွန်ကောင်းပါတယ်။ ကပ္ပတိန်၊ သင်္ဘောသားအားလုံး စုရုံးရေးနေရာမှာ ရှိပါတယ်။ မီးသတ်အဖွဲ့ အဆင်သင့်ဖြစ်ပါပြီ။ သင့်အမိန့်ကို စောင့်ဆိုင်းနေပါတယ်။\nကပ္ပတိန်: အလွန်ကောင်းပါတယ်။ မီးသတ်အဖွဲ့၊ လေ့ကျင့်ခန်း ဆက်လုပ်ပါ။ အင်ဂျင်ခန်း ဘယ်ဘက်ခြမ်းမှာ မီးငြှိမ်းသတ်မှုကို သရုပ်ပြပါ။\nသင်: မီးသတ်အဖွဲ့၊ လေ့ကျင့်ခန်း ဆက်လုပ်ပါ။ ဘေးကင်းစွာ လုပ်ဆောင်ပါ။',
+        practical: [
+          ['ဒါက လေ့ကျင့်ခန်းပါ၊ လေ့ကျင့်ခန်းပါ။', 'This is a drill, this is a drill.'],
+          ['သင်္ဘောသားအားလုံး စုရုံးရေးနေရာကို သွားပါ။', 'All crew proceed to the muster station.'],
+          ['ညာဘက်ခြမ်းမှာ လူရေထဲကျသွားတယ်!', 'Man overboard on the starboard side!'],
+          ['အင်ဂျင်ခန်းမှာ မီးလောင်နေတယ်!', 'Fire in the engine room!'],
+          ['အသက်ကယ်အင်္ကျီ ဝတ်ပါ။', 'Put on your life jacket.'],
+          ['သင်္ဘောသားအားလုံး စာရင်းညီပါတယ်။', 'All crew are accounted for.']
+        ],
+        mockTest: [
+          ["'This is a ___ , this is a drill.'", ['drill', 'test', 'check', 'try'], 0],
+          ["'All crew proceed to the ___ station.'", ['muster', 'master', 'mustard', 'meeting'], 0],
+          ["'___ overboard on the starboard side!'", ['Man', 'Person', 'People', 'Someone'], 0],
+          ["'___ in the engine room!'", ['Fire', 'Flame', 'Burn', 'Heat'], 0],
+          ["'Put on your ___ jacket.'", ['life', 'safe', 'live', 'float'], 0]
         ]
       }
     ];
 
-    let currentLessonId = null;
+    var currentLessonId = null;
 
     // ==========================================
-    // 3. UI RENDERING FUNCTIONS
+    // 5. RENDERING
     // ==========================================
     function renderGrid() {
-      const grid = document.getElementById('lessonGrid');
-      grid.innerHTML = '';
-      
-      const completed = state.completedLessons || [];
-      let doneCount = 0;
+      var travelGrid = document.getElementById('travelGrid');
+      var maritimeGrid = document.getElementById('maritimeGrid');
+      travelGrid.innerHTML = '';
+      maritimeGrid.innerHTML = '';
 
-      lessonsData.forEach((lesson, index) => {
-        const isDone = completed.includes(lesson.id);
+      var completed = state.completedLessons || [];
+      var doneCount = 0;
+
+      lessonsData.forEach(function(lesson, index) {
+        var isDone = completed.indexOf(lesson.id) !== -1;
         if (isDone) doneCount++;
 
-        const cardHTML = `
-          <div onclick="openLesson('${lesson.id}')" 
-               class="bg-white rounded-2xl p-5 border-2 ${isDone ? 'border-sky-200 bg-sky-50/30' : 'border-slate-200 hover:border-sky-400'} shadow-sm hover:shadow-lg transition-all cursor-pointer group relative overflow-hidden flex flex-col justify-between min-h-[160px]">
-            ${isDone ? '<div class="absolute top-0 right-0 bg-sky-500 text-white text-[10px] font-bold px-3 py-1 rounded-bl-lg">✓ ပြီးစီး</div>' : ''}
-            
-            <div>
-              <span class="text-xs font-bold font-mono bg-sky-50 text-sky-700 px-2.5 py-1 rounded-md inline-block mb-3">${lesson.unit}</span>
-              <h3 class="font-bold text-slate-900 text-base leading-tight group-hover:text-sky-700 transition-colors">${lesson.title}</h3>
-              <p class="text-xs text-slate-500 mt-1">${lesson.titleMM}</p>
-            </div>
-            
-            <div class="mt-4 flex items-center justify-between border-t border-slate-100 pt-3">
-              <span class="text-xs text-slate-400 font-medium">Lesson ${index + 1}</span>
-              <div class="w-7 h-7 rounded-full bg-slate-50 group-hover:bg-sky-100 flex items-center justify-center transition-colors">
-                <span class="text-slate-400 group-hover:text-sky-700 font-bold text-xs">→</span>
-              </div>
-            </div>
-          </div>
-        `;
-        grid.insertAdjacentHTML('beforeend', cardHTML);
+        var cardHTML =
+          '<div onclick="openLesson(\'' + lesson.id + '\')" ' +
+          'class="bg-white rounded-2xl p-5 border-2 ' + (isDone ? 'border-emerald-200 bg-emerald-50/30' : (lesson.category === 'maritime' ? 'border-teal-200 hover:border-teal-400' : 'border-slate-200 hover:border-sky-400')) + ' shadow-sm hover:shadow-lg transition-all cursor-pointer group relative overflow-hidden flex flex-col justify-between min-h-[160px]">' +
+            (isDone ? '<div class="absolute top-0 right-0 bg-emerald-500 text-white text-[10px] font-bold px-3 py-1 rounded-bl-lg">✓ ပြီးစီး</div>' : '') +
+            '<div>' +
+              '<span class="text-xs font-bold font-mono ' + (lesson.category === 'maritime' ? 'bg-teal-50 text-teal-700' : 'bg-sky-50 text-sky-700') + ' px-2.5 py-1 rounded-md inline-block mb-3">' + lesson.unit + '</span>' +
+              '<h3 class="font-bold text-slate-900 text-base leading-tight group-hover:text-sky-700 transition-colors">' + lesson.title + '</h3>' +
+              '<p class="text-xs text-slate-500 mt-1">' + lesson.titleMM + '</p>' +
+            '</div>' +
+            '<div class="mt-4 flex items-center justify-between border-t border-slate-100 pt-3">' +
+              '<span class="text-xs text-slate-400 font-medium">' + (lesson.category === 'maritime' ? '⚓ Maritime' : '✈️ Travel') + '</span>' +
+              '<div class="w-7 h-7 rounded-full ' + (lesson.category === 'maritime' ? 'bg-teal-50 group-hover:bg-teal-100' : 'bg-slate-50 group-hover:bg-sky-100') + ' flex items-center justify-center transition-colors">' +
+                '<span class="' + (lesson.category === 'maritime' ? 'text-teal-600 group-hover:text-teal-700' : 'text-slate-400 group-hover:text-sky-700') + ' font-bold text-xs">→</span>' +
+              '</div>' +
+            '</div>' +
+          '</div>';
+
+        if (lesson.category === 'maritime') {
+          maritimeGrid.insertAdjacentHTML('beforeend', cardHTML);
+        } else {
+          travelGrid.insertAdjacentHTML('beforeend', cardHTML);
+        }
       });
 
-      document.getElementById('heroProgressText').innerText = `${doneCount} / 14`;
-      document.getElementById('heroProgressBar').style.width = `${(doneCount / 14) * 100}%`;
+      var total = lessonsData.length;
+      document.getElementById('heroProgressText').innerText = doneCount + ' / ' + total;
+      document.getElementById('heroProgressBar').style.width = ((doneCount / total) * 100) + '%';
     }
 
     function openLesson(id) {
-      const lesson = lessonsData.find(l => l.id === id);
+      var lesson = null;
+      for (var i = 0; i < lessonsData.length; i++) {
+        if (lessonsData[i].id === id) { lesson = lessonsData[i]; break; }
+      }
       if (!lesson) return;
-      
+
       currentLessonId = id;
       document.getElementById('gridView').classList.add('hidden');
       document.getElementById('detailView').classList.remove('hidden');
@@ -812,75 +1106,75 @@
       document.getElementById('dExplanation').innerText = lesson.explanation;
 
       // Vocab
-      document.getElementById('dVocabGrid').innerHTML = lesson.vocab.map(v => `
-        <div class="p-4 bg-slate-50 rounded-xl border border-slate-200 flex flex-col justify-between group">
-          <div class="flex items-start justify-between gap-2 mb-2">
-            <p class="font-extrabold text-sky-900 text-lg">${v[0]}</p>
-            <button onclick="speakText('${v[0]}')" class="shrink-0 w-8 h-8 rounded-lg bg-sky-100 text-sky-700 flex items-center justify-center text-sm audio-btn hover:bg-sky-200 transition-colors">🔊</button>
-          </div>
-          <p class="text-sm text-slate-700 leading-relaxed">${v[1]}</p>
-        </div>
-      `).join('');
+      document.getElementById('dVocabGrid').innerHTML = lesson.vocab.map(function(v) {
+        return '<div class="p-4 bg-slate-50 rounded-xl border border-slate-200 flex flex-col justify-between group">' +
+          '<div class="flex items-start justify-between gap-2 mb-2">' +
+            '<p class="font-extrabold text-sky-900 text-lg">' + v[0] + '</p>' +
+            '<button onclick="speakText(\'' + v[0].replace(/'/g, "\\'") + '\')" class="shrink-0 w-8 h-8 rounded-lg bg-sky-100 text-sky-700 flex items-center justify-center text-sm audio-btn hover:bg-sky-200 transition-colors">🔊</button>' +
+          '</div>' +
+          '<p class="text-sm text-slate-700 leading-relaxed">' + v[1] + '</p>' +
+        '</div>';
+      }).join('');
 
       // Patterns
-      document.getElementById('dPatternList').innerHTML = lesson.patterns.map(p => `
-        <div class="p-4 bg-sky-50 rounded-xl border border-sky-100 flex items-start justify-between gap-3">
-          <div>
-            <p class="font-bold text-slate-900 text-base">${p[0]}</p>
-            <p class="text-sm text-slate-600 mt-1">${p[1]}</p>
-          </div>
-          <button onclick="speakText('${p[0].replace(/'/g, "\\'")}')" class="shrink-0 w-9 h-9 rounded-lg bg-sky-800 text-white flex items-center justify-center shadow-sm audio-btn hover:bg-sky-900">🔊</button>
-        </div>
-      `).join('');
+      document.getElementById('dPatternList').innerHTML = lesson.patterns.map(function(p) {
+        return '<div class="p-4 bg-sky-50 rounded-xl border border-sky-100 flex items-start justify-between gap-3">' +
+          '<div>' +
+            '<p class="font-bold text-slate-900 text-base">' + p[0] + '</p>' +
+            '<p class="text-sm text-slate-600 mt-1">' + p[1] + '</p>' +
+          '</div>' +
+          '<button onclick="speakText(\'' + p[0].replace(/'/g, "\\'") + '\')" class="shrink-0 w-9 h-9 rounded-lg bg-sky-800 text-white flex items-center justify-center shadow-sm audio-btn hover:bg-sky-900">🔊</button>' +
+        '</div>';
+      }).join('');
 
       // Paragraph
       document.getElementById('dParaEN').innerText = lesson.paragraphEN;
       document.getElementById('dParaMM').innerText = lesson.paragraphMM;
 
       // Practical
-      document.getElementById('dPracticalList').innerHTML = lesson.practical.map((p, i) => `
-        <div class="p-5 bg-slate-50 rounded-xl border border-slate-200">
-          <p class="font-bold text-slate-900 text-base mb-3">🇲🇲 ${p[0]}</p>
-          <div class="flex flex-wrap gap-2 mb-3">
-            <button onclick="speakText('${p[0]}', 'my-MM')" class="px-4 py-2 rounded-lg bg-sky-800 text-white text-xs font-bold shadow-sm hover:bg-sky-900 flex items-center gap-1">
-              🔊 AI ဖတ်ပြမည် (မြန်မာ)
-            </button>
-            <button onclick="document.getElementById('ans-box-${i}').classList.toggle('hidden')" class="px-4 py-2 rounded-lg bg-teal-600 text-white text-xs font-bold shadow-sm hover:bg-teal-700">
-              👁️ Show Answer
-            </button>
-            <button onclick="startSpeech(${i})" class="px-4 py-2 rounded-lg bg-amber-500 text-white text-xs font-bold shadow-sm hover:bg-amber-600">
-              🎤 ငါပြောမည်
-            </button>
-          </div>
-          <div id="ans-box-${i}" class="hidden p-4 rounded-lg bg-sky-100 border border-sky-200">
-            <p class="font-bold text-sky-900 text-base">✅ ${p[1]}</p>
-            <button onclick="speakText('${p[1].replace(/'/g, "\\'")}')" class="mt-2 text-xs text-sky-700 font-bold underline flex items-center gap-1">
-              🔊 အသံနားထောင်
-            </button>
-          </div>
-          <p id="user-speak-${i}" class="text-sm text-amber-700 italic mt-2"></p>
-        </div>
-      `).join('');
+      document.getElementById('dPracticalList').innerHTML = lesson.practical.map(function(p, i) {
+        return '<div class="p-5 bg-slate-50 rounded-xl border border-slate-200">' +
+          '<p class="font-bold text-slate-900 text-base mb-3">🇲🇲 ' + p[0] + '</p>' +
+          '<div class="flex flex-wrap gap-2 mb-3">' +
+            '<button onclick="speakText(\'' + p[0].replace(/'/g, "\\'") + '\', \'my-MM\')" class="px-4 py-2 rounded-lg bg-sky-800 text-white text-xs font-bold shadow-sm hover:bg-sky-900 flex items-center gap-1">' +
+              '🔊 AI ဖတ်ပြမည် (မြန်မာ)' +
+            '</button>' +
+            '<button onclick="document.getElementById(\'ans-box-' + i + '\').classList.toggle(\'hidden\')" class="px-4 py-2 rounded-lg bg-teal-600 text-white text-xs font-bold shadow-sm hover:bg-teal-700">' +
+              '👁️ Show Answer' +
+            '</button>' +
+            '<button onclick="startSpeech(' + i + ')" class="px-4 py-2 rounded-lg bg-amber-500 text-white text-xs font-bold shadow-sm hover:bg-amber-600">' +
+              '🎤 ငါပြောမည်' +
+            '</button>' +
+          '</div>' +
+          '<div id="ans-box-' + i + '" class="hidden p-4 rounded-lg bg-sky-100 border border-sky-200">' +
+            '<p class="font-bold text-sky-900 text-base">✅ ' + p[1] + '</p>' +
+            '<button onclick="speakText(\'' + p[1].replace(/'/g, "\\'") + '\')" class="mt-2 text-xs text-sky-700 font-bold underline flex items-center gap-1">' +
+              '🔊 အသံနားထောင်' +
+            '</button>' +
+          '</div>' +
+          '<p id="user-speak-' + i + '" class="text-sm text-amber-700 italic mt-2"></p>' +
+        '</div>';
+      }).join('');
 
       // Mock Test
-      document.getElementById('dMockTestList').innerHTML = lesson.mockTest.map((q, qi) => `
-        <div class="p-5 bg-white rounded-xl border border-slate-200 shadow-sm">
-          <p class="font-bold text-slate-900 mb-3 text-base">${qi + 1}. ${q[0]}</p>
-          <div class="space-y-2">
-            ${q[1].map((opt, oi) => `
-              <label class="flex items-center gap-3 p-3 rounded-lg border border-slate-200 hover:bg-sky-50 cursor-pointer transition-colors">
-                <input type="radio" name="mock_${currentLessonId}_${qi}" value="${oi}" data-correct="${q[2]}" class="w-4 h-4 text-sky-600">
-                <span class="text-sm text-slate-700">${opt}</span>
-              </label>
-            `).join('')}
-          </div>
-        </div>
-      `).join('');
-      
+      document.getElementById('dMockTestList').innerHTML = lesson.mockTest.map(function(q, qi) {
+        return '<div class="p-5 bg-white rounded-xl border border-slate-200 shadow-sm">' +
+          '<p class="font-bold text-slate-900 mb-3 text-base">' + (qi + 1) + '. ' + q[0] + '</p>' +
+          '<div class="space-y-2">' +
+            q[1].map(function(opt, oi) {
+              return '<label class="flex items-center gap-3 p-3 rounded-lg border border-slate-200 hover:bg-sky-50 cursor-pointer transition-colors">' +
+                '<input type="radio" name="mock_' + currentLessonId + '_' + qi + '" value="' + oi + '" data-correct="' + q[2] + '" class="w-4 h-4 text-sky-600">' +
+                '<span class="text-sm text-slate-700">' + opt + '</span>' +
+              '</label>';
+            }).join('') +
+          '</div>' +
+        '</div>';
+      }).join('');
+
       document.getElementById('mockResultBox').classList.add('hidden');
-      
-      const isDone = (state.completedLessons || []).includes(id);
-      const btn = document.getElementById('completeBtn');
+
+      var isDone = (state.completedLessons || []).indexOf(id) !== -1;
+      var btn = document.getElementById('completeBtn');
       if (isDone) {
         btn.className = "px-10 py-4 rounded-2xl bg-slate-300 text-slate-600 font-bold text-lg cursor-not-allowed";
         btn.innerText = "✓ ဒီသင်ခန်းစာ ပြီးစီးပြီးဖြစ်သည်";
@@ -899,59 +1193,64 @@
     }
 
     function submitMockTest() {
-      const lesson = lessonsData.find(l => l.id === currentLessonId);
-      let correct = 0;
-      const total = lesson.mockTest.length;
-      
-      lesson.mockTest.forEach((q, qi) => {
-        const selected = document.querySelector(`input[name="mock_${currentLessonId}_${qi}"]:checked`);
+      var lesson = null;
+      for (var i = 0; i < lessonsData.length; i++) {
+        if (lessonsData[i].id === currentLessonId) { lesson = lessonsData[i]; break; }
+      }
+      if (!lesson) return;
+
+      var correct = 0;
+      var total = lesson.mockTest.length;
+
+      lesson.mockTest.forEach(function(q, qi) {
+        var selected = document.querySelector('input[name="mock_' + currentLessonId + '_' + qi + '"]:checked');
         if (selected && parseInt(selected.value) === q[2]) {
           correct++;
         }
       });
 
-      const pass = correct >= Math.ceil(total * 0.7);
-      const resBox = document.getElementById('mockResultBox');
+      var pass = correct >= Math.ceil(total * 0.7);
+      var resBox = document.getElementById('mockResultBox');
       resBox.classList.remove('hidden');
-      
+
       if (pass) {
-        resBox.className = "mt-4 p-5 rounded-2xl text-center bg-sky-50 border border-sky-200 text-sky-800 fade-in";
-        resBox.innerHTML = `<p class="text-2xl font-bold mb-1">🎉 အောင်မြင်ပါသည်!</p><p class="text-lg">ရမှတ်: ${correct} / ${total}</p>`;
-        
-        if (!state.awards.includes(`Mock Pass: ${currentLessonId}`)) {
+        resBox.className = "mt-4 p-5 rounded-2xl text-center bg-emerald-50 border border-emerald-200 text-emerald-800 fade-in";
+        resBox.innerHTML = '<p class="text-2xl font-bold mb-1">🎉 အောင်မြင်ပါသည်!</p><p class="text-lg">ရမှတ်: ' + correct + ' / ' + total + '</p>';
+
+        var awardKey = 'Mock Pass: ' + currentLessonId;
+        if (state.awards.indexOf(awardKey) === -1) {
           state.xp = (state.xp || 0) + 15;
-          state.awards.push(`Mock Pass: ${currentLessonId}`);
-          localStorage.setItem('englishPlatformState', JSON.stringify(state));
-          document.getElementById('xpBadge').innerText = `⚡ ${state.xp} XP`;
+          state.awards.push(awardKey);
+          saveState();
+          document.getElementById('xpBadge').innerText = '⚡ ' + state.xp + ' XP';
         }
       } else {
         resBox.className = "mt-4 p-5 rounded-2xl text-center bg-rose-50 border border-rose-200 text-rose-800 fade-in";
-        resBox.innerHTML = `<p class="text-2xl font-bold mb-1">📚 ထပ်ကြိုးစားပါ!</p><p class="text-lg">ရမှတ်: ${correct} / ${total}</p>`;
+        resBox.innerHTML = '<p class="text-2xl font-bold mb-1">📚 ထပ်ကြိုးစားပါ!</p><p class="text-lg">ရမှတ်: ' + correct + ' / ' + total + '</p>';
       }
     }
 
     function completeLesson() {
       if (!state.completedLessons) state.completedLessons = [];
-      
-      if (!state.completedLessons.includes(currentLessonId)) {
+
+      if (state.completedLessons.indexOf(currentLessonId) === -1) {
         state.completedLessons.push(currentLessonId);
         state.xp = (state.xp || 0) + 50;
-        
         if (!state.awards) state.awards = [];
-        state.awards.push(`Lesson Done: ${currentLessonId}`);
-        
-        localStorage.setItem('englishPlatformState', JSON.stringify(state));
+        state.awards.push('Lesson Done: ' + currentLessonId);
+
+        saveState();
         alert('✅ သင်ခန်းစာ ပြီးစီးပါပြီ! +50 XP ရရှိပါသည်။');
-        
+
         renderGrid();
         closeLesson();
       }
     }
 
     function logout() {
-      if (confirm('အကောင့်မှ ထွက်မှာ သေချာလား?')) {
-        localStorage.removeItem('englishPlatformState');
-        window.location.href = 'index.html';
+      if (confirm('Logout လုပ်ရန် သေချာပါသလား?')) {
+        localStorage.removeItem('mept_session');
+        window.location.href = 'login.html';
       }
     }
 
