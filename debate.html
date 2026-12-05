@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+<meta name="robots" content="noindex, nofollow">
+<title>Debate Practice – MEPT Master Hub</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+<!-- ===== LOGIN GUARD ===== -->
+<script>
+(function () {
+  document.documentElement.style.visibility = 'hidden';
+  var raw = localStorage.getItem('mept_session');
+  var session = null;
+  try { session = raw ? JSON.parse(raw) : null; } catch (e) { session = null; }
+
+  if (!session || !session.username) {
+    try { sessionStorage.setItem('redirectAfterLogin', window.location.pathname); } catch (e) {}
+    window.location.replace('login.html');
+  } else {
+    document.documentElement.style.visibility = 'visible';
+  }
+})();
+</script>
+
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', 'Myanmar Text', system-ui, -apple-system, sans-serif; }
+
+body {
+  background: #050b18;
+  min-height: 100vh;
+  padding: 16px;
+  position: relative;
+  overflow-x: hidden;
+  color: #eef2ff;
+  line-height: 1.7;
+}
+
+body::before, body::after {
+  content: "";
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: 0.5;
+  pointer-events: none;
+  z-index: 0;
+}
+body::before { width: 600px; height: 600px; background: #1d4ed8; top: -220px; left: -180px; animation: floatA 20s ease-in-out infinite; }
+body::after { width: 540px; height: 540px; background: #0891b2; bottom: -220px; right: -180px; animation: floatB 24s ease-in-out infinite; }
+@keyframes floatA { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(60px, 50px) scale(1.1); } }
+@keyframes floatB { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(-50px, -60px) scale(1.08); } }
+
+.grid-overlay {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+  background-size: 70px 70px;
+  -webkit-mask-image: radial-gradient(ellipse at 50% 20%, #000 20%, transparent 75%);
+  mask-image: radial-gradient(ellipse at 50% 20%, #000 20%, transparent 75%);
+}
+
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+  animation: fadeIn 0.5s ease;
+  padding-bottom: 40px;
+}
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+/* TOP BAR */
+.top-bar {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 16px 22px; background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 18px;
+  backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+  margin-bottom: 22px; flex-wrap: wrap; gap: 12px;
+}
+.top-bar h1 { font-size: 19px; color: #fff; font-weight: 800; display: flex; align-items: center; gap: 10px; }
+.top-bar h1 i { color: #38bdf8; font-size: 20px; }
+
+.top-bar-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.btn-back, .btn-logout {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #fff; padding: 9px 20px; border-radius: 100px;
+  font-size: 13.5px; font-weight: 700; cursor: pointer;
+  transition: 0.25s; font-family: inherit;
+  display: inline-flex; align-items: center; gap: 6px;
+  text-decoration: none;
+}
+.btn-back:hover { background: rgba(255,255,255,0.14); transform: translateY(-2px); }
+.btn-logout { background: rgba(239, 68, 68, 0.15); border-color: rgba(239, 68, 68, 0.4); color: #fecaca; }
+.btn-logout:hover { background: rgba(239, 68, 68, 0.28); color: #fff; transform: translateY(-2px); }
+
+/* HERO */
+.hero-section {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 22px; padding: 26px 24px;
+  backdrop-filter: blur(16px); margin-bottom: 20px;
+  position: relative; overflow: hidden;
+}
+.hero-section::before {
+  content: ""; position: absolute; top: -80px; right: -80px;
+  width: 260px; height: 260px;
+  background: radial-gradient(circle, rgba(6, 182, 212, 0.28), transparent 70%);
+  pointer-events: none;
+}
+.hero-section h2 { font-size: 22px; color: #fff; font-weight: 800; margin-bottom: 8px; display: flex; align-items: center; gap: 10px; }
+.hero-section h2 i { color: #38bdf8; font-size: 24px; }
+.hero-section p { font-size: 14px; color: #c4d2e8; line-height: 1.75; position: relative; z-index: 1; }
+
+/* STATS */
+.stats-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 20px; }
+@media (max-width: 480px) { .stats-bar { grid-template-columns: 1fr 1fr 1fr; gap: 8px; } }
+.stat-item {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 16px; padding: 14px 16px;
+  display: flex; flex-direction: column; align-items: center;
+  gap: 4px; transition: 0.3s;
+}
+.stat-item:hover { background: rgba(255,255,255,0.08); border-color: rgba(56, 189, 248, 0.35); transform: translateY(-2px); }
+.stat-item i { color: #38bdf8; font-size: 16px; margin-bottom: 2px; }
+.stat-item .stat-num { font-size: 22px; font-weight: 900; color: #fff; letter-spacing: -0.5px; }
+.stat-item .stat-label { font-size: 10.5px; color: #8fa6c4; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+
+/* FILTER */
+.filter-box { position: relative; margin-bottom: 22px; }
+.filter-box .search-icon { position: absolute; left: 18px; top: 50%; transform: translateY(-50%); color: #8fa6c4; font-size: 15px; pointer-events: none; }
+.filter-box .search-input {
+  width: 100%; padding: 15px 18px 15px 46px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 14px; color: #fff; font-size: 14.5px;
+  font-family: inherit; outline: none; transition: 0.25s;
+}
+.filter-box .search-input::placeholder { color: #5a6889; }
+.filter-box .search-input:focus { border-color: rgba(56, 189, 248, 0.6); background: rgba(56, 189, 248, 0.08); box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.12); }
+
+/* DEBATE CARD */
+.debate-list { display: flex; flex-direction: column; gap: 18px; }
+.debate-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 20px; padding: 24px 22px;
+  backdrop-filter: blur(16px);
+  transition: 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  position: relative; overflow: hidden;
+}
+.debate-card::before {
+  content: ""; position: absolute; top: 0; left: 0; bottom: 0; width: 4px;
+  background: linear-gradient(180deg, #3b82f6, #06b6d4); opacity: 0.8;
+}
+.debate-card:hover { background: rgba(255,255,255,0.08); border-color: rgba(56, 189, 248, 0.35); box-shadow: 0 24px 50px -22px rgba(56, 189, 248, 0.45); }
+
+.topic-number {
+  display: inline-flex; align-items: center; gap: 5px;
+  background: rgba(56, 189, 248, 0.15);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  color: #7dd3fc; font-size: 11px; font-weight: 800;
+  padding: 4px 12px; border-radius: 100px;
+  margin-bottom: 12px; letter-spacing: 0.4px;
+}
+
+.topic-en { font-size: 17px; font-weight: 800; color: #fff; line-height: 1.45; margin-bottom: 6px; letter-spacing: -0.2px; }
+.topic-my { font-size: 14px; font-weight: 600; color: #7dd3fc; line-height: 1.6; margin-bottom: 16px; }
+
+.question-box { background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 14px; padding: 14px 16px; margin-bottom: 14px; }
+.q-label { display: flex; align-items: center; gap: 6px; font-size: 10.5px; font-weight: 800; color: #7dd3fc; text-transform: uppercase; letter-spacing: 1.2px; margin-bottom: 8px; }
+.q-text { font-size: 14px; font-weight: 600; color: #fff; line-height: 1.6; margin-bottom: 6px; }
+.q-text-my { font-size: 13px; color: #a8b8d4; line-height: 1.7; font-style: italic; }
+
+.followup-box { background: rgba(251, 191, 36, 0.06); border: 1px solid rgba(251, 191, 36, 0.25); border-radius: 14px; padding: 14px 16px; margin-bottom: 16px; }
+.f-label { display: flex; align-items: center; gap: 6px; font-size: 10.5px; font-weight: 800; color: #fbbf24; text-transform: uppercase; letter-spacing: 1.2px; margin-bottom: 8px; }
+.followup-box ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 6px; }
+.followup-box ul li { font-size: 13px; color: #fde68a; padding-left: 18px; position: relative; line-height: 1.6; }
+.followup-box ul li::before { content: "▸"; position: absolute; left: 4px; color: #f59e0b; font-weight: 800; }
+
+.steps-section { margin-bottom: 16px; }
+.steps-title { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 800; color: #7dd3fc; text-transform: uppercase; letter-spacing: 1.2px; margin-bottom: 10px; }
+.steps-title i { font-size: 14px; }
+.step-item {
+  display: flex; gap: 12px; margin-bottom: 8px;
+  background: rgba(59, 130, 246, 0.06);
+  border: 1px solid rgba(59, 130, 246, 0.15);
+  border-left: 3px solid #3b82f6;
+  border-radius: 12px; padding: 12px 14px;
+}
+.step-num {
+  flex-shrink: 0; width: 26px; height: 26px;
+  background: linear-gradient(135deg, #3b82f6, #06b6d4);
+  color: #fff; border-radius: 8px;
+  display: grid; place-items: center;
+  font-size: 12px; font-weight: 800;
+}
+.step-content { flex: 1; min-width: 0; }
+.step-en { font-size: 13px; color: #eef2ff; line-height: 1.6; font-weight: 500; margin-bottom: 4px; }
+.step-my { font-size: 12.5px; color: #a8b8d4; line-height: 1.65; }
+
+.answer-toggle { border-top: 1px dashed rgba(255, 255, 255, 0.12); padding-top: 16px; }
+.toggle-btn {
+  width: 100%; padding: 13px 20px;
+  background: linear-gradient(120deg, #3b82f6, #06b6d4);
+  border: none; color: #fff; border-radius: 100px;
+  font-size: 13.5px; font-weight: 800; font-family: inherit;
+  cursor: pointer; transition: 0.3s;
+  display: inline-flex; align-items: center; justify-content: center;
+  gap: 8px; box-shadow: 0 10px 24px -10px rgba(59, 130, 246, 0.8);
+}
+.toggle-btn:hover { transform: translateY(-2px); box-shadow: 0 16px 34px -12px rgba(59, 130, 246, 1); }
+.toggle-btn:active { transform: scale(0.98); }
+
+.full-answer {
+  display: none; margin-top: 14px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  border-radius: 14px; padding: 16px;
+  gap: 12px; flex-direction: column;
+  animation: slideDown 0.35s ease;
+}
+.full-answer.show { display: flex; }
+@keyframes slideDown { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
+.full-answer .ans-block { padding: 14px 16px; border-radius: 12px; font-size: 14px; line-height: 1.85; }
+.full-answer .en-answer { background: rgba(59, 130, 246, 0.08); border-left: 3px solid #3b82f6; color: #d4def0; }
+.full-answer .my-answer { background: rgba(251, 191, 36, 0.06); border-left: 3px solid #f59e0b; color: #d4def0; }
+.full-answer .ans-flag { display: block; font-size: 11px; font-weight: 800; color: #7dd3fc; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; }
+.full-answer .my-answer .ans-flag { color: #fbbf24; }
+
+.empty-state {
+  text-align: center; padding: 50px 20px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px dashed rgba(255, 255, 255, 0.15);
+  border-radius: 20px; color: #8fa6c4;
+}
+.empty-state i { font-size: 44px; display: block; margin-bottom: 12px; opacity: 0.4; }
+.empty-state p { font-size: 15px; }
+
+.footer { margin-top: 30px; padding: 22px 0; border-top: 1px solid rgba(255, 255, 255, 0.08); text-align: center; font-size: 12px; color: #8fa6c4; letter-spacing: 0.5px; }
+.footer i { color: #38bdf8; margin: 0 4px; }
+.footer b { color: #7dd3fc; }
+
+@media (max-width: 600px) {
+  body { padding: 12px; }
+  .top-bar { padding: 14px 16px; }
+  .top-bar h1 { font-size: 16px; }
+  .btn-back, .btn-logout { padding: 7px 14px; font-size: 12px; }
+  .hero-section { padding: 20px 18px; }
+  .hero-section h2 { font-size: 18px; }
+  .debate-card { padding: 20px 16px; }
+  .topic-en { font-size: 15px; }
+  .topic-my { font-size: 13px; }
+  .q-text { font-size: 13px; }
+  .q-text-my { font-size: 12.5px; }
+  .step-en { font-size: 12.5px; }
+  .step-my { font-size: 12px; }
+  .full-answer .ans-block { font-size: 13px; padding: 12px 14px; }
+}
+@media (max-width: 380px) {
+  .stats-bar { gap: 6px; }
+  .stat-item { padding: 10px 8px; }
+  .stat-item .stat-num { font-size: 18px; }
+  .stat-item .stat-label { font-size: 9.5px; }
+}
+</style>
+</head>
+<body>
+
+<div class="grid-overlay"></div>
+
+<div class="container">
+
+  <!-- TOP BAR -->
+  <div class="top-bar">
+    <h1><i class="fas fa-comments"></i> Debate Practice</h1>
+    <div class="top-bar-actions">
+      <a href="dashboard.html" class="btn-back">
+        <i class="fas fa-arrow-left"></i> Dashboard
+      </a>
+      <button type="button" class="btn-logout" onclick="logoutUser()">
+        <i class="fas fa-sign-out-alt"></i> Logout
+      </button>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <div class="hero-section">
+    <h2><i class="fas fa-gavel"></i> MEPT Debate Practice</h2>
+    <p>
+      MEPT Speaking စာမေးပွဲရဲ့ Debate ပိုင်းအတွက် အမေးများတဲ့ ခေါင်းစဉ် ၁၇ ခုကို
+      လေ့ကျင့်ပါ။ ခေါင်းစဉ်တစ်ခုချင်းစီအတွက် Follow-up Questions, Step-by-Step
+      ဖြေနည်းနဲ့ Sample Answer အပြည့်အစုံ ပါဝင်ပါတယ်။
+    </p>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats-bar">
+    <div class="stat-item">
+      <i class="fas fa-comments"></i>
+      <span class="stat-num" id="totalCount">0</span>
+      <span class="stat-label">Topics</span>
+    </div>
+    <div class="stat-item">
+      <i class="fas fa-check-circle"></i>
+      <span class="stat-num" id="answerCount">0</span>
+      <span class="stat-label">Answers</span>
+    </div>
+    <div class="stat-item">
+      <i class="fas fa-question-circle"></i>
+      <span class="stat-num" id="followupCount">0</span>
+      <span class="stat-label">Follow-ups</span>
+    </div>
+  </div>
+
+  <!-- SEARCH -->
+  <div class="filter-box">
+    <i class="fas fa-search search-icon"></i>
+    <input type="text" class="search-input" id="searchInput"
+           placeholder="🔍 ခေါင်းစဉ်ရှာဖွေရန် (ဥပမာ - Safety, Food, Environment...)">
+  </div>
+
+  <!-- DEBATE LIST -->
+  <div class="debate-list" id="debateList"></div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <i class="fas fa-anchor"></i> MEPT <b>Debate Practice</b> · Maritime English Test <i class="fas fa-anchor"></i>
+    <br>
+    <span style="font-size: 11px;">Copyright &copy; 2026 TTNY Team. All rights reserved.</span>
+  </div>
+
+</div>
+
+<script>
+/* ============================================================
+   LOGOUT
+   ============================================================ */
+function logoutUser() {
+  if (confirm('Logout လုပ်ရန် သေချာပါသလား?')) {
+    localStorage.removeItem('mept_session');
+    localStorage.removeItem('mept_last_activity');
+    sessionStorage.clear();
+    window.location.replace('login.html');
+  }
+}
+
+/* ============================================================
+   DEBATE DATA (17 topics)
+   ============================================================ */
+const debateData = [
+  /* ========== 1-13 မူလ Topics ========== */
+  {
+    topicEn: 'Safety Vest and Safety Sign (Agree or Disagree?) How do these protect you from accidents?',
+    topicMy: 'ဘေးကင်းရေး အင်္ကျီနှင့် သတိပေး ဆိုင်းဘုတ်များ (သဘောတူ/မတူ) ဒါတွေက မတော်တဆမှုများမှ ဘယ်လိုကာကွယ်ပေးသလဲ?',
+    questionEn: 'Do you agree with wearing safety vests and safety signs? How do these protect you from accidents?',
+    questionMy: 'ဘေးကင်းရေး အင်္ကျီဝတ်ခြင်းနှင့် သတိပေးဆိုင်းဘုတ်များကို သဘောတူပါသလား? ဒါတွေက မတော်တဆမှုများမှ ဘယ်လိုကာကွယ်ပေးသလဲ?',
+    followups: [
+      'Why is it important to wear a safety vest in dark or busy areas?',
+      'What types of safety signs can you see in your workplace or school?',
+      'What could happen if workers ignore safety signs?'
+    ],
+    steps: [
+      { en: 'State your position clearly: "Yes, I strongly agree with wearing safety vests and following safety signs."', my: 'သင့်ရပ်တည်ချက်ကို ရှင်းရှင်းလင်းလင်းပြောပါ: "ဟုတ်ကဲ့၊ ဘေးကင်းရေးအင်္ကျီဝတ်ခြင်းနဲ့ သတိပေးဆိုင်းဘုတ်တွေကို လိုက်နာခြင်းကို ကျွန်တော် အပြင်းအထန် သဘောတူတယ်။"' },
+      { en: 'Explain the purpose: Safety vests make workers visible, especially in dark or crowded places. Safety signs warn people about dangers like wet floors, falling objects, or restricted areas.', my: 'ရည်ရွယ်ချက်ကို ရှင်းပြပါ: ဘေးကင်းရေးအင်္ကျီတွေက အလုပ်သမားတွေကို အထူးသဖြင့် မှောင်တဲ့ ဒါမှမဟုတ် လူစည်ကားတဲ့နေရာတွေမှာ မြင်သာစေတယ်။ သတိပေးဆိုင်းဘုတ်တွေက အန္တရာယ်တွေအကြောင်း သတိပေးတယ်။' },
+      { en: 'Give an example: For example, a "Wet Floor" sign tells people to walk carefully, preventing slips and falls. A reflective vest helps drivers see workers on the road at night.', my: 'ဥပမာပေးပါ: "စိုစွတ်သောကြမ်းပြင်" ဆိုင်းဘုတ်က ချော်လဲခြင်းကို ကာကွယ်ပေးတယ်။ ရောင်ပြန်အင်္ကျီက ညဘက်မှာ ယာဉ်မောင်းတွေ မြင်နိုင်အောင် ကူညီပေးတယ်။' },
+      { en: 'Conclude: These measures save lives and prevent injuries. Safety should always come first.', my: 'နိဂုံးချုပ်ပါ: ဒီအစီအမံတွေက အသက်တွေကို ကယ်တင်ပြီး ဒဏ်ရာတွေကို ကာကွယ်ပေးတယ်။ ဘေးကင်းရေးကို အမြဲတမ်း ဦးစားပေးသင့်တယ်။' }
+    ],
+    answer: {
+      en: 'Yes, I strongly agree with wearing safety vests and following safety signs. Safety vests make workers visible, especially in dark or busy areas, so drivers and machine operators can see them and avoid accidents. Safety signs warn people about dangers such as wet floors, falling objects, or restricted areas. For example, a "Wet Floor" sign prevents slips and falls, and a reflective vest helps drivers see workers at night. These measures are simple but very effective. They save lives, prevent injuries, and create a safer workplace for everyone. Safety should always come first.',
+      my: 'ဟုတ်ကဲ့၊ ဘေးကင်းရေးအင်္ကျီဝတ်ခြင်းနဲ့ သတိပေးဆိုင်းဘုတ်တွေကို လိုက်နာခြင်းကို ကျွန်တော် အပြင်းအထန် သဘောတူတယ်။ ဘေးကင်းရေးအင်္ကျီတွေက အလုပ်သမားတွေကို မြင်သာစေတဲ့အတွက် ယာဉ်မောင်းတွေနဲ့ စက်ကိရိယာမောင်းသူတွေ မတော်တဆမှုတွေ ရှောင်နိုင်တယ်။ သတိပေးဆိုင်းဘုတ်တွေက အန္တရာယ်တွေအကြောင်း သတိပေးတယ်။ ဥပမာ "စိုစွတ်သောကြမ်းပြင်" ဆိုင်းဘုတ်က ချော်လဲခြင်းကို ကာကွယ်ပေးတယ်။ ဒီအစီအမံတွေက ရိုးရှင်းပေမယ့် အလွန်ထိရောက်တယ်။ ဘေးကင်းရေးကို အမြဲတမ်း ဦးစားပေးသင့်တယ်။'
+    }
+  },
+  {
+    topicEn: 'Healthy Food',
+    topicMy: 'ကျန်းမာရေးနှင့်ညီညွတ်သော အစားအစာ',
+    questionEn: 'Do you agree that eating healthy food is important? Why?',
+    questionMy: 'ကျန်းမာရေးနှင့်ညီညွတ်သော အစားအစာစားခြင်းက အရေးကြီးတယ်ဆိုတာ သဘောတူပါသလား? ဘာကြောင့်လဲ?',
+    followups: [
+      'What kinds of healthy food do you eat every day?',
+      'How does healthy food affect your energy and mood?',
+      'Do you think healthy food is more expensive than fast food? Why or why not?'
+    ],
+    steps: [
+      { en: 'State your position: "Yes, I strongly agree that eating healthy food is very important."', my: 'သင့်ရပ်တည်ချက်ကို ပြောပါ: "ဟုတ်ကဲ့၊ ကျန်းမာရေးနဲ့ညီညွတ်တဲ့ အစားအစာစားခြင်းက အလွန်အရေးကြီးတယ်ဆိုတာကို ကျွန်တော် အပြင်းအထန် သဘောတူတယ်။"' },
+      { en: 'Explain the benefits: Healthy food gives our body essential nutrients, vitamins, and minerals. It keeps us strong, energetic, and helps prevent diseases like diabetes and heart problems.', my: 'အကျိုးကျေးဇူးတွေ ရှင်းပြပါ: ကျန်းမာရေးနဲ့ညီညွတ်တဲ့ အစားအစာက အာဟာရဓာတ်၊ ဗီတာမင်နဲ့ သတ္တုဓာတ်တွေ ပေးတယ်။ သန်စွမ်း၊ တက်ကြွအောင်ထားပြီး ရောဂါတွေကို ကာကွယ်ပေးတယ်။' },
+      { en: 'Give an example: For example, eating fruits and vegetables every day helps our immune system stay strong.', my: 'ဥပမာပေးပါ: နေ့တိုင်း သစ်သီးနဲ့ ဟင်းသီးဟင်းရွက်တွေ စားခြင်းက ကိုယ်ခံအားစနစ်ကို ခိုင်မာစေတယ်။' },
+      { en: 'Conclude: In short, healthy food is an investment in our future health.', my: 'နိဂုံးချုပ်ပါ: ကျန်းမာရေးနဲ့ညီညွတ်တဲ့ အစားအစာဟာ ကျွန်တော်တို့ရဲ့ အနာဂတ်ကျန်းမာရေးအတွက် ရင်းနှီးမြှုပ်နှံမှုတစ်ခုပါ။' }
+    ],
+    answer: {
+      en: 'Yes, I strongly agree that eating healthy food is very important. Healthy food gives our body essential nutrients, vitamins, and minerals. It keeps us strong, energetic, and helps prevent diseases like diabetes and heart problems. For example, eating fruits and vegetables every day helps our immune system stay strong, while eating too much sugary or oily food can make us sick. In short, healthy food is an investment in our future health. We should choose healthy food every day to live a longer, happier life.',
+      my: 'ဟုတ်ကဲ့၊ ကျန်းမာရေးနဲ့ညီညွတ်တဲ့ အစားအစာစားခြင်းက အလွန်အရေးကြီးတယ်ဆိုတာကို ကျွန်တော် အပြင်းအထန် သဘောတူတယ်။ ကျန်းမာရေးနဲ့ညီညွတ်တဲ့ အစားအစာက အာဟာရဓာတ်၊ ဗီတာမင်နဲ့ သတ္တုဓာတ်တွေ ပေးတယ်။ သန်စွမ်း၊ တက်ကြွအောင်ထားပြီး ရောဂါတွေကို ကာကွယ်ပေးတယ်။ ဥပမာ နေ့တိုင်း သစ်သီးနဲ့ ဟင်းသီးဟင်းရွက်တွေ စားခြင်းက ကိုယ်ခံအားစနစ်ကို ခိုင်မာစေတယ်။ အတိုချုပ်ပြောရရင် ကျန်းမာရေးနဲ့ညီညွတ်တဲ့ အစားအစာဟာ အနာဂတ်ကျန်းမာရေးအတွက် ရင်းနှီးမြှုပ်နှံမှုတစ်ခုပါ။'
+    }
+  },
+  {
+    topicEn: 'Friendly Coworkers - Working Together',
+    topicMy: 'ဖော်ရွေသော လုပ်ဖော်ကိုင်ဖက်များ - အတူတကွ အလုပ်လုပ်ခြင်း',
+    questionEn: 'Do you agree that working with friendly coworkers creates a better job? How can coworkers help each other?',
+    questionMy: 'ဖော်ရွေတဲ့ လုပ်ဖော်ကိုင်ဖက်တွေနဲ့ အလုပ်လုပ်တာက ပိုကောင်းမွန်တဲ့ အလုပ်တစ်ခုကို ဖန်တီးနိုင်တယ်လို့ သဘောတူပါသလား?',
+    followups: [
+      'What problems can happen when coworkers do not get along?',
+      'Should coworkers respect each other? Why?',
+      'How can a new employee build good relationships with coworkers?'
+    ],
+    steps: [
+      { en: 'State your position: "Yes, I agree that working with friendly coworkers creates a better job."', my: 'သင့်ရပ်တည်ချက်ကို ပြောပါ: "ဟုတ်ကဲ့၊ ဖော်ရွေတဲ့ လုပ်ဖော်ကိုင်ဖက်တွေနဲ့ အလုပ်လုပ်တာက ပိုကောင်းမွန်တဲ့ အလုပ်တစ်ခုကို ဖန်တီးနိုင်တယ်လို့ ကျွန်တော် သဘောတူတယ်။"' },
+      { en: 'Explain why: Friendly coworkers communicate openly, share ideas, and solve problems together.', my: 'ဘာကြောင့်လဲ ရှင်းပြပါ: ဖော်ရွေတဲ့ လုပ်ဖော်ကိုင်ဖက်တွေက ပွင့်လင်းစွာ ဆက်သွယ်ပြောဆိုတယ်၊ အကြံဉာဏ်တွေမျှဝေတယ်၊ ပြဿနာတွေကို အတူတကွ ဖြေရှင်းကြတယ်။' },
+      { en: 'Explain how they help each other: Coworkers can share knowledge, offer support, and give constructive feedback.', my: 'သူတို့ တစ်ယောက်ကိုတစ်ယောက် ဘယ်လိုကူညီကြသလဲ: အသိပညာမျှဝေခြင်း၊ ပံ့ပိုးကူညီခြင်းနဲ့ တုံ့ပြန်ချက်ပေးခြင်းတို့ လုပ်နိုင်တယ်။' },
+      { en: 'Conclude: In short, friendly coworkers make work easier, happier, and more productive.', my: 'နိဂုံးချုပ်ပါ: ဖော်ရွေတဲ့ လုပ်ဖော်ကိုင်ဖက်တွေက အလုပ်ကို ပိုလွယ်ကူ၊ ပိုပျော်ရွှင်၊ ပိုထိရောက်စေတယ်။' }
+    ],
+    answer: {
+      en: 'Yes, I agree that working with friendly coworkers creates a better job. Friendly coworkers communicate openly, share ideas, and solve problems together. This creates a positive work environment and reduces stress. Coworkers can help each other by sharing knowledge, offering support during difficult tasks, and giving constructive feedback. They can also cover for each other during emergencies. In short, friendly coworkers make work easier, happier, and more productive. Respect and teamwork are the keys to success.',
+      my: 'ဟုတ်ကဲ့၊ ဖော်ရွေတဲ့ လုပ်ဖော်ကိုင်ဖက်တွေနဲ့ အလုပ်လုပ်တာက ပိုကောင်းမွန်တဲ့ အလုပ်တစ်ခုကို ဖန်တီးနိုင်တယ်လို့ ကျွန်တော် သဘောတူတယ်။ ဖော်ရွေတဲ့ လုပ်ဖော်ကိုင်ဖက်တွေက ပွင့်လင်းစွာ ဆက်သွယ်ပြောဆိုတယ်၊ အကြံဉာဏ်တွေမျှဝေတယ်၊ ပြဿနာတွေကို အတူတကွ ဖြေရှင်းကြတယ်။ အတိုချုပ်ပြောရရင် ဖော်ရွေတဲ့ လုပ်ဖော်ကိုင်ဖက်တွေက အလုပ်ကို ပိုလွယ်ကူ၊ ပိုပျော်ရွှင်၊ ပိုထိရောက်စေတယ်။'
+    }
+  },
+  {
+    topicEn: 'Social Media & Internet Usage',
+    topicMy: 'လူမှုမီဒီယာနှင့် အင်တာနက်အသုံးပြုခြင်း',
+    questionEn: 'Why do people use the internet and social media? Do you think it is good or bad?',
+    questionMy: 'လူတွေ အင်တာနက်နဲ့ လူမှုမီဒီယာကို ဘာကြောင့် အသုံးပြုကြသလဲ? ဒါက ကောင်းသလား ဆိုးသလား?',
+    followups: [
+      'How much time do you spend on social media every day?',
+      'What are the negative effects of using social media too much?',
+      'How can we use social media in a positive way?'
+    ],
+    steps: [
+      { en: 'Explain the reasons: People use the internet for communication, education, business, and entertainment.', my: 'အကြောင်းရင်းတွေ ရှင်းပြပါ: လူတွေဟာ ဆက်သွယ်ရေး၊ ပညာရေး၊ စီးပွားရေးနဲ့ ဖျော်ဖြေရေးအတွက် အင်တာနက်ကို အသုံးပြုကြတယ်။' },
+      { en: 'Explain the benefits: It helps us learn new things, find jobs, and share ideas quickly.', my: 'အကျိုးကျေးဇူးတွေ ရှင်းပြပါ: အသစ်အဆန်းတွေ သင်ယူဖို့၊ အလုပ်အကိုင်ရှာဖို့နဲ့ အကြံဉာဏ်တွေ လျင်မြန်စွာ မျှဝေဖို့ ကူညီပေးတယ်။' },
+      { en: 'Explain the risks: Using it too much can cause addiction, eye strain, and cyberbullying.', my: 'အန္တရာယ်တွေ ရှင်းပြပါ: အလွန်အကျွံသုံးရင် စွဲလမ်းခြင်း၊ မျက်စိပင်ပန်းခြင်းနဲ့ ဆိုက်ဘာဘူလီယင်တွေ ဖြစ်နိုင်တယ်။' },
+      { en: 'Conclude: In my opinion, social media is both good and bad. The key is to use it wisely.', my: 'နိဂုံးချုပ်ပါ: လူမှုမီဒီယာက ကောင်းတာရော ဆိုးတာရော ရှိတယ်။ အဓိကက ပညာရှိရှိသုံးဖို့ပါ။' }
+    ],
+    answer: {
+      en: 'People use the internet and social media for communication, education, business, and entertainment. Apps like Facebook help us stay connected with family and friends worldwide. It helps us learn new things, find job opportunities, and share our ideas quickly. However, using it too much can cause problems like addiction, eye strain, and less face-to-face communication. Fake news and cyberbullying are also serious issues. In my opinion, social media is both good and bad. The key is to use it wisely, set time limits, and stay safe online.',
+      my: 'လူတွေဟာ ဆက်သွယ်ရေး၊ ပညာရေး၊ စီးပွားရေးနဲ့ ဖျော်ဖြေရေးအတွက် အင်တာနက်နဲ့ လူမှုမီဒီယာကို အသုံးပြုကြတယ်။ Facebook လိုမျိုး အက်ပ်တွေက ကမ္ဘာအနှံ့ ဆက်သွယ်နေဖို့ ကူညီပေးတယ်။ ဒါပေမယ့် အလွန်အကျွံသုံးရင် စွဲလမ်းခြင်း၊ မျက်စိပင်ပန်းခြင်းနဲ့ မျက်နှာချင်းဆိုင် ဆက်သွယ်မှုနည်းခြင်းတွေ ဖြစ်နိုင်တယ်။ ကျွန်တော့်အမြင်မှာ လူမှုမီဒီယာက ကောင်းတာရော ဆိုးတာရော ရှိတယ်။ အဓိကက ပညာရှိရှိသုံးဖို့ပါ။'
+    }
+  },
+  {
+    topicEn: 'Healthy Food vs Fast Food',
+    topicMy: 'ကျန်းမာရေးနှင့်ညီညွတ်သော အစားအစာနှင့် အမြန်အစားအစာ',
+    questionEn: 'Do you agree that healthy food is better than fast food? Why?',
+    questionMy: 'ကျန်းမာရေးနဲ့ညီညွတ်တဲ့ အစားအစာက အမြန်အစားအစာထက် ပိုကောင်းတယ်ဆိုတာ သဘောတူပါသလား?',
+    followups: [
+      'Why do many people still choose fast food?',
+      'What are the health risks of eating too much fast food?',
+      'Can fast food be healthy? How?'
+    ],
+    steps: [
+      { en: 'State your position: "Yes, I strongly agree that healthy food is better than fast food."', my: 'သင့်ရပ်တည်ချက်ကို ပြောပါ: "ဟုတ်ကဲ့၊ ကျန်းမာရေးနဲ့ညီညွတ်တဲ့ အစားအစာက အမြန်အစားအစာထက် ပိုကောင်းတယ်ဆိုတာကို ကျွန်တော် အပြင်းအထန် သဘောတူတယ်။"' },
+      { en: 'Explain the benefits of healthy food: It provides essential nutrients and sustained energy.', my: 'ကျန်းမာရေးနှင့်ညီညွတ်သော အစားအစာရဲ့ အကျိုးကျေးဇူးတွေ: အာဟာရဓာတ်နဲ့ ရေရှည်စွမ်းအင်တွေ ပေးတယ်။' },
+      { en: 'Explain the disadvantages of fast food: Fast food is high in fats, sodium, and sugar.', my: 'အမြန်အစားအစာရဲ့ အားနည်းချက်တွေ: အဆီ၊ ဆိုဒီယမ်နဲ့ သကြားဓာတ်တွေ မြင့်မားစွာပါဝင်တယ်။' },
+      { en: 'Conclude: Healthy food is a better choice for our body and our future.', my: 'နိဂုံးချုပ်ပါ: ကျန်းမာရေးနဲ့ညီညွတ်တဲ့ အစားအစာက ကျွန်တော်တို့ခန္ဓာကိုယ်နဲ့ အနာဂတ်အတွက် ပိုကောင်းတဲ့ ရွေးချယ်မှုပါ။' }
+    ],
+    answer: {
+      en: 'Yes, I strongly agree that healthy food is better than fast food. Healthy food provides essential nutrients, vitamins, and sustained energy. It helps prevent diseases and keeps us fit. Fast food is high in trans fats, sodium, and sugar. It can lead to obesity, heart problems, and diabetes. In short, healthy food is a better choice for our body and our future. We should eat fast food only occasionally, not every day.',
+      my: 'ဟုတ်ကဲ့၊ ကျန်းမာရေးနဲ့ညီညွတ်တဲ့ အစားအစာက အမြန်အစားအစာထက် ပိုကောင်းတယ်ဆိုတာကို ကျွန်တော် အပြင်းအထန် သဘောတူတယ်။ ကျန်းမာရေးနဲ့ညီညွတ်တဲ့ အစားအစာက အာဟာရဓာတ်နဲ့ ရေရှည်စွမ်းအင်တွေ ပေးတယ်။ အမြန်အစားအစာမှာ အဆီ၊ ဆိုဒီယမ်နဲ့ သကြားဓာတ်တွေ မြင့်မားစွာပါဝင်တယ်။ အတိုချုပ်ပြောရရင် ကျန်းမာရေးနဲ့ညီညွတ်တဲ့ အစားအစာက ပိုကောင်းတဲ့ ရွေးချယ်မှုပါ။'
+    }
+  },
+  {
+    topicEn: 'Importance of Water and Sleep',
+    topicMy: 'ရေနှင့် အိပ်စက်ခြင်း၏ အရေးပါမှု',
+    questionEn: 'Do you agree that water and sleep are important for health? Why?',
+    questionMy: 'ရေနဲ့ အိပ်စက်ခြင်းက ကျန်းမာရေးအတွက် အရေးကြီးတယ်ဆိုတာ သဘောတူပါသလား?',
+    followups: [
+      'How much water do you drink every day?',
+      'How many hours of sleep do you usually get?',
+      'What happens to your body if you don\'t drink enough water or sleep enough?'
+    ],
+    steps: [
+      { en: 'State your position: "Yes, I completely agree that water and sleep are essential for health."', my: 'သင့်ရပ်တည်ချက်ကို ပြောပါ: "ဟုတ်ကဲ့၊ ရေနဲ့ အိပ်စက်ခြင်းက ကျန်းမာရေးအတွက် မရှိမဖြစ်လိုအပ်တယ်ဆိုတာကို ကျွန်တော် အပြည့်အဝ သဘောတူတယ်။"' },
+      { en: 'Explain the role of water: Water keeps our body hydrated and helps vital functions.', my: 'ရေရဲ့ အခန်းကဏ္ဍ: ရေက ခန္ဓာကိုယ်ကို ရေဓာတ်ဖြည့်ပေးပြီး အရေးကြီးတဲ့ လုပ်ငန်းဆောင်တာတွေကို ကူညီပေးတယ်။' },
+      { en: 'Explain the role of sleep: Sleep allows the brain and body to repair cells.', my: 'အိပ်စက်ခြင်းရဲ့ အခန်းကဏ္ဍ: ဦးနှောက်နဲ့ ခန္ဓာကိုယ်ကို ဆဲလ်တွေပြုပြင်ဖို့ အခွင့်အရေးပေးတယ်။' },
+      { en: 'Conclude: Water and sleep are the foundations of good health.', my: 'နိဂုံးချုပ်ပါ: ရေနဲ့ အိပ်စက်ခြင်းဟာ ကျန်းမာရေးကောင်းဖို့ အုတ်မြစ်တွေပါ။' }
+    ],
+    answer: {
+      en: 'Yes, I completely agree that water and sleep are essential for health. Water keeps our body hydrated and helps vital functions like digestion, circulation, and temperature control. Without enough water, we can become dehydrated and feel tired or dizzy. Sleep allows the brain and body to repair cells, consolidate memories, and maintain a strong immune system. Lack of sleep causes fatigue, poor concentration, and mood swings. In short, water and sleep are the foundations of good health. We should drink enough water and get 7–8 hours of sleep every night.',
+      my: 'ဟုတ်ကဲ့၊ ရေနဲ့ အိပ်စက်ခြင်းက ကျန်းမာရေးအတွက် မရှိမဖြစ်လိုအပ်တယ်ဆိုတာကို ကျွန်တော် အပြည့်အဝ သဘောတူတယ်။ ရေက ခန္ဓာကိုယ်ကို ရေဓာတ်ဖြည့်ပေးပြီး အရေးကြီးတဲ့ လုပ်ငန်းဆောင်တာတွေကို ကူညီပေးတယ်။ အိပ်စက်ခြင်းက ဦးနှောက်နဲ့ ခန္ဓာကိုယ်ကို ဆဲလ်တွေပြုပြင်ဖို့ အခွင့်အရေးပေးတယ်။ အတိုချုပ်ပြောရရင် ရေနဲ့ အိပ်စက်ခြင်းဟာ ကျန်းမာရေးကောင်းဖို့ အုတ်မြစ်တွေပါ။'
+    }
+  },
+  {
+    topicEn: 'Free Time and Punctuality',
+    topicMy: 'အားလပ်ချိန်နှင့် အချိန်မှန်ခြင်း',
+    questionEn: 'Do you agree that free time and punctuality are important? Why?',
+    questionMy: 'အားလပ်ချိန်နဲ့ အချိန်မှန်ခြင်းက အရေးကြီးတယ်ဆိုတာ သဘောတူပါသလား?',
+    followups: [
+      'How do you usually spend your free time?',
+      'Why is being on time important at work or school?',
+      'What happens when someone is always late?'
+    ],
+    steps: [
+      { en: 'State your position: "Yes, I agree that both free time and punctuality are important."', my: 'သင့်ရပ်တည်ချက်ကို ပြောပါ: "ဟုတ်ကဲ့၊ အားလပ်ချိန်နဲ့ အချိန်မှန်ခြင်း နှစ်ခုစလုံးက အရေးကြီးတယ်လို့ ကျွန်တော် သဘောတူတယ်။"' },
+      { en: 'Explain the importance of free time: Free time reduces stress and allows us to pursue hobbies.', my: 'အားလပ်ချိန်ရဲ့ အရေးပါမှု: စိတ်ဖိစီးမှုကို လျှော့ချပေးပြီး ဝါသနာတွေကို လုပ်ကိုင်နိုင်စေတယ်။' },
+      { en: 'Explain the importance of punctuality: Being on time shows respect and discipline.', my: 'အချိန်မှန်ခြင်းရဲ့ အရေးပါမှု: လေးစားမှုနဲ့ စည်းကမ်းကို ပြသတယ်။' },
+      { en: 'Conclude: Both are essential for a balanced life.', my: 'နိဂုံးချုပ်ပါ: မျှခြေရှိတဲ့ဘဝအတွက် နှစ်ခုစလုံး မရှိမဖြစ်လိုအပ်ပါတယ်။' }
+    ],
+    answer: {
+      en: 'Yes, I agree that both free time and punctuality are important. Free time reduces stress and allows us to pursue hobbies, relax, and spend time with family and friends. It helps us recharge and stay healthy. Being on time shows respect for others and reflects personal discipline and professionalism. It builds trust and helps teams work smoothly. In short, free time keeps us healthy and happy, while punctuality keeps us reliable and successful. Both are essential for a balanced life.',
+      my: 'ဟုတ်ကဲ့၊ အားလပ်ချိန်နဲ့ အချိန်မှန်ခြင်း နှစ်ခုစလုံးက အရေးကြီးတယ်လို့ ကျွန်တော် သဘောတူတယ်။ အားလပ်ချိန်က စိတ်ဖိစီးမှုကို လျှော့ချပေးပြီး ဝါသနာတွေကို လုပ်ကိုင်နိုင်စေတယ်။ အချိန်မှန်ခြင်းက လေးစားမှုကို ပြသတယ်။ အတိုချုပ်ပြောရရင် အားလပ်ချိန်က ကျန်းမာပျော်ရွှင်အောင်ထားပြီး အချိန်မှန်ခြင်းက ယုံကြည်စိတ်ချရအောင်ထားတယ်။'
+    }
+  },
+  {
+    topicEn: 'English Proficiency – Does Higher Proficiency Guarantee Better Job Opportunities?',
+    topicMy: 'အင်္ဂလိပ်စာကျွမ်းကျင်မှု – ပိုမိုကျွမ်းကျင်ခြင်းက အလုပ်အကိုင်အခွင့်အလမ်းများ ပိုမိုရရှိစေသလား?',
+    questionEn: 'Do you agree that higher English proficiency guarantees better job opportunities? Why or why not?',
+    questionMy: 'အင်္ဂလိပ်စာ ပိုမိုကျွမ်းကျင်ခြင်းက အလုပ်အကိုင်အခွင့်အလမ်းများ ပိုမိုရရှိစေတယ်ဆိုတာ သဘောတူပါသလား?',
+    followups: [
+      'Why is English important for seafarers?',
+      'What other skills are important for career success besides English?',
+      'How can someone improve their English skills?'
+    ],
+    steps: [
+      { en: 'State your position: "I believe higher English proficiency significantly increases job opportunities, but it does not guarantee them on its own."', my: 'သင့်ရပ်တည်ချက်: အင်္ဂလိပ်စာ ပိုမိုကျွမ်းကျင်ခြင်းက အလုပ်အကိုင်အခွင့်အလမ်းတွေကို တိုးမြင့်စေတယ်။ ဒါပေမယ့် တစ်ခုတည်းနဲ့ အာမခံချက်မပေးနိုင်ဘူး။' },
+      { en: 'Explain the benefits of English: English is the primary language of business, aviation, and maritime operations.', my: 'အင်္ဂလိပ်စာရဲ့ အကျိုးကျေးဇူး: စီးပွားရေး၊ လေကြောင်းနဲ့ ရေကြောင်းလုပ်ငန်းတွေရဲ့ အဓိကဘာသာစကား။' },
+      { en: 'Explain other factors: Employers also look for technical knowledge, experience, and soft skills.', my: 'အခြားအချက်တွေ: နည်းပညာအသိပညာ၊ အတွေ့အကြုံနဲ့ ပျော့ပြောင်းစွမ်းရည်တွေကိုလည်း ရှာတယ်။' },
+      { en: 'Conclude: English proficiency is a powerful advantage, but career success depends on many factors.', my: 'နိဂုံးချုပ်: အင်္ဂလိပ်စာကျွမ်းကျင်မှုက အားသာချက်ကြီးတစ်ခုဖြစ်ပေမယ့် အောင်မြင်မှုက အချက်များစွာအပေါ် မူတည်တယ်။' }
+    ],
+    answer: {
+      en: 'I believe that higher English proficiency significantly increases job opportunities, but it does not guarantee them on its own. In today\'s globalized world, English is the primary language of business, aviation, and maritime operations. Seafarers with strong English skills can communicate clearly with multinational crews, understand safety instructions, and handle emergencies effectively. However, employers also look for technical knowledge, experience, soft skills like teamwork and leadership, and a strong work ethic. Therefore, English proficiency is a powerful advantage, but career success depends on a combination of many factors. Continuous learning in all areas is essential.',
+      my: 'အင်္ဂလိပ်စာ ပိုမိုကျွမ်းကျင်ခြင်းက အလုပ်အကိုင်အခွင့်အလမ်းတွေကို တိုးမြင့်စေတယ်။ ဒါပေမယ့် တစ်ခုတည်းနဲ့ အာမခံချက်မပေးနိုင်ဘူး။ ယနေ့ခေတ်မှာ အင်္ဂလိပ်စာဟာ စီးပွားရေး၊ လေကြောင်းနဲ့ ရေကြောင်းလုပ်ငန်းတွေရဲ့ အဓိကဘာသာစကားပါ။ ဒါပေမယ့် အလုပ်ရှင်တွေက နည်းပညာ၊ အတွေ့အကြုံ၊ အသင်းလိုက်လုပ်ဆောင်မှုနဲ့ ခေါင်းဆောင်မှုတွေကိုလည်း ရှာပါတယ်။'
+    }
+  },
+  {
+    topicEn: 'Learning a New Skill – Is Continuous Learning of New Skills Essential for Career Growth?',
+    topicMy: 'ကျွမ်းကျင်မှုအသစ်သင်ယူခြင်း – ကျွမ်းကျင်မှုအသစ်များကို စဉ်ဆက်မပြတ်သင်ယူခြင်းသည် အသက်မွေးဝမ်းကျောင်းတိုးတက်မှုအတွက် မရှိမဖြစ်လိုအပ်သလား?',
+    questionEn: 'Do you agree that continuous learning of new skills is essential for career growth? Why?',
+    questionMy: 'ကျွမ်းကျင်မှုအသစ်များကို စဉ်ဆက်မပြတ်သင်ယူခြင်းသည် အသက်မွေးဝမ်းကျောင်းတိုးတက်မှုအတွက် မရှိမဖြစ်လိုအပ်တယ်ဆိုတာ သဘောတူပါသလား?',
+    followups: [
+      'What new skills are most important for seafarers today?',
+      'How can someone stay motivated to keep learning?',
+      'What happens to workers who never learn new skills?'
+    ],
+    steps: [
+      { en: 'State your position: "I strongly agree that continuous learning of new skills is essential for career growth."', my: 'သင့်ရပ်တည်ချက်: "ကျွမ်းကျင်မှုအသစ်တွေကို စဉ်ဆက်မပြတ် သင်ယူခြင်းဟာ အသက်မွေးဝမ်းကျောင်းတိုးတက်မှုအတွက် မရှိမဖြစ်လိုအပ်တယ်ဆိုတာကို ကျွန်တော် အပြင်းအထန် သဘောတူတယ်။"' },
+      { en: 'Explain why: The world is changing rapidly, especially in the maritime industry.', my: 'ဘာကြောင့်လဲ: ကမ္ဘာကြီးက အထူးသဖြင့် ရေကြောင်းလုပ်ငန်းမှာ လျှင်မြန်စွာ ပြောင်းလဲနေတယ်။' },
+      { en: 'Explain the consequences: Seafarers who fail to upskill risk falling behind.', my: 'အကျိုးဆက်တွေ: ကျွမ်းကျင်မှုအဆင့်မြှင့်တင်ဖို့ ပျက်ကွက်တဲ့ ရေကြောင်းသားတွေ နောက်ကျကျန်နေနိုင်တယ်။' },
+      { en: 'Conclude: Learning is a lifelong journey, and each new skill opens a door to new opportunities.', my: 'နိဂုံးချုပ်: သင်ယူခြင်းဟာ တစ်သက်တာခရီးတစ်ခုဖြစ်ပြီး ကျွမ်းကျင်မှုအသစ်တိုင်းက အခွင့်အလမ်းအသစ်တွေဆီ တံခါးဖွင့်ပေးတယ်။' }
+    ],
+    answer: {
+      en: 'I strongly agree that continuous learning of new skills is essential for career growth. The world is changing rapidly, especially in the maritime industry. New technologies like automated navigation systems, environmentally friendly fuels, and digitalized cargo operations are emerging every year. Seafarers who fail to upskill risk falling behind. On the other hand, those who keep learning become more valuable, adaptable, and resilient. Learning is a lifelong journey, and each new skill opens a door to new opportunities.',
+      my: 'ကျွမ်းကျင်မှုအသစ်တွေကို စဉ်ဆက်မပြတ် သင်ယူခြင်းဟာ အသက်မွေးဝမ်းကျောင်းတိုးတက်မှုအတွက် မရှိမဖြစ်လိုအပ်တယ်ဆိုတာကို ကျွန်တော် အပြင်းအထန် သဘောတူတယ်။ ကမ္ဘာကြီးက လျှင်မြန်စွာ ပြောင်းလဲနေတယ်။ ဆက်လက်သင်ယူနေတဲ့သူတွေက ပိုမိုတန်ဖိုးရှိလာတယ်။ သင်ယူခြင်းဟာ တစ်သက်တာခရီးတစ်ခုပါ။'
+    }
+  },
+  {
+    topicEn: 'Drinking Enough Water',
+    topicMy: 'ရေဓာတ်လုံလောက်စွာ သောက်သုံးခြင်း',
+    questionEn: 'Do you agree that drinking enough water is essential for health? Why?',
+    questionMy: 'ရေဓာတ်လုံလောက်စွာ သောက်သုံးခြင်းက ကျန်းမာရေးအတွက် မရှိမဖြစ်လိုအပ်တယ်ဆိုတာ သဘောတူပါသလား?',
+    followups: [
+      'How much water do you drink every day?',
+      'What happens if we don\'t drink enough water?',
+      'What are some tips to remember to drink more water?'
+    ],
+    steps: [
+      { en: 'State your position: "Yes, I completely agree that drinking enough water is essential for health."', my: 'သင့်ရပ်တည်ချက်: "ဟုတ်ကဲ့၊ ရေဓာတ်လုံလောက်စွာ သောက်သုံးခြင်းက ကျန်းမာရေးအတွက် မရှိမဖြစ်လိုအပ်တယ်ဆိုတာကို ကျွန်တော် အပြည့်အဝ သဘောတူတယ်။"' },
+      { en: 'Explain why: Water is vital for our body to function properly.', my: 'ဘာကြောင့်လဲ: ရေဟာ ခန္ဓာကိုယ် မှန်ကန်စွာလည်ပတ်ဖို့ အသက်သွေးကြောဖြစ်တယ်။' },
+      { en: 'Explain the consequences: If we don\'t drink enough water, we can become dehydrated.', my: 'အကျိုးဆက်တွေ: ရေဓာတ်မလုံလောက်ရင် ရေဓာတ်ခန်းခြောက်မှု ဖြစ်နိုင်တယ်။' },
+      { en: 'Conclude: We should drink about 2–3 liters of water every day.', my: 'နိဂုံးချုပ်: နေ့တိုင်း ရေ ၂–၃ လီတာလောက် သောက်သင့်တယ်။' }
+    ],
+    answer: {
+      en: 'Yes, I completely agree that drinking enough water is essential for health. Water is vital for our body to function properly. It helps digestion, circulation, and temperature control. It also keeps our skin healthy and our mind alert. If we don\'t drink enough water, we can become dehydrated, which causes fatigue, dizziness, headaches, and digestive problems. In severe cases, it can harm our kidneys. Staying hydrated is a simple but powerful habit. We should drink about 2–3 liters of water every day.',
+      my: 'ဟုတ်ကဲ့၊ ရေဓာတ်လုံလောက်စွာ သောက်သုံးခြင်းက ကျန်းမာရေးအတွက် မရှိမဖြစ်လိုအပ်တယ်ဆိုတာကို ကျွန်တော် အပြည့်အဝ သဘောတူတယ်။ ရေဟာ ခန္ဓာကိုယ် မှန်ကန်စွာလည်ပတ်ဖို့ အသက်သွေးကြောဖြစ်တယ်။ နေ့တိုင်း ရေ ၂–၃ လီတာလောက် သောက်သင့်တယ်။'
+    }
+  },
+  {
+    topicEn: 'Online shopping save time',
+    topicMy: 'အွန်လိုင်းဈေးဝယ်ခြင်းက အချိန်ကို သက်သာစေသည်',
+    questionEn: 'Do you agree that online shopping saves time? Why or why not?',
+    questionMy: 'အွန်လိုင်းဈေးဝယ်ခြင်းက အချိန်ကို သက်သာစေတယ်ဆိုတာ သဘောတူပါသလား?',
+    followups: [
+      'What are the disadvantages of online shopping?',
+      'Do you prefer online shopping or going to a store? Why?',
+      'How can you stay safe when shopping online?'
+    ],
+    steps: [
+      { en: 'State your position: "Yes, I agree that online shopping saves a lot of time."', my: 'သင့်ရပ်တည်ချက်: "ဟုတ်ကဲ့၊ အွန်လိုင်းဈေးဝယ်ခြင်းက အချိန်အများကြီး သက်သာစေတယ်လို့ ကျွန်တော် သဘောတူတယ်။"' },
+      { en: 'Explain why: You can shop from home 24/7 without traveling.', my: 'ဘာကြောင့်လဲ: ခရီးမသွားဘဲ အိမ်ကနေ ၂၄ နာရီ ဈေးဝယ်နိုင်တယ်။' },
+      { en: 'Acknowledge the downside: However, online shopping also has disadvantages.', my: 'အားနည်းချက်: ဒါပေမယ့် အွန်လိုင်းဈေးဝယ်ခြင်းမှာ အားနည်းချက်တွေလည်း ရှိတယ်။' },
+      { en: 'Conclude: Online shopping is a great time-saver if we use trusted websites.', my: 'နိဂုံးချုပ်: ယုံကြည်ရတဲ့ ဝဘ်ဆိုက်တွေကို သုံးရင် အွန်လိုင်းဈေးဝယ်ခြင်းက အချိန်ကို သက်သာစေတဲ့ နည်းလမ်းကောင်းတစ်ခုပါ။' }
+    ],
+    answer: {
+      en: 'Yes, I agree that online shopping saves a lot of time. You can shop from home 24/7 without traveling, waiting in lines, or dealing with traffic. You can compare prices easily and find products from anywhere. However, online shopping also has disadvantages, such as delivery delays, wrong items, and the risk of online scams. In short, online shopping is a great time-saver if we use trusted websites and check reviews carefully.',
+      my: 'ဟုတ်ကဲ့၊ အွန်လိုင်းဈေးဝယ်ခြင်းက အချိန်အများကြီး သက်သာစေတယ်လို့ ကျွန်တော် သဘောတူတယ်။ အိမ်ကနေ ၂၄ နာရီ ဈေးဝယ်နိုင်တယ်။ ဒါပေမယ့် ပို့ဆောင်ရေးနှောင့်နှေးခြင်းလိုမျိုး အားနည်းချက်တွေလည်း ရှိတယ်။'
+    }
+  },
+  {
+    topicEn: 'Using online too much these day',
+    topicMy: 'ယနေ့ခေတ်တွင် အွန်လိုင်းကို အလွန်အကျွံအသုံးပြုခြင်း',
+    questionEn: 'Do you think people use the internet too much these days? Why?',
+    questionMy: 'ယနေ့ခေတ်မှာ လူတွေ အင်တာနက်ကို အလွန်အကျွံသုံးနေကြတယ်လို့ ထင်ပါသလား?',
+    followups: [
+      'How many hours a day do you spend online?',
+      'What are the signs that someone is addicted to the internet?',
+      'How can we reduce our screen time?'
+    ],
+    steps: [
+      { en: 'State your position: "Yes, I believe that many people use the internet too much these days."', my: 'သင့်ရပ်တည်ချက်: "ဟုတ်ကဲ့၊ ယနေ့ခေတ်မှာ လူအများအပြား အင်တာနက်ကို အလွန်အကျွံသုံးနေကြတယ်လို့ ကျွန်တော် ယုံကြည်တယ်။"' },
+      { en: 'Give evidence: Many people spend hours scrolling through social media.', my: 'အထောက်အထား: လူအများအပြားဟာ လူမှုမီဒီယာတွေကို လှန်ကြည့်ရင်း နာရီများစွာ ကုန်ဆုံးစေတယ်။' },
+      { en: 'Explain the negative effects: Using the internet too much can cause eye strain and poor sleep.', my: 'ဆိုးကျိုးတွေ: မျက်စိပင်ပန်းခြင်းနဲ့ အိပ်စက်မှုမကောင်းခြင်းတို့ကို ဖြစ်စေနိုင်တယ်။' },
+      { en: 'Conclude: The internet is a useful tool, but we must use it wisely.', my: 'နိဂုံးချုပ်: အင်တာနက်ဟာ အသုံးဝင်တဲ့ ကိရိယာတစ်ခုပါ။ ဒါပေမယ့် ပညာရှိရှိသုံးရမယ်။' }
+    ],
+    answer: {
+      en: 'Yes, I believe that many people use the internet too much these days. Many people spend hours scrolling through social media, playing games, or watching videos. Some even feel anxious or restless when they are offline. Using the internet too much can cause eye strain, poor sleep, less physical activity, and weaker face-to-face communication skills. It can also affect mental health. In my opinion, the internet is a useful tool, but we must use it wisely. We should set time limits and spend more time on offline activities.',
+      my: 'ဟုတ်ကဲ့၊ ယနေ့ခေတ်မှာ လူအများအပြား အင်တာနက်ကို အလွန်အကျွံသုံးနေကြတယ်လို့ ကျွန်တော် ယုံကြည်တယ်။ ဒါက မျက်စိပင်ပန်းခြင်း၊ အိပ်စက်မှုမကောင်းခြင်းတို့ကို ဖြစ်စေနိုင်တယ်။ အင်တာနက်ဟာ အသုံးဝင်တဲ့ ကိရိယာပါ။ ဒါပေမယ့် ပညာရှိရှိသုံးရမယ်။'
+    }
+  },
+  {
+    topicEn: 'Personal Grooming',
+    topicMy: 'ကိုယ်ရေးကိုယ်တာ သန့်ရှင်းသပ်ရပ်မှု',
+    questionEn: 'Do you agree that personal grooming is important? Why?',
+    questionMy: 'ကိုယ်ရေးကိုယ်တာ သန့်ရှင်းသပ်ရပ်မှုက အရေးကြီးတယ်ဆိုတာ သဘောတူပါသလား?',
+    followups: [
+      'What personal grooming habits do you practice every day?',
+      'How does personal grooming affect your confidence?',
+      'Why is personal grooming especially important in the workplace?'
+    ],
+    steps: [
+      { en: 'State your position: "Yes, I strongly agree that personal grooming is important."', my: 'သင့်ရပ်တည်ချက်: "ဟုတ်ကဲ့၊ ကိုယ်ရေးကိုယ်တာ သန့်ရှင်းသပ်ရပ်မှုက အရေးကြီးတယ်ဆိုတာကို ကျွန်တော် အပြင်းအထန် သဘောတူတယ်။"' },
+      { en: 'Explain the benefits: Good grooming keeps us clean and healthy.', my: 'အကျိုးကျေးဇူး: ကောင်းမွန်တဲ့ သန့်ရှင်းသပ်ရပ်မှုက ကျွန်တော်တို့ကို သန့်ရှင်းကျန်းမာအောင်ထားတယ်။' },
+      { en: 'Explain its social importance: When we look clean and neat, people respect us more.', my: 'လူမှုရေးအရေးပါမှု: သန့်ရှင်းသပ်ရပ်စွာ ပုံပေါက်နေရင် လူတွေက ပိုလေးစားကြတယ်။' },
+      { en: 'Conclude: Personal grooming is about health, confidence, and respect.', my: 'နိဂုံးချုပ်: ကိုယ်ရေးကိုယ်တာ သန့်ရှင်းသပ်ရပ်မှုဟာ ကျန်းမာရေး၊ ယုံကြည်မှုနဲ့ လေးစားမှုတွေ ပါဝင်ပါတယ်။' }
+    ],
+    answer: {
+      en: 'Yes, I strongly agree that personal grooming is important. Good grooming keeps us clean and healthy. It prevents body odor and skin problems. It also boosts our confidence and self-esteem. When we look clean and neat, people respect us more. In the workplace, good grooming creates a professional image and builds trust with customers and colleagues. In short, personal grooming is not just about appearance—it is about health, confidence, and respect for ourselves and others.',
+      my: 'ဟုတ်ကဲ့၊ ကိုယ်ရေးကိုယ်တာ သန့်ရှင်းသပ်ရပ်မှုက အရေးကြီးတယ်ဆိုတာကို ကျွန်တော် အပြင်းအထန် သဘောတူတယ်။ ကောင်းမွန်တဲ့ သန့်ရှင်းသပ်ရပ်မှုက ကျွန်တော်တို့ကို သန့်ရှင်းကျန်းမာအောင်ထားတယ်။ လုပ်ငန်းခွင်မှာ ပရော်ဖက်ရှင်နယ်ပုံရိပ်ကို ဖန်တီးပေးတယ်။'
+    }
+  },
+
+  /* ============================================================
+     🆕 NEW TOPICS (14-17)
+     ============================================================ */
+  {
+    topicEn: 'Fruit Shopping – Why Do You Like That Fruit?',
+    topicMy: 'အသီးဝယ်ခြင်း – ဘာကြောင့် အဲ့အသီးကို ကြိုက်တာလဲ?',
+    questionEn: 'Do you enjoy shopping for fruits? Why do you like your favorite fruit? How do you choose fresh fruits when shopping?',
+    questionMy: 'သစ်သီးဝယ်တာ နှစ်သက်ပါသလား? ဘာကြောင့် သင့်အကြိုက်ဆုံးအသီးကို ကြိုက်တာလဲ? သစ်သီးဝယ်တဲ့အခါ လတ်ဆတ်တဲ့ အသီးတွေကို ဘယ်လိုရွေးချယ်ပါသလဲ?',
+    followups: [
+      'What is your favorite fruit and why?',
+      'How do you know if a fruit is fresh or not?',
+      'Do you prefer buying fruits at a market or a supermarket? Why?'
+    ],
+    steps: [
+      { en: 'State your opinion: "Yes, I really enjoy shopping for fruits. It is a pleasant activity for me because fruits are colorful, healthy, and delicious."', my: 'သင့်အမြင်ကို ပြောပါ: "ဟုတ်ကဲ့၊ ကျွန်တော် သစ်သီးဝယ်တာ အရမ်းနှစ်သက်ပါတယ်။ အသီးတွေက အရောင်စုံ၊ ကျန်းမာရေးနဲ့ညီညွတ်ပြီး အရသာရှိတာကြောင့် ကျွန်တော့်အတွက် နှစ်သက်ဖို့ကောင်းတဲ့ လုပ်ဆောင်ချက်ပါ။"' },
+      { en: 'Name your favorite fruit: "My favorite fruit is mango. I love its sweet taste and juicy texture. Mangoes remind me of my childhood in Myanmar."', my: 'သင့်အကြိုက်ဆုံးအသီးကို ပြောပါ: "ကျွန်တော့်အကြိုက်ဆုံးအသီးက သရက်သီးပါ။ ချိုမြိန်တဲ့အရသာနဲ့ အရည်ရွှမ်းတဲ့ အသွင်အပြင်ကို နှစ်သက်ပါတယ်။ သရက်သီးက မြန်မာမှာ ကလေးဘဝကို အမှတ်ရစေပါတယ်။"' },
+      { en: 'Explain why you like it: "I like mangoes because they are rich in vitamins A and C, which are good for the immune system. They are also versatile—I can eat them fresh, in smoothies, or in desserts."', my: 'ဘာကြောင့်ကြိုက်တာလဲ ရှင်းပြပါ: "သရက်သီးက ဗီတာမင် A နဲ့ C ကြွယ်ဝပြီး ကိုယ်ခံအားစနစ်အတွက် ကောင်းလို့ ကြိုက်ပါတယ်။ လတ်လတ်ဆတ်ဆတ်စားတာ၊ smoothie ထဲထည့်တာ ဒါမှမဟုတ် အချိုပွဲတွေမှာ သုံးလို့ရတဲ့အတွက် စွယ်စုံရပါတယ်။"' },
+      { en: 'Explain how you choose fresh fruits: "When I shop, I look for fruits with bright colors, firm skin, and a pleasant smell. I avoid fruits with bruises or soft spots."', my: 'လတ်ဆတ်တဲ့ အသီးတွေကို ဘယ်လိုရွေးသလဲ ရှင်းပြပါ: "ဈေးဝယ်တဲ့အခါ အရောင်တောက်တဲ့၊ အခွံမာတဲ့နဲ့ အနံ့ကောင်းတဲ့ အသီးတွေကို ရှာပါတယ်။ အစင်းအရာတွေ ဒါမှမဟုတ် နူးညံ့တဲ့နေရာတွေရှိတဲ့ အသီးတွေကို ရှောင်ပါတယ်။"' },
+      { en: 'Conclude: "In conclusion, fruit shopping is both enjoyable and healthy. Eating fresh fruits every day makes us feel better and keeps us strong."', my: 'နိဂုံးချုပ်ပါ: "နိဂုံးချုပ်အနေနဲ့ သစ်သီးဝယ်တာက နှစ်သက်ဖို့ကောင်းရော ကျန်းမာရေးနဲ့လည်း ညီညွတ်ပါတယ်။ နေ့တိုင်း လတ်ဆတ်တဲ့ အသီးတွေ စားတာက ကျွန်တော်တို့ကို ပိုကောင်းခံစားရစေပြီး သန်စွမ်းအောင်ထားပါတယ်။"' }
+    ],
+    answer: {
+      en: 'Yes, I really enjoy shopping for fruits because it is a pleasant and healthy activity. My favorite fruit is mango. I love its sweet taste and juicy texture, and it reminds me of my childhood in Myanmar. Mangoes are rich in vitamins A and C, which are good for the immune system. They are also versatile—I can eat them fresh, in smoothies, or in desserts. When I shop for fruits, I look for bright colors, firm skin, and a pleasant smell. I avoid fruits with bruises or soft spots to make sure they are fresh. In conclusion, fruit shopping is both enjoyable and healthy. Eating fresh fruits every day makes us feel better and keeps us strong.',
+      my: 'ဟုတ်ကဲ့၊ ကျွန်တော် သစ်သီးဝယ်တာ အရမ်းနှစ်သက်ပါတယ်။ နှစ်သက်ဖို့ကောင်းရော ကျန်းမာရေးနဲ့လည်း ညီညွတ်တဲ့ လုပ်ဆောင်ချက်ပါ။ ကျွန်တော့်အကြိုက်ဆုံးအသီးက သရက်သီးပါ။ ချိုမြိန်တဲ့အရသာနဲ့ အရည်ရွှမ်းတဲ့ အသွင်အပြင်ကို နှစ်သက်ပြီး မြန်မာမှာ ကလေးဘဝကို အမှတ်ရစေပါတယ်။ သရက်သီးက ဗီတာမင် A နဲ့ C ကြွယ်ဝပါတယ်။ ဈေးဝယ်တဲ့အခါ အရောင်တောက်တဲ့၊ အခွံမာတဲ့နဲ့ အနံ့ကောင်းတဲ့ အသီးတွေကို ရှာပါတယ်။ နိဂုံးချုပ်အနေနဲ့ သစ်သီးဝယ်တာက နှစ်သက်ဖို့ကောင်းရော ကျန်းမာရေးနဲ့လည်း ညီညွတ်ပါတယ်။'
+    }
+  },
+  {
+    topicEn: 'New Skills Are Important – Why Should We Keep Learning?',
+    topicMy: 'ကျွမ်းကျင်မှုအသစ်များ အရေးကြီးသည် – ဘာကြောင့် ဆက်လက်သင်ယူသင့်သလဲ?',
+    questionEn: 'Do you agree that learning new skills is important in today\'s world? Why should people keep learning throughout their lives?',
+    questionMy: 'ယနေ့ခေတ်မှာ ကျွမ်းကျင်မှုအသစ်တွေ သင်ယူခြင်းက အရေးကြီးတယ်ဆိုတာ သဘောတူပါသလား? ဘာကြောင့် လူတွေ တစ်သက်တာလုံး ဆက်လက်သင်ယူသင့်သလဲ?',
+    followups: [
+      'What new skill would you like to learn next, and why?',
+      'How can learning new skills help you in your career?',
+      'What challenges do people face when learning new skills?'
+    ],
+    steps: [
+      { en: 'State your position: "Yes, I strongly agree that learning new skills is very important in today\'s fast-changing world."', my: 'သင့်ရပ်တည်ချက်: "ဟုတ်ကဲ့၊ ယနေ့ခေတ် လျှင်မြန်စွာပြောင်းလဲနေတဲ့ ကမ္ဘာမှာ ကျွမ်းကျင်မှုအသစ်တွေ သင်ယူခြင်းဟာ အလွန်အရေးကြီးတယ်ဆိုတာကို ကျွန်တော် အပြင်းအထန် သဘောတူတယ်။"' },
+      { en: 'Explain the reasons: "Technology, industries, and job requirements change quickly. Skills that were valuable ten years ago may not be enough today. Learning new skills keeps us competitive and adaptable."', my: 'အကြောင်းရင်းတွေ ရှင်းပြပါ: "နည်းပညာ၊ စက်မှုလုပ်ငန်းတွေနဲ့ အလုပ်လိုအပ်ချက်တွေ လျှင်မြန်စွာ ပြောင်းလဲနေတယ်။ လွန်ခဲ့တဲ့ ၁၀ နှစ်က တန်ဖိုးရှိတဲ့ ကျွမ်းကျင်မှုတွေက ယနေ့အတွက် မလုံလောက်တော့ဘူး။ ကျွမ်းကျင်မှုအသစ်တွေ သင်ယူခြင်းက ကျွန်တော်တို့ကို ယှဉ်ပြိုင်နိုင်စွမ်းနဲ့ လိုက်လျောညီထွေဖြစ်စေတယ်။"' },
+      { en: 'Give examples: "For seafarers, digital skills, English communication, and environmental awareness are now essential. Learning these skills opens up better job opportunities and promotions."', my: 'ဥပမာပေးပါ: "ရေကြောင်းသားတွေအတွက် ဒစ်ဂျစ်တယ်ကျွမ်းကျင်မှု၊ အင်္ဂလိပ်စာဆက်သွယ်မှုနဲ့ သဘာဝပတ်ဝန်းကျင်ဆိုင်ရာ အသိပညာတွေက ယခု မရှိမဖြစ်လိုအပ်နေပါပြီ။ ဒီကျွမ်းကျင်မှုတွေ သင်ယူခြင်းက ပိုကောင်းတဲ့ အလုပ်အကိုင်အခွင့်အလမ်းတွေနဲ့ ရာထူးတိုးမှုတွေကို ဖွင့်ပေးတယ်။"' },
+      { en: 'Explain the personal benefits: "Learning new skills also boosts our confidence, keeps our minds sharp, and gives us a sense of achievement."', my: 'ကိုယ်ရေးကိုယ်တာ အကျိုးကျေးဇူးတွေ: "ကျွမ်းကျင်မှုအသစ်တွေ သင်ယူခြင်းက ကိုယ့်ကိုယ်ကို ယုံကြည်မှုကို မြှင့်တင်ပေးပြီး ဦးနှောက်ကို ထက်မြက်အောင်ထားပြီး အောင်မြင်မှုခံစားချက်ကို ပေးတယ်။"' },
+      { en: 'Conclude: "In short, learning is a lifelong journey. The more skills we have, the more opportunities we can seize. We should never stop learning."', my: 'နိဂုံးချုပ်: "အတိုချုပ်ပြောရရင် သင်ယူခြင်းဟာ တစ်သက်တာခရီးတစ်ခုပါ။ ကျွမ်းကျင်မှုတွေ ပိုများလေလေ အခွင့်အလမ်းတွေ ပိုဖမ်းဆုပ်နိုင်လေလေပါ။ ဘယ်တော့မှ သင်ယူခြင်းကို ရပ်တန့်သင့်မပါဘူး။"' }
+    ],
+    answer: {
+      en: 'Yes, I strongly agree that learning new skills is very important in today\'s fast-changing world. Technology, industries, and job requirements change quickly. Skills that were valuable ten years ago may not be enough today. Learning new skills keeps us competitive and adaptable. For seafarers, digital skills, English communication, and environmental awareness are now essential. Learning these skills opens up better job opportunities and promotions. Learning new skills also boosts our confidence, keeps our minds sharp, and gives us a sense of achievement. In short, learning is a lifelong journey. The more skills we have, the more opportunities we can seize. We should never stop learning.',
+      my: 'ဟုတ်ကဲ့၊ ယနေ့ခေတ် လျှင်မြန်စွာပြောင်းလဲနေတဲ့ ကမ္ဘာမှာ ကျွမ်းကျင်မှုအသစ်တွေ သင်ယူခြင်းဟာ အလွန်အရေးကြီးတယ်ဆိုတာကို ကျွန်တော် အပြင်းအထန် သဘောတူတယ်။ နည်းပညာနဲ့ အလုပ်လိုအပ်ချက်တွေ လျှင်မြန်စွာ ပြောင်းလဲနေတယ်။ ကျွမ်းကျင်မှုအသစ်တွေ သင်ယူခြင်းက ကျွန်တော်တို့ကို ယှဉ်ပြိုင်နိုင်စွမ်းနဲ့ လိုက်လျောညီထွေဖြစ်စေတယ်။ သင်ယူခြင်းဟာ တစ်သက်တာခရီးတစ်ခုပါ။'
+    }
+  },
+  {
+    topicEn: 'Protecting the Environment – Our Responsibility',
+    topicMy: 'သဘာဝပတ်ဝန်းကျင် ထိန်းသိမ်းရေး – ကျွန်တော်တို့၏ တာဝန်',
+    questionEn: 'Do you agree that protecting the environment is everyone\'s responsibility? What can individuals and seafarers do to protect the environment?',
+    questionMy: 'သဘာဝပတ်ဝန်းကျင် ထိန်းသိမ်းရေးဟာ လူတိုင်းရဲ့ တာဝန်ပဲဆိုတာ သဘောတူပါသလား? လူတစ်ဦးချင်းနဲ့ ရေကြောင်းသားတွေ ဘာတွေ လုပ်နိုင်သလဲ?',
+    followups: [
+      'What are the biggest environmental problems today?',
+      'How does pollution affect marine life and the ocean?',
+      'What small actions can people take every day to help the environment?'
+    ],
+    steps: [
+      { en: 'State your position: "Yes, I strongly believe that protecting the environment is everyone\'s responsibility—individuals, companies, and governments alike."', my: 'သင့်ရပ်တည်ချက်: "ဟုတ်ကဲ့၊ သဘာဝပတ်ဝန်းကျင် ထိန်းသိမ်းရေးဟာ လူတိုင်း၊ ကုမ္ပဏီတွေနဲ့ အစိုးရတွေအားလုံးရဲ့ တာဝန်ပါလို့ ကျွန်တော် အပြင်းအထန် ယုံကြည်တယ်။"' },
+      { en: 'Explain the problems: "Today, we face serious environmental problems like climate change, plastic pollution, deforestation, and ocean acidification. These problems threaten both human health and marine ecosystems."', my: 'ပြဿနာတွေ ရှင်းပြပါ: "ယနေ့ခေတ်မှာ ရာသီဥတုပြောင်းလဲမှု၊ ပလတ်စတစ်ညစ်ညမ်းမှု၊ သစ်တောပြုန်းတီးမှုနဲ့ သမုဒ္ဒရာဓာတ်ငွေ့ပြောင်းလဲမှုလိုမျိုး ပြင်းထန်တဲ့ သဘာဝပတ်ဝန်းကျင်ဆိုင်ရာ ပြဿနာတွေ ရင်ဆိုင်နေရတယ်။ ဒီပြဿနာတွေက လူသားကျန်းမာရေးနဲ့ ရေကြောင်းဂေဟစနစ်တွေကို ခြိမ်းခြောက်နေတယ်။"' },
+      { en: 'Explain individual actions: "As individuals, we can reduce plastic use, recycle waste, save water and electricity, and choose eco-friendly products. Small daily habits can make a big difference."', my: 'တစ်ဦးချင်း လုပ်ဆောင်ချက်တွေ: "တစ်ဦးချင်းအနေနဲ့ ပလတ်စတစ်သုံးမှု လျှော့ချနိုင်တယ်၊ အမှိုက်တွေ ပြန်လည်အသုံးချနိုင်တယ်၊ ရေနဲ့ လျှပ်စစ်ချွေတာနိုင်တယ်၊ သဘာဝပတ်ဝန်းကျင်နဲ့ လိုက်လျောညီထွေရှိတဲ့ ထုတ်ကုန်တွေ ရွေးချယ်နိုင်တယ်။ နေ့စဉ်အလေ့အထ သေးသေးလေးတွေက ကြီးမားတဲ့ ပြောင်းလဲမှုတွေ ဖြစ်စေနိုင်တယ်။"' },
+      { en: 'Explain seafarers\' role: "Seafarers have a special responsibility because the sea is their workplace. They must follow MARPOL regulations, prevent oil spills, segregate garbage properly, and never throw plastics into the ocean."', my: 'ရေကြောင်းသားတွေရဲ့ အခန်းကဏ္ဍ: "ရေကြောင်းသားတွေမှာ အထူးတာဝန်ရှိတယ်။ ဘာလို့လဲဆိုတော့ ပင်လယ်ဟာ သူတို့ရဲ့ လုပ်ငန်းခွင်ပါ။ MARPOL စည်းမျဉ်းတွေ လိုက်နာရမယ်၊ ဆီယိုစိမ့်မှုတွေ ကာကွယ်ရမယ်၊ အမှိုက်တွေ မှန်ကန်စွာ ခွဲခြားရမယ်၊ ပလတ်စတစ်တွေကို သမုဒ္ဒရာထဲ ဘယ်တော့မှ မပစ်ရဘူး။"' },
+      { en: 'Conclude: "In short, protecting the environment is not just a duty—it is a necessity for our survival and future generations. Every small action counts."', my: 'နိဂုံးချုပ်: "အတိုချုပ်ပြောရရင် သဘာဝပတ်ဝန်းကျင် ထိန်းသိမ်းရေးဟာ တာဝန်တစ်ခုတည်း မဟုတ်ပါဘူး။ ကျွန်တော်တို့ရဲ့ ရှင်သန်မှုနဲ့ အနာဂတ်မျိုးဆက်တွေအတွက် မရှိမဖြစ်လိုအပ်ချက်ပါ။ လုပ်ဆောင်ချက် သေးသေးလေးတိုင်း အရေးပါပါတယ်။"' }
+    ],
+    answer: {
+      en: 'Yes, I strongly believe that protecting the environment is everyone\'s responsibility—individuals, companies, and governments alike. Today, we face serious environmental problems like climate change, plastic pollution, deforestation, and ocean acidification. These problems threaten both human health and marine ecosystems. As individuals, we can reduce plastic use, recycle waste, save water and electricity, and choose eco-friendly products. Small daily habits can make a big difference. Seafarers have a special responsibility because the sea is their workplace. They must follow MARPOL regulations, prevent oil spills, segregate garbage properly, and never throw plastics into the ocean. In short, protecting the environment is not just a duty—it is a necessity for our survival and future generations. Every small action counts.',
+      my: 'ဟုတ်ကဲ့၊ သဘာဝပတ်ဝန်းကျင် ထိန်းသိမ်းရေးဟာ လူတိုင်း၊ ကုမ္ပဏီတွေနဲ့ အစိုးရတွေအားလုံးရဲ့ တာဝန်ပါလို့ ကျွန်တော် အပြင်းအထန် ယုံကြည်တယ်။ ယနေ့ခေတ်မှာ ရာသီဥတုပြောင်းလဲမှု၊ ပလတ်စတစ်ညစ်ညမ်းမှုနဲ့ သမုဒ္ဒရာဓာတ်ငွေ့ပြောင်းလဲမှုလိုမျိုး ပြင်းထန်တဲ့ ပြဿနာတွေ ရင်ဆိုင်နေရတယ်။ တစ်ဦးချင်းအနေနဲ့ ပလတ်စတစ်သုံးမှု လျှော့ချနိုင်တယ်၊ အမှိုက်တွေ ပြန်လည်အသုံးချနိုင်တယ်။ ရေကြောင်းသားတွေက MARPOL စည်းမျဉ်းတွေ လိုက်နာရမယ်။ သဘာဝပတ်ဝန်းကျင် ထိန်းသိမ်းရေးဟာ မရှိမဖြစ်လိုအပ်ချက်ပါ။'
+    }
+  },
+  {
+    topicEn: 'Social Welfare and Community Service – Helping Those in Need',
+    topicMy: 'လူမှု့အကျိုးဆောင် လုပ်ငန်းနှင့် အဖွဲ့အစည်း ဝန်ဆောင်မှု – လိုအပ်နေသူများကို ကူညီခြင်း',
+    questionEn: 'Do you agree that social welfare and community service are important? How can individuals and organizations help people in need?',
+    questionMy: 'လူမှု့အကျိုးဆောင် လုပ်ငန်းနဲ့ အဖွဲ့အစည်း ဝန်ဆောင်မှုတွေဟာ အရေးကြီးတယ်ဆိုတာ သဘောတူပါသလား? လူတစ်ဦးချင်းနဲ့ အဖွဲ့အစည်းတွေ လိုအပ်နေသူတွေကို ဘယ်လိုကူညီနိုင်သလဲ?',
+    followups: [
+      'What social welfare programs exist in your community?',
+      'Why is volunteering important for both the helper and the helped?',
+      'How can companies and organizations contribute to social welfare?'
+    ],
+    steps: [
+      { en: 'State your position: "Yes, I strongly agree that social welfare and community service are essential parts of a healthy society."', my: 'သင့်ရပ်တည်ချက်: "ဟုတ်ကဲ့၊ လူမှု့အကျိုးဆောင် လုပ်ငန်းနဲ့ အဖွဲ့အစည်း ဝန်ဆောင်မှုတွေဟာ ကျန်းမာတဲ့ လူ့အဖွဲ့အစည်းရဲ့ မရှိမဖြစ်လိုအပ်တဲ့ အစိတ်အပိုင်းတွေပါလို့ ကျွန်တော် အပြင်းအထန် သဘောတူတယ်။"' },
+      { en: 'Explain the purpose: "Social welfare programs support vulnerable people like the elderly, orphans, disabled individuals, and families in poverty. They provide food, shelter, education, and healthcare."', my: 'ရည်ရွယ်ချက် ရှင်းပြပါ: "လူမှု့အကျိုးဆောင် အစီအစဉ်တွေက သက်ကြီးရွယ်အိုတွေ၊ မိဘမဲ့ကလေးတွေ၊ မသန်စွမ်းသူတွေနဲ့ ဆင်းရဲတဲ့ မိသားစုတွေလို အားနည်းတဲ့သူတွေကို ပံ့ပိုးပေးတယ်။ အစားအစာ၊ အမိုးအကာ၊ ပညာရေးနဲ့ ကျန်းမာရေးစောင့်ရှောက်မှုတွေ ပေးတယ်။"' },
+      { en: 'Explain how individuals can help: "Individuals can volunteer at shelters, donate clothes and food, sponsor a child\'s education, or simply spend time with lonely elderly people."', my: 'တစ်ဦးချင်း ဘယ်လိုကူညီနိုင်သလဲ: "တစ်ဦးချင်းအနေနဲ့ အမိုးအကာတွေမှာ စေတနာ့ဝန်ထမ်းလုပ်နိုင်တယ်၊ အဝတ်အစားနဲ့ အစားအစာတွေ လှူဒါန်းနိုင်တယ်၊ ကလေးတစ်ယောက်ရဲ့ ပညာရေးကို ပံ့ပိုးနိုင်တယ် ဒါမှမဟုတ် အထီးကျန်တဲ့ သက်ကြီးရွယ်အိုတွေနဲ့ အချိန်ဖြုန်းပေးနိုင်တယ်။"' },
+      { en: 'Explain how organizations can help: "Companies can donate a portion of their profits, sponsor community projects, offer free training, and encourage employees to volunteer."', my: 'အဖွဲ့အစည်းတွေ ဘယ်လိုကူညီနိုင်သလဲ: "ကုမ္ပဏီတွေက အမြတ်ရဲ့ တစ်စိတ်တစ်ပိုင်းကို လှူဒါန်းနိုင်တယ်၊ လူမှုရေးစီမံကိန်းတွေကို ပံ့ပိုးနိုင်တယ်၊ အခမဲ့ သင်တန်းတွေ ပေးနိုင်တယ်၊ ဝန်ထမ်းတွေကို စေတနာ့ဝန်ထမ်းလုပ်ဖို့ အားပေးနိုင်တယ်။"' },
+      { en: 'Conclude: "In short, social welfare builds a kinder and stronger society. When we help others, we also enrich our own lives and create a better world for everyone."', my: 'နိဂုံးချုပ်: "အတိုချုပ်ပြောရရင် လူမှု့အကျိုးဆောင် လုပ်ငန်းတွေက ပိုကြင်နာပြီး ပိုခိုင်မာတဲ့ လူ့အဖွဲ့အစည်းကို တည်ဆောက်ပေးတယ်။ သူတစ်ပါးကို ကူညီတဲ့အခါ ကျွန်တော်တို့ရဲ့ ဘဝကိုလည်း ကြွယ်ဝစေပြီး လူတိုင်းအတွက် ပိုကောင်းတဲ့ ကမ္ဘာကို ဖန်တီးပေးတယ်။"' }
+    ],
+    answer: {
+      en: 'Yes, I strongly agree that social welfare and community service are essential parts of a healthy society. Social welfare programs support vulnerable people like the elderly, orphans, disabled individuals, and families in poverty. They provide food, shelter, education, and healthcare. Individuals can volunteer at shelters, donate clothes and food, sponsor a child\'s education, or simply spend time with lonely elderly people. Companies can donate a portion of their profits, sponsor community projects, offer free training, and encourage employees to volunteer. In short, social welfare builds a kinder and stronger society. When we help others, we also enrich our own lives and create a better world for everyone.',
+      my: 'ဟုတ်ကဲ့၊ လူမှု့အကျိုးဆောင် လုပ်ငန်းနဲ့ အဖွဲ့အစည်း ဝန်ဆောင်မှုတွေဟာ ကျန်းမာတဲ့ လူ့အဖွဲ့အစည်းရဲ့ မရှိမဖြစ်လိုအပ်တဲ့ အစိတ်အပိုင်းတွေပါလို့ ကျွန်တော် အပြင်းအထန် သဘောတူတယ်။ လူမှု့အကျိုးဆောင် အစီအစဉ်တွေက သက်ကြီးရွယ်အိုတွေ၊ မိဘမဲ့ကလေးတွေ၊ မသန်စွမ်းသူတွေကို ပံ့ပိုးပေးတယ်။ တစ်ဦးချင်းအနေနဲ့ စေတနာ့ဝန်ထမ်းလုပ်နိုင်တယ်၊ လှူဒါန်းနိုင်တယ်။ ကုမ္ပဏီတွေက လူမှုရေးစီမံကိန်းတွေကို ပံ့ပိုးနိုင်တယ်။ လူမှု့အကျိုးဆောင် လုပ်ငန်းတွေက ပိုကြင်နာပြီး ပိုခိုင်မာတဲ့ လူ့အဖွဲ့အစည်းကို တည်ဆောက်ပေးတယ်။'
+    }
+  }
+];
+
+/* ============================================================
+   RENDER FUNCTION
+   ============================================================ */
+function renderDebates(searchTerm) {
+  const container = document.getElementById('debateList');
+  let filtered = debateData;
+
+  if (searchTerm && searchTerm.trim() !== '') {
+    const term = searchTerm.trim().toLowerCase();
+    filtered = filtered.filter(function(d) {
+      return d.topicEn.toLowerCase().indexOf(term) !== -1 ||
+        d.topicMy.indexOf(term) !== -1 ||
+        d.questionEn.toLowerCase().indexOf(term) !== -1 ||
+        d.questionMy.indexOf(term) !== -1 ||
+        d.followups.some(function(f) { return f.toLowerCase().indexOf(term) !== -1; }) ||
+        d.steps.some(function(s) {
+          return s.en.toLowerCase().indexOf(term) !== -1 || s.my.indexOf(term) !== -1;
+        });
+    });
+  }
+
+  document.getElementById('totalCount').textContent = filtered.length;
+  document.getElementById('answerCount').textContent = filtered.length;
+  const totalFollowups = filtered.reduce(function(sum, d) { return sum + d.followups.length; }, 0);
+  document.getElementById('followupCount').textContent = totalFollowups;
+
+  if (filtered.length === 0) {
+    container.innerHTML = '<div class="empty-state"><i class="fas fa-search"></i><p>ဤရှာဖွေမှုအတွက် ခေါင်းစဉ်မရှိပါ။</p></div>';
+    return;
+  }
+
+  let html = '';
+  filtered.forEach(function(d, index) {
+    const globalIndex = debateData.indexOf(d) + 1;
+    const answerId = 'answer_' + index;
+
+    let followupsHtml = '';
+    d.followups.forEach(function(f) {
+      followupsHtml += '<li>' + f + '</li>';
+    });
+
+    let stepsHtml = '';
+    d.steps.forEach(function(s, si) {
+      stepsHtml += '<div class="step-item">' +
+        '<div class="step-num">' + (si + 1) + '</div>' +
+        '<div class="step-content">' +
+          '<div class="step-en">' + s.en + '</div>' +
+          '<div class="step-my">' + s.my + '</div>' +
+        '</div>' +
+      '</div>';
+    });
+
+    html += '<div class="debate-card">' +
+      '<span class="topic-number"><i class="fas fa-tag"></i> Topic ' + globalIndex + '</span>' +
+      '<div class="topic-en">' + d.topicEn + '</div>' +
+      '<div class="topic-my">' + d.topicMy + '</div>' +
+
+      '<div class="question-box">' +
+        '<div class="q-label"><i class="fas fa-question-circle"></i> Debate Question</div>' +
+        '<div class="q-text">' + d.questionEn + '</div>' +
+        '<div class="q-text-my">' + d.questionMy + '</div>' +
+      '</div>' +
+
+      '<div class="followup-box">' +
+        '<div class="f-label"><i class="fas fa-comments"></i> Follow-up Questions</div>' +
+        '<ul>' + followupsHtml + '</ul>' +
+      '</div>' +
+
+      '<div class="steps-section">' +
+        '<div class="steps-title"><i class="fas fa-list-ol"></i> Step-by-Step Answer Guide</div>' +
+        stepsHtml +
+      '</div>' +
+
+      '<div class="answer-toggle">' +
+        '<button type="button" class="toggle-btn" onclick="toggleAnswer(this, \'' + answerId + '\')">' +
+          '<i class="fas fa-eye"></i> Show Full Sample Answer' +
+        '</button>' +
+        '<div class="full-answer" id="' + answerId + '">' +
+          '<div class="ans-block en-answer">' +
+            '<span class="ans-flag">🇬🇧 English Sample Answer</span>' +
+            d.answer.en +
+          '</div>' +
+          '<div class="ans-block my-answer">' +
+            '<span class="ans-flag">🇲🇲 မြန်မာလို ဘာသာပြန်</span>' +
+            d.answer.my +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+    '</div>';
+  });
+
+  container.innerHTML = html;
+}
+
+/* ============================================================
+   TOGGLE ANSWER
+   ============================================================ */
+function toggleAnswer(btn, answerId) {
+  const box = document.getElementById(answerId);
+  if (!box) return;
+  const isShowing = box.classList.contains('show');
+
+  // Close all others
+  document.querySelectorAll('.full-answer.show').forEach(function(b) {
+    b.classList.remove('show');
+  });
+  document.querySelectorAll('.toggle-btn').forEach(function(b) {
+    b.innerHTML = '<i class="fas fa-eye"></i> Show Full Sample Answer';
+  });
+
+  if (!isShowing) {
+    box.classList.add('show');
+    btn.innerHTML = '<i class="fas fa-eye-slash"></i> Hide Full Sample Answer';
+  }
+}
+
+/* ============================================================
+   SEARCH
+   ============================================================ */
+document.getElementById('searchInput').addEventListener('input', function(e) {
+  renderDebates(e.target.value);
+});
+
+/* ============================================================
+   INIT
+   ============================================================ */
+document.addEventListener('DOMContentLoaded', function() {
+  renderDebates('');
+});
+</script>
+
+</body>
+</html>
