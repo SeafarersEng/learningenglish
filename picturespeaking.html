@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+<meta name="theme-color" content="#0a1a3a">
+<title>Picture Speaking – MEPT Master Hub</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<style>
+/* ==================== RESET ==================== */
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+  --bg:#050b18;--bg-2:#0a1a3a;--card:rgba(255,255,255,.06);--card-hover:rgba(255,255,255,.1);
+  --border:rgba(255,255,255,.13);--sky:#38bdf8;--cyan:#06b6d4;--blue:#3b82f6;
+  --gold:#f59e0b;--gold-l:#fbbf24;--green:#22c55e;--red:#ef4444;--purple:#7e57c2;
+  --text:#eef2ff;--muted:#8fa6c4;--soft:#c4d2e8;
+}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  font-family:'Segoe UI','Myanmar Text',system-ui,-apple-system,sans-serif;
+  background:radial-gradient(circle at 20% 30%,#0f2f5f 0%,#07132a 90%);
+  min-height:100vh;padding:12px 10px 24px;position:relative;
+  overflow-x:hidden;color:var(--text);line-height:1.6;
+  padding-bottom:calc(24px + env(safe-area-inset-bottom));
+}
+body::before,body::after{
+  content:"";position:fixed;border-radius:50%;filter:blur(80px);opacity:.3;
+  pointer-events:none;z-index:0;will-change:transform;
+}
+body::before{width:300px;height:300px;background:#1d4ed8;top:-100px;left:-80px;animation:floatA 20s ease-in-out infinite}
+body::after{width:280px;height:280px;background:#0891b2;bottom:-100px;right:-80px;animation:floatB 24s ease-in-out infinite}
+@keyframes floatA{0%,100%{transform:translate(0,0)}50%{transform:translate(24px,20px)}}
+@keyframes floatB{0%,100%{transform:translate(0,0)}50%{transform:translate(-20px,-24px)}}
+
+.container{max-width:820px;margin:0 auto;position:relative;z-index:1;animation:fadeIn .4s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* ==================== NAVBAR ==================== */
+.navbar{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:12px 14px;background:rgba(255,255,255,.08);
+  border:1px solid var(--border);border-radius:16px;
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  margin-bottom:14px;flex-wrap:wrap;gap:10px;
+  box-shadow:0 8px 24px -12px rgba(0,0,0,.5);
+}
+.navbar h1{
+  font-size:16px;color:#fff;font-weight:800;display:flex;
+  align-items:center;gap:8px;letter-spacing:.2px;
+}
+.navbar h1 i{color:var(--sky);font-size:19px}
+.navbar-actions{display:flex;gap:7px;flex-wrap:wrap}
+.btn-back,.btn-home{
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);
+  color:#fff;padding:7px 13px;border-radius:100px;font-size:12px;font-weight:700;
+  cursor:pointer;transition:.2s;font-family:inherit;display:inline-flex;
+  align-items:center;gap:5px;text-decoration:none;min-height:36px;user-select:none;
+}
+.btn-back:active,.btn-home:active{transform:scale(.95);background:rgba(255,255,255,.15)}
+.btn-home{background:linear-gradient(120deg,#3b82f6,#06b6d4);border-color:transparent;box-shadow:0 6px 16px -8px rgba(59,130,246,.9)}
+
+/* ==================== HERO ==================== */
+.hero-section{
+  background:linear-gradient(135deg,rgba(59,130,246,.14),rgba(6,182,212,.08));
+  border:1px solid rgba(56,189,248,.25);border-radius:18px;
+  padding:18px 16px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  margin-bottom:16px;position:relative;overflow:hidden;
+}
+.hero-section::before{
+  content:"";position:absolute;top:-60px;right:-60px;width:180px;height:180px;
+  background:radial-gradient(circle,rgba(6,182,212,.3),transparent 70%);pointer-events:none;
+}
+.hero-section h2{
+  font-size:17px;color:#fff;font-weight:800;margin-bottom:6px;
+  display:flex;align-items:center;gap:8px;position:relative;z-index:1;
+}
+.hero-section h2 i{color:var(--sky);font-size:19px}
+.hero-section p{font-size:12.5px;color:var(--soft);line-height:1.7;position:relative;z-index:1}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:5px;margin-top:10px;
+  padding:5px 13px;background:rgba(34,197,94,.14);
+  border:1px solid rgba(34,197,94,.3);border-radius:100px;
+  color:#bbf7d0;font-size:11px;font-weight:700;position:relative;z-index:1;
+}
+.hero-badge i{color:#4ade80;font-size:11px}
+
+/* ==================== FILTER TABS ==================== */
+.filter-tabs{
+  display:flex;gap:7px;margin-bottom:16px;overflow-x:auto;
+  padding-bottom:4px;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+}
+.filter-tabs::-webkit-scrollbar{display:none}
+.filter-tab{
+  background:rgba(255,255,255,.05);border:1px solid var(--border);
+  color:var(--muted);padding:9px 16px;border-radius:100px;
+  font-size:12.5px;font-weight:700;cursor:pointer;transition:.2s;
+  font-family:inherit;white-space:nowrap;display:inline-flex;
+  align-items:center;gap:6px;min-height:38px;flex-shrink:0;
+}
+.filter-tab:active{transform:scale(.95)}
+.filter-tab.active{
+  background:linear-gradient(120deg,var(--sky),var(--cyan));
+  color:#081328;border-color:transparent;
+  box-shadow:0 6px 16px -8px rgba(56,189,248,.8);
+}
+.filter-tab i{font-size:11px}
+.filter-tab .ft-count{
+  background:rgba(0,0,0,.2);padding:1px 7px;border-radius:100px;
+  font-size:10px;font-weight:800;
+}
+.filter-tab.active .ft-count{background:rgba(0,0,0,.25);color:#fff}
+
+/* ==================== GRID ==================== */
+.grid-container{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:600px){.grid-container{grid-template-columns:repeat(2,1fr);gap:16px}}
+@media(min-width:900px){.grid-container{grid-template-columns:repeat(2,1fr);gap:18px}}
+
+/* ==================== CARD ==================== */
+.speaking-card{
+  background:var(--card);border:1px solid var(--border);border-radius:18px;
+  padding:14px;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  transition:.25s cubic-bezier(.2,.8,.2,1);position:relative;
+  display:flex;flex-direction:column;box-shadow:0 8px 20px -10px rgba(0,0,0,.4);
+  animation:fadeUp .4s ease both;
+}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.speaking-card:active{transform:scale(.99)}
+
+/* ==================== CARD HEADER ==================== */
+.card-header{display:flex;align-items:flex-start;gap:10px;margin-bottom:10px}
+.card-icon{
+  width:40px;height:40px;border-radius:11px;
+  background:linear-gradient(135deg,rgba(56,189,248,.25),rgba(59,130,246,.15));
+  border:1px solid rgba(56,189,248,.35);
+  display:grid;place-items:center;font-size:18px;color:var(--sky);
+  flex-shrink:0;
+}
+.card-header-info{flex:1;min-width:0}
+.card-header h3{
+  font-size:14.5px;color:#fff;font-weight:800;letter-spacing:.2px;
+  line-height:1.3;margin-bottom:4px;
+}
+.speaking-tag{
+  display:inline-flex;align-items:center;gap:4px;
+  background:rgba(59,130,246,.2);border:1px solid rgba(59,130,246,.35);
+  color:#bfdbfe;padding:2px 9px;border-radius:100px;
+  font-size:9.5px;font-weight:700;letter-spacing:.3px;
+  text-transform:uppercase;
+}
+.speaking-tag.maritime{background:rgba(6,182,212,.2);border-color:rgba(6,182,212,.4);color:#7dd3fc}
+.speaking-tag.general{background:rgba(34,197,94,.2);border-color:rgba(34,197,94,.4);color:#86efac}
+
+/* ==================== PICTURE ==================== */
+.picture-container{
+  margin:4px 0 12px;text-align:center;
+  background:rgba(255,255,255,.04);border-radius:12px;padding:6px;
+  border:1px dashed rgba(56,189,248,.35);overflow:hidden;
+  cursor:pointer;user-select:none;transition:.2s;position:relative;
+}
+.picture-container:active{background:rgba(56,189,248,.08)}
+.picture-container::after{
+  content:"🔍";position:absolute;top:10px;right:10px;
+  width:26px;height:26px;background:rgba(0,0,0,.6);
+  border-radius:50%;display:grid;place-items:center;
+  font-size:11px;pointer-events:none;opacity:.7;transition:.2s;
+}
+.picture-container:active::after{opacity:1;transform:scale(1.1)}
+.picture-container img{
+  max-width:100%;width:100%;height:auto;max-height:190px;
+  object-fit:cover;border-radius:8px;
+  border:1px solid rgba(255,255,255,.1);background:var(--bg-2);
+  box-shadow:0 6px 18px -8px rgba(0,0,0,.7);
+  transition:.3s;pointer-events:none;display:block;
+}
+.picture-container .img-placeholder{
+  display:none;padding:18px 12px;background:rgba(239,68,68,.1);
+  border-radius:8px;color:#fecaca;font-weight:500;font-size:11.5px;line-height:1.6;
+}
+.picture-container .img-placeholder i{font-size:22px;display:block;margin-bottom:6px;color:#f87171}
+
+/* ==================== DESCRIPTION ==================== */
+.description-text{
+  font-size:12px;line-height:1.7;color:var(--soft);
+  background:rgba(255,255,255,.03);padding:11px 12px;
+  border-radius:10px;border:1px solid rgba(255,255,255,.07);
+  margin-bottom:11px;
+}
+
+/* ==================== REVEAL BUTTON ==================== */
+.reveal-trigger-btn{
+  background:linear-gradient(120deg,#3b82f6,#06b6d4);border:none;
+  padding:10px 16px;border-radius:100px;font-size:12px;font-weight:700;
+  font-family:inherit;color:#fff;cursor:pointer;transition:.2s;
+  width:100%;text-align:center;display:inline-flex;align-items:center;
+  justify-content:center;gap:6px;box-shadow:0 8px 18px -8px rgba(59,130,246,.9);
+  user-select:none;min-height:42px;
+}
+.reveal-trigger-btn:active{transform:scale(.97);box-shadow:0 4px 12px -6px rgba(59,130,246,1)}
+.reveal-trigger-btn.showing{
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);
+  box-shadow:none;
+}
+
+/* ==================== DETAILS BOX ==================== */
+.details-box{
+  display:none;margin-top:12px;background:rgba(255,255,255,.03);
+  border-radius:12px;padding:14px;border:1px solid rgba(56,189,248,.25);
+  gap:12px;flex-direction:column;animation:slideDown .3s ease;
+}
+.details-box.show{display:flex}
+@keyframes slideDown{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
+
+.detail-row{display:flex;flex-direction:column;gap:7px}
+.detail-row + .detail-row{padding-top:12px;border-top:1px solid rgba(255,255,255,.08)}
+.detail-label{
+  font-size:9.5px;font-weight:800;color:#7dd3fc;
+  text-transform:uppercase;letter-spacing:1px;
+  display:flex;align-items:center;gap:5px;
+}
+.detail-label i{font-size:10px}
+
+/* ==================== BULLETS ==================== */
+.bullet-list{display:flex;flex-direction:column;gap:6px}
+.bullet-item{
+  font-size:12px;line-height:1.7;color:#d4def0;
+  padding:8px 11px 8px 13px;background:rgba(59,130,246,.08);
+  border-radius:9px;border-left:3px solid var(--blue);
+}
+.bullet-item strong{color:var(--gold-l);font-weight:700}
+
+/* ==================== FOLLOW-UP ==================== */
+.followup-box{
+  background:rgba(251,191,36,.06);border:1px solid rgba(251,191,36,.25);
+  border-radius:10px;padding:10px 11px;
+}
+.followup-box .detail-label{color:var(--gold-l);margin-bottom:7px}
+.followup-list{display:flex;flex-direction:column;gap:6px}
+.followup-item{
+  font-size:11.5px;line-height:1.6;color:#fde68a;
+  padding:7px 10px;background:rgba(251,191,36,.06);
+  border-radius:7px;border-left:2px solid var(--gold-l);
+  display:flex;gap:7px;align-items:flex-start;
+}
+.followup-item i{color:var(--gold-l);font-size:10px;margin-top:3px;flex-shrink:0}
+
+/* ==================== VOCAB ==================== */
+.vocab-box{display:flex;flex-wrap:wrap;gap:6px;padding-top:2px}
+.vocab-box span{
+  background:rgba(56,189,248,.16);border:1px solid rgba(56,189,248,.35);
+  color:#bae6fd;padding:4px 11px;border-radius:100px;
+  font-size:10.5px;font-weight:600;transition:.15s;
+}
+.vocab-box span:active{background:rgba(56,189,248,.3)}
+
+/* ==================== FOOTER ==================== */
+.footer{
+  margin-top:26px;padding:16px 0;border-top:1px solid rgba(255,255,255,.1);
+  text-align:center;font-size:11.5px;color:var(--muted);letter-spacing:.4px;
+}
+.footer i{color:var(--sky);margin:0 3px}
+.footer b{color:#7dd3fc;font-weight:700}
+
+/* ==================== TOAST ==================== */
+#toast{
+  position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(20px);
+  background:linear-gradient(135deg,#22c55e,#16a34a);color:#fff;
+  padding:12px 20px;border-radius:12px;font-size:12.5px;font-weight:700;
+  z-index:9999;box-shadow:0 16px 40px -14px rgba(0,0,0,.9);
+  max-width:calc(100vw - 40px);text-align:center;opacity:0;
+  transition:.3s;line-height:1.5;pointer-events:none;
+}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ==================== EXTRA SMALL ==================== */
+@media(max-width:380px){
+  body{padding:10px 8px 20px}
+  .speaking-card{padding:12px 11px}
+  .card-header h3{font-size:13.5px}
+  .card-icon{width:36px;height:36px;font-size:16px}
+  .description-text{font-size:11.5px;padding:10px 11px}
+  .bullet-item{font-size:11.5px;padding:7px 10px}
+  .navbar h1{font-size:14.5px}
+  .btn-back,.btn-home{font-size:11px;padding:6px 11px}
+}
+
+/* ==================== SCROLLBAR ==================== */
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(56,189,248,.4);border-radius:10px}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- NAVBAR -->
+  <div class="navbar">
+    <h1><i class="fas fa-image"></i> Picture Speaking</h1>
+    <div class="navbar-actions">
+      <a href="dashboard.html" class="btn-back">
+        <i class="fas fa-arrow-left"></i> Dashboard
+      </a>
+      <a href="index.html" class="btn-home">
+        <i class="fas fa-home"></i> Home
+      </a>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero-section">
+    <h2><i class="fas fa-camera"></i> Picture Description Practice</h2>
+    <p>
+      Maritime English နှင့် General English ပုံများကို ကြည့်ရှုပြီး Speaking စွမ်းရည်ကို လေ့ကျင့်ပါ။
+      ပုံတစ်ပုံချင်းစီအတွက် description, key points, follow-up questions နှင့် vocabulary များကို ကြည့်ရှုနိုင်ပါသည်။
+    </p>
+    <div class="hero-badge">
+      <i class="fas fa-check-circle"></i>
+      <span id="heroBadgeText">32 Picture Topics</span>
+    </div>
+  </section>
+
+  <!-- FILTER TABS -->
+  <div class="filter-tabs" id="filterTabs">
+    <button class="filter-tab active" data-filter="all">
+      <i class="fas fa-th"></i> All <span class="ft-count" id="cntAll">32</span>
+    </button>
+    <button class="filter-tab" data-filter="maritime">
+      <i class="fas fa-ship"></i> Maritime <span class="ft-count" id="cntMaritime">15</span>
+    </button>
+    <button class="filter-tab" data-filter="general">
+      <i class="fas fa-globe"></i> General <span class="ft-count" id="cntGeneral">17</span>
+    </button>
+  </div>
+
+  <!-- CONTENT -->
+  <div id="pictureSpeakingList" class="grid-container"></div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <i class="fas fa-anchor"></i> MEPT <b>Picture Speaking</b> <i class="fas fa-anchor"></i>
+    <br>
+    <span style="font-size:10.5px">Maritime English Test · TTNY Team</span>
+  </div>
+
+</div>
+
+<div id="toast"></div>
+
+<!-- ================= LOGIN GUARD (Dashboard နဲ့ တူညီ) ================= -->
+<script>
+(function() {
+  'use strict';
+
+  var SESSION_KEY       = 'mept_session';
+  var LAST_ACTIVITY_KEY = 'mept_last_activity';
+  var LOGIN_PAGE        = 'login.html';
+  var IDLE_TIMEOUT_MS   = 15 * 60 * 1000; // 15 minutes
+
+  function getSession() {
+    try { return JSON.parse(localStorage.getItem(SESSION_KEY) || 'null'); }
+    catch (e) { return null; }
+  }
+
+  function sessionExpired(s) {
+    if (!s) return true;
+    var t = Date.parse(s.expireAt || '');
+    if (isNaN(t)) return false;
+    return Date.now() >= t;
+  }
+
+  var s = getSession();
+
+  // ❌ No session → login
+  if (!s || !s.username) {
+    localStorage.removeItem(SESSION_KEY);
+    window.location.replace(LOGIN_PAGE);
+    return;
+  }
+
+  // ❌ Expired → login
+  if (sessionExpired(s)) {
+    localStorage.removeItem(SESSION_KEY);
+    localStorage.removeItem(LAST_ACTIVITY_KEY);
+    window.location.replace(LOGIN_PAGE);
+    return;
+  }
+
+  // ❌ Idle timeout → login
+  var savedAct = parseInt(localStorage.getItem(LAST_ACTIVITY_KEY) || '0', 10);
+  if (savedAct > 0 && Date.now() - savedAct >= IDLE_TIMEOUT_MS) {
+    localStorage.removeItem(SESSION_KEY);
+    localStorage.removeItem(LAST_ACTIVITY_KEY);
+    window.location.replace(LOGIN_PAGE);
+    return;
+  }
+
+  // ✅ Valid → touch activity
+  try {
+    localStorage.setItem(LAST_ACTIVITY_KEY, String(Date.now()));
+  } catch (e) {}
+})();
+</script>
+
+<!-- ================= DATA + RENDER ================= -->
+<script>
+'use strict';
+
+/* ============================================================
+   PICTURE SPEAKING TOPICS (32 topics)
+   ============================================================ */
+var PICTURE_SPEAKING_TOPICS = [
+  /* ========== MARITIME (15) ========== */
+  { id:1, category:"maritime", title:"Fire Extinguisher",
+    description:"A fire extinguisher is a vital safety device used to put out small, controllable fires on board a ship. Every crew member must know its location and how to operate it safely using the PASS method—Pull, Aim, Squeeze, and Sweep. Using the correct type of extinguisher for electrical, oil, or paper fires is essential to prevent accidents.",
+    bullets:[
+      "In this picture, I can see a red fire extinguisher mounted on the wall.",
+      "The person is checking the pressure gauge to ensure it is ready for use.",
+      "<strong>This is important</strong> because quick access to a working extinguisher can stop a small fire from spreading."
+    ],
+    followup:[
+      "What is the PASS method, and why is it important?",
+      "How often should fire extinguishers be inspected on a ship?",
+      "What type of extinguisher is used for electrical fires?"
+    ],
+    vocab:"fire extinguisher, PASS method, pressure gauge, electrical fires, oil fires, safety device"
+  },
+  { id:2, category:"maritime", title:"Man Overboard (MOB)",
+    description:"A Man Overboard situation is a critical life-threatening emergency at sea. When someone falls into the water, the immediate priority is to alert the crew, mark the location, and keep continuous visual contact with the person. Quick action and teamwork are crucial to saving a life in rough ocean conditions.",
+    bullets:[
+      "In this picture, I can see a lifebuoy being thrown into the water.",
+      "The crew member is shouting 'Man Overboard' and pointing directly at the person in the sea.",
+      "<strong>This is important</strong> because keeping visual contact is essential to locate and rescue the victim quickly."
+    ],
+    followup:[
+      "What are the first three actions when someone falls overboard?",
+      "Why is it important to maintain visual contact with the person?",
+      "What equipment is used in a MOB rescue?"
+    ],
+    vocab:"Man Overboard, lifebuoy, visual contact, rescue, emergency, teamwork"
+  },
+  { id:3, category:"maritime", title:"Abandon Ship",
+    description:"Abandoning ship is the final emergency action taken only under direct orders from the Master when the vessel cannot be saved. Crew members must act calmly, wear warm clothing, put on their lifejackets or immersion suits, and gather at their designated muster stations with essential survival gear.",
+    bullets:[
+      "In this picture, I can see crew members wearing lifejackets and gathering at the muster station.",
+      "They are preparing to launch the lifeboat under the officer's command.",
+      "<strong>This is important</strong> because strict discipline and order save lives during a total evacuation."
+    ],
+    followup:[
+      "Who gives the order to abandon ship?",
+      "What should crew members bring to the muster station?",
+      "Why is it important to stay calm during an evacuation?"
+    ],
+    vocab:"Abandon Ship, Master, muster station, immersion suits, lifeboat, evacuation"
+  },
+  { id:4, category:"maritime", title:"Restricted Area",
+    description:"Restricted areas on a ship are specific zones, such as the Navigation Bridge, Engine Control Room, and Cargo Control Room, where entry is controlled. To comply with ISPS security rules, unauthorized personnel are strictly prohibited from entering these areas without explicit permission from duty officers.",
+    bullets:[
+      "In this picture, I can see a warning sign that says 'Restricted Area - No Unauthorized Entry.'",
+      "An officer is checking the identity badge of a person before allowing entry.",
+      "<strong>This is important</strong> because securing critical spaces prevents accidents, unauthorized operations, and security threats."
+    ],
+    followup:[
+      "What are examples of restricted areas on a ship?",
+      "Why is the ISPS Code important for maritime security?",
+      "What should you do if you need to enter a restricted area?"
+    ],
+    vocab:"Restricted Area, ISPS, Navigation Bridge, unauthorized, identity badge, security"
+  },
+  { id:5, category:"maritime", title:"Oil Pollution",
+    description:"Oil pollution poses a severe environmental threat to marine life and coastal ecosystems. Ships must comply strictly with MARPOL Annex I regulations during bunkering, cargo operations, and sludge transfer to prevent any oil spills into the sea.",
+    bullets:[
+      "In this picture, I can see an oil spill spreading on the deck during bunkering.",
+      "The crew members are using SOPEP absorbent pads and booms to clean up the oil.",
+      "<strong>This is important</strong> because preventing oil from reaching the sea protects marine life and avoids heavy legal fines."
+    ],
+    followup:[
+      "What does MARPOL Annex I regulate?",
+      "What is SOPEP, and when is it used?",
+      "How can oil spills be prevented during bunkering?"
+    ],
+    vocab:"Oil Pollution, MARPOL, bunkering, SOPEP, absorbent pads, marine life"
+  },
+  { id:6, category:"maritime", title:"Alcohol Policy",
+    description:"To maintain safety at sea, shipping companies enforce a strict alcohol policy, often maintaining zero tolerance. Alcohol impairs judgment and physical coordination, significantly increasing the risk of accidents during watches and hazardous operations.",
+    bullets:[
+      "In this picture, I can see a safety officer conducting a breathalyzer test on a crew member.",
+      "The seafarer is blowing into the testing device before starting his watch duty.",
+      "<strong>This is important</strong> because working under the influence of alcohol endangers the safety of the entire ship."
+    ],
+    followup:[
+      "Why do shipping companies enforce zero tolerance for alcohol?",
+      "How does alcohol affect a seafarer's ability to work safely?",
+      "What are the consequences of violating the alcohol policy?"
+    ],
+    vocab:"Alcohol Policy, zero tolerance, breathalyzer, watch duty, judgment, safety"
+  },
+  { id:7, category:"maritime", title:"Heavy Weather",
+    description:"Heavy weather conditions present severe operational challenges, including high waves, strong winds, and heavy vessel rolling. Before entering rough seas, crew members must secure all loose gear, double-check cargo lashings, and seal all weather-tight doors to keep the vessel stable and safe.",
+    bullets:[
+      "In this picture, I can see massive ocean waves crashing against the ship's main deck.",
+      "The crew is securing loose equipment and tightening lashings in advance.",
+      "<strong>This is important</strong> because proper preparation prevents cargo shift, structural damage, and crew injuries."
+    ],
+    followup:[
+      "What preparations should be made before heavy weather?",
+      "Why is cargo lashing important in rough seas?",
+      "What are the dangers of heavy vessel rolling?"
+    ],
+    vocab:"Heavy Weather, rolling, lashings, weather-tight, cargo shift, structural damage"
+  },
+  { id:8, category:"maritime", title:"Garbage Management Plan",
+    description:"Under MARPOL Annex V, every ship must maintain a Garbage Management Plan to properly collect, store, and dispose of waste. Plastics must never be discharged into the sea, and all garbage must be strictly segregated into designated bins on board.",
+    bullets:[
+      "In this picture, I can see color-coded garbage bins labeled for plastics, food waste, and paper.",
+      "A crew member is sorting waste items into the correct disposal bins.",
+      "<strong>This is important</strong> because proper waste management keeps the sea clean and complies with international maritime law."
+    ],
+    followup:[
+      "What does MARPOL Annex V regulate?",
+      "Why must plastics never be discharged into the sea?",
+      "How is garbage segregated on board a ship?"
+    ],
+    vocab:"Garbage Management, MARPOL, color-coded bins, plastics, segregation, maritime law"
+  },
+  { id:9, category:"maritime", title:"Personal Protective Equipment (PPE)",
+    description:"Personal Protective Equipment (PPE) is the primary defense against workplace injuries on board. Standard PPE includes safety helmets, steel-toe boots, protective gloves, goggles, coveralls, and hearing protection, which must be worn depending on the job risks.",
+    bullets:[
+      "In this picture, I can see a worker wearing a safety helmet, coveralls, gloves, and safety boots.",
+      "The person is inspecting his gear before beginning a deck maintenance task.",
+      "<strong>This is important</strong> because wearing appropriate PPE prevents serious injuries from falling objects, chemicals, and mechanical hazards."
+    ],
+    followup:[
+      "What are the basic items of PPE on a ship?",
+      "When should hearing protection be worn?",
+      "Why is it important to inspect PPE before use?"
+    ],
+    vocab:"PPE, safety helmet, coveralls, goggles, maintenance, mechanical hazards"
+  },
+  { id:10, category:"maritime", title:"Oil Leak",
+    description:"An oil leak in the engine room or on deck creates serious fire and slip hazards. Immediate corrective actions involve stopping the machinery, containing the leak with a drip tray, and reporting the incident to the duty engineer or officer.",
+    bullets:[
+      "In this picture, I can see oil leaking from a pipe flange onto the engine room floor.",
+      "An engineer is placing a drip tray beneath the leak and tightening the pipe fitting.",
+      "<strong>This is important</strong> because prompt action prevents slip accidents, environmental contamination, and potential fire hazards."
+    ],
+    followup:[
+      "What are the first steps when an oil leak is discovered?",
+      "Why is an oil leak dangerous in the engine room?",
+      "What equipment is used to contain an oil leak?"
+    ],
+    vocab:"Oil Leak, engine room, drip tray, pipe flange, contamination, fire hazards"
+  },
+  { id:11, category:"maritime", title:"Explosion",
+    description:"An explosion on board can cause catastrophic damage, fires, and immediate structural danger to the vessel. In the event of an explosion, crew members must immediately raise the general alarm, report the location, and follow emergency response procedures.",
+    bullets:[
+      "In this picture, I can see heavy smoke and flame rising from a compartment on board.",
+      "The fire squad is advancing with a fire hose line to fight the fire.",
+      "<strong>This is important</strong> because fast emergency response isolates the damage and prevents further explosions."
+    ],
+    followup:[
+      "What should be done immediately after an explosion?",
+      "Who is responsible for fighting fires on board?",
+      "How can explosions be prevented on a ship?"
+    ],
+    vocab:"Explosion, catastrophic damage, general alarm, fire squad, emergency response"
+  },
+  { id:12, category:"maritime", title:"First Aid",
+    description:"First aid is the immediate care given to an injured or ill crew member before professional medical help is available. Seafarers trained in first aid use basic techniques like CPR, wound dressing, and fracture stabilization to preserve life and prevent condition worsening.",
+    bullets:[
+      "In this picture, I can see a trained crew member applying a clean bandage to a colleague's injured arm.",
+      "The first responder is checking the casualty's breathing and pulse carefully.",
+      "<strong>This is important</strong> because timely first aid stabilizes the patient's condition until medical assistance arrives."
+    ],
+    followup:[
+      "What does CPR stand for, and when is it used?",
+      "How should a wound be cleaned and dressed?",
+      "Why is first aid training important for all seafarers?"
+    ],
+    vocab:"First Aid, CPR, wound dressing, fracture, first responder, casualty"
+  },
+  { id:13, category:"maritime", title:"Lifejacket",
+    description:"A lifejacket is an essential life-saving appliance designed to keep an unconscious person afloat with their mouth and nose clear of the water. Crew members must ensure their lifejackets are in good working condition, fitted with a working light, whistle, and retro-reflective tape.",
+    bullets:[
+      "In this picture, I can see an orange lifejacket equipped with a whistle and automatic light.",
+      "The seafarer is tightening the waist straps to ensure a secure and proper fit.",
+      "<strong>This is important</strong> because a correctly fitted lifejacket keeps a person afloat during water immersion emergencies."
+    ],
+    followup:[
+      "What equipment should a lifejacket have?",
+      "How do you check if a lifejacket fits properly?",
+      "Why is retro-reflective tape important on a lifejacket?"
+    ],
+    vocab:"Lifejacket, unconscious, retro-reflective tape, waist straps, immersion, emergency"
+  },
+  { id:14, category:"maritime", title:"Enclosed Space Entry",
+    description:"Enclosed spaces such as ballast tanks, cargo holds, and chain lockers pose high risks of oxygen depletion and toxic gas accumulation. Entry is strictly regulated and requires an Entry Permit, thorough atmosphere testing, continuous ventilation, and a designated standby person at the entrance.",
+    bullets:[
+      "In this picture, I can see an officer testing the air inside a manhole using a gas detector.",
+      "A standby crew member is holding a communication radio outside the entrance.",
+      "<strong>This is important</strong> because testing the atmosphere prevents fatal accidents caused by toxic gases or lack of oxygen."
+    ],
+    followup:[
+      "What is an Entry Permit, and why is it required?",
+      "What gases are commonly tested before enclosed space entry?",
+      "What is the role of the standby person?"
+    ],
+    vocab:"Enclosed Space, Entry Permit, gas detector, oxygen depletion, toxic gas, standby person"
+  },
+  { id:15, category:"maritime", title:"Ship Meeting Teamwork",
+    description:"Crew members are gathered in a ship's meeting room for a safety briefing. The officer is pointing at a chart. Everyone is listening carefully. Teamwork and communication are essential for safe operations.",
+    bullets:[
+      "In this picture, I can see crew members in a ship's meeting room.",
+      "The officer is explaining a safety plan using a chart.",
+      "The crew is listening carefully and taking notes.",
+      "<strong>This is important</strong> because teamwork and clear communication prevent accidents on board."
+    ],
+    followup:[
+      "Why are safety briefings important on a ship?",
+      "What does good teamwork look like on a vessel?",
+      "How can communication be improved among crew members?"
+    ],
+    vocab:"ship meeting, safety briefing, teamwork, communication, crew, officer"
+  },
+
+  /* ========== GENERAL (17) ========== */
+  { id:16, category:"general", title:"Doctor Visit",
+    description:"A doctor is examining a patient in a modern clinic. The doctor is using a stethoscope to check the patient's heart. The patient looks calm and the clinic is clean and well-lit.",
+    bullets:[
+      "In this picture, I can see a doctor in a white coat examining a patient.",
+      "The doctor is using a stethoscope to listen to the patient's heartbeat.",
+      "The patient is sitting on the examination bed and looks calm.",
+      "The clinic is clean, bright, and looks very professional.",
+      "<strong>This is important</strong> because regular health check-ups help prevent serious illnesses.",
+      "I think it is very important to visit the doctor regularly."
+    ],
+    followup:[
+      "Why is regular health check-up important?",
+      "What does a stethoscope measure?",
+      "How can we maintain a healthy lifestyle?"
+    ],
+    vocab:"doctor, patient, stethoscope, clinic, examination, health check-up, heartbeat, professional"
+  },
+  { id:17, category:"general", title:"Friends Playing Football",
+    description:"A group of young friends is playing football on a green grass field. One player is kicking the ball while others are running and cheering. The weather is sunny and the atmosphere is energetic.",
+    bullets:[
+      "In this picture, I can see a group of young friends playing football.",
+      "They are on a green grass field under a bright blue sky.",
+      "One player is kicking the ball towards the goal with a lot of power.",
+      "Other players are running and trying to help their team.",
+      "Everyone looks very happy and energetic.",
+      "<strong>This is important</strong> because playing sports promotes teamwork and physical fitness."
+    ],
+    followup:[
+      "What are the health benefits of playing football?",
+      "How does teamwork help in sports?",
+      "Why is exercise important for young people?"
+    ],
+    vocab:"football, field, players, kicking, teamwork, fitness, energetic, goal"
+  },
+  { id:18, category:"general", title:"Social Media Usage",
+    description:"A young person is sitting on a sofa using a smartphone. The screen shows social media apps like Instagram and Facebook. They look relaxed and engaged in what they are viewing.",
+    bullets:[
+      "In this picture, I can see a young person using a smartphone.",
+      "They are sitting on a comfortable sofa at home.",
+      "The screen shows social media apps like Instagram and Facebook.",
+      "They look very relaxed and interested in what they are seeing.",
+      "<strong>This is important</strong> because social media connects people but should be used in moderation.",
+      "We should be careful not to spend too much time on our phones."
+    ],
+    followup:[
+      "What are the positive and negative effects of social media?",
+      "How much time should we spend on social media daily?",
+      "How can social media affect mental health?"
+    ],
+    vocab:"smartphone, social media, Instagram, Facebook, screen, connection, relaxed, comfortable"
+  },
+  { id:19, category:"general", title:"Travel Package",
+    description:"A travel package is arranged on a wooden table. It includes a suitcase, backpack, smartphone, folded clothes, and an open passport. Everything looks neatly organized and ready for a trip.",
+    bullets:[
+      "In this picture, I can see travel items arranged neatly on a wooden table.",
+      "There is a large suitcase and a backpack next to it.",
+      "I can also see a smartphone, some folded clothes, and an open passport.",
+      "Everything looks very organized and ready for a journey.",
+      "<strong>This is important</strong> because being well-prepared makes travel more enjoyable and stress-free."
+    ],
+    followup:[
+      "What items are essential for a trip?",
+      "Why should you check your passport before travelling?",
+      "How can you pack efficiently for a holiday?"
+    ],
+    vocab:"suitcase, backpack, passport, luggage, travel, organized, prepared, journey"
+  },
+  { id:20, category:"general", title:"Online Shopping",
+    description:"A person is shopping online on a laptop. The screen shows an e-commerce website with various products. They are holding a credit card and look satisfied with their purchase.",
+    bullets:[
+      "In this picture, I can see a person doing online shopping.",
+      "They are using a laptop and looking at an e-commerce website.",
+      "The screen shows different products with prices and pictures.",
+      "They are holding a credit card and look very satisfied.",
+      "<strong>This is important</strong> because online shopping is very convenient and offers many choices.",
+      "I often buy things online because it saves time."
+    ],
+    followup:[
+      "What are the advantages of online shopping?",
+      "How can you stay safe when shopping online?",
+      "Do you prefer online shopping or in-store shopping? Why?"
+    ],
+    vocab:"online shopping, laptop, e-commerce, website, credit card, purchase, convenient, choices"
+  },
+  { id:21, category:"general", title:"Bus Station Waiting",
+    description:"Passengers are waiting for the bus at a busy station. Some people are sitting on benches, while others are standing with their luggage. A large bus is arriving in the background.",
+    bullets:[
+      "In this picture, I can see a busy bus station.",
+      "Many passengers are waiting for the bus to arrive.",
+      "Some people are sitting on benches and reading or using their phones.",
+      "Others are standing with their luggage and looking towards the road.",
+      "<strong>This is important</strong> because public transport is essential for daily commuting and travel."
+    ],
+    followup:[
+      "What are the benefits of using public transport?",
+      "How can you make waiting time at a bus station more productive?",
+      "Why is it important to arrive early at the bus station?"
+    ],
+    vocab:"bus station, passengers, luggage, benches, public transport, commuting, waiting"
+  },
+  { id:22, category:"general", title:"Beach Activities",
+    description:"A beautiful beach scene with people playing volleyball, swimming in the sea, and relaxing on the sand. Children are building sandcastles. The sky is bright and the water is clear.",
+    bullets:[
+      "In this picture, I can see a beautiful beach on a sunny day.",
+      "Some people are playing volleyball on the sand.",
+      "Others are swimming in the clear blue sea.",
+      "A group of children is building sandcastles near the shore.",
+      "<strong>This is important</strong> because spending time at the beach is a great way to relax and enjoy nature.",
+      "I love going to the beach during summer holidays."
+    ],
+    followup:[
+      "What safety precautions should you take at the beach?",
+      "Why is spending time in nature good for your health?",
+      "What are your favourite beach activities?"
+    ],
+    vocab:"beach, volleyball, swimming, sand, relax, summer, shore, sunny"
+  },
+  { id:23, category:"general", title:"Park Walking",
+    description:"A peaceful park scene with people walking and jogging on a winding path. Trees and flowers are in full bloom. A family is sitting on a bench enjoying the sunny weather.",
+    bullets:[
+      "In this picture, I can see a peaceful and beautiful park.",
+      "There is a winding path where people are walking and jogging.",
+      "The trees and flowers are in full bloom and look very colourful.",
+      "A family is sitting on a bench and enjoying the nice weather.",
+      "<strong>This is important</strong> because walking in the park is a healthy and relaxing outdoor activity.",
+      "I like to go to the park when I want to relax and get some fresh air."
+    ],
+    followup:[
+      "What are the benefits of walking in the park?",
+      "Why is it important to spend time outdoors?",
+      "How can parks improve the quality of life in cities?"
+    ],
+    vocab:"park, walking, jogging, bench, flowers, healthy lifestyle, peaceful, colourful"
+  },
+  { id:24, category:"general", title:"Party Celebration",
+    description:"A lively party scene with friends celebrating together. Colorful balloons, decorations, and a birthday cake are on the table. Everyone is smiling and having a good time.",
+    bullets:[
+      "In this picture, I can see friends celebrating a special occasion together.",
+      "There are many colourful balloons and decorations everywhere.",
+      "A big birthday cake is on the table with candles.",
+      "Everyone looks very happy and is smiling.",
+      "<strong>This is important</strong> because celebrating with friends and family strengthens relationships."
+    ],
+    followup:[
+      "Why are celebrations important for relationships?",
+      "What do you usually do at a birthday party?",
+      "How can you plan a memorable party?"
+    ],
+    vocab:"party, celebration, balloons, decorations, birthday cake, friends, special occasion"
+  },
+  { id:25, category:"general", title:"Coffee Shop",
+    description:"A cozy coffee shop scene with a person sitting at a wooden table holding a cup of coffee. A laptop and notebook are on the table. The atmosphere is warm and relaxing.",
+    bullets:[
+      "In this picture, I can see a person sitting in a nice coffee shop.",
+      "They are sitting at a wooden table with a cup of coffee.",
+      "There is a laptop and a notebook on the table.",
+      "The atmosphere looks very warm, comfortable, and relaxing.",
+      "<strong>This is important</strong> because coffee shops are popular places for relaxing, studying, or meeting friends."
+    ],
+    followup:[
+      "Why do people like to work or study in coffee shops?",
+      "What makes a coffee shop atmosphere relaxing?",
+      "Do you prefer coffee or tea? Why?"
+    ],
+    vocab:"coffee shop, coffee cup, laptop, relaxing, warm atmosphere, studying, comfortable"
+  },
+  { id:26, category:"general", title:"Airport Departure",
+    description:"A busy airport terminal with passengers walking with luggage and checking in at counters. Large windows show airplanes parked on the tarmac. The atmosphere is busy and exciting.",
+    bullets:[
+      "In this picture, I can see a busy airport terminal.",
+      "Many passengers are walking with their luggage.",
+      "Some people are checking in at the airline counters.",
+      "Through the large windows, I can see airplanes parked on the tarmac.",
+      "<strong>This is important</strong> because airports connect people to destinations around the world."
+    ],
+    followup:[
+      "What is the check-in process at an airport?",
+      "Why is it important to arrive early for a flight?",
+      "What can you do to make airport travel less stressful?"
+    ],
+    vocab:"airport, terminal, luggage, passengers, boarding, travel, tarmac, check-in"
+  },
+  { id:27, category:"general", title:"Restaurant Dining",
+    description:"A warm and inviting restaurant scene with people enjoying a delicious meal together. The table is set with plates of food, glasses, and cutlery. Everyone looks happy and satisfied.",
+    bullets:[
+      "In this picture, I can see people having dinner at a nice restaurant.",
+      "The table is beautifully set with plates, glasses, and cutlery.",
+      "There are different dishes on the table that look very delicious.",
+      "Everyone is smiling and looks very happy.",
+      "<strong>This is important</strong> because dining out is a wonderful way to enjoy good food and quality time with loved ones."
+    ],
+    followup:[
+      "What makes a restaurant dining experience enjoyable?",
+      "Why is it important to spend quality time with family and friends?",
+      "What are the benefits of eating together as a family?"
+    ],
+    vocab:"restaurant, dining, food, plates, enjoying, quality time, delicious, special dinner"
+  },
+  { id:28, category:"general", title:"Train Station",
+    description:"A busy train station with passengers waiting on the platform. A train is arriving, and people are standing behind the yellow safety line. A departure board shows times and destinations.",
+    bullets:[
+      "In this picture, I can see a busy train station platform.",
+      "Passengers are standing behind the yellow safety line.",
+      "A train is arriving at the platform.",
+      "The departure board shows train times and destinations.",
+      "<strong>This is important</strong> because train travel is a convenient and environmentally friendly way to travel."
+    ],
+    followup:[
+      "What safety rules should you follow at a train station?",
+      "Why is train travel popular in many countries?",
+      "How can you find your train and platform at a large station?"
+    ],
+    vocab:"train station, platform, safety line, departure board, passengers, arriving"
+  },
+  { id:29, category:"general", title:"Slip and Fall Settlement",
+    description:"A person has slipped on a wet floor in a public area. A warning sign says 'Caution Wet Floor'. A staff member is helping the person. This shows the importance of safety signs and quick response.",
+    bullets:[
+      "In this picture, I can see a person who has slipped on a wet floor.",
+      "There is a yellow 'Caution Wet Floor' sign nearby.",
+      "A staff member is helping the person to stand up.",
+      "<strong>This is important</strong> because wet floor signs prevent accidents and injuries."
+    ],
+    followup:[
+      "What should you do if you see a wet floor?",
+      "Who is responsible for cleaning up spills?",
+      "How can slip and fall accidents be prevented?"
+    ],
+    vocab:"slip and fall, wet floor, caution sign, safety, injury, staff"
+  },
+  { id:30, category:"general", title:"Party and Festival",
+    description:"A vibrant festival celebration with people wearing traditional clothes, dancing, and enjoying music. Colourful decorations and lanterns are everywhere. The atmosphere is joyful and lively.",
+    bullets:[
+      "In this picture, I can see a colourful festival celebration.",
+      "People are wearing traditional clothes and dancing.",
+      "There are many decorations and lanterns.",
+      "<strong>This is important</strong> because festivals bring communities together and preserve cultural traditions."
+    ],
+    followup:[
+      "What is your favourite festival, and why?",
+      "How do festivals help preserve culture?",
+      "What traditional clothes do people wear at festivals in your country?"
+    ],
+    vocab:"festival, celebration, traditional clothes, dancing, decorations, community"
+  },
+  { id:31, category:"general", title:"Meal Table",
+    description:"A family is sitting around a dining table sharing a meal. The table is full of delicious dishes. Everyone is smiling and talking. This represents quality time and togetherness.",
+    bullets:[
+      "In this picture, I can see a family enjoying a meal together.",
+      "The table is full of different delicious dishes.",
+      "Everyone is smiling and talking happily.",
+      "<strong>This is important</strong> because sharing meals strengthens family bonds."
+    ],
+    followup:[
+      "Why is eating together as a family important?",
+      "What dishes are popular in your family meals?",
+      "How can we make mealtime more meaningful?"
+    ],
+    vocab:"meal table, family, delicious dishes, togetherness, quality time, sharing"
+  },
+  { id:32, category:"general", title:"Airport Inquiry Visitor",
+    description:"A visitor is asking for information at the airport information desk. The staff member is checking the computer and giving directions. The visitor looks relieved and thankful.",
+    bullets:[
+      "In this picture, I can see a visitor at the airport information desk.",
+      "The staff member is checking the computer for information.",
+      "The visitor is asking a question and looks thankful for the help.",
+      "<strong>This is important</strong> because airport information desks help travellers find their way."
+    ],
+    followup:[
+      "What kind of information can you get at an airport information desk?",
+      "Why is good customer service important at airports?",
+      "Have you ever needed help at an airport information desk?"
+    ],
+    vocab:"airport, information desk, visitor, staff, directions, help"
+  }
+];
+
+/* ============================================================
+   IMAGE FILENAME MAPPING
+   ============================================================ */
+var imageFiles = {
+  "Fire Extinguisher":"FireExtinguisher.png",
+  "Man Overboard (MOB)":"ManOverboard.png",
+  "Abandon Ship":"AbandonShip.png",
+  "Restricted Area":"RestrictedArea.png",
+  "Oil Pollution":"OilPollution.png",
+  "Alcohol Policy":"AlcoholPolicy.png",
+  "Heavy Weather":"HeavyWeather.png",
+  "Garbage Management Plan":"GarbageManagement.png",
+  "Personal Protective Equipment (PPE)":"PPE.png",
+  "Oil Leak":"OilLeak.png",
+  "Explosion":"Explosion.png",
+  "Beach Activities":"beach_activities.png",
+  "Park Walking":"park_walking.png",
+  "Party Celebration":"party_celebration.png",
+  "First Aid":"FirstAid.png",
+  "Travel Package":"travel_package.png",
+  "Online Shopping":"online_shopping.png",
+  "Bus Station Waiting":"bus_station_waiting.png",
+  "Lifejacket":"Lifejacket.png",
+  "Doctor Visit":"doctor_visit.png",
+  "Friends Playing Football":"friends_playing_football.png",
+  "Social Media Usage":"social_media_usage.png",
+  "Enclosed Space Entry":"EnclosedSpaceEntry.png",
+  "Restaurant Dining":"restaurant_dining.png",
+  "Airport Departure":"airport_departure.png",
+  "Coffee Shop":"coffee_shop.png",
+  "Train Station":"train_station.jpg",
+  "Slip and Fall Settlement":"slip_and_fall.jpg",
+  "Ship Meeting Teamwork":"ship_meeting_teamwork.jpg",
+  "Party and Festival":"party_and_festival.jpg",
+  "Meal Table":"meal_table.jpg",
+  "Airport Inquiry Visitor":"airport_inquiry_visitor.jpg"
+};
+
+/* ============================================================
+   STATE
+   ============================================================ */
+var currentFilter = 'all';
+
+/* ============================================================
+   TOAST
+   ============================================================ */
+function showToast(msg) {
+  var el = document.getElementById('toast');
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(el._t);
+  el._t = setTimeout(function() { el.classList.remove('show'); }, 3000);
+}
+
+/* ============================================================
+   RENDER
+   ============================================================ */
+function renderPictureSpeaking() {
+  var container = document.getElementById('pictureSpeakingList');
+  if (!container) return;
+
+  var filtered = PICTURE_SPEAKING_TOPICS.filter(function(t) {
+    return currentFilter === 'all' || t.category === currentFilter;
+  });
+
+  if (filtered.length === 0) {
+    container.innerHTML = '<div style="text-align:center;padding:40px;color:#8fa6c4;font-size:13px"><i class="fas fa-inbox" style="font-size:32px;display:block;margin-bottom:10px;color:#4a5a6a"></i>No topics in this category.</div>';
+    return;
+  }
+
+  container.innerHTML = filtered.map(function(t, idx) {
+    var imageSrc = imageFiles[t.title] || '';
+    var bulletsHtml = (t.bullets || []).map(function(b) {
+      return '<div class="bullet-item">' + b + '</div>';
+    }).join('');
+    var vocabHtml = (t.vocab || '').split(',').map(function(v) {
+      return '<span>' + v.trim() + '</span>';
+    }).join('');
+    var followupHtml = (t.followup || []).map(function(q) {
+      return '<div class="followup-item"><i class="fas fa-question-circle"></i><span>' + q + '</span></div>';
+    }).join('');
+    var catLabel = t.category === 'maritime' ? 'Maritime' : 'General';
+
+    return '<div class="speaking-card" style="animation-delay:' + (idx * 0.03) + 's">' +
+      '<div class="card-header">' +
+        '<div class="card-icon"><i class="fas fa-camera"></i></div>' +
+        '<div class="card-header-info">' +
+          '<h3>' + t.title + '</h3>' +
+          '<span class="speaking-tag ' + t.category + '"><i class="fas fa-' + (t.category === 'maritime' ? 'ship' : 'globe') + '"></i> ' + catLabel + '</span>' +
+        '</div>' +
+      '</div>' +
+      '<div class="picture-container" data-action="toggle-from-image">' +
+        '<img src="' + imageSrc + '" alt="' + t.title + '" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'block\';" />' +
+        '<div class="img-placeholder">' +
+          '<i class="fas fa-image"></i>' +
+          'Image not found: ' + imageSrc + '<br>' +
+          '<span style="font-size:11px;opacity:.85">Place the image in the same folder as this HTML file.</span>' +
+        '</div>' +
+      '</div>' +
+      '<div class="description-text">' + t.description + '</div>' +
+      '<button type="button" class="reveal-trigger-btn" data-action="toggle-details">' +
+        '<i class="fas fa-plus-circle"></i> Show Details & Vocabulary' +
+      '</button>' +
+      '<div class="details-box">' +
+        '<div class="detail-row">' +
+          '<span class="detail-label"><i class="fas fa-list-ul"></i> Key Points</span>' +
+          '<div class="bullet-list">' + bulletsHtml + '</div>' +
+        '</div>' +
+        '<div class="detail-row followup-box">' +
+          '<span class="detail-label"><i class="fas fa-question-circle"></i> Follow-up Questions</span>' +
+          '<div class="followup-list">' + followupHtml + '</div>' +
+        '</div>' +
+        '<div class="detail-row">' +
+          '<span class="detail-label"><i class="fas fa-book"></i> Vocabulary</span>' +
+          '<div class="vocab-box">' + vocabHtml + '</div>' +
+        '</div>' +
+      '</div>' +
+    '</div>';
+  }).join('');
+}
+
+/* ============================================================
+   TOGGLE DETAILS
+   ============================================================ */
+function toggleDetails(btn) {
+  var card = btn.closest('.speaking-card');
+  if (!card) return;
+  var box = card.querySelector('.details-box');
+  if (!box) return;
+
+  var isShowing = box.classList.contains('show');
+
+  document.querySelectorAll('.details-box.show').forEach(function(b) {
+    b.classList.remove('show');
+  });
+  document.querySelectorAll('.reveal-trigger-btn').forEach(function(b) {
+    b.classList.remove('showing');
+    b.innerHTML = '<i class="fas fa-plus-circle"></i> Show Details & Vocabulary';
+  });
+
+  if (!isShowing) {
+    box.classList.add('show');
+    btn.classList.add('showing');
+    btn.innerHTML = '<i class="fas fa-minus-circle"></i> Hide Details & Vocabulary';
+  }
+}
+
+/* ============================================================
+   EVENT DELEGATION
+   ============================================================ */
+document.addEventListener('click', function(e) {
+  var btn = e.target.closest('[data-action]');
+  if (!btn) return;
+  var action = btn.dataset.action;
+
+  if (action === 'toggle-details') {
+    toggleDetails(btn);
+  }
+  else if (action === 'toggle-from-image') {
+    var card = btn.closest('.speaking-card');
+    if (!card) return;
+    var trigger = card.querySelector('.reveal-trigger-btn');
+    if (trigger) toggleDetails(trigger);
+  }
+});
+
+/* ============================================================
+   FILTER TABS
+   ============================================================ */
+document.querySelectorAll('.filter-tab').forEach(function(tab) {
+  tab.addEventListener('click', function() {
+    document.querySelectorAll('.filter-tab').forEach(function(t) {
+      t.classList.remove('active');
+    });
+    tab.classList.add('active');
+    currentFilter = tab.dataset.filter;
+    renderPictureSpeaking();
+  });
+});
+
+/* ============================================================
+   COUNTS & INIT
+   ============================================================ */
+function updateCounts() {
+  var total = PICTURE_SPEAKING_TOPICS.length;
+  var maritime = PICTURE_SPEAKING_TOPICS.filter(function(t) { return t.category === 'maritime'; }).length;
+  var general = PICTURE_SPEAKING_TOPICS.filter(function(t) { return t.category === 'general'; }).length;
+
+  var cntAll = document.getElementById('cntAll');
+  var cntMar = document.getElementById('cntMaritime');
+  var cntGen = document.getElementById('cntGeneral');
+  var heroTxt = document.getElementById('heroBadgeText');
+
+  if (cntAll) cntAll.textContent = total;
+  if (cntMar) cntMar.textContent = maritime;
+  if (cntGen) cntGen.textContent = general;
+  if (heroTxt) heroTxt.textContent = total + ' Picture Topics';
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+  updateCounts();
+  renderPictureSpeaking();
+});
+</script>
+
+</body>
+</html>
