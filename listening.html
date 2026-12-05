@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="theme-color" content="#050b18">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Listening – MEPT Learning</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <!-- LOGIN GUARD -->
+    <script>
+    (function() {
+        document.documentElement.style.visibility = 'hidden';
+        var raw = localStorage.getItem('mept_session');
+        var session = null;
+        try { session = raw ? JSON.parse(raw) : null; } catch (e) {}
+        if (!session || !session.username) {
+            window.location.replace('login.html');
+        } else {
+            document.documentElement.style.visibility = 'visible';
+        }
+    })();
+    </script>
+
+    <style>
+        /* ===== BASE ===== */
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        :root {
+            --bg: #050b18;
+            --card: rgba(255,255,255,.05);
+            --border: rgba(255,255,255,.1);
+            --accent: #06b6d4;
+            --accent-2: #0ea5e9;
+            --sky: #38bdf8;
+            --green: #22c55e;
+            --red: #ef4444;
+            --gold: #f59e0b;
+            --purple: #a78bfa;
+            --text: #eef2ff;
+            --muted: #8fa6c4;
+            --soft: #c4d2e8;
+        }
+        html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+        body {
+            font-family: 'Segoe UI', 'Myanmar Text', system-ui, -apple-system, sans-serif;
+            background: radial-gradient(circle at 15% 0%, #0f2350 0%, #05101f 70%, #050b18 100%);
+            min-height: 100vh;
+            padding: 12px 10px 24px;
+            color: var(--text);
+            line-height: 1.6;
+            padding-bottom: calc(24px + env(safe-area-inset-bottom));
+        }
+        body::before, body::after {
+            content: ""; position: fixed; border-radius: 50%; filter: blur(90px);
+            opacity: .22; pointer-events: none; z-index: 0;
+        }
+        body::before { width: 320px; height: 320px; background: #1d4ed8; top: -120px; left: -100px; }
+        body::after { width: 300px; height: 300px; background: #0891b2; bottom: -120px; right: -100px; }
+
+        .app { max-width: 780px; margin: 0 auto; position: relative; z-index: 1; }
+
+        /* ===== HEADER ===== */
+        .header {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 14px 16px;
+            background: rgba(255,255,255,.06);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+            margin-bottom: 14px;
+        }
+        .header-left { display: flex; align-items: center; gap: 11px; }
+        .header-icon {
+            width: 44px; height: 44px; border-radius: 13px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-2));
+            display: flex; align-items: center; justify-content: center;
+            font-size: 19px; color: #fff;
+            box-shadow: 0 6px 16px -6px rgba(6,182,212,.7);
+        }
+        .header-text h1 {
+            font-size: 16px; font-weight: 800; color: #fff; line-height: 1.2;
+        }
+        .header-text p {
+            font-size: 11px; color: var(--muted); margin-top: 2px; font-weight: 600;
+        }
+        .btn-back {
+            width: 42px; height: 42px; border-radius: 12px;
+            background: rgba(255,255,255,.06);
+            border: 1px solid rgba(255,255,255,.15);
+            color: #fff; display: inline-flex; align-items: center; justify-content: center;
+            text-decoration: none; font-size: 15px;
+            transition: all .2s;
+        }
+        .btn-back:active { transform: scale(.92); background: rgba(255,255,255,.15); }
+
+        /* ===== TABS ===== */
+        .tabs {
+            display: flex; gap: 4px;
+            background: rgba(255,255,255,.04);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 4px;
+            margin-bottom: 16px;
+        }
+        .tab {
+            flex: 1; padding: 11px 14px;
+            border-radius: 10px;
+            background: transparent; border: none;
+            color: var(--muted);
+            font-size: 13px; font-weight: 700; font-family: inherit;
+            cursor: pointer; transition: all .2s;
+            display: flex; align-items: center; justify-content: center; gap: 7px;
+            text-decoration: none;
+        }
+        .tab:active { transform: scale(.97); }
+        .tab.active {
+            background: linear-gradient(120deg, var(--accent), var(--accent-2));
+            color: #fff;
+            box-shadow: 0 6px 16px -6px rgba(6,182,212,.6);
+        }
+        .tab:not(.active):hover { background: rgba(255,255,255,.05); color: var(--soft); }
+        .tab .tab-count {
+            font-size: 10px; font-weight: 800;
+            background: rgba(0,0,0,.25);
+            padding: 1px 7px; border-radius: 100px;
+        }
+        .tab.active .tab-count { background: rgba(255,255,255,.2); }
+
+        /* ===== EXERCISE CARD ===== */
+        .exercise-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 18px 16px;
+            margin-bottom: 16px;
+            backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+            position: relative;
+            overflow: hidden;
+            animation: fadeUp .4s ease both;
+        }
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .exercise-card::before {
+            content: ''; position: absolute; top: 0; left: 0; bottom: 0; width: 4px;
+            background: linear-gradient(180deg, var(--accent), var(--accent-2));
+        }
+
+        .exercise-badges {
+            display: flex; gap: 6px; flex-wrap: wrap;
+            margin-bottom: 10px;
+        }
+        .badge-type {
+            font-size: 9.5px; font-weight: 800;
+            padding: 3px 10px; border-radius: 100px;
+            letter-spacing: .5px; text-transform: uppercase;
+        }
+        .badge-type.short {
+            background: rgba(6,182,212,.15);
+            color: #67e8f9;
+            border: 1px solid rgba(6,182,212,.35);
+        }
+        .badge-type.long {
+            background: rgba(167,139,250,.15);
+            color: #c4b5fd;
+            border: 1px solid rgba(167,139,250,.35);
+        }
+        .badge-count {
+            font-size: 9.5px; font-weight: 700;
+            padding: 3px 10px; border-radius: 100px;
+            background: rgba(255,255,255,.06);
+            color: var(--muted);
+        }
+
+        .exercise-title {
+            font-size: 16px; font-weight: 800; color: #fff;
+            line-height: 1.35; margin-bottom: 6px;
+        }
+        .exercise-desc {
+            font-size: 12.5px; color: var(--soft);
+            line-height: 1.6; margin-bottom: 14px;
+        }
+
+        /* ===== AUDIO PLAYER ===== */
+        .audio-wrap {
+            background: linear-gradient(135deg, rgba(6,182,212,.12), rgba(14,165,233,.06));
+            border: 1px solid rgba(6,182,212,.3);
+            border-radius: 14px;
+            padding: 12px 14px;
+            margin-bottom: 14px;
+            display: flex; align-items: center; gap: 10px;
+        }
+        .audio-icon {
+            width: 34px; height: 34px; border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent), var(--accent-2));
+            display: flex; align-items: center; justify-content: center;
+            color: #fff; font-size: 13px; flex-shrink: 0;
+        }
+        .audio-wrap audio {
+            flex: 1; width: 100%; height: 38px;
+            border-radius: 8px;
+        }
+
+        /* ===== PROGRESS BAR ===== */
+        .progress-wrap {
+            display: flex; align-items: center; gap: 10px;
+            margin-bottom: 14px;
+        }
+        .progress-bar {
+            flex: 1; height: 6px;
+            background: rgba(255,255,255,.08);
+            border-radius: 100px; overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%; width: 0%;
+            background: linear-gradient(90deg, var(--accent), var(--accent-2));
+            border-radius: 100px;
+            transition: width .3s ease;
+        }
+        .progress-text {
+            font-size: 10.5px; font-weight: 800; color: var(--muted);
+            letter-spacing: .3px; white-space: nowrap;
+        }
+
+        /* ===== QUESTIONS ===== */
+        .question-item {
+            background: rgba(255,255,255,.03);
+            border: 1px solid rgba(255,255,255,.08);
+            border-radius: 14px;
+            padding: 14px;
+            margin-bottom: 12px;
+        }
+        .question-text {
+            font-size: 13.5px; font-weight: 700; color: #fff;
+            margin-bottom: 12px; line-height: 1.5;
+        }
+        .options { display: flex; flex-direction: column; gap: 8px; }
+        .option {
+            padding: 11px 14px;
+            background: rgba(255,255,255,.04);
+            border: 1.5px solid rgba(255,255,255,.1);
+            border-radius: 12px;
+            font-size: 13px; color: var(--soft);
+            cursor: pointer; transition: all .18s;
+            display: flex; align-items: center; gap: 10px;
+            user-select: none;
+            line-height: 1.4;
+        }
+        .option::before {
+            content: ''; width: 18px; height: 18px;
+            border-radius: 50%;
+            border: 2px solid rgba(255,255,255,.2);
+            flex-shrink: 0; transition: all .18s;
+        }
+        .option:active { transform: scale(.985); }
+        .option.selected {
+            border-color: var(--accent);
+            background: rgba(6,182,212,.1);
+            color: #fff;
+        }
+        .option.selected::before {
+            border-color: var(--accent);
+            background: var(--accent);
+            box-shadow: inset 0 0 0 3px rgba(255,255,255,.55);
+        }
+        .option.correct {
+            border-color: var(--green);
+            background: rgba(34,197,94,.15);
+            color: #86efac;
+        }
+        .option.correct::before {
+            border-color: var(--green);
+            background: var(--green);
+            content: '✓';
+            color: #fff; font-size: 11px; font-weight: 800;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .option.wrong {
+            border-color: var(--red);
+            background: rgba(239,68,68,.12);
+            color: #fca5a5;
+        }
+        .option.wrong::before {
+            border-color: var(--red);
+            background: var(--red);
+            content: '✕';
+            color: #fff; font-size: 11px; font-weight: 800;
+            display: flex; align-items: center; justify-content: center;
+        }
+
+        .feedback {
+            font-size: 12px; margin-top: 10px; font-weight: 700;
+            display: none;
+        }
+        .feedback.show { display: flex; align-items: center; gap: 6px; }
+        .feedback.ok { color: #86efac; }
+        .feedback.bad { color: #fca5a5; }
+        .feedback.warn { color: #fcd34d; }
+
+        /* ===== CHECK BUTTON ===== */
+        .check-btn {
+            width: 100%; padding: 13px;
+            background: linear-gradient(120deg, var(--accent), var(--accent-2));
+            border: none; color: #fff;
+            border-radius: 100px;
+            font-size: 13px; font-weight: 800; font-family: inherit;
+            cursor: pointer;
+            display: flex; align-items: center; justify-content: center; gap: 8px;
+            box-shadow: 0 8px 22px -8px rgba(6,182,212,.8);
+            transition: all .2s;
+            margin-top: 4px;
+        }
+        .check-btn:active { transform: scale(.97); }
+        .check-btn:disabled {
+            opacity: .65; cursor: not-allowed; transform: none;
+        }
+
+        /* ===== SCORE DISPLAY ===== */
+        .score-display {
+            margin-top: 14px;
+            border-radius: 14px;
+            padding: 16px;
+            text-align: center;
+            display: none;
+            animation: slideIn .3s ease;
+        }
+        @keyframes slideIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
+        .score-display.show { display: block; }
+        .score-display.good {
+            background: linear-gradient(135deg, rgba(34,197,94,.15), rgba(6,182,212,.08));
+            border: 1.5px solid rgba(34,197,94,.4);
+        }
+        .score-display.medium {
+            background: linear-gradient(135deg, rgba(245,158,11,.13), rgba(239,68,68,.06));
+            border: 1.5px solid rgba(245,158,11,.4);
+        }
+        .score-display.poor {
+            background: linear-gradient(135deg, rgba(239,68,68,.13), rgba(245,158,11,.05));
+            border: 1.5px solid rgba(239,68,68,.4);
+        }
+        .score-emoji { font-size: 28px; margin-bottom: 6px; }
+        .score-value {
+            font-size: 22px; font-weight: 800; color: #fff;
+            margin-bottom: 4px; letter-spacing: -.5px;
+        }
+        .score-label {
+            font-size: 12px; color: var(--soft); font-weight: 600;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            margin-top: 24px;
+            padding: 16px 0;
+            border-top: 1px solid rgba(255,255,255,.08);
+            text-align: center;
+            font-size: 11px;
+            color: var(--muted);
+        }
+        .footer i { color: var(--accent); margin: 0 4px; }
+
+        /* ===== TASK 4 CARD ===== */
+        .task4-card {
+            background: linear-gradient(135deg, rgba(6,182,212,.1), rgba(14,165,233,.06));
+            border: 2px dashed rgba(6,182,212,.4);
+            border-radius: 20px;
+            padding: 28px 22px;
+            text-align: center;
+            animation: fadeUp .35s ease;
+        }
+        .task4-icon {
+            width: 70px; height: 70px; border-radius: 20px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-2));
+            display: inline-flex; align-items: center; justify-content: center;
+            font-size: 30px; color: #fff;
+            margin-bottom: 16px;
+            box-shadow: 0 10px 26px -10px rgba(6,182,212,.8);
+        }
+        .task4-card h3 {
+            font-size: 19px; font-weight: 800; color: #fff;
+            margin-bottom: 8px;
+        }
+        .task4-card p {
+            font-size: 13px; color: var(--soft);
+            line-height: 1.7; margin-bottom: 18px;
+        }
+        .task4-btn {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 12px 26px;
+            background: linear-gradient(120deg, var(--accent), var(--accent-2));
+            color: #fff; text-decoration: none;
+            border-radius: 100px;
+            font-size: 13px; font-weight: 800;
+            box-shadow: 0 8px 22px -8px rgba(6,182,212,.8);
+            transition: all .2s;
+        }
+        .task4-btn:active { transform: scale(.97); }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 400px) {
+            body { padding: 10px 8px 20px; }
+            .header { padding: 12px 13px; }
+            .header-icon { width: 40px; height: 40px; font-size: 17px; }
+            .header-text h1 { font-size: 15px; }
+            .exercise-card { padding: 16px 14px; }
+            .exercise-title { font-size: 15px; }
+            .question-item { padding: 12px; }
+            .question-text { font-size: 13px; }
+            .option { font-size: 12.5px; padding: 10px 12px; }
+            .tab { font-size: 12px; padding: 9px 10px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="app">
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="header-left">
+            <div class="header-icon"><i class="fas fa-headphones"></i></div>
+            <div class="header-text">
+                <h1>Listening Practice</h1>
+                <p>MEPT Learning Hub</p>
+            </div>
+        </div>
+        <a href="dashboard.html" class="btn-back" title="Back to Dashboard">
+            <i class="fas fa-arrow-left"></i>
+        </a>
+    </header>
+
+    <!-- TABS -->
+    <div class="tabs">
+        <button class="tab active" id="tabRegular">
+            <i class="fas fa-microphone"></i> Regular
+            <span class="tab-count" id="regularCount">12</span>
+        </button>
+        <a href="listeningtask4.html" class="tab">
+            <i class="fas fa-tasks"></i> Task 4
+        </a>
+    </div>
+
+    <!-- REGULAR CONTENT -->
+    <div id="regularContent">
+        <div id="listeningList"></div>
+    </div>
+
+    <!-- TASK 4 CONTENT (hidden by default; kept for fallback) -->
+    <div id="task4Content" style="display:none;">
+        <div class="task4-card">
+            <div class="task4-icon"><i class="fas fa-tasks"></i></div>
+            <h3>Task 4 Listening</h3>
+            <p>
+                Longer conversations with detailed questions to test your comprehension.
+                Practice real-world listening scenarios for the MEPT exam.
+            </p>
+            <a href="listeningtask4.html" class="task4-btn">
+                <i class="fas fa-arrow-right"></i> Go to Task 4
+            </a>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+        <i class="fas fa-check-circle"></i> Regular: 12 exercises &bull; Task 4: dedicated page &bull; MEPT
+    </div>
+
+</div>
+
+<script>
+/* ============================================================
+   LISTENING DATA (unchanged)
+   ============================================================ */
+var LISTENING_DATA = [{
+    id: 1,
+    type: "short",
+    title: "Exercise 1: Morning Briefing (Part 1)",
+    audioUrl: "listening_ex1_5.mp3",
+    description: "Listen to the morning briefing between the bosun and the deckhand.",
+    questions: [{
+        id: 1,
+        question: "1. What is the first task for today?",
+        options: ["a) Clean the deck and check mooring ropes", "b) Check the lifeboat", "c) Have a safety meeting"],
+        correct: "a) Clean the deck and check mooring ropes"
+    }, {
+        id: 2,
+        question: "2. What time should the deck be cleaned?",
+        options: ["a) Before 08:00", "b) Before 09:00", "c) Before 10:00"],
+        correct: "b) Before 09:00"
+    }, {
+        id: 3,
+        question: "3. What time will the chief officer inspect?",
+        options: ["a) 08:30", "b) 09:00", "c) 09:30"],
+        correct: "c) 09:30"
+    }]
+}, {
+    id: 2,
+    type: "short",
+    title: "Exercise 2: Family",
+    audioUrl: "family.mp3",
+    description: "Listen to the conversation about family and answer the questions.",
+    questions: [{
+        id: 4,
+        question: "1. How often does Todd see his family?",
+        options: ["a) Twice a year", "b) Once a year", "c) Every few months"],
+        correct: "b) Once a year"
+    }, {
+        id: 5,
+        question: "2. Where does Todd's family meet when he visits?",
+        options: ["a) His sister's house", "b) His dad's house", "c) His mom's house"],
+        correct: "c) His mom's house"
+    }, {
+        id: 6,
+        question: "3. What does Todd do when he sees his sister?",
+        options: ["a) Goes to a café or shopping", "b) Goes hiking or cooking", "c) Watches movies or plays sports"],
+        correct: "a) Goes to a café or shopping"
+    }, {
+        id: 7,
+        question: "4. How often does Shantel Skype her family?",
+        options: ["a) Once a week", "b) Once a month", "c) Once every two months"],
+        correct: "b) Once a month"
+    }, {
+        id: 8,
+        question: "5. Why does Shantel Skype her father most?",
+        options: ["a) He stays up very late", "b) He wakes up very early", "c) He works from home"],
+        correct: "b) He wakes up very early"
+    }, {
+        id: 9,
+        question: "6. How often does Shantel contact her brother?",
+        options: ["a) Once or twice a week", "b) Once or twice a month", "c) Once every two months"],
+        correct: "b) Once or twice a month"
+    }, {
+        id: 10,
+        question: "7. How often does Todd check Facebook?",
+        options: ["a) Every day", "b) Twice a week", "c) Three times a week"],
+        correct: "c) Three times a week"
+    }, {
+        id: 11,
+        question: "8. Which social media does Todd use on his phone?",
+        options: ["a) Facebook only", "b) Twitter only", "c) Neither Facebook nor Twitter"],
+        correct: "c) Neither Facebook nor Twitter"
+    }]
+}, {
+    id: 3,
+    type: "short",
+    title: "Exercise 3: Morning Briefing (Part 3)",
+    audioUrl: "listening_ex1_5.mp3",
+    description: "Listen again and focus on the weather and safety meeting.",
+    questions: [{
+        id: 12,
+        question: "7. What does the weather forecast say?",
+        options: ["a) Heavy rain", "b) Strong wind", "c) Fog"],
+        correct: "b) Strong wind"
+    }, {
+        id: 13,
+        question: "8. What must they do because of the strong wind?",
+        options: ["a) Stay in the cabin", "b) Secure all loose equipment", "c) Stop working"],
+        correct: "b) Secure all loose equipment"
+    }, {
+        id: 14,
+        question: "9. Where will the safety meeting be held?",
+        options: ["a) On the bridge", "b) In the conference room", "c) On the boat deck"],
+        correct: "b) In the conference room"
+    }]
+}, {
+    id: 4,
+    type: "short",
+    title: "Exercise 4: Morning Briefing (Part 4)",
+    audioUrl: "listening_ex1_5.mp3",
+    description: "Listen again and answer these questions.",
+    questions: [{
+        id: 15,
+        question: "10. What time is the safety meeting?",
+        options: ["a) 13:00", "b) 14:00", "c) 15:00"],
+        correct: "b) 14:00"
+    }, {
+        id: 16,
+        question: "11. Who wants the safety meeting?",
+        options: ["a) The bosun", "b) The chief officer", "c) The captain"],
+        correct: "c) The captain"
+    }, {
+        id: 17,
+        question: "12. What must all crew members attend?",
+        options: ["a) The morning briefing", "b) The safety meeting", "c) The lifeboat drill"],
+        correct: "b) The safety meeting"
+    }]
+}, {
+    id: 5,
+    type: "short",
+    title: "Exercise 5: Morning Briefing (Part 5)",
+    audioUrl: "listening_ex1_5.mp3",
+    description: "Final set of questions from the morning briefing.",
+    questions: [{
+        id: 18,
+        question: "13. What is the bosun's final instruction?",
+        options: ["a) Start the work and stay safe", "b) Have lunch together", "c) Go to the bridge"],
+        correct: "a) Start the work and stay safe"
+    }, {
+        id: 19,
+        question: "14. What did the bosun say about the lifeboat maintenance time?",
+        options: ["a) It will be at 09:00", "b) It will be at 10:00", "c) It will be at 11:00"],
+        correct: "b) It will be at 10:00"
+    }, {
+        id: 20,
+        question: "15. What should the crew do about loose equipment?",
+        options: ["a) Report to the captain", "b) Secure it properly", "c) Remove it from the deck"],
+        correct: "b) Secure it properly"
+    }]
+}, {
+    id: 6,
+    type: "short",
+    title: "Exercise 6: Cargo Operation",
+    audioUrl: "listening_ex6.mp3",
+    description: "Listen to the conversation between the Chief Officer and the Bosun about cargo loading.",
+    questions: [{
+        id: 21,
+        question: "16. How many containers are they expecting?",
+        options: ["a) 50 containers", "b) 100 containers", "c) 150 containers"],
+        correct: "b) 100 containers"
+    }, {
+        id: 22,
+        question: "17. How many containers will be loaded?",
+        options: ["a) 25", "b) 50", "c) 75"],
+        correct: "b) 50"
+    }, {
+        id: 23,
+        question: "18. What must the bosun check carefully after loading?",
+        options: ["a) The mooring ropes", "b) The lashings", "c) The lifeboat"],
+        correct: "b) The lashings"
+    }]
+}, {
+    id: 7,
+    type: "short",
+    title: "Exercise 7: Safety Drill",
+    audioUrl: "listening_ex7.mp3",
+    description: "Listen to the conversation between the Captain and the Chief Engineer about the fire drill.",
+    questions: [{
+        id: 24,
+        question: "19. What time will the fire drill be?",
+        options: ["a) 10:00", "b) 11:00", "c) 12:00"],
+        correct: "b) 11:00"
+    }, {
+        id: 25,
+        question: "20. Who will inform the engine room team?",
+        options: ["a) The captain", "b) The chief engineer", "c) The bosun"],
+        correct: "b) The chief engineer"
+    }, {
+        id: 26,
+        question: "21. What equipment must be tested before the drill?",
+        options: ["a) The lifeboat", "b) The fire pumps and alarm system", "c) The navigation lights"],
+        correct: "b) The fire pumps and alarm system"
+    }]
+}, {
+    id: 8,
+    type: "short",
+    title: "Exercise 8: Watchkeeping Duty",
+    audioUrl: "listening_ex8.mp3",
+    description: "Listen to the conversation between the Officer and the Lookout.",
+    questions: [{
+        id: 27,
+        question: "22. How is the visibility?",
+        options: ["a) Poor", "b) Good", "c) Very good"],
+        correct: "b) Good"
+    }, {
+        id: 28,
+        question: "23. How far is the fishing boat from the ship?",
+        options: ["a) 1 mile", "b) 2 miles", "c) 3 miles"],
+        correct: "c) 3 miles"
+    }, {
+        id: 29,
+        question: "24. What is the fishing boat's speed?",
+        options: ["a) 3 knots", "b) 5 knots", "c) 7 knots"],
+        correct: "b) 5 knots"
+    }]
+}, {
+    id: 9,
+    type: "long",
+    title: "Exercise 9: Galley Hygiene",
+    audioUrl: "listening_ex9.mp3",
+    description: "Listen to the detailed conversation about galley hygiene between the Chief Steward and the Cook.",
+    questions: [{
+        id: 30,
+        question: "25. What does the chief steward need to check?",
+        options: ["a) The engine room", "b) The galley hygiene", "c) The lifeboat"],
+        correct: "b) The galley hygiene"
+    }, {
+        id: 31,
+        question: "26. What is the condition of the garbage bins?",
+        options: ["a) They are full", "b) They are covered with lids and emptied", "c) They are broken"],
+        correct: "b) They are covered with lids and emptied"
+    }, {
+        id: 32,
+        question: "27. What should the crew members do before eating?",
+        options: ["a) Wear a uniform", "b) Wash their hands", "c) Report to the chief steward"],
+        correct: "b) Wash their hands"
+    }, {
+        id: 33,
+        question: "28. What did the cook say about the refrigerator temperatures?",
+        options: ["a) They are too cold", "b) They are perfect", "c) They are too warm"],
+        correct: "b) They are perfect"
+    }, {
+        id: 34,
+        question: "29. What is the chief steward's final instruction?",
+        options: ["a) Check the food quality", "b) Remind crew to wash hands", "c) Clean the kitchen again"],
+        correct: "b) Remind crew to wash hands"
+    }]
+}, {
+    id: 10,
+    type: "long",
+    title: "Exercise 10: Mooring Operation",
+    audioUrl: "listening_ex10.mp3",
+    description: "Listen to the detailed conversation about mooring operation.",
+    questions: [{
+        id: 35,
+        question: "30. What are the crew preparing for?",
+        options: ["a) Cargo loading", "b) Mooring operation", "c) Safety drill"],
+        correct: "b) Mooring operation"
+    }, {
+        id: 36,
+        question: "31. What must the crew wear?",
+        options: ["a) Lifejacket and helmet", "b) Gloves and hard hat", "c) Safety glasses and coveralls"],
+        correct: "b) Gloves and hard hat"
+    }, {
+        id: 37,
+        question: "32. What time will the pilot arrive?",
+        options: ["a) 14:30", "b) 15:00", "c) 15:30"],
+        correct: "c) 15:30"
+    }, {
+        id: 38,
+        question: "33. What is the bosun's warning to the crew?",
+        options: ["a) Work quickly", "b) Never stand in the bight of a rope", "c) Check the engine"],
+        correct: "b) Never stand in the bight of a rope"
+    }, {
+        id: 39,
+        question: "34. What should the team do when the pilot is on board?",
+        options: ["a) Start the cargo operation", "b) Start the mooring operation", "c) Have a meeting"],
+        correct: "b) Start the mooring operation"
+    }]
+}, {
+    id: 11,
+    type: "short",
+    title: "Exercise 11: Celebrity",
+    audioUrl: "Celebrity.mp3",
+    description: "Listen to the conversation about celebrities and answer the questions.",
+    questions: [{
+        id: 40,
+        question: "1. Who is the first person?",
+        options: ["a) A singer", "b) An athlete", "c) An actress"],
+        correct: "a) A singer"
+    }, {
+        id: 41,
+        question: "2. Who is the second person?",
+        options: ["a) A singer", "b) An athlete", "c) An actor"],
+        correct: "b) An athlete"
+    }, {
+        id: 42,
+        question: "3. Who is the third person?",
+        options: ["a) A singer", "b) An athlete", "c) An actor"],
+        correct: "b) An athlete"
+    }, {
+        id: 43,
+        question: "4. Who does she talk about first?",
+        options: ["a) A model", "b) A rapper", "c) A singer"],
+        correct: "c) A singer"
+    }, {
+        id: 44,
+        question: "5. Who famous man does she talk about?",
+        options: ["a) An American", "b) A Jamaican", "c) An Australian"],
+        correct: "b) A Jamaican"
+    }]
+}, {
+    id: 12,
+    type: "long",
+    title: "Exercise 12: Hometown",
+    audioUrl: "Hometown.mp3",
+    description: "Listen to the conversation about hometowns and answer the questions.",
+    questions: [{
+        id: 45,
+        question: "1. What is Todd's hometown?",
+        options: ["a) Chicago", "b) San Francisco", "c) Los Angeles"],
+        correct: "b) San Francisco"
+    }, {
+        id: 46,
+        question: "2. Is San Francisco beautiful?",
+        options: ["a) Yes", "b) No", "c) Sometimes"],
+        correct: "a) Yes"
+    }, {
+        id: 47,
+        question: "3. Is the city clean?",
+        options: ["a) Always", "b) Never", "c) Usually"],
+        correct: "c) Usually"
+    }, {
+        id: 48,
+        question: "4. Is San Francisco expensive?",
+        options: ["a) Yes", "b) No", "c) Cheap"],
+        correct: "a) Yes"
+    }, {
+        id: 49,
+        question: "5. What is it famous for?",
+        options: ["a) The bridge", "b) The airport", "c) The stadium"],
+        correct: "a) The bridge"
+    }, {
+        id: 50,
+        question: "6. Is it hot in San Francisco?",
+        options: ["a) Never hot", "b) Always hot", "c) Very hot"],
+        correct: "a) Never hot"
+    }, {
+        id: 51,
+        question: "7. What is Meg's city?",
+        options: ["a) Chicago", "b) Boston", "c) Seattle"],
+        correct: "a) Chicago"
+    }, {
+        id: 52,
+        question: "8. Where is Chicago dangerous?",
+        options: ["a) No parts", "b) Some parts", "c) All parts"],
+        correct: "b) Some parts"
+    }, {
+        id: 53,
+        question: "9. Is Chicago expensive?",
+        options: ["a) Yes", "b) No", "c) Only food"],
+        correct: "a) Yes"
+    }, {
+        id: 54,
+        question: "10. Is Chicago by the ocean?",
+        options: ["a) Yes", "b) No", "c) Sometimes"],
+        correct: "b) No"
+    }]
+}];
+
+/* ============================================================
+   STATE
+   ============================================================ */
+var selectedAnswers = {};
+
+/* ============================================================
+   HELPERS
+   ============================================================ */
+function esc(s) {
+    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')
+        .replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+
+/* ============================================================
+   RENDER
+   ============================================================ */
+function renderListening() {
+    var container = document.getElementById('listeningList');
+    if (!container) return;
+
+    container.innerHTML = LISTENING_DATA.map(function(ex, exIdx) {
+        var badgeClass = ex.type === 'short' ? 'short' : 'long';
+        var badgeLabel = ex.type === 'short' ? 'Short' : 'Long';
+        var qCount = ex.questions.length;
+
+        var questionsHtml = ex.questions.map(function(q) {
+            var optionsHtml = q.options.map(function(opt) {
+                return '<div class="option" data-opt="' + esc(opt) + '" data-ex="' + ex.id + '" data-qid="' + q.id + '">' + esc(opt) + '</div>';
+            }).join('');
+
+            return '<div class="question-item" id="q_' + ex.id + '_' + q.id + '">' +
+                '<div class="question-text">' + esc(q.question) + '</div>' +
+                '<div class="options">' + optionsHtml + '</div>' +
+                '<div class="feedback" id="feedback_' + ex.id + '_' + q.id + '"></div>' +
+            '</div>';
+        }).join('');
+
+        return '<div class="exercise-card" data-exercise="' + ex.id + '" style="animation-delay:' + (exIdx * 0.03) + 's">' +
+            '<div class="exercise-badges">' +
+                '<span class="badge-type ' + badgeClass + '">' + badgeLabel + '</span>' +
+                '<span class="badge-count">' + qCount + ' questions</span>' +
+            '</div>' +
+            '<h3 class="exercise-title">' + esc(ex.title) + '</h3>' +
+            '<p class="exercise-desc">' + esc(ex.description) + '</p>' +
+
+            '<div class="audio-wrap">' +
+                '<div class="audio-icon"><i class="fas fa-play"></i></div>' +
+                '<audio id="audio_' + ex.id + '" src="' + ex.audioUrl + '" controls preload="metadata"></audio>' +
+            '</div>' +
+
+            '<div class="progress-wrap">' +
+                '<div class="progress-bar"><div class="progress-fill" id="progress_' + ex.id + '"></div></div>' +
+                '<span class="progress-text" id="progressText_' + ex.id + '">0/' + qCount + '</span>' +
+            '</div>' +
+
+            '<div class="questions-list" id="questions_' + ex.id + '">' + questionsHtml + '</div>' +
+
+            '<button class="check-btn" data-check="' + ex.id + '">' +
+                '<i class="fas fa-check-circle"></i> Check Answers' +
+            '</button>' +
+
+            '<div class="score-display" id="score_' + ex.id + '"></div>' +
+        '</div>';
+    }).join('');
+
+    // Init state
+    LISTENING_DATA.forEach(function(ex) {
+        selectedAnswers[ex.id] = {};
+        ex.questions.forEach(function(q) {
+            selectedAnswers[ex.id][q.id] = null;
+        });
+    });
+}
+
+/* ============================================================
+   PROGRESS
+   ============================================================ */
+function updateProgress(exId) {
+    var ex = LISTENING_DATA.find(function(e) { return e.id === exId; });
+    if (!ex) return;
+    var answered = ex.questions.filter(function(q) {
+        return selectedAnswers[exId][q.id] !== null;
+    }).length;
+    var total = ex.questions.length;
+    var pct = (answered / total) * 100;
+    var bar = document.getElementById('progress_' + exId);
+    var text = document.getElementById('progressText_' + exId);
+    if (bar) bar.style.width = pct + '%';
+    if (text) text.textContent = answered + '/' + total;
+}
+
+/* ============================================================
+   SELECT OPTION
+   ============================================================ */
+function selectOption(exId, qId, optText) {
+    var container = document.querySelector('#q_' + exId + '_' + qId);
+    if (!container) return;
+
+    var options = container.querySelectorAll('.option');
+    options.forEach(function(opt) {
+        opt.classList.remove('selected', 'correct', 'wrong');
+    });
+
+    options.forEach(function(opt) {
+        if (opt.getAttribute('data-opt') === optText) {
+            opt.classList.add('selected');
+        }
+    });
+
+    selectedAnswers[exId][qId] = optText;
+
+    var fb = document.getElementById('feedback_' + exId + '_' + qId);
+    if (fb) { fb.className = 'feedback'; fb.textContent = ''; }
+
+    updateProgress(exId);
+}
+
+/* ============================================================
+   CHECK ANSWERS
+   ============================================================ */
+function checkAnswers(exId) {
+    var exercise = LISTENING_DATA.find(function(e) { return e.id === exId; });
+    if (!exercise) return;
+
+    var btn = document.querySelector('[data-check="' + exId + '"]');
+    if (btn) btn.disabled = true;
+
+    var allAnswered = true;
+    var correctCount = 0;
+    var total = exercise.questions.length;
+
+    exercise.questions.forEach(function(q) {
+        var selected = selectedAnswers[exId] ? selectedAnswers[exId][q.id] : null;
+        var container = document.querySelector('#q_' + exId + '_' + q.id);
+        if (!container) return;
+
+        var options = container.querySelectorAll('.option');
+        var fb = document.getElementById('feedback_' + exId + '_' + q.id);
+
+        options.forEach(function(opt) {
+            opt.classList.remove('selected', 'correct', 'wrong');
+        });
+
+        if (!selected) {
+            allAnswered = false;
+            if (fb) {
+                fb.className = 'feedback show warn';
+                fb.innerHTML = '<i class="fas fa-exclamation-triangle"></i> Please select an answer.';
+            }
+            return;
+        }
+
+        var isCorrect = selected === q.correct;
+        if (isCorrect) correctCount++;
+
+        options.forEach(function(opt) {
+            var optText = opt.getAttribute('data-opt');
+            if (optText === q.correct) {
+                opt.classList.add('correct');
+            } else if (optText === selected && !isCorrect) {
+                opt.classList.add('wrong');
+            }
+        });
+
+        if (fb) {
+            if (isCorrect) {
+                fb.className = 'feedback show ok';
+                fb.innerHTML = '<i class="fas fa-check-circle"></i> Correct!';
+            } else {
+                fb.className = 'feedback show bad';
+                fb.innerHTML = '<i class="fas fa-times-circle"></i> Incorrect. Correct answer: ' + esc(q.correct);
+            }
+        }
+    });
+
+    // Score display
+    var scoreEl = document.getElementById('score_' + exId);
+    if (scoreEl) {
+        var pct = Math.round((correctCount / total) * 100);
+        var emoji, label, cls;
+        if (!allAnswered) {
+            emoji = '⚠️'; label = 'Some questions unanswered';
+            cls = 'medium';
+        } else if (pct >= 80) {
+            emoji = '🎉'; label = 'Excellent work!'; cls = 'good';
+        } else if (pct >= 50) {
+            emoji = '👍'; label = 'Good effort — keep practicing!'; cls = 'medium';
+        } else {
+            emoji = '📚'; label = 'Review the audio and try again.'; cls = 'poor';
+        }
+        scoreEl.className = 'score-display show ' + cls;
+        scoreEl.innerHTML =
+            '<div class="score-emoji">' + emoji + '</div>' +
+            '<div class="score-value">' + correctCount + ' / ' + total + ' &nbsp;·&nbsp; ' + pct + '%</div>' +
+            '<div class="score-label">' + label + '</div>';
+    }
+
+    setTimeout(function() {
+        if (btn) btn.disabled = false;
+    }, 800);
+}
+
+/* ============================================================
+   EVENT DELEGATION
+   ============================================================ */
+document.addEventListener('click', function(e) {
+    // Option click
+    var opt = e.target.closest('.option');
+    if (opt) {
+        var exId = parseInt(opt.getAttribute('data-ex'));
+        var qId = parseInt(opt.getAttribute('data-qid'));
+        var optText = opt.getAttribute('data-opt');
+        selectOption(exId, qId, optText);
+        return;
+    }
+
+    // Check button
+    var checkBtn = e.target.closest('[data-check]');
+    if (checkBtn) {
+        var id = parseInt(checkBtn.getAttribute('data-check'));
+        checkAnswers(id);
+        return;
+    }
+});
+
+/* ============================================================
+   INIT
+   ============================================================ */
+document.addEventListener('DOMContentLoaded', function() {
+    document.getElementById('regularCount').textContent = LISTENING_DATA.length;
+    renderListening();
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+<meta name="theme-color" content="#050b18">
+<meta name="robots" content="noindex, nofollow">
+<title>MEPT Hot Topics – MEPT Master Hub</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+<!-- LOGIN GUARD -->
+<script>
+(function() {
+  document.documentElement.style.visibility = 'hidden';
+  var raw = localStorage.getItem('mept_session');
+  var session = null;
+  try { session = raw ? JSON.parse(raw) : null; } catch (e) {}
+  if (!session || !session.username) {
+    window.location.replace('login.html');
+  } else {
+    document.documentElement.style.visibility = 'visible';
+  }
+})();
+</script>
+
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+:root {
+  --bg: #050b18;
+  --card: rgba(255,255,255,.055);
+  --border: rgba(255,255,255,.12);
+  --sky: #38bdf8; --cyan: #06b6d4; --blue: #3b82f6;
+  --gold: #f59e0b; --gold-l: #fbbf24;
+  --green: #22c55e; --red: #ef4444;
+  --purple: #a78bfa; --purple-d: #7c3aed;
+  --text: #eef2ff; --muted: #8fa6c4; --soft: #c4d2e8;
+}
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  font-family: 'Segoe UI','Myanmar Text',system-ui,-apple-system,sans-serif;
+  background: radial-gradient(circle at 15% 0%, #0f2350 0%, #05101f 70%, #050b18 100%);
+  min-height: 100vh; padding: 12px 10px 24px; color: var(--text); line-height: 1.6;
+  padding-bottom: calc(24px + env(safe-area-inset-bottom));
+}
+body::before, body::after {
+  content: ""; position: fixed; border-radius: 50%; filter: blur(90px);
+  opacity: .22; pointer-events: none; z-index: 0;
+}
+body::before { width: 320px; height: 320px; background: #1d4ed8; top: -120px; left: -100px; }
+body::after { width: 300px; height: 300px; background: #0891b2; bottom: -120px; right: -100px; }
+
+.app { max-width: 780px; margin: 0 auto; position: relative; z-index: 1; }
+
+/* HEADER */
+.app-header {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 12px 14px; margin-bottom: 14px;
+  background: rgba(255,255,255,.06); border: 1px solid var(--border);
+  border-radius: 16px; backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+}
+.app-title { display: flex; align-items: center; gap: 9px; }
+.app-title i { color: var(--gold-l); font-size: 18px; }
+.app-title h1 { font-size: 16px; color: #fff; font-weight: 800; }
+.icon-btn {
+  width: 38px; height: 38px; border-radius: 50%;
+  background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.15);
+  color: #fff; display: inline-flex; align-items: center; justify-content: center;
+  text-decoration: none; font-size: 14px; transition: all .2s;
+}
+.icon-btn:active { transform: scale(.92); background: rgba(255,255,255,.15); }
+
+/* NOTICE */
+.notice {
+  display: flex; gap: 10px; padding: 12px 14px;
+  background: rgba(245,158,11,.08);
+  border: 1px solid rgba(245,158,11,.25);
+  border-left: 3px solid var(--gold);
+  border-radius: 12px; margin-bottom: 16px;
+  font-size: 11.5px; color: #d4def0; line-height: 1.7;
+}
+.notice i { color: var(--gold-l); font-size: 15px; flex-shrink: 0; margin-top: 2px; }
+.notice b { color: #fcd34d; }
+
+/* CATEGORY GRID */
+.cat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-bottom: 20px;
+}
+@media (min-width: 560px) {
+  .cat-grid { grid-template-columns: repeat(4, 1fr); }
+}
+.cat-box {
+  padding: 16px 10px 14px;
+  border-radius: 16px;
+  background: rgba(255,255,255,.045);
+  border: 1.5px solid rgba(255,255,255,.1);
+  text-align: center;
+  cursor: pointer;
+  transition: all .25s ease;
+  position: relative;
+  overflow: hidden;
+  font-family: inherit;
+  color: inherit;
+}
+.cat-box::before {
+  content: ""; position: absolute; inset: 0;
+  background: var(--cat-grad); opacity: 0; transition: opacity .25s;
+  z-index: 0;
+}
+.cat-box > * { position: relative; z-index: 1; }
+.cat-box:active { transform: scale(.96); }
+.cat-box .cat-icon {
+  font-size: 24px; margin-bottom: 7px;
+  color: var(--cat-color); display: block; transition: color .25s;
+}
+.cat-box .cat-name {
+  font-size: 12px; font-weight: 800; color: #fff;
+  margin-bottom: 2px; letter-spacing: .2px;
+}
+.cat-box .cat-count {
+  font-size: 10px; color: var(--muted); font-weight: 700;
+  transition: color .25s;
+}
+.cat-box.active {
+  border-color: transparent;
+  box-shadow: 0 10px 26px -12px var(--cat-color);
+}
+.cat-box.active::before { opacity: 1; }
+.cat-box.active .cat-icon { color: #081328; }
+.cat-box.active .cat-name,
+.cat-box.active .cat-count { color: #081328; }
+
+.cat-general { --cat-color: var(--purple); --cat-grad: linear-gradient(135deg, #a78bfa, #7c3aed); }
+.cat-picture { --cat-color: var(--gold); --cat-grad: linear-gradient(135deg, #fbbf24, #d97706); }
+.cat-debate  { --cat-color: var(--sky);  --cat-grad: linear-gradient(135deg, #38bdf8, #06b6d4); }
+.cat-opinion { --cat-color: var(--green);--cat-grad: linear-gradient(135deg, #4ade80, #16a34a); }
+
+/* SECTION HEADER */
+.section-header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 12px; padding: 0 2px;
+}
+.section-title {
+  font-size: 15px; font-weight: 800; color: #fff;
+  display: flex; align-items: center; gap: 8px;
+}
+.section-title i { color: var(--gold-l); font-size: 14px; }
+.section-count {
+  font-size: 11px; font-weight: 700; color: var(--muted);
+  background: rgba(255,255,255,.06); padding: 3px 10px;
+  border-radius: 100px;
+}
+
+/* TOPIC CARDS */
+.topic-list { display: flex; flex-direction: column; gap: 12px; }
+.topic-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 16px; padding: 16px;
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  position: relative; overflow: hidden;
+  animation: fadeUp .35s ease both;
+}
+@keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+.topic-card::before {
+  content: ""; position: absolute; top: 0; left: 0; bottom: 0; width: 3px;
+  background: var(--accent);
+}
+.topic-card.cat-general { --accent: linear-gradient(180deg, #a78bfa, #7c3aed); }
+.topic-card.cat-picture { --accent: linear-gradient(180deg, #fbbf24, #d97706); }
+.topic-card.cat-debate  { --accent: linear-gradient(180deg, #38bdf8, #06b6d4); }
+.topic-card.cat-opinion { --accent: linear-gradient(180deg, #4ade80, #16a34a); }
+
+.topic-meta {
+  display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 9px;
+}
+.tag-cat {
+  font-size: 9.5px; font-weight: 800; padding: 3px 10px;
+  border-radius: 100px; letter-spacing: .4px; text-transform: uppercase;
+}
+.cat-general .tag-cat { background: rgba(167,139,250,.18); color: #c4b5fd; border: 1px solid rgba(167,139,250,.4); }
+.cat-picture .tag-cat { background: rgba(245,158,11,.18); color: var(--gold-l); border: 1px solid rgba(245,158,11,.4); }
+.cat-debate .tag-cat  { background: rgba(59,130,246,.18); color: #93c5fd; border: 1px solid rgba(59,130,246,.4); }
+.cat-opinion .tag-cat { background: rgba(34,197,94,.18); color: #86efac; border: 1px solid rgba(34,197,94,.4); }
+.tag-type {
+  font-size: 9.5px; font-weight: 700; padding: 3px 10px;
+  border-radius: 100px; background: rgba(255,255,255,.06);
+  color: var(--muted);
+}
+
+.topic-title {
+  font-size: 15.5px; font-weight: 800; color: #fff;
+  line-height: 1.4; margin-bottom: 4px;
+}
+.topic-title-my {
+  font-size: 12px; font-weight: 600; color: var(--sky);
+  line-height: 1.5; margin-bottom: 12px;
+}
+
+.q-box {
+  background: rgba(255,255,255,.035);
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 11px; padding: 10px 12px; margin-bottom: 11px;
+}
+.q-box-label {
+  font-size: 9.5px; font-weight: 800; color: #7dd3fc;
+  text-transform: uppercase; letter-spacing: 1.2px;
+  margin-bottom: 6px; display: flex; align-items: center; gap: 5px;
+}
+.q-box ul { list-style: none; display: flex; flex-direction: column; gap: 4px; }
+.q-box li {
+  font-size: 12px; color: #d4def0;
+  padding-left: 15px; position: relative; line-height: 1.6;
+}
+.q-box li::before {
+  content: "▸"; position: absolute; left: 2px;
+  color: var(--sky); font-weight: 800; font-size: 10px; top: 3px;
+}
+
+.toggle-btn {
+  width: 100%; padding: 11px 16px;
+  background: linear-gradient(120deg, #3b82f6, #06b6d4);
+  border: none; color: #fff; border-radius: 100px;
+  font-size: 12.5px; font-weight: 800; font-family: inherit;
+  cursor: pointer; display: inline-flex; align-items: center;
+  justify-content: center; gap: 6px; min-height: 42px;
+  box-shadow: 0 8px 18px -8px rgba(59,130,246,.9);
+  transition: all .2s;
+}
+.toggle-btn:active { transform: scale(.97); }
+.toggle-btn.showing {
+  background: rgba(255,255,255,.08);
+  border: 1px solid rgba(255,255,255,.18);
+  box-shadow: none;
+}
+
+.answer-panel {
+  display: none; margin-top: 11px;
+  background: rgba(255,255,255,.03);
+  border: 1px solid rgba(56,189,248,.22);
+  border-radius: 12px; padding: 12px;
+}
+.answer-panel.show { display: block; animation: slideIn .28s ease; }
+@keyframes slideIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+
+.lang-tabs { display: flex; gap: 5px; margin-bottom: 10px; }
+.lang-tab {
+  flex: 1; padding: 7px 10px;
+  background: rgba(255,255,255,.04);
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 8px; color: var(--muted);
+  font-size: 11px; font-weight: 800; font-family: inherit;
+  cursor: pointer; transition: all .2s;
+}
+.lang-tab.active {
+  background: linear-gradient(120deg, #3b82f6, #06b6d4);
+  color: #fff; border-color: transparent;
+}
+.lang-content { display: none; }
+.lang-content.active { display: block; }
+.lang-content p {
+  font-size: 13px; color: #d4def0; line-height: 1.85;
+}
+.lang-content.mm p { color: #e5dcc4; }
+
+.tip-box {
+  margin-top: 10px; padding: 9px 12px;
+  background: rgba(34,197,94,.07);
+  border-left: 3px solid var(--green);
+  border-radius: 8px;
+  font-size: 11px; color: #bbf7d0; line-height: 1.65;
+}
+.tip-box b { color: #86efac; }
+
+.footer {
+  margin-top: 24px; padding: 18px 0;
+  border-top: 1px solid rgba(255,255,255,.08);
+  text-align: center; font-size: 11px; color: var(--muted);
+}
+.footer b { color: var(--sky); }
+
+@media (max-width: 360px) {
+  .cat-box { padding: 13px 8px 12px; }
+  .cat-box .cat-icon { font-size: 20px; }
+  .cat-box .cat-name { font-size: 11px; }
+  .topic-title { font-size: 14.5px; }
+  .topic-card { padding: 14px; }
+}
+</style>
+</head>
+<body>
+
+<div class="app">
+
+  <!-- HEADER -->
+  <header class="app-header">
+    <div class="app-title">
+      <i class="fas fa-fire"></i>
+      <h1>MEPT Hot Topics</h1>
+    </div>
+    <a href="dashboard.html" class="icon-btn" title="Back">
+      <i class="fas fa-arrow-left"></i>
+    </a>
+  </header>
+
+  <!-- NOTICE -->
+  <div class="notice">
+    <i class="fas fa-fire"></i>
+    <div>
+      These are <b>hot topics</b> being actively discussed among MEPT students — trending among students, their friends, and study groups. They are <b>not official MEPT exam questions</b> and <b>not affiliated with any exam center</b>.
+    </div>
+  </div>
+
+  <!-- 4 CATEGORY BOXES -->
+  <div class="cat-grid" id="catGrid">
+    <button class="cat-box cat-general active" data-cat="general">
+      <i class="fas fa-user-circle cat-icon"></i>
+      <div class="cat-name">General Info</div>
+      <div class="cat-count" id="cntGeneral">0 topics</div>
+    </button>
+    <button class="cat-box cat-picture" data-cat="picture">
+      <i class="fas fa-image cat-icon"></i>
+      <div class="cat-name">Picture</div>
+      <div class="cat-count" id="cntPicture">0 topics</div>
+    </button>
+    <button class="cat-box cat-debate" data-cat="debate">
+      <i class="fas fa-gavel cat-icon"></i>
+      <div class="cat-name">Debate</div>
+      <div class="cat-count" id="cntDebate">0 topics</div>
+    </button>
+    <button class="cat-box cat-opinion" data-cat="opinion">
+      <i class="fas fa-comment-dots cat-icon"></i>
+      <div class="cat-name">Opinion</div>
+      <div class="cat-count" id="cntOpinion">0 topics</div>
+    </button>
+  </div>
+
+  <!-- SECTION HEADER -->
+  <div class="section-header">
+    <div class="section-title">
+      <i class="fas fa-list-ul"></i>
+      <span id="sectionName">General Information</span>
+    </div>
+    <span class="section-count" id="sectionCount">0 topics</span>
+  </div>
+
+  <!-- TOPIC LIST -->
+  <div class="topic-list" id="topicList"></div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <b>MEPT Master Hub</b> · Hot Topics · Independent Self-Study
+  </div>
+
+</div>
+
+<script>
+/* =========================================================
+   TOPICS DATA
+   ========================================================= */
+var TOPICS = [
+
+  /* ==================== GENERAL INFORMATION (8) ==================== */
+  {
+    id:1, cat:'general', type:'Speaking',
+    title:'Introduce Yourself',
+    titleMy:'ကိုယ်ရေးအကြောင်း မိတ်ဆက်',
+    parts:[
+      'What is your name? / နာမည်ဘယ်လိုခေါ်လဲ?',
+      'How old are you? / အသက်ဘယ်လောက်လဲ?',
+      'Where are you from? / ဘယ်ကလာလဲ?',
+      'What do you do? / ဘာအလုပ်လုပ်လဲ?'
+    ],
+    en:'Good morning. My name is Aung Ko, and I am 24 years old. I am from Yangon, Myanmar. Currently, I am studying maritime engineering at a maritime academy, and I will graduate next year. In my free time, I enjoy reading books, playing football, and learning English. I am a friendly, hardworking person, and I always try to improve myself both personally and professionally.',
+    my:'မင်္ဂလာပါ။ ကျွန်တော့်နာမည်က အောင်ကိုပါ၊ အသက် ၂၄ နှစ်ပါ။ မြန်မာနိုင်ငံ၊ ရန်ကုန်ကလာတာပါ။ လက်ရှိ ရေကြောင်းအင်ဂျင်နီယာဘာသာရပ်ကို ရေကြောင်းသင်တန်းကျောင်းမှာ သင်ယူနေပြီး နောက်နှစ်မှာ ဘွဲ့ရမှာပါ။ အားလပ်ချိန်မှာ စာအုပ်ဖတ်တာ၊ ဘောလုံးကစားတာနဲ့ အင်္ဂလိပ်စာလေ့လာတာကို နှစ်သက်ပါတယ်။ ကျွန်တော်က ဖော်ရွေပြီး အလုပ်ကြိုးစားတဲ့သူပါ။ ကိုယ်ရေးကိုယ်တာရော အလုပ်အကိုင်ပါ တိုးတက်အောင် အမြဲကြိုးစားပါတယ်။'
+  },
+  {
+    id:2, cat:'general', type:'Speaking',
+    title:'My Hometown',
+    titleMy:'ကျွန်ုပ်၏ ဇာတိမြို့',
+    parts:[
+      'Where is your hometown?',
+      'What is it famous for?',
+      'What do you like about it?'
+    ],
+    en:'My hometown is Yangon, the largest city in Myanmar. It is famous for the Shwedagon Pagoda, colonial-era buildings, and delicious street food such as Mohinga and Shan noodles. What I love most about Yangon is the mix of old and new — modern shopping malls stand beside historic temples. The people are warm and helpful, and the city always feels alive. However, traffic congestion is a challenge, especially during rush hours.',
+    my:'ကျွန်တော့်ဇာတိမြို့က မြန်မာနိုင်ငံရဲ့ အကြီးဆုံးမြို့ဖြစ်တဲ့ ရန်ကုန်ပါ။ ရွှေတိဂုံစေတီတော်၊ ကိုလိုနီခေတ် အဆောက်အအုံတွေနဲ့ မုန့်ဟင်းခါး၊ ရှမ်းခေါက်ဆွဲလို အရသာရှိတဲ့ လမ်းဘေးအစားအစာတွေအတွက် ကျော်ကြားပါတယ်။ ရန်ကုန်မှာ အဟောင်းနဲ့ အသစ် ရောနှောနေတာကို အကြိုက်ဆုံးပါ။ ခေတ်မီဈေးဝယ်စင်တာတွေက သမိုင်းဝင်ဘုရားကျောင်းတွေဘေးမှာ ရှိနေတယ်။ လူတွေက ဖော်ရွေပြီး ကူညီတတ်ပါတယ်။ မြို့က အမြဲရှင်သန်နေသလိုပါပဲ။ ဒါပေမယ့် အထူးသဖြင့် အလုပ်ချိန်တွေမှာ ယာဉ်ကြောပိတ်ဆို့မှုက စိန်ခေါ်မှုတစ်ခုပါ။'
+  },
+  {
+    id:3, cat:'general', type:'Speaking',
+    title:'Education & Qualifications',
+    titleMy:'ပညာအရည်အချင်း',
+    parts:[
+      'What is your education level?',
+      'What was your major?',
+      'Why did you choose it?'
+    ],
+    en:'I have completed my Bachelor of Engineering degree with a major in Marine Engineering. I chose this field because I have always been passionate about machines and ships. During my studies, I gained both theoretical knowledge and practical skills through laboratory work, internships, and team projects. My education has prepared me to think critically, solve problems, and communicate effectively — skills that are essential in the maritime industry.',
+    my:'ကျွန်တော် ရေကြောင်းအင်ဂျင်နီယာဘာသာရပ်ဖြင့် အင်ဂျင်နီယာဘွဲ့ကို ရရှိထားပါတယ်။ စက်တွေနဲ့ သင်္ဘောတွေကို ငယ်စဉ်ကတည်းက စိတ်ဝင်စားခဲ့လို့ ဒီနယ်ပယ်ကို ရွေးချယ်ခဲ့တာပါ။ ပညာသင်ကြားစဉ်မှာ ဓာတ်ခွဲခန်းအလုပ်၊ အလုပ်သင်နဲ့ အဖွဲ့လိုက်ပရောဂျက်တွေကနေ သီအိုရီအသိပညာရော လက်တွေ့ကျွမ်းကျင်မှုပါ ရရှိခဲ့ပါတယ်။ ကျွန်တော့်ပညာရေးက ဝေဖန်စဉ်းစားတာ၊ ပြဿနာဖြေရှင်းတာနဲ့ ထိရောက်စွာဆက်သွယ်တာတွေကို ပြင်ဆင်ပေးခဲ့ပါတယ်။ ဒါတွေက ရေကြောင်းလုပ်ငန်းမှာ မရှိမဖြစ်လိုအပ်တဲ့ ကျွမ်းကျင်မှုတွေပါ။'
+  },
+  {
+    id:4, cat:'general', type:'Speaking',
+    title:'Work & Career Goals',
+    titleMy:'အလုပ်နှင့် အသက်မွေးဝမ်းကျောင်း ရည်မှန်းချက်',
+    parts:[
+      'What is your current job?',
+      'What are your future goals?',
+      'How will you achieve them?'
+    ],
+    en:'Currently, I work as a junior marine engineer on a cargo ship. My main responsibilities include maintaining engine systems, monitoring fuel consumption, and assisting senior engineers during inspections. In the future, I aim to become a chief engineer and eventually lead my own engineering team. To achieve this, I plan to gain more sea experience, pursue professional certifications, and continue developing both my technical and leadership skills.',
+    my:'လက်ရှိ ကျွန်တော်က ကုန်တင်သင်္ဘောတစ်စီးမှာ အငယ်တန်း ရေကြောင်းအင်ဂျင်နီယာအဖြစ် အလုပ်လုပ်ပါတယ်။ အဓိကတာဝန်တွေက အင်ဂျင်စနစ်တွေ ထိန်းသိမ်းတာ၊ လောင်စာဆီသုံးစွဲမှုကို စောင့်ကြည့်တာနဲ့ စစ်ဆေးမှုတွေမှာ အကြီးတန်းအင်ဂျင်နီယာတွေကို ကူညီတာတွေ ပါဝင်ပါတယ်။ အနာဂတ်မှာ ပင်မအင်ဂျင်နီယာဖြစ်ပြီး ကိုယ်ပိုင်အင်ဂျင်နီယာအဖွဲ့ကို ဦးဆောင်ချင်ပါတယ်။ အဲဒါအတွက် ပင်လယ်အတွေ့အကြုံပိုရအောင်၊ ပရော်ဖက်ရှင်နယ်လက်မှတ်တွေ ရယူအောင်နဲ့ နည်းပညာရော ခေါင်းဆောင်မှုစွမ်းရည်ပါ ဆက်လက်ဖွံ့ဖြိုးအောင် လုပ်သွားမှာပါ။'
+  },
+  {
+    id:5, cat:'general', type:'Speaking',
+    title:'Family & Friends',
+    titleMy:'မိသားစုနှင့် မိတ်ဆွေများ',
+    parts:[
+      'Can you describe your family?',
+      'Do you have close friends?',
+      'Why are they important?'
+    ],
+    en:'I come from a family of five members — my parents, my two younger sisters, and me. My father is a teacher and my mother is a nurse. My family is very supportive; they always encourage me to achieve my goals. I also have a small group of close friends who I can trust and rely on. For me, family and friends are the foundation of happiness and success. They give me strength during hard times and celebrate with me during good times.',
+    my:'ကျွန်တော့်မိသားစုမှာ ငါးယောက်ရှိပါတယ် — မိဘနှစ်ပါး၊ ညီမနှစ်ယောက်နဲ့ ကျွန်တော်ပါ။ အဖေက ဆရာ၊ အမေက သူနာပြုပါ။ မိသားစုက အလွန်အားပေးတတ်ပါတယ်။ ကျွန်တော့်ပန်းတိုင်တွေ အောင်မြင်အောင် အမြဲအားပေးပါတယ်။ ယုံကြည်စိတ်ချရတဲ့ ရင်းနှီးတဲ့မိတ်ဆွေအနည်းငယ်လည်း ရှိပါတယ်။ ကျွန်တော့်အတွက် မိသားစုနဲ့ မိတ်ဆွေတွေက ပျော်ရွှင်မှုနဲ့ အောင်မြင်မှုရဲ့ အခြေခံအုတ်မြစ်ပါ။ ခက်ခဲတဲ့အချိန်တွေမှာ ခွန်အားပေးပြီး ကောင်းတဲ့အချိန်တွေမှာ အတူကျင်းပပေးပါတယ်။'
+  },
+  {
+    id:6, cat:'general', type:'Speaking',
+    title:'Daily Routine & Hobbies',
+    titleMy:'နေ့စဉ်လုပ်ငန်းစဉ်နှင့် ဝါသနာများ',
+    parts:[
+      'What is your typical day like?',
+      'What do you do in your free time?',
+      'Why do you enjoy these activities?'
+    ],
+    en:'I usually wake up at 6 AM and start my day with light exercise and breakfast. Then I attend classes or go to work from 8 AM to 5 PM. In the evening, I enjoy reading, listening to music, or spending time with friends. On weekends, I love traveling and exploring new places. These activities help me relax, recharge, and maintain a healthy work-life balance. They also keep me motivated and positive throughout the week.',
+    my:'ကျွန်တော် များသောအားဖြင့် မနက် ၆ နာရီ နိုးပြီး လေ့ကျင့်ခန်းပေါ့ပါးစွာလုပ်ကာ မနက်စာစားပြီး နေ့ကို စတင်ပါတယ်။ ပြီးရင် မနက် ၈ နာရီကနေ ညနေ ၅ နာရီထိ အတန်းတက်တာ ဒါမှမဟုတ် အလုပ်သွားတာလုပ်ပါတယ်။ ညနေမှာ စာဖတ်တာ၊ သီချင်းနားထောင်တာ ဒါမှမဟုတ် မိတ်ဆွေတွေနဲ့ အချိန်ဖြုန်းတာကို နှစ်သက်ပါတယ်။ စနေ၊ တနင်္ဂနွေမှာ ခရီးသွားတာနဲ့ နေရာသစ်တွေ ရှာဖွေတာကို ကြိုက်ပါတယ်။ ဒီလှုပ်ရှားမှုတွေက အနားယူဖို့၊ စွမ်းအင်ပြန်ဖြည့်ဖို့နဲ့ ကျန်းမာတဲ့ အလုပ်-ဘဝ ဟန်ချက်ကို ထိန်းသိမ်းဖို့ ကူညီပါတယ်။ တစ်ပတ်လုံး စိတ်အားတက်ကြွပြီး အပြုသဘောဆောင်နေဖို့လည်း ကူညီပါတယ်။'
+  },
+  {
+    id:7, cat:'general', type:'Speaking',
+    title:'Favourite Food & Places',
+    titleMy:'အကြိုက်ဆုံး အစားအစာနှင့် နေရာများ',
+    parts:[
+      'What is your favourite food?',
+      'Why do you like it?',
+      'What places do you recommend?'
+    ],
+    en:'My favourite food is Mohinga, a traditional Myanmar fish noodle soup. It is flavorful, healthy, and reminds me of home. As for places, I highly recommend visiting Bagan, which has thousands of ancient temples, and Inle Lake, where you can see floating gardens and traditional crafts. Both places are peaceful and culturally rich. They offer visitors a perfect blend of history, nature, and local life.',
+    my:'ကျွန်တော့်အကြိုက်ဆုံး အစားအစာက မုန့်ဟင်းခါးပါ။ ရိုးရာမြန်မာ ငါးခေါက်ဆွဲဟင်းချိုပါ။ အရသာရှိပြီး ကျန်းမာရေးနဲ့ညီညွတ်ကာ အိမ်ကို သတိရစေပါတယ်။ နေရာတွေအတွက်ကတော့ ရှေးဟောင်းဘုရားပေါင်းထောင်ချီရှိတဲ့ ပုဂံနဲ့ ရေပေါ်ဥယျာဉ်တွေ၊ ရိုးရာလက်မှုပညာတွေ တွေ့နိုင်တဲ့ အင်းလေးကန်ကို အထူးအကြံပြုချင်ပါတယ်။ နှစ်နေရာလုံးက ငြိမ်းချမ်းပြီး ယဉ်ကျေးမှုကြွယ်ဝပါတယ်။ သမိုင်း၊ သဘာဝနဲ့ ဒေသခံဘဝကို ပြည့်ပြည့်စုံစုံ ပေါင်းစပ်ပေးထားပါတယ်။'
+  },
+  {
+    id:8, cat:'general', type:'Speaking',
+    title:'Travel Plans & Foreign Countries',
+    titleMy:'ခရီးသွားအစီအစဉ်နှင့် နိုင်ငံခြား',
+    parts:[
+      'Which country do you want to visit?',
+      'Why do you want to go there?',
+      'What would you like to do there?'
+    ],
+    en:'I would love to visit Japan because I am fascinated by its blend of ancient traditions and modern technology. I want to see the cherry blossoms in spring, visit historic temples such as Senso-ji, and try authentic Japanese cuisine. I also believe that traveling abroad will help me grow personally and improve my communication skills. Experiencing a different culture would broaden my perspective and give me new ideas to bring back home.',
+    my:'ဂျပန်ကို သွားရောက်လည်ပတ်ချင်ပါတယ်။ ရှေးရိုးဓလေ့တွေနဲ့ ခေတ်မီနည်းပညာတွေ ပေါင်းစပ်ထားမှုကို စွဲဆောင်မိလို့ပါ။ နွေဦးရာသီမှာ ချယ်ရီပန်းတွေ မြင်ချင်တယ်၊ ဆန်ဆိုးဂျိလို သမိုင်းဝင်ဘုရားကျောင်းတွေ သွားချင်တယ်၊ ဂျပန်အစားအစာစစ်စစ်ကို မြည်းစမ်းချင်တယ်။ နိုင်ငံခြားခရီးသွားတာက ကိုယ်ရေးကိုယ်တာ ကြီးထွားမှုနဲ့ ဆက်သွယ်ရေးစွမ်းရည်ကို တိုးတက်စေမယ်လို့လည်း ယုံကြည်ပါတယ်။ မတူညီတဲ့ ယဉ်ကျေးမှုကို တွေ့ကြုံခြင်းက ကျွန်တော့်အမြင်ကို ကျယ်ပြန့်စေပြီး အိမ်ပြန်ရောက်တဲ့အခါ ယူဆောင်လာနိုင်တဲ့ အကြံအစည်အသစ်တွေ ရစေမှာပါ။'
+  },
+
+  /* ==================== PICTURE DESCRIPTION (11) ==================== */
+  {
+    id:9, cat:'picture', type:'Picture',
+    title:'World Map & Geography',
+    titleMy:'ကမ္ဘာ့မြေပုံနှင့် ပထဝီဝင်',
+    parts:[
+      'What do you see on the map?',
+      'Where is Myanmar located?',
+      'Why is its location important?'
+    ],
+    en:'On the world map, I can see all seven continents and five oceans. Myanmar is located in Southeast Asia, bordered by India, Bangladesh, China, Laos, and Thailand. It has a long coastline along the Bay of Bengal and the Andaman Sea. Myanmar has a strategic location between South and East Asia, which makes it important for regional trade and shipping routes. The country is also rich in natural resources such as gas, timber, and minerals.',
+    my:'ကမ္ဘာ့မြေပုံပေါ်မှာ တိုက်ကြီးခုနစ်တိုက်နဲ့ သမုဒ္ဒရာငါးခုကို မြင်ရပါတယ်။ မြန်မာနိုင်ငံက အရှေ့တောင်အာရှမှာ တည်ရှိပြီး အိန္ဒိယ၊ ဘင်္ဂလားဒေ့ရှ်၊ တရုတ်၊ လာအိုနဲ့ ထိုင်းနိုင်ငံတို့နဲ့ နယ်နိမိတ်ချင်း ထိစပ်နေပါတယ်။ ဘင်္ဂလားပင်လယ်အော်နဲ့ အန္ဒမာန်ပင်လယ်တို့ဆီ မျက်နှာမူထားတဲ့ ရှည်လျားတဲ့ ကမ်းရိုးတန်းလည်း ရှိပါတယ်။ မြန်မာနိုင်ငံက တောင်အာရှနဲ့ အရှေ့အာရှကြားမှာ ဗျူဟာကျတဲ့တည်နေရာ ရှိတဲ့အတွက် ဒေသတွင်းကုန်သွယ်ရေးနဲ့ သင်္ဘောလမ်းကြောင်းတွေအတွက် အရေးကြီးပါတယ်။ ဓာတ်ငွေ့၊ သစ်နဲ့ ဓာတ်သတ္တုတွေလို သဘာဝအရင်းအမြစ်တွေလည်း ကြွယ်ဝပါတယ်။'
+  },
+  {
+    id:10, cat:'picture', type:'Picture',
+    title:'Safety Training Session',
+    titleMy:'လုံခြုံရေးသင်တန်း',
+    parts:[
+      'What is happening in the picture?',
+      'What are they learning?',
+      'Why is this important?'
+    ],
+    en:'In the picture, a group of workers is attending a safety training session. An instructor is explaining emergency procedures and demonstrating how to use safety equipment such as fire extinguishers and life jackets. This training is essential because it prepares workers for emergencies, prevents accidents, and saves lives. In maritime and industrial settings, safety training is mandatory — everyone must know how to respond to fires, evacuations, or injuries before a real emergency occurs.',
+    my:'ပုံထဲမှာ အလုပ်သမားအုပ်စုတစ်စု လုံခြုံရေးသင်တန်းတက်ရောက်နေတာကို မြင်ရပါတယ်။ သင်တန်းဆရာက အရေးပေါ်လုပ်ထုံးလုပ်နည်းတွေ ရှင်းပြနေပြီး မီးသတ်ဆေးဘူး၊ အသက်ကယ်အင်္ကျီလို ဘေးကင်းရေးပစ္စည်းတွေ ဘယ်လိုသုံးရမလဲ သရုပ်ပြနေပါတယ်။ ဒီသင်တန်းက အလွန်အရေးကြီးပါတယ်။ အလုပ်သမားတွေကို အရေးပေါ်အခြေအနေအတွက် ပြင်ဆင်ပေးပြီး မတော်တဆမှုတွေ ကာကွယ်ကာ အသက်တွေ ကယ်တင်ပေးတယ်။ ရေကြောင်းနဲ့ စက်မှုလုပ်ငန်းတွေမှာ လုံခြုံရေးသင်တန်းက မဖြစ်မနေ လိုအပ်ပါတယ်။ တကယ့်အရေးပေါ်ဖြစ်မလာခင် မီး၊ ရွှေ့ပြောင်းရေး ဒါမှမဟုတ် ထိခိုက်ဒဏ်ရာတွေကို ဘယ်လိုတုံ့ပြန်ရမလဲ လူတိုင်း သိထားရမယ်။'
+  },
+  {
+    id:11, cat:'picture', type:'Picture',
+    title:'Slips, Trips & Falls Prevention',
+    titleMy:'ချော်လဲခြင်းနှင့် ထိခိုက်မှု ကာကွယ်ရေး',
+    parts:[
+      'What causes slips and falls?',
+      'How can we prevent them?',
+      'Why is it important on ships?'
+    ],
+    en:'Slips, trips, and falls are often caused by wet floors, uneven surfaces, poor lighting, and cluttered walkways. To prevent them, we should keep floors clean and dry, place warning signs, wear proper non-slip footwear, and ensure good lighting. On ships, these hazards are especially dangerous because of constant motion, narrow spaces, and heavy equipment. Regular inspections and clear communication between crew members are essential to keep everyone safe.',
+    my:'ချော်လဲခြင်း၊ ထိခိုက်ခြင်းတွေက စိုစွတ်တဲ့ကြမ်းပြင်၊ မညီညာတဲ့မျက်နှာပြင်၊ အလင်းရောင်မကောင်းတာနဲ့ ပစ္စည်းတွေ ရှုပ်ပွနေတဲ့ လမ်းကြားတွေကြောင့် ဖြစ်တတ်ပါတယ်။ ကာကွယ်ဖို့ ကြမ်းပြင်တွေကို သန့်ရှင်းခြောက်သွေ့အောင်ထားခြင်း၊ သတိပေးဆိုင်းဘုတ်တွေ ချထားခြင်း၊ ချော်လဲမှုကာကွယ်တဲ့ ဖိနပ်သင့်တင့်စွာ စီးခြင်းနဲ့ အလင်းရောင်ကောင်းအောင် ထားခြင်းတို့ လုပ်သင့်ပါတယ်။ သင်္ဘောပေါ်မှာ ဒီအန္တရာယ်တွေက ပိုပြီးအန္တရာယ်များပါတယ်။ သင်္ဘောက အမြဲလှုပ်ရှားနေတယ်၊ နေရာကျဉ်းတယ်၊ လေးလံတဲ့စက်ပစ္စည်းတွေ ရှိတယ်။ ပုံမှန်စစ်ဆေးမှုနဲ့ သင်္ဘောသားတွေကြား ရှင်းလင်းတဲ့ဆက်သွယ်မှုက လူတိုင်းကို ဘေးကင်းစေဖို့ မရှိမဖြစ်ပါ။'
+  },
+  {
+    id:12, cat:'picture', type:'Picture',
+    title:'Fire Safety & Extinguisher',
+    titleMy:'မီးဘေးလုံခြုံရေးနှင့် မီးသတ်ဆေးဘူး',
+    parts:[
+      'What do you see in the picture?',
+      'What safety equipment is being used?',
+      'Why is fire safety important?'
+    ],
+    en:'In the picture, a firefighter is using a fire extinguisher to put out a fire. The person is wearing a helmet, protective gloves, and a fire-resistant suit. Fire safety is extremely important because fires can spread quickly and cause serious damage to property and lives. Using the correct extinguisher for the type of fire and following the proper technique — Pull, Aim, Squeeze, Sweep (PASS) — can save lives. Regular fire drills and equipment checks are also essential.',
+    my:'ပုံထဲမှာ မီးသတ်သမားတစ်ယောက် မီးသတ်ဆေးဘူးနဲ့ မီးငြှိမ်းသတ်နေတာကို မြင်ရပါတယ်။ ဦးထုပ်၊ အကာအကွယ်လက်အိတ်နဲ့ မီးမကူးတဲ့ ဝတ်စုံတွေ ဝတ်ထားပါတယ်။ မီးဘေးလုံခြုံရေးက အလွန်အရေးကြီးပါတယ်။ မီးက လျင်မြန်စွာ ပြန့်နိုင်ပြီး ပစ္စည်းဥစ္စာနဲ့ အသက်အိုးအိမ်တွေကို ဆိုးရွားစွာ ထိခိုက်စေနိုင်လို့ပါ။ မီးအမျိုးအစားနဲ့ ကိုက်ညီတဲ့ မီးသတ်ဆေးဘူးကို သုံးပြီး မှန်ကန်တဲ့ နည်းစနစ်ကို လိုက်နာခြင်း — ဆွဲထုတ်ပါ၊ ချိန်ပါ၊ ညှစ်ပါ၊ ဝှေ့ပါ (PASS) — က အသက်တွေ ကယ်တင်နိုင်ပါတယ်။ ပုံမှန် မီးဘေးလေ့ကျင့်ခန်းနဲ့ ပစ္စည်းစစ်ဆေးမှုတွေလည်း မရှိမဖြစ်ပါ။'
+  },
+  {
+    id:13, cat:'picture', type:'Picture',
+    title:'Eating with Hands & Food Culture',
+    titleMy:'လက်နဲ့စားသုံးခြင်းနှင့် အစားအစာယဉ်ကျေးမှု',
+    parts:[
+      'What do you see in the picture?',
+      'How do people eat in your culture?',
+      'What are the advantages of eating with hands?'
+    ],
+    en:'In the picture, a person is eating a meal with their hands. In Myanmar, eating with hands is a common tradition, especially when enjoying rice and curry. It connects us to our culture and is believed to enhance the taste and appreciation of food. Some people say it also improves digestion because we eat more slowly. However, it is very important to wash hands thoroughly before eating to maintain hygiene.',
+    my:'ပုံထဲမှာ လူတစ်ယောက် လက်နဲ့ ထမင်းစားနေတာကို မြင်ရပါတယ်။ မြန်မာနိုင်ငံမှာ လက်နဲ့စားတာက သာမန်ရိုးရာဓလေ့ပါ။ အထူးသဖြင့် ထမင်းနဲ့ ဟင်းတွေ စားတဲ့အခါမှာပါ။ ဒါက ကျွန်တော်တို့ကို ယဉ်ကျေးမှုနဲ့ ချိတ်ဆက်ပေးပြီး အစားအစာရဲ့အရသာနဲ့ တန်ဖိုးကို မြှင့်တင်ပေးတယ်လို့ ယုံကြည်ကြပါတယ်။ ပိုပြီးနှေးနှေးစားဖြစ်လို့ အစာခြေစနစ်ကိုလည်း တိုးတက်စေတယ်လို့ တချို့က ဆိုပါတယ်။ ဒါပေမယ့် သန့်ရှင်းရေးအတွက် မစားခင်မှာ လက်ကို သေချာဆေးကြောဖို့ အလွန်အရေးကြီးပါတယ်။'
+  },
+  {
+    id:14, cat:'picture', type:'Picture',
+    title:'Favourite Restaurant & Dining',
+    titleMy:'အကြိုက်ဆုံး စားသောက်ဆိုင်နှင့် ထမင်းစားခြင်း',
+    parts:[
+      'What is your favourite restaurant?',
+      'What do you usually order there?',
+      'Why do you like that restaurant?'
+    ],
+    en:'My favourite restaurant is a small family-run place near my home that serves authentic Myanmar cuisine. I usually order Mohinga or chicken curry with rice because they are my favourite dishes. I like this restaurant because the food is homemade, delicious, and affordable. The staff are friendly, and the atmosphere is cozy and welcoming — it feels like eating at home. I often go there with my family on weekends.',
+    my:'ကျွန်တော့်အကြိုက်ဆုံး စားသောက်ဆိုင်က အိမ်အနီးက မိသားစုလုပ်ငန်း စားသောက်ဆိုင်လေးပါ။ မြန်မာအစားအစာစစ်စစ်တွေ ရပါတယ်။ များသောအားဖြင့် မုန့်ဟင်းခါး ဒါမှမဟုတ် ကြက်သားဟင်းနဲ့ ထမင်း မှာပါတယ်။ ဒါတွေက ကျွန်တော့်အကြိုက်ဆုံး ဟင်းတွေပါ။ ဒီဆိုင်ကို ကြိုက်တာက အစားအစာက အိမ်ချက်လို အရသာရှိပြီး တတ်နိုင်တဲ့ဈေးပါ။ ဝန်ဆောင်သူတွေက ဖော်ရွေပြီး ပတ်ဝန်းကျင်က နွေးထွေးပြီး ကြိုဆိုတတ်ပါတယ်။ အိမ်မှာစားသလို ခံစားရပါတယ်။ စနေ၊ တနင်္ဂနွေမှာ မိသားစုနဲ့ မကြာခဏ သွားဖြစ်ပါတယ်။'
+  },
+  {
+    id:15, cat:'picture', type:'Picture',
+    title:'Sports & Teamwork',
+    titleMy:'အားကစားနှင့် အဖွဲ့လိုက်လုပ်ဆောင်မှု',
+    parts:[
+      'What do you see in the picture?',
+      'Which is more important: individual skill or teamwork?',
+      'Why?'
+    ],
+    en:'In the picture, football players are actively playing on a field. They are passing the ball, supporting each other, and working together as a unit. In my opinion, teamwork is more important than individual skill. While individual talent is valuable, real success requires cooperation. A team with average players working together can defeat a team of stars who do not collaborate. Teamwork brings diverse ideas, shared responsibility, and stronger outcomes — both on the field and in the workplace.',
+    my:'ပုံထဲမှာ ဘောလုံးသမားတွေ ကွင်းပြင်မှာ တက်တက်ကြွကြွ ကစားနေတာကို မြင်ရပါတယ်။ ဘောလုံးကို ဖြန့်ကစားတယ်၊ တစ်ယောက်ကိုတစ်ယောက် ပံ့ပိုးတယ်၊ အဖွဲ့တစ်ခုအနေနဲ့ အတူတကွ လုပ်ဆောင်ကြတယ်။ ကျွန်တော့်အမြင်မှာ အဖွဲ့လိုက်လုပ်ဆောင်မှုက တစ်ဦးချင်းစွမ်းရည်ထက် ပိုအရေးကြီးပါတယ်။ တစ်ဦးချင်းအရည်အချင်းက တန်ဖိုးရှိပေမယ့် တကယ့်အောင်မြင်မှုက ပူးပေါင်းဆောင်ရွက်မှုကို လိုအပ်ပါတယ်။ သာမန်ကစားသမားတွေ အတူတကွ လုပ်ဆောင်တဲ့ အသင်းက ပူးပေါင်းမှုမရှိတဲ့ ကြယ်ပွင့်တွေအသင်းကို အနိုင်ရနိုင်ပါတယ်။ အဖွဲ့လိုက်လုပ်ဆောင်မှုက မတူညီတဲ့အကြံအစည်တွေ၊ မျှဝေတာဝန်နဲ့ ပိုမိုခိုင်မာတဲ့ ရလဒ်တွေကို ယူဆောင်လာပါတယ် — ကွင်းပြင်ပေါ်မှာရော အလုပ်ခွင်မှာပါ။'
+  },
+  {
+    id:16, cat:'picture', type:'Picture',
+    title:'Public Transport (YBS Bus Stop)',
+    titleMy:'အများသုံးယာဉ် (YBS ဘတ်စ်ကားမှတ်တိုင်)',
+    parts:[
+      'What do you see at the bus stop?',
+      'How does public transport affect daily life?',
+      'What improvements are needed?'
+    ],
+    en:'The picture shows a busy YBS bus stop with many people waiting for their buses. Public transport plays a vital role in daily life — it connects people to work, schools, hospitals, and markets. It also reduces traffic congestion and pollution compared to private cars. However, the system still needs improvement in terms of punctuality, comfort, and safety. Better bus schedules, cleaner vehicles, and clearer route information would make public transport more attractive and reliable.',
+    my:'ပုံက လူအများစွာ ဘတ်စ်ကားစောင့်နေတဲ့ လူစည်ကားတဲ့ YBS မှတ်တိုင်တစ်ခုကို ပြထားပါတယ်။ အများပြည်သူသုံးယာဉ်က နေ့စဉ်ဘဝမှာ အရေးပါတဲ့အခန်းကဏ္ဍကနေ ပါဝင်ပါတယ် — လူတွေကို အလုပ်၊ ကျောင်း၊ ဆေးရုံနဲ့ ဈေးတွေဆီ ဆက်သွယ်ပေးတယ်။ ကိုယ်ပိုင်ကားတွေနဲ့ ယှဉ်ရင် ယာဉ်ကြောပိတ်ဆို့မှုနဲ့ ညစ်ညမ်းမှုကိုလည်း လျှော့ချပေးတယ်။ ဒါပေမယ့် အချိန်မှန်မှု၊ သက်တောင့်သက်သာရှိမှုနဲ့ ဘေးကင်းရေးတွေမှာ စနစ်ကို မြှင့်တင်ဖို့ လိုအပ်နေပါသေးတယ်။ ပိုကောင်းတဲ့ ဘတ်စ်ကားအချိန်စာရင်း၊ ပိုသန့်ရှင်းတဲ့ ယာဉ်တွေနဲ့ ပိုရှင်းလင်းတဲ့ လမ်းကြောင်းအချက်အလက်တွေက အများပြည်သူသုံးယာဉ်ကို ပိုပြီးဆွဲဆောင်မှုရှိပြီး ယုံကြည်စိတ်ချရစေမှာပါ။'
+  },
+  {
+    id:32, cat:'picture', type:'Picture',
+    title:'Giving Directions to the Embassy',
+    titleMy:'သံရုံးသို့ လမ်းညွှန်ပေးနေသည့် ပုံ',
+    parts:[
+      'What do you see in the picture?',
+      'How do you give directions to a foreigner?',
+      'What landmarks help with directions?'
+    ],
+    en:'In the picture, a local person is giving directions to a foreigner who is looking for the embassy. The local person is pointing toward the correct direction and explaining the route patiently. When giving directions, I usually use clear and simple language, mention well-known landmarks such as a traffic light, a post office, or a large intersection, and confirm that the person understands. I might also draw a small map or use hand gestures. Being helpful and patient is important, especially when the person does not speak the local language well. This small act of kindness leaves a good impression of our country on visitors.',
+    my:'ပုံထဲမှာ ဒေသခံတစ်ယောက်က သံရုံးကို ရှာနေတဲ့ နိုင်ငံခြားသားတစ်ယောက်ကို လမ်းညွှန်ပေးနေပါတယ်။ ဒေသခံက မှန်ကန်တဲ့ဦးတည်ချက်ကို ညွှန်ပြပြီး လမ်းကြောင်းကို စိတ်ရှည်စွာ ရှင်းပြနေပါတယ်။ လမ်းညွှန်ပေးတဲ့အခါ ကျွန်တော်က ရှင်းလင်းပြီး ရိုးရှင်းတဲ့ ဘာသာစကားကို သုံးပါတယ်၊ မီးပွိုင့်၊ စာတိုက် ဒါမှမဟုတ် လမ်းဆုံကြီးလို လူသိများတဲ့ မှတ်တိုင်တွေကို ဖော်ပြပါတယ်၊ ပြီးတော့ အဲဒီလူ နားလည်မနားလည် အတည်ပြုပါတယ်။ မြေပုံအသေးလေး ဆွဲပြလည်း ဖြစ်တယ်၊ လက်ဟန်ခြေဟန်နဲ့ ပြလည်း ဖြစ်တယ်။ ကူညီတတ်ပြီး စိတ်ရှည်တာက အရေးကြီးပါတယ်။ အထူးသဖြင့် အဲဒီလူက ဒေသခံဘာသာစကားကို ကောင်းကောင်းမပြောတဲ့အခါမှာပါ။ ဒီကြင်နာမှုလေးက ဧည့်သည်တွေရဲ့ စိတ်ထဲမှာ ကျွန်တော်တို့နိုင်ငံအပေါ် ကောင်းမွန်တဲ့ပုံရိပ် ကျန်ခဲ့စေပါတယ်။'
+  },
+  {
+    id:33, cat:'picture', type:'Picture',
+    title:'Fruit Shopping at the Market',
+    titleMy:'ဈေးတွင် သစ်သီးဝယ်ယူခြင်း',
+    parts:[
+      'What is happening in the picture?',
+      'What kinds of fruit can you see?',
+      'Why is fruit important for our health?'
+    ],
+    en:'In the picture, a customer is buying fresh fruit at a local market stall. There are many kinds of tropical fruits on display such as mangoes, bananas, papayas, watermelons, and oranges. The seller is weighing the fruit and placing it in a bag for the customer. I usually buy fruit two or three times a week because I enjoy eating fresh fruit as a healthy snack. Fruit is important for our health because it provides vitamins, minerals, and fiber that keep our bodies strong. Fresh local fruit is usually cheaper, tastier, and more nutritious than imported fruit.',
+    my:'ပုံထဲမှာ ဖောက်သည်တစ်ယောက်က ဒေသခံဈေးဆိုင်တစ်ခုမှာ သစ်သီးလတ်လတ်ဆတ်ဆတ်တွေ ဝယ်နေပါတယ်။ သရက်သီး၊ ငှက်ပျောသီး၊ သင်္ဘောသီး၊ ဖရဲသီးနဲ့ လိမ္မော်သီးလို အပူပိုင်းဒေသသစ်သီးမျိုးစုံကို ခင်းကျင်းပြသထားတာကို တွေ့ရပါတယ်။ ဈေးရောင်းသူက သစ်သီးတွေကို ချိန်ပြီး ဖောက်သည်အတွက် အိတ်ထဲထည့်ပေးနေပါတယ်။ ကျွန်တော်က သစ်သီးကို တစ်ပတ်မှာ နှစ်ခါသုံးခါလောက် ဝယ်လေ့ရှိပါတယ်။ ကျန်းမာရေးနဲ့ညီညွတ်တဲ့ အဆာပြေအဖြစ် သစ်သီးလတ်လတ်ဆတ်ဆတ်ကို စားရတာ နှစ်သက်လို့ပါ။ သစ်သီးက ခန္ဓာကိုယ်ကို သန်မာစေတဲ့ ဗီတာမင်၊ သတ္တုဓာတ်နဲ့ အမျှင်ဓာတ်တွေ ပေးတဲ့အတွက် ကျန်းမာရေးအတွက် အရေးကြီးပါတယ်။ ဒေသထွက် သစ်သီးလတ်လတ်ဆတ်ဆတ်က တင်သွင်းတဲ့သစ်သီးတွေထက် ဈေးပိုသက်သာတယ်၊ အရသာပိုကောင်းတယ်၊ အာဟာရပိုမြင့်တယ်။'
+  },
+  {
+    id:34, cat:'picture', type:'Picture',
+    title:'Train Station & Railway Travel',
+    titleMy:'မီးရထားဘူတာနှင့် ရထားခရီးသွား',
+    parts:[
+      'What do you see in the picture?',
+      'What is happening at the station?',
+      'How do trains help people?'
+    ],
+    en:'In the picture, I see a busy train station with passengers waiting on the platform. A train is arriving or about to depart, and people are boarding with their luggage. The station has ticket counters, departure boards, and seating areas. Some passengers are checking the schedules, and others are saying goodbye to their families. Trains are an important form of transport because they are affordable, comfortable, and can carry many passengers at once. They connect cities and towns, and they are also more environmentally friendly than cars for long distances. For many people, traveling by train is a relaxing and memorable experience.',
+    my:'ပုံထဲမှာ ခရီးသည်တွေ ပလက်ဖောင်းပေါ်မှာ စောင့်ဆိုင်းနေတဲ့ လူစည်ကားတဲ့ မီးရထားဘူတာတစ်ခုကို မြင်ရပါတယ်။ ရထားတစ်စင်း ရောက်လာတာ ဒါမှမဟုတ် ထွက်ခွာတော့မှာဖြစ်ပြီး လူတွေက သူတို့ရဲ့ ခရီးဆောင်အိတ်တွေနဲ့ တက်နေကြပါတယ်။ ဘူတာမှာ လက်မှတ်ကောင်တာတွေ၊ ထွက်ခွာချိန်ပြဘုတ်တွေနဲ့ ထိုင်ခုံနေရာတွေ ရှိပါတယ်။ ခရီးသည်တချို့က အချိန်ဇယားတွေ စစ်ဆေးနေပြီး တချို့ကတော့ သူတို့မိသားစုတွေကို နှုတ်ဆက်နေကြပါတယ်။ ရထားတွေက ဈေးသက်သာပြီး သက်တောင့်သက်သာရှိကာ ခရီးသည်အများအပြားကို တစ်ချိန်တည်းမှာ တင်ဆောင်နိုင်တဲ့အတွက် အရေးကြီးတဲ့ သယ်ယူပို့ဆောင်ရေးပုံစံတစ်ခုပါ။ မြို့ကြီးတွေနဲ့ မြို့ငယ်တွေကို ဆက်သွယ်ပေးပြီး ခရီးဝေးအတွက် ကားတွေထက် ပတ်ဝန်းကျင်နဲ့ ပိုပြီးသဟဇာတဖြစ်ပါတယ်။ လူအများစုအတွက် ရထားနဲ့ ခရီးသွားတာက အနားယူပြီး အမှတ်တရဖြစ်စေတဲ့ အတွေ့အကြုံတစ်ခုပါ။'
+  },
+
+  /* ==================== DEBATE (8) ==================== */
+  {
+    id:17, cat:'debate', type:'Debate',
+    title:'Uniform – Agree or Disagree?',
+    titleMy:'ယူနီဖောင်း – သဘောတူလား မတူလား?',
+    parts:[
+      'Do you agree with wearing uniforms?',
+      'What are the advantages?',
+      'What are the disadvantages?'
+    ],
+    en:'Yes, I agree with wearing uniforms. Uniforms create a professional image, promote equality among staff, and make identification easy. They also save time and money because employees do not need to plan daily outfits. The main disadvantage is that uniforms limit personal expression, which some people dislike. Overall, I believe the benefits outweigh the drawbacks, especially in professional settings such as ships, hospitals, and schools, where a unified appearance builds trust and discipline.',
+    my:'ဟုတ်ကဲ့၊ ယူနီဖောင်းဝတ်တာကို ကျွန်တော် သဘောတူပါတယ်။ ယူနီဖောင်းက ပရော်ဖက်ရှင်နယ်ပုံရိပ်ကို ဖန်တီးပေးတယ်၊ ဝန်ထမ်းတွေကြား တန်းတူညီမျှမှုကို မြှင့်တင်ပေးတယ်၊ မှတ်မိလွယ်စေတယ်။ နေ့စဉ်ဝတ်စုံ စီစဉ်ဖို့ မလိုတဲ့အတွက် အချိန်နဲ့ ငွေကုန်သက်သာစေတယ်။ အဓိကအားနည်းချက်ကတော့ ယူနီဖောင်းက ကိုယ်ပိုင်ဖော်ပြမှုကို ကန့်သတ်တာပါပဲ။ တချို့လူတွေ မကြိုက်ကြဘူး။ ခြုံကြည့်ရင် အကျိုးကျေးဇူးတွေက အားနည်းချက်တွေထက် ပိုများတယ်လို့ ယုံကြည်ပါတယ်။ အထူးသဖြင့် သင်္ဘော၊ ဆေးရုံနဲ့ ကျောင်းတွေလို ပရော်ဖက်ရှင်နယ်နေရာတွေမှာ ညီညွတ်တဲ့ပုံစံက ယုံကြည်မှုနဲ့ စည်းကမ်းကို တည်ဆောက်ပေးပါတယ်။'
+  },
+  {
+    id:18, cat:'debate', type:'Debate',
+    title:'Safety Vest & Warning Signs',
+    titleMy:'ဘေးကင်းရေးအင်္ကျီနှင့် သတိပေးဆိုင်းဘုတ်များ',
+    parts:[
+      'Do you agree with wearing safety vests?',
+      'Are warning signs important?',
+      'Why or why not?'
+    ],
+    en:'Yes, I strongly agree with wearing safety vests and using warning signs. These are simple but highly effective measures. Safety vests make workers visible, especially in low-light conditions, preventing collisions and accidents. Warning signs alert people to hazards and remind them to be cautious. Without these measures, accidents would increase significantly, especially on ships and construction sites. Safety should always come first, and these small precautions save lives every day.',
+    my:'ဟုတ်ကဲ့၊ ဘေးကင်းရေးအင်္ကျီဝတ်တာနဲ့ သတိပေးဆိုင်းဘုတ်တွေ သုံးတာကို ကျွန်တော် အပြင်းအထန် သဘောတူပါတယ်။ ဒါတွေက ရိုးရှင်းပေမယ့် အလွန်ထိရောက်တဲ့ အစီအမံတွေပါ။ ဘေးကင်းရေးအင်္ကျီက အလုပ်သမားတွေကို မြင်သာစေပါတယ်။ အထူးသဖြင့် အလင်းရောင်နည်းတဲ့ အခြေအနေတွေမှာပါ။ တိုက်မိမှုနဲ့ မတော်တဆမှုတွေကို ကာကွယ်ပေးတယ်။ သတိပေးဆိုင်းဘုတ်တွေက အန္တရာယ်တွေအကြောင်း သတိပေးပြီး သတိထားဖို့ သတိရစေတယ်။ ဒီအစီအမံတွေမရှိရင် အထူးသဖြင့် သင်္ဘောနဲ့ ဆောက်လုပ်ရေးနေရာတွေမှာ မတော်တဆမှုတွေ သိသိသာသာ တိုးလာမှာပါ။ ဘေးကင်းရေးကို အမြဲဦးစားပေးသင့်ပါတယ်။ ဒီကြိုတင်ကာကွယ်မှုလေးတွေက နေ့တိုင်း အသက်တွေကို ကယ်တင်ပေးနေပါတယ်။'
+  },
+  {
+    id:19, cat:'debate', type:'Debate',
+    title:'Healthy Food vs Fast Food',
+    titleMy:'ကျန်းမာရေးနှင့်ညီသော အစားအစာ vs အမြန်အစားအစာ',
+    parts:[
+      'Do you agree that healthy food is better?',
+      'Why is fast food popular?',
+      'What are the long-term effects?'
+    ],
+    en:'I strongly agree that healthy food is better than fast food. Healthy food provides essential nutrients, vitamins, and sustained energy. Fast food, on the other hand, is high in trans fats, sodium, and sugar, which can cause obesity, diabetes, and heart disease. Fast food is popular because it is cheap, convenient, and tasty — but the long-term health costs are much higher. I believe in balanced eating with occasional treats rather than daily fast food consumption.',
+    my:'ကျန်းမာရေးနဲ့ညီညွတ်တဲ့ အစားအစာက အမြန်အစားအစာထက် ပိုကောင်းတယ်ဆိုတာကို ကျွန်တော် အပြင်းအထန် သဘောတူပါတယ်။ ကျန်းမာရေးနဲ့ညီညွတ်တဲ့ အစားအစာက မရှိမဖြစ်အာဟာရဓာတ်၊ ဗီတာမင်နဲ့ ရေရှည်စွမ်းအင်ကို ပေးပါတယ်။ အမြန်အစားအစာကတော့ အဆီဆိုး၊ ဆိုဒီယမ်နဲ့ သကြားဓာတ်တွေ မြင့်မားစွာပါဝင်ပြီး အဝလွန်ခြင်း၊ ဆီးချိုရောဂါနဲ့ နှလုံးရောဂါတွေ ဖြစ်စေနိုင်ပါတယ်။ အမြန်အစားအစာက ဈေးချို၊ အဆင်ပြေ၊ အရသာရှိတာကြောင့် လူကြိုက်များပေမယ့် ရေရှည်ကျန်းမာရေးကုန်ကျစရိတ်က အများကြီး ပိုမြင့်ပါတယ်။ နေ့စဉ်အမြန်အစားအစာစားမယ့်အစား ဟန်ချက်ညီညီစားပြီး ရံဖန်ရံခါ ချိုချဉ်မုန့်တွေ စားတာက ပိုကောင်းတယ်လို့ ယုံကြည်ပါတယ်။'
+  },
+  {
+    id:20, cat:'debate', type:'Debate',
+    title:'Importance of Water & Sleep',
+    titleMy:'ရေနှင့် အိပ်စက်ခြင်း၏ အရေးပါမှု',
+    parts:[
+      'Do you agree that water and sleep are important?',
+      'Why are they important?',
+      'How much do we need?'
+    ],
+    en:'I completely agree that water and sleep are essential. Water keeps our body hydrated, supports digestion, and helps maintain body temperature. Without enough water, we feel tired and cannot focus. Sleep is equally important — it allows the brain to repair cells, consolidate memories, and maintain a strong immune system. Adults need about 7–8 hours of quality sleep per night and 2–3 liters of water daily. Neglecting either one leads to serious health problems.',
+    my:'ရေနဲ့ အိပ်စက်ခြင်းဟာ မရှိမဖြစ်လိုအပ်တယ်ဆိုတာကို ကျွန်တော် အပြည့်အဝ သဘောတူပါတယ်။ ရေက ခန္ဓာကိုယ်ကို ရေဓာတ်ဖြည့်ပေးပြီး အစာခြေခြင်းကို ပံ့ပိုးပေးကာ ခန္ဓာကိုယ်အပူချိန်ကို ထိန်းညှိပေးပါတယ်။ ရေလုံလောက်စွာမသောက်ရင် ပင်ပန်းပြီး အာရုံမစူးစိုက်နိုင်ပါဘူး။ အိပ်စက်ခြင်းကလည်း ထပ်တူအရေးကြီးပါတယ် — ဦးနှောက်က ဆဲလ်တွေ ပြုပြင်ဖို့၊ မှတ်ဉာဏ်တွေ စုစည်းဖို့နဲ့ ကိုယ်ခံအားစနစ်ကို ခိုင်မာစေဖို့ ကူညီပေးတယ်။ လူကြီးတွေက တစ်ညကို အရည်အသွေးကောင်းတဲ့ အိပ်စက်ချိန် ၇-၈ နာရီနဲ့ နေ့စဉ် ရေ ၂-၃ လီတာ လိုအပ်ပါတယ်။ တစ်ခုခုကို လျစ်လျူရှုရင် ပြင်းထန်တဲ့ ကျန်းမာရေးပြဿနာတွေ ဖြစ်လာနိုင်ပါတယ်။'
+  },
+  {
+    id:21, cat:'debate', type:'Debate',
+    title:'Free Time & Punctuality',
+    titleMy:'အားလပ်ချိန်နှင့် အချိန်မှန်ခြင်း',
+    parts:[
+      'Do you agree both are important?',
+      'Why is free time important?',
+      'Why is punctuality important?'
+    ],
+    en:'Yes, I agree both are important. Free time reduces stress, allows us to pursue hobbies, and improves mental health. Punctuality shows discipline, respect for others, and professionalism. Someone who is always on time is trusted and reliable. In contrast, chronic lateness damages relationships and career opportunities. Balancing free time and punctuality leads to a productive, healthy, and respected life. Both habits reflect good self-management and maturity.',
+    my:'ဟုတ်ကဲ့၊ နှစ်ခုစလုံး အရေးကြီးတယ်ဆိုတာကို သဘောတူပါတယ်။ အားလပ်ချိန်က စိတ်ဖိစီးမှုကို လျှော့ချပေးပြီး ဝါသနာတွေ လုပ်ကိုင်နိုင်စေကာ စိတ်ကျန်းမာရေးကို တိုးတက်စေပါတယ်။ အချိန်မှန်ခြင်းက စည်းကမ်း၊ သူတစ်ပါးကို လေးစားမှုနဲ့ ပရော်ဖက်ရှင်နယ်ဆန်မှုကို ပြသပါတယ်။ အမြဲအချိန်မှန်တဲ့သူကို ယုံကြည်စိတ်ချကြပါတယ်။ ဆန့်ကျင်ဘက်အားဖြင့် အမြဲနောက်ကျတတ်တဲ့အကျင့်က ဆက်ဆံရေးနဲ့ အသက်မွေးဝမ်းကျောင်းအခွင့်အလမ်းတွေကို ထိခိုက်စေပါတယ်။ အားလပ်ချိန်နဲ့ အချိန်မှန်ခြင်းကို ဟန်ချက်ညီညီ ထိန်းသိမ်းခြင်းက ထိရောက်ပြီး ကျန်းမာကာ လေးစားခံရတဲ့ ဘဝကို ဖြစ်စေပါတယ်။ အကျင့်နှစ်ခုစလုံးက ကိုယ်ကိုယ်တိုင် စီမံခန့်ခွဲမှုကောင်းခြင်းနဲ့ ရင့်ကျက်မှုကို ထင်ဟပ်စေပါတယ်။'
+  },
+  {
+    id:22, cat:'debate', type:'Debate',
+    title:'Social Media – Boon or Bane?',
+    titleMy:'လူမှုမီဒီယာ – ကောင်းကျိုးလား ဆိုးကျိုးလား?',
+    parts:[
+      'Why do people use social media?',
+      'What are the positive effects?',
+      'What are the negative effects?'
+    ],
+    en:'Social media has both benefits and drawbacks. On the positive side, it helps us stay connected with family and friends, share knowledge, and access news quickly. It also creates business and learning opportunities. On the negative side, it can cause addiction, spread misinformation, and harm mental health through comparison and cyberbullying. In my opinion, social media is good if used responsibly with clear limits. The key is balance — using it for connection and learning, not as an escape from real life.',
+    my:'လူမှုမီဒီယာမှာ ကောင်းကျိုးရော ဆိုးကျိုးပါ ရှိပါတယ်။ ကောင်းတဲ့ဘက်မှာ မိသားစုနဲ့ မိတ်ဆွေတွေနဲ့ ဆက်သွယ်နေဖို့၊ အသိပညာမျှဝေဖို့နဲ့ သတင်းတွေ မြန်မြန်ရဖို့ ကူညီပေးတယ်။ စီးပွားရေးနဲ့ သင်ယူရေးအခွင့်အလမ်းတွေလည်း ဖန်တီးပေးတယ်။ ဆိုးတဲ့ဘက်မှာ စွဲလမ်းမှုဖြစ်စေနိုင်တယ်၊ မှားယွင်းတဲ့သတင်းတွေ ပြန့်ပွားစေနိုင်တယ်၊ နှိုင်းယှဉ်မှုနဲ့ အွန်လိုင်းအနိုင်ကျင့်မှုကတစ်ဆင့် စိတ်ကျန်းမာရေးကို ထိခိုက်စေနိုင်ပါတယ်။ ကျွန်တော့်အမြင်မှာ ရှင်းလင်းတဲ့ကန့်သတ်ချက်တွေနဲ့ တာဝန်သိသိ သုံးရင် လူမှုမီဒီယာက ကောင်းပါတယ်။ အဓိကသော့ချက်က ဟန်ချက်ပါ — ဆက်သွယ်ရေးနဲ့ သင်ယူရေးအတွက် သုံးတာ၊ တကယ့်ဘဝကနေ ရှောင်ဖို့ သုံးတာမဟုတ်ပါဘူး။'
+  },
+  {
+    id:23, cat:'debate', type:'Debate',
+    title:'English & Job Opportunities',
+    titleMy:'အင်္ဂလိပ်စာနှင့် အလုပ်အကိုင်အခွင့်အလမ်း',
+    parts:[
+      'Does English guarantee better jobs?',
+      'What other factors matter?',
+      'How can we improve English?'
+    ],
+    en:'Higher English proficiency definitely opens more opportunities, especially in international companies and maritime careers. However, it does not guarantee success on its own. Employers also look for technical skills, work experience, problem-solving abilities, and positive attitudes. A person with average English but strong practical skills can still succeed. English is a powerful tool — combining it with other strengths maximizes career potential. To improve English, practice daily through reading, listening, speaking with colleagues, and using the language in real work situations.',
+    my:'အင်္ဂလိပ်စာပိုကျွမ်းကျင်ခြင်းက အခွင့်အလမ်းတွေ ပိုဖွင့်ပေးပါတယ်။ အထူးသဖြင့် နိုင်ငံတကာကုမ္ပဏီတွေနဲ့ ရေကြောင်းအသက်မွေးဝမ်းကျောင်းတွေမှာပါ။ ဒါပေမယ့် တစ်ခုတည်းနဲ့တော့ အောင်မြင်မှုကို အာမမခံနိုင်ပါဘူး။ အလုပ်ရှင်တွေက နည်းပညာကျွမ်းကျင်မှု၊ အတွေ့အကြုံ၊ ပြဿနာဖြေရှင်းနိုင်စွမ်းနဲ့ အပြုသဘောဆောင်တဲ့ သဘောထားတွေကိုလည်း ရှာပါတယ်။ အင်္ဂလိပ်စာ သာမန်လောက်ပဲတတ်ပေမယ့် လက်တွေ့ကျွမ်းကျင်မှု ခိုင်မာတဲ့သူက အောင်မြင်နိုင်ပါသေးတယ်။ အင်္ဂလိပ်စာက စွမ်းအားရှိတဲ့ကိရိယာပါ — အခြားအားသာချက်တွေနဲ့ ပေါင်းစပ်ရင် အသက်မွေးဝမ်းကျောင်းအလားအလာကို အမြင့်ဆုံးဖြစ်စေပါတယ်။ အင်္ဂလိပ်စာတိုးတက်ဖို့ နေ့စဉ် စာဖတ်တာ၊ နားထောင်တာ၊ လုပ်ဖော်ကိုင်ဖက်တွေနဲ့ စကားပြောတာနဲ့ တကယ့်အလုပ်အခြေအနေတွေမှာ ဘာသာစကားကို သုံးတာတွေ လေ့ကျင့်သင့်ပါတယ်။'
+  },
+  {
+    id:24, cat:'debate', type:'Debate',
+    title:'Bad Weather & Maritime Safety',
+    titleMy:'ရာသီဥတုဆိုးရွားမှုနှင့် ရေကြောင်းဘေးကင်းရေး',
+    parts:[
+      'How does bad weather affect safety?',
+      'What precautions should be taken?',
+      'Why is following warnings essential?'
+    ],
+    en:'Bad weather such as storms, heavy rain, fog, and typhoons can severely affect safety at sea. Rough waves and strong winds can damage vessels, shift cargo, and cause injuries. To stay safe, we must monitor weather forecasts, secure loose equipment, prepare emergency supplies, and follow all safety warnings. Ignoring weather warnings can be fatal — many maritime disasters happened because crews underestimated the conditions. Proper preparation, vigilance, and good communication are essential for survival in extreme weather.',
+    my:'မုန်တိုင်း၊ မိုးသည်းထန်စွာရွာခြင်း၊ မြူထူထပ်ခြင်းနဲ့ တိုင်ဖွန်းမုန်တိုင်းတွေလို ရာသီဥတုဆိုးရွားမှုက ပင်လယ်ပြင်မှာ ဘေးကင်းရေးကို ဆိုးရွားစွာ ထိခိုက်စေနိုင်ပါတယ်။ လှိုင်းထန်ခြင်းနဲ့ လေပြင်းတိုက်ခြင်းက သင်္ဘောတွေကို ပျက်စီးစေနိုင်တယ်၊ ကုန်ပစ္စည်းတွေ ရွေ့လျားစေနိုင်တယ်၊ ထိခိုက်ဒဏ်ရာတွေ ဖြစ်စေနိုင်တယ်။ ဘေးကင်းဖို့ ရာသီဥတုခန့်မှန်းချက်ကို စောင့်ကြည့်ရမယ်၊ လျှောကျနိုင်တဲ့ပစ္စည်းတွေ လုံခြုံအောင်ထားရမယ်၊ အရေးပေါ်ပစ္စည်းတွေ ပြင်ဆင်ထားရမယ်၊ သတိပေးချက်အားလုံးကို လိုက်နာရမယ်။ ရာသီဥတုသတိပေးချက်တွေကို လျစ်လျူရှုခြင်းက သေစေနိုင်ပါတယ် — ရေကြောင်းဘေးအန္တရာယ်များစွာဟာ အခြေအနေတွေကို သင်္ဘောသားတွေ လျှော့တွက်ခဲ့လို့ ဖြစ်ခဲ့တာပါ။ သင့်တင့်တဲ့ပြင်ဆင်မှု၊ သတိရှိမှုနဲ့ ကောင်းမွန်တဲ့ဆက်သွယ်မှုတို့က ပြင်းထန်တဲ့ရာသီဥတုမှာ ရှင်သန်ဖို့ မရှိမဖြစ်လိုအပ်ပါတယ်။'
+  },
+
+  /* ==================== OPINION / DISCUSSION (7) ==================== */
+  {
+    id:25, cat:'opinion', type:'Discussion',
+    title:'Friends & Family Value',
+    titleMy:'မိတ်ဆွေနှင့် မိသားစု၏ တန်ဖိုး',
+    parts:[
+      'Why are friends and family important?',
+      'How often do you contact them?',
+      'Who is closest to you and why?'
+    ],
+    en:'Friends and family are the foundation of a meaningful life. They provide emotional support, celebrate our successes, and comfort us during hard times. My family has always been my biggest supporter, and my close friends keep me grounded. I try to call my parents daily and meet my friends at least once a week. My mother is the closest person to me because she always listens patiently and gives wise advice. These relationships give me strength, happiness, and a sense of belonging.',
+    my:'မိတ်ဆွေနဲ့ မိသားစုက အဓိပ္ပာယ်ရှိတဲ့ဘဝရဲ့ အခြေခံအုတ်မြစ်ပါ။ စိတ်ပိုင်းဆိုင်ရာ ပံ့ပိုးမှုပေးတယ်၊ အောင်မြင်မှုတွေကို အတူကျင်းပတယ်၊ ခက်ခဲတဲ့အချိန်တွေမှာ နှစ်သိမ့်ပေးတယ်။ ကျွန်တော့်မိသားစုက အမြဲတမ်း အကြီးမားဆုံး အားပေးသူပါ။ ရင်းနှီးတဲ့မိတ်ဆွေတွေက ကျွန်တော့်ကို မြေကြီးနဲ့ ကပ်ထားပေးတယ်။ မိဘတွေကို နေ့တိုင်း ဖုန်းဆက်ဖို့ ကြိုးစားတယ်၊ မိတ်ဆွေတွေနဲ့ တစ်ပတ်မှာ အနည်းဆုံးတစ်ခါ တွေ့ဖို့ ကြိုးစားတယ်။ အမေက ကျွန်တော့်နဲ့ အရင်းနှီးဆုံးသူပါ။ ဘာဖြစ်လို့လဲဆိုတော့ သူက အမြဲစိတ်ရှည်ရှည်နဲ့ နားထောင်ပေးပြီး ပညာရှိတဲ့ အကြံဉာဏ်တွေ ပေးတယ်။ ဒီဆက်ဆံရေးတွေက ကျွန်တော့်ကို ခွန်အား၊ ပျော်ရွှင်မှုနဲ့ တစ်စိတ်တစ်ဝမ်းတည်းဖြစ်မှုကို ပေးပါတယ်။'
+  },
+  {
+    id:26, cat:'opinion', type:'Discussion',
+    title:'Country You Want to Visit',
+    titleMy:'သွားရောက်လည်ပတ်လိုသော နိုင်ငံ',
+    parts:[
+      'Which country do you want to visit?',
+      'Why do you want to go there?',
+      'What would you like to experience?'
+    ],
+    en:'I would love to visit Japan because of its unique combination of ancient traditions and modern technology. I want to experience the cherry blossoms in spring, visit Kyoto\'s historic temples, and try authentic Japanese cuisine. I also admire Japan\'s cleanliness, punctuality, and safety — qualities I would like to learn from. Traveling there would broaden my perspective and help me understand a culture very different from my own. I believe such experiences make us more open-minded and adaptable.',
+    my:'ဂျပန်ကို သွားရောက်လည်ပတ်ချင်ပါတယ်။ ရှေးရိုးဓလေ့တွေနဲ့ ခေတ်မီနည်းပညာတွေ ထူးခြားစွာ ပေါင်းစပ်ထားလို့ပါ။ နွေဦးမှာ ချယ်ရီပန်းတွေ တွေ့ကြုံချင်တယ်၊ ကျိုတိုရဲ့ သမိုင်းဝင်ဘုရားကျောင်းတွေ သွားချင်တယ်၊ ဂျပန်အစားအစာစစ်စစ် မြည်းစမ်းချင်တယ်။ ဂျပန်ရဲ့ သန့်ရှင်းမှု၊ အချိန်မှန်မှုနဲ့ ဘေးကင်းရေးကိုလည်း သဘောကျပါတယ် — သင်ယူချင်တဲ့ အရည်အချင်းတွေပါ။ အဲဒီမှာ ခရီးသွားတာက ကျွန်တော့်အမြင်ကို ကျယ်ပြန့်စေပြီး ကိုယ့်ယဉ်ကျေးမှုနဲ့ အလွန်ကွာခြားတဲ့ ယဉ်ကျေးမှုတစ်ခုကို နားလည်စေမှာပါ။ ဒီလိုအတွေ့အကြုံတွေက ကျွန်တော်တို့ကို ပိုပြီးပွင့်လင်းပြီး လိုက်လျောညီထွေဖြစ်စေတယ်လို့ ယုံကြည်ပါတယ်။'
+  },
+  {
+    id:27, cat:'opinion', type:'Discussion',
+    title:'Lifelong Learning',
+    titleMy:'ဘဝတစ်လျှောက် သင်ယူခြင်း',
+    parts:[
+      'Is learning a lifelong process?',
+      'Why is it important?',
+      'How can we stay motivated?'
+    ],
+    en:'Yes, I strongly believe learning is a lifelong process. The world changes rapidly, and skills that were once valuable may become outdated. By continuously learning, we stay relevant, adaptable, and competitive. Whether through formal courses, reading, or hands-on experience, learning keeps our minds sharp and our careers growing. To stay motivated, set clear goals, join professional communities, and remind yourself that every new skill is an investment in your future. Successful people never stop being students.',
+    my:'ဟုတ်ကဲ့၊ သင်ယူခြင်းက ဘဝတစ်လျှောက် ဖြစ်စဉ်တစ်ခုပါဆိုတာကို ကျွန်တော် အပြင်းအထန် ယုံကြည်ပါတယ်။ ကမ္ဘာက လျင်မြန်စွာ ပြောင်းလဲနေတယ်၊ တစ်ချိန်က တန်ဖိုးရှိခဲ့တဲ့ ကျွမ်းကျင်မှုတွေက ခေတ်မမီတော့နိုင်ပါဘူး။ စဉ်ဆက်မပြတ် သင်ယူခြင်းအားဖြင့် ကျွန်တော်တို့ဟာ ဆက်စပ်နေတယ်၊ လိုက်လျောညီထွေဖြစ်တယ်၊ ယှဉ်ပြိုင်နိုင်စွမ်းရှိတယ်။ တရားဝင်သင်တန်းတွေ၊ စာဖတ်တာ ဒါမှမဟုတ် လက်တွေ့အတွေ့အကြုံကတစ်ဆင့်ပဲဖြစ်ပါစေ သင်ယူခြင်းက ဦးနှောက်ကို ထက်မြက်စေပြီး အသက်မွေးဝမ်းကျောင်းကို ကြီးထွားစေတယ်။ စိတ်အားထက်သန်နေဖို့ ရှင်းလင်းတဲ့ပန်းတိုင်တွေ သတ်မှတ်ပါ၊ ပရော်ဖက်ရှင်နယ်အသိုင်းအဝိုင်းတွေမှာ ပါဝင်ပါ၊ ကျွမ်းကျင်မှုအသစ်တိုင်းက သင့်အနာဂတ်အတွက် ရင်းနှီးမြှုပ်နှံမှုဖြစ်တယ်ဆိုတာ ကိုယ့်ကိုယ်ကို သတိရပါ။ အောင်မြင်တဲ့သူတွေက ကျောင်းသားဘဝကို ဘယ်တော့မှ မရပ်ပါဘူး။'
+  },
+  {
+    id:28, cat:'opinion', type:'Discussion',
+    title:'Teamwork vs Individual Skill',
+    titleMy:'အဖွဲ့လိုက်လုပ်ဆောင်မှု vs တစ်ဦးချင်းစွမ်းရည်',
+    parts:[
+      'Which is more important?',
+      'Why?',
+      'Give an example.'
+    ],
+    en:'In my opinion, teamwork is more important than individual skill. While individual talent is valuable, real success requires cooperation. A team with average players working together can defeat a team of stars who do not collaborate. Teamwork brings diverse ideas, shared responsibility, and stronger outcomes. For example, on a ship, engineers, deck officers, and ratings must work together smoothly — one person\'s mistake can affect everyone\'s safety. That is why every good organization invests in team building and communication training.',
+    my:'ကျွန်တော့်အမြင်မှာ အဖွဲ့လိုက်လုပ်ဆောင်မှုက တစ်ဦးချင်းစွမ်းရည်ထက် ပိုအရေးကြီးပါတယ်။ တစ်ဦးချင်းအရည်အချင်းက တန်ဖိုးရှိပေမယ့် တကယ့်အောင်မြင်မှုက ပူးပေါင်းဆောင်ရွက်မှုကို လိုအပ်ပါတယ်။ သာမန်ကစားသမားတွေ အတူတကွ လုပ်ဆောင်တဲ့ အသင်းက ပူးပေါင်းမှုမရှိတဲ့ ကြယ်ပွင့်တွေအသင်းကို အနိုင်ရနိုင်တယ်။ အဖွဲ့လိုက်လုပ်ဆောင်မှုက မတူညီတဲ့အကြံအစည်တွေ၊ မျှဝေတာဝန်နဲ့ ပိုခိုင်မာတဲ့ရလဒ်တွေ ယူဆောင်လာတယ်။ ဥပမာ သင်္ဘောပေါ်မှာ အင်ဂျင်နီယာတွေ၊ ကုန်းပတ်အရာရှိတွေနဲ့ အခြားသင်္ဘောသားတွေ ချောမွေ့စွာ အတူတကွ လုပ်ဆောင်ရတယ် — တစ်ယောက်ရဲ့အမှားက လူတိုင်းရဲ့ဘေးကင်းရေးကို ထိခိုက်စေနိုင်တယ်။ ဒါကြောင့် ကောင်းတဲ့အဖွဲ့အစည်းတိုင်းက အဖွဲ့လိုက်တည်ဆောက်မှုနဲ့ ဆက်သွယ်ရေးသင်တန်းတွေမှာ ရင်းနှီးမြှုပ်နှံကြတာပါ။'
+  },
+  {
+    id:29, cat:'opinion', type:'Discussion',
+    title:'Qualities of a Good Leader',
+    titleMy:'ခေါင်းဆောင်ကောင်းတစ်ယောက်ရဲ့ အရည်အချင်းများ',
+    parts:[
+      'What qualities should a leader have?',
+      'Why are they important?',
+      'Can leadership be learned?'
+    ],
+    en:'A good leader should have several key qualities. First, they must lead by example, showing integrity and dedication. Second, they need strong communication skills to motivate and guide their team. Third, they should be good listeners who value others\' opinions. Finally, a great leader stays calm under pressure and takes responsibility for both successes and failures. Such leaders earn respect and inspire loyalty. I believe leadership can be learned through experience, mentorship, and continuous self-improvement.',
+    my:'ခေါင်းဆောင်ကောင်းတစ်ယောက်မှာ အဓိကအရည်အချင်းများစွာ ရှိသင့်ပါတယ်။ ပထမ၊ ကိုယ်တိုင်စံပြပြသရမယ်၊ သမာဓိနဲ့ ဇွဲကို ပြသရမယ်။ ဒုတိယ၊ အဖွဲ့ကို လှုံ့ဆော်ပြီး လမ်းညွှန်ဖို့ ခိုင်မာတဲ့ဆက်သွယ်ရေးစွမ်းရည် လိုအပ်တယ်။ တတိယ၊ သူတစ်ပါးရဲ့အမြင်တွေကို တန်ဖိုးထားတဲ့ နားထောင်ကောင်းသူတွေ ဖြစ်သင့်တယ်။ နောက်ဆုံး၊ ခေါင်းဆောင်ကောင်းတစ်ယောက်က ဖိအားအောက်မှာ တည်ငြိမ်နေပြီး အောင်မြင်မှုရော ကျရှုံးမှုပါ အတွက် တာဝန်ယူတယ်။ ဒီလိုခေါင်းဆောင်တွေက လေးစားမှုကို ရယူပြီး သစ္စာစောင့်သိမှုကို လှုံ့ဆော်ပေးတယ်။ ခေါင်းဆောင်မှုက အတွေ့အကြုံ၊ လမ်းညွှန်မှုနဲ့ စဉ်ဆက်မပြတ် ကိုယ်ကိုယ်တိုင် တိုးတက်အောင်လုပ်ခြင်းတို့ကတစ်ဆင့် သင်ယူနိုင်တယ်လို့ ယုံကြည်ပါတယ်။'
+  },
+  {
+    id:30, cat:'opinion', type:'Discussion',
+    title:'Handling Stress & Pressure',
+    titleMy:'စိတ်ဖိစီးမှုနှင့် ဖိအားကို ကိုင်တွယ်ခြင်း',
+    parts:[
+      'How do you manage stress?',
+      'What causes stress in your life?',
+      'How can students manage exam stress?'
+    ],
+    en:'I manage stress in several ways. First, I exercise regularly, which helps me release tension and clear my mind. Second, I talk to close friends or family members about my worries, which often makes me feel relieved. Third, I practice time management to reduce last-minute pressure. Finally, I make time for hobbies like reading or walking in nature. For students, exam stress can be managed by planning study schedules, taking short breaks, sleeping well, and avoiding last-minute cramming. These habits keep us balanced and productive.',
+    my:'ကျွန်တော် စိတ်ဖိစီးမှုကို နည်းလမ်းများစွာနဲ့ ကိုင်တွယ်ပါတယ်။ ပထမ၊ ပုံမှန်လေ့ကျင့်ခန်းလုပ်တယ်။ ဒါက တင်းမာမှုကို လျှော့ချပြီး စိတ်ကို ကြည်လင်စေတယ်။ ဒုတိယ၊ ရင်းနှီးတဲ့မိတ်ဆွေ ဒါမှမဟုတ် မိသားစုဝင်တွေနဲ့ ကျွန်တော့်စိုးရိမ်မှုတွေအကြောင်း ပြောတယ်။ ဒါက မကြာခဏ သက်သာစေတယ်။ တတိယ၊ နောက်ဆုံးအချိန်မှ ဖိအားတွေ လျှော့ချဖို့ အချိန်စီမံခန့်ခွဲမှုကို ကျင့်သုံးတယ်။ နောက်ဆုံး၊ စာဖတ်တာ ဒါမှမဟုတ် သဘာဝထဲ လမ်းလျှောက်တာလို ဝါသနာတွေအတွက် အချိန်ပေးတယ်။ ကျောင်းသားတွေအတွက် စာမေးပွဲဖိစီးမှုကို လေ့လာရေးအချိန်ဇယား စီစဉ်တာ၊ ခဏတာအနားယူတာ၊ ကောင်းကောင်းအိပ်တာနဲ့ နောက်ဆုံးအချိန်မှ အလျင်အမြန် ကျက်မှတ်တာကို ရှောင်တာတွေနဲ့ ကိုင်တွယ်နိုင်ပါတယ်။ ဒီအကျင့်တွေက ကျွန်တော်တို့ကို ဟန်ချက်ညီပြီး ထိရောက်စေတယ်။'
+  },
+  {
+    id:31, cat:'opinion', type:'Discussion',
+    title:'Future Career Dreams',
+    titleMy:'အနာဂတ် အသက်မွေးဝမ်းကျောင်း အိပ်မက်များ',
+    parts:[
+      'What is your dream career?',
+      'Why did you choose it?',
+      'How will you achieve it?'
+    ],
+    en:'My dream is to become a respected maritime professional and eventually hold a leadership position. I chose this career because I love the sea, enjoy working with machines, and want to travel the world. I want to gain extensive experience at sea, earn advanced certifications, and lead my own engineering team. Along the way, I hope to contribute to safety improvements in the industry. On a personal level, I also dream of building a stable life for my family. Achieving this requires dedication, continuous learning, and strong discipline.',
+    my:'ကျွန်တော့်အိပ်မက်က လေးစားခံရတဲ့ ရေကြောင်းပညာရှင်တစ်ယောက် ဖြစ်လာပြီး နောက်ဆုံး ခေါင်းဆောင်ရာထူးကို ရယူခြင်းပါ။ ဒီအသက်မွေးဝမ်းကျောင်းကို ရွေးချယ်ခဲ့တာက ပင်လယ်ကို ချစ်တယ်၊ စက်တွေနဲ့ အလုပ်လုပ်ရတာ နှစ်သက်တယ်၊ ကမ္ဘာကို ခရီးသွားချင်တယ်။ ပင်လယ်မှာ ကျယ်ပြန့်တဲ့အတွေ့အကြုံ ရယူချင်တယ်၊ အဆင့်မြင့်လက်မှတ်တွေ ရယူချင်တယ်၊ ကိုယ်ပိုင်အင်ဂျင်နီယာအဖွဲ့ကို ဦးဆောင်ချင်တယ်။ လမ်းတစ်လျှောက်မှာ လုပ်ငန်းရဲ့ ဘေးကင်းရေးတိုးတက်မှုအတွက် ပံ့ပိုးပေးနိုင်ဖို့ မျှော်လင့်ပါတယ်။ ကိုယ်ရေးကိုယ်တာအဆင့်မှာ မိသားစုအတွက် တည်ငြိမ်တဲ့ဘဝ တည်ဆောက်ဖို့လည်း အိပ်မက်မက်ပါတယ်။ ဒါကို အောင်မြင်ဖို့ ဇွဲ၊ စဉ်ဆက်မပြတ်သင်ယူမှုနဲ့ ခိုင်မာတဲ့စည်းကမ်းတွေ လိုအပ်ပါတယ်။'
+  }
+];
+
+/* =========================================================
+   STATE
+   ========================================================= */
+var currentCat = 'general';
+var catNames = {
+  general: 'General Information',
+  picture: 'Picture Description',
+  debate: 'Debate',
+  opinion: 'Opinion & Discussion'
+};
+
+/* =========================================================
+   HELPERS
+   ========================================================= */
+function esc(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')
+    .replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+
+function getCatLabel(cat) {
+  return cat === 'general' ? 'General Info'
+       : cat === 'picture' ? 'Picture Description'
+       : cat === 'debate'  ? 'Debate'
+       : 'Opinion';
+}
+
+/* =========================================================
+   COUNTS
+   ========================================================= */
+function updateCounts() {
+  ['general','picture','debate','opinion'].forEach(function(c) {
+    var n = TOPICS.filter(function(t) { return t.cat === c; }).length;
+    var el = document.getElementById('cnt' + c.charAt(0).toUpperCase() + c.slice(1));
+    if (el) el.textContent = n + ' topics';
+  });
+}
+
+/* =========================================================
+   RENDER
+   ========================================================= */
+function renderTopics() {
+  var list = document.getElementById('topicList');
+  if (!list) return;
+
+  var filtered = TOPICS.filter(function(t) { return t.cat === currentCat; });
+  document.getElementById('sectionName').textContent = catNames[currentCat];
+  document.getElementById('sectionCount').textContent = filtered.length + ' topics';
+
+  if (filtered.length === 0) {
+    list.innerHTML = '<div style="text-align:center;padding:40px 20px;color:#8fa6c4;font-size:13px;">No topics in this category yet.</div>';
+    return;
+  }
+
+  list.innerHTML = filtered.map(function(t, idx) {
+    var partsHtml = '';
+    if (t.parts && t.parts.length) {
+      partsHtml = '<div class="q-box">' +
+        '<div class="q-box-label"><i class="fas fa-question-circle"></i> Questions</div>' +
+        '<ul>' + t.parts.map(function(p){ return '<li>' + esc(p) + '</li>'; }).join('') + '</ul>' +
+      '</div>';
+    }
+
+    return '<div class="topic-card cat-' + t.cat + '" style="animation-delay:' + (idx * 0.03) + 's">' +
+      '<div class="topic-meta">' +
+        '<span class="tag-cat">' + getCatLabel(t.cat) + '</span>' +
+        '<span class="tag-type">' + esc(t.type) + '</span>' +
+      '</div>' +
+      '<div class="topic-title">' + esc(t.title) + '</div>' +
+      '<div class="topic-title-my">' + esc(t.titleMy) + '</div>' +
+      partsHtml +
+      '<button type="button" class="toggle-btn" data-action="toggle" data-idx="' + idx + '">' +
+        '<i class="fas fa-eye"></i> Show Sample Answer' +
+      '</button>' +
+      '<div class="answer-panel" id="ans_' + idx + '">' +
+        '<div class="lang-tabs">' +
+          '<button class="lang-tab active" data-action="lang" data-target="en_' + idx + '">🇬🇧 English</button>' +
+          '<button class="lang-tab" data-action="lang" data-target="mm_' + idx + '">🇲🇲 မြန်မာ</button>' +
+        '</div>' +
+        '<div class="lang-content en active" id="en_' + idx + '"><p>' + esc(t.en) + '</p></div>' +
+        '<div class="lang-content mm" id="mm_' + idx + '"><p>' + esc(t.my) + '</p></div>' +
+        '<div class="tip-box"><b>💡 Tip:</b> Read the sample answer, then try speaking in your own words. Add your personal details to make it natural.</div>' +
+      '</div>' +
+    '</div>';
+  }).join('');
+}
+
+/* =========================================================
+   EVENTS
+   ========================================================= */
+document.addEventListener('click', function(e) {
+  var toggleBtn = e.target.closest('[data-action="toggle"]');
+  if (toggleBtn) {
+    var idx = toggleBtn.getAttribute('data-idx');
+    var panel = document.getElementById('ans_' + idx);
+    if (!panel) return;
+    if (panel.classList.contains('show')) {
+      panel.classList.remove('show');
+      toggleBtn.classList.remove('showing');
+      toggleBtn.innerHTML = '<i class="fas fa-eye"></i> Show Sample Answer';
+    } else {
+      panel.classList.add('show');
+      toggleBtn.classList.add('showing');
+      toggleBtn.innerHTML = '<i class="fas fa-eye-slash"></i> Hide Sample Answer';
+    }
+    return;
+  }
+
+  var langBtn = e.target.closest('[data-action="lang"]');
+  if (langBtn) {
+    var targetId = langBtn.getAttribute('data-target');
+    var panel2 = langBtn.closest('.answer-panel');
+    if (!panel2) return;
+    panel2.querySelectorAll('.lang-tab').forEach(function(b){ b.classList.remove('active'); });
+    panel2.querySelectorAll('.lang-content').forEach(function(c){ c.classList.remove('active'); });
+    langBtn.classList.add('active');
+    var content = document.getElementById(targetId);
+    if (content) content.classList.add('active');
+    return;
+  }
+
+  var catBox = e.target.closest('.cat-box');
+  if (catBox) {
+    document.querySelectorAll('.cat-box').forEach(function(b){ b.classList.remove('active'); });
+    catBox.classList.add('active');
+    currentCat = catBox.getAttribute('data-cat');
+    renderTopics();
+  }
+});
+
+/* =========================================================
+   INIT
+   ========================================================= */
+document.addEventListener('DOMContentLoaded', function() {
+  updateCounts();
+  renderTopics();
+});
+</script>
+</body>
+</html>

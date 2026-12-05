@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login — MEPT Master Hub</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* ============ BASE ============ */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body.login-body {
+      font-family: 'Segoe UI', 'Myanmar Text', system-ui, sans-serif;
+      background: linear-gradient(135deg, #0a2c4f 0%, #1a5a8a 50%, #4fc3f7 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      color: #1b2a3a;
+    }
+
+    /* ============ LAYOUT ============ */
+    .login-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 60px;
+      max-width: 1000px;
+      width: 100%;
+      flex-wrap: wrap;
+    }
+
+    /* ============ LEFT PANEL ============ */
+    .login-left {
+      color: #fff;
+      max-width: 400px;
+      flex: 1;
+      min-width: 280px;
+    }
+    .login-left h1 {
+      font-size: 42px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      margin-bottom: 16px;
+    }
+    .login-left h1 span { color: #4fc3f7; }
+    .login-left p {
+      font-size: 16px;
+      line-height: 1.7;
+      opacity: 0.92;
+      margin-bottom: 24px;
+    }
+    .login-left .features {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 18px 22px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 14px;
+      backdrop-filter: blur(8px);
+    }
+    .login-left .features div {
+      font-size: 14.5px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .login-left .features i { color: #4fc3f7; }
+
+    /* ============ FORM ============ */
+    .login-form {
+      background: #fff;
+      padding: 38px 34px 30px;
+      border-radius: 18px;
+      width: 100%;
+      max-width: 400px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+      flex: 1;
+      min-width: 300px;
+    }
+    .login-form h2 {
+      color: #0a2c4f;
+      font-size: 24px;
+      font-weight: 800;
+      margin-bottom: 6px;
+      text-align: center;
+    }
+    .login-form .form-sub {
+      text-align: center;
+      color: #667;
+      font-size: 13px;
+      margin-bottom: 26px;
+      line-height: 1.6;
+    }
+    .login-form label {
+      display: block;
+      margin-bottom: 7px;
+      font-weight: 700;
+      color: #334;
+      font-size: 13.5px;
+    }
+    .login-form input {
+      width: 100%;
+      padding: 13px 15px;
+      border: 1.5px solid #d0dae3;
+      border-radius: 10px;
+      margin-bottom: 16px;
+      font-size: 15px;
+      font-family: inherit;
+      outline: none;
+      transition: 0.2s;
+      background: #f9fbfd;
+    }
+    .login-form input::placeholder { color: #9aa9b8; }
+    .login-form input:focus {
+      border-color: #1a5a8a;
+      background: #fff;
+      box-shadow: 0 0 0 4px rgba(26, 90, 138, 0.12);
+    }
+    .login-form .hint {
+      display: block;
+      font-size: 11.5px;
+      color: #4a7;
+      margin-top: -10px;
+      margin-bottom: 16px;
+      line-height: 1.5;
+    }
+    .login-form .hint i { color: #2b8; }
+
+    .btn-primary {
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(135deg, #0a2c4f, #1a5a8a);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+      transition: 0.25s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: linear-gradient(135deg, #1a5a8a, #4fc3f7);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px -10px rgba(26, 90, 138, 0.7);
+    }
+    .btn-primary:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+    }
+
+    /* ============ ERROR / SUCCESS ============ */
+    .login-error,
+    .login-success {
+      margin-top: 14px;
+      padding: 11px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      text-align: center;
+      line-height: 1.6;
+      display: none;
+    }
+    .login-error {
+      background: #fee7e7;
+      border: 1px solid #f5c0c0;
+      color: #b42318;
+    }
+    .login-error.show { display: block; }
+    .login-success {
+      background: #e7f7ec;
+      border: 1px solid #bfe6c9;
+      color: #157a3a;
+    }
+    .login-success.show { display: block; }
+
+    /* ============ DEVICE BADGE ============ */
+    .device-badge {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      margin-top: 16px;
+      padding: 9px 14px;
+      background: #eef5fb;
+      border: 1px solid #cfe0ef;
+      border-radius: 10px;
+      font-size: 11.5px;
+      color: #445;
+      font-family: 'SF Mono', 'Courier New', monospace;
+    }
+    .device-badge i { color: #1a5a8a; }
+    .device-badge b { color: #0a2c4f; }
+
+    /* ============ SPINNER ============ */
+    .spinner {
+      display: inline-block;
+      width: 15px;
+      height: 15px;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ============ SMALL LINKS ============ */
+    .login-form .small {
+      text-align: center;
+      margin-top: 14px;
+      font-size: 13px;
+      color: #667;
+    }
+    .login-form .small a {
+      color: #1a5a8a;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .login-form .small a:hover { text-decoration: underline; }
+
+    .tg-note {
+      margin-top: 20px;
+      padding-top: 18px;
+      border-top: 1px solid #e5ecf2;
+      text-align: center;
+      font-size: 12.5px;
+      color: #667;
+      line-height: 1.7;
+    }
+    .tg-note a {
+      color: #1a5a8a;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .tg-note a:hover { text-decoration: underline; }
+
+    /* ============ RESPONSIVE ============ */
+    @media (max-width: 720px) {
+      .login-container { gap: 30px; }
+      .login-left { text-align: center; max-width: 100%; }
+      .login-left h1 { font-size: 32px; }
+      .login-form { padding: 30px 24px 26px; }
+    }
+  </style>
+</head>
+<body class="login-body">
+
+  <div class="login-container">
+
+    <!-- LEFT: Welcome Panel -->
+    <div class="login-left">
+      <h1>⚓ MEPT MASTER HUB<span>Maritime English Self-Study</span></h1>
+      <p>Welcome back, sailor. Log in to continue your 30-Day Challenge and Maritime English practice.</p>
+      <div class="features">
+        <div><i class="fas fa-trophy"></i> MEPT 30-Day Challenge</div>
+        <div><i class="fas fa-file-alt"></i> Maritime English Mock Tests</div>
+        <div><i class="fas fa-microphone"></i> Speaking Voice Test</div>
+        <div><i class="fas fa-book"></i> General English A2</div>
+      </div>
+    </div>
+
+    <!-- RIGHT: Login Form -->
+    <form class="login-form" id="loginForm" onsubmit="handleLogin(event)">
+      <h2>Sign In</h2>
+      <p class="form-sub">Independent Maritime English Self-Study Platform</p>
+
+      <label for="username">Username</label>
+      <input type="text" id="username" placeholder="Enter your username" maxlength="60" required />
+
+      <label for="key">Key (Access Password)</label>
+      <input type="password" id="key" placeholder="Enter your access key" autocomplete="off" required />
+      <small class="hint">
+        <i class="fas fa-check-circle"></i> One key = one device activation
+      </small>
+
+      <button type="submit" class="btn-primary" id="loginBtn">
+        <i class="fas fa-sign-in-alt"></i> Login
+      </button>
+
+      <div id="loginError" class="login-error"></div>
+      <div id="loginSuccess" class="login-success"></div>
+
+      <div class="device-badge">
+        <i class="fas fa-shield-alt"></i>
+        <span>Device:</span>
+        <b id="deviceIdDisplay">...</b>
+      </div>
+
+      <div class="tg-note">
+        📱 Account ဖွင့်ရန်
+        <a href="https://t.me/devppk" target="_blank" rel="noopener">@devppk Telegram</a>
+        သို့ ဆက်သွယ်ပါ။
+      </div>
+
+      <p class="small"><a href="index.html">← Back to Home</a></p>
+    </form>
+
+  </div>
+
+  <script>
+    // ================================================================
+    // ⚙️ CONFIGURATION — Apps Script URL + Token
+    // ================================================================
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzwwIIgohqmAtcm6YefKkWrhthy7scTnuorlke0Amt6cUFJ7ltYfpwohicrkl56K7fP/exec";
+    const SECRET_TOKEN = "MySecretToken123";
+
+    const SESSION_KEY = 'mept_session';
+    const DASHBOARD_URL = 'dashboard.html';
+    const DEFAULT_EXPIRE_DAYS = 30;
+
+    // ================================================================
+    // 🔐 DEVICE ID GENERATOR (same as before)
+    // ================================================================
+    function generateDeviceId() {
+      const parts = [
+        navigator.userAgent || '',
+        navigator.language || '',
+        navigator.platform || '',
+        screen.width + 'x' + screen.height,
+        screen.colorDepth || '',
+        new Date().getTimezoneOffset(),
+        navigator.hardwareConcurrency || '',
+        navigator.deviceMemory || '',
+        navigator.maxTouchPoints || ''
+      ];
+      try {
+        const canvas = document.createElement('canvas');
+        const ctx = canvas.getContext('2d');
+        ctx.textBaseline = 'top';
+        ctx.font = '14px Arial';
+        ctx.fillStyle = '#f60';
+        ctx.fillRect(125, 1, 62, 20);
+        ctx.fillStyle = '#069';
+        ctx.fillText('MEPT-FP', 2, 15);
+        parts.push(canvas.toDataURL());
+      } catch (e) {
+        parts.push('canvas-err');
+      }
+      const combined = parts.join('|');
+      let hash = 2166136261;
+      for (let i = 0; i < combined.length; i++) {
+        hash ^= combined.charCodeAt(i);
+        hash = Math.imul(hash, 16777619);
+      }
+      hash = hash >>> 0;
+      return 'DEV-' + hash.toString(36).toUpperCase().padStart(7, '0');
+    }
+
+    const DEVICE_ID = generateDeviceId();
+    document.getElementById('deviceIdDisplay').textContent = DEVICE_ID;
+
+    // ================================================================
+    // 💾 SESSION HELPERS
+    // ================================================================
+    function getSession() {
+      try { return JSON.parse(localStorage.getItem(SESSION_KEY) || 'null'); }
+      catch (e) { return null; }
+    }
+    function saveSession(s) { localStorage.setItem(SESSION_KEY, JSON.stringify(s)); }
+
+    function sessionExpired(s) {
+      if (!s) return true;
+      const t = Date.parse(s.expireAt || '');
+      if (isNaN(t)) return false;
+      return Date.now() >= t;
+    }
+
+    // ================================================================
+    // 📅 EXPIRY DATE PARSER (same as before)
+    // ================================================================
+    function normalizeExpiry(raw, baseISO) {
+      const base = Date.parse(baseISO) || Date.now();
+      const fallback = new Date(base + DEFAULT_EXPIRE_DAYS * 86400000).toISOString();
+      if (raw === null || raw === undefined || raw === '') return fallback;
+
+      if (typeof raw === 'number' || /^\d{10,13}$/.test(String(raw).trim())) {
+        let n = Number(raw);
+        if (n < 1e12) n *= 1000;
+        const d = new Date(n);
+        return isNaN(d) ? fallback : d.toISOString();
+      }
+
+      const s = String(raw).trim();
+
+      let m = s.match(/^(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})$/);
+      if (m) return new Date(+m[1], +m[2] - 1, +m[3], 23, 59, 59, 999).toISOString();
+
+      m = s.match(/^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{4})$/);
+      if (m) return new Date(+m[3], +m[2] - 1, +m[1], 23, 59, 59, 999).toISOString();
+
+      const t = Date.parse(s);
+      return isNaN(t) ? fallback : new Date(t).toISOString();
+    }
+
+    function extractExpiry(data, loginAtISO) {
+      const src = (data && typeof data.data === 'object' && data.data !== null) ? data.data : (data || {});
+      const raw =
+        src.expireDate   ?? src.expiryDate ?? src.expiredAt  ?? src.expired_at ??
+        src.expire_at    ?? src.expiry     ?? src.exp        ?? src.expireAt   ??
+        src.validUntil   ?? src.valid_until ?? src.endDate   ?? null;
+      return normalizeExpiry(raw, loginAtISO);
+    }
+
+    // ================================================================
+    // 🔔 UI HELPERS
+    // ================================================================
+    const loginError   = document.getElementById('loginError');
+    const loginSuccess = document.getElementById('loginSuccess');
+    const loginBtn     = document.getElementById('loginBtn');
+
+    function showError(msg) {
+      loginSuccess.classList.remove('show');
+      loginError.textContent = msg;
+      loginError.classList.add('show');
+    }
+    function showSuccess(msg) {
+      loginError.classList.remove('show');
+      loginSuccess.textContent = msg;
+      loginSuccess.classList.add('show');
+    }
+    function setLoading(on) {
+      if (on) {
+        loginBtn.disabled = true;
+        loginBtn.innerHTML = '<span class="spinner"></span> စစ်ဆေးနေသည်...';
+      } else {
+        loginBtn.disabled = false;
+        loginBtn.innerHTML = '<i class="fas fa-sign-in-alt"></i> Login';
+      }
+    }
+
+    // ================================================================
+    // 🔐 LOGIN SUBMIT
+    // ================================================================
+    async function handleLogin(e) {
+      e.preventDefault();
+      loginError.classList.remove('show');
+      loginSuccess.classList.remove('show');
+
+      const username = document.getElementById('username').value.trim();
+      const key = document.getElementById('key').value.trim();
+
+      if (!username || !key) {
+        showError('⚠️ Username နှင့် Key နှစ်ခုလုံး ဖြည့်ပါ။');
+        return;
+      }
+
+      setLoading(true);
+
+      try {
+        const response = await fetch(APPS_SCRIPT_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            token: SECRET_TOKEN,
+            key: key,
+            username: username,
+            deviceId: DEVICE_ID
+          }),
+          redirect: 'follow'
+        });
+
+        const data = await response.json();
+        setLoading(false);
+
+        if (data.success === true) {
+          const loginAtISO = new Date().toISOString();
+          const session = {
+            username: username,
+            key: key,
+            deviceId: DEVICE_ID,
+            loginAt: loginAtISO,
+            expireAt: extractExpiry(data, loginAtISO)
+          };
+
+          if (sessionExpired(session)) {
+            showError('❌ ဤ Key ၏ သက်တမ်း ကုန်ဆုံးသွားပါပြီ။ Key အသစ် ပြန်ယူပါ။');
+            return;
+          }
+
+          // Save session + last activity + last verify
+          saveSession(session);
+          localStorage.setItem('mept_last_activity', String(Date.now()));
+          localStorage.setItem('mept_last_verify', String(Date.now()));
+
+          const expStr = new Date(session.expireAt).toLocaleDateString('en-GB',
+            { day: '2-digit', month: 'short', year: 'numeric' });
+          showSuccess(`✅ ${data.message || 'Login အောင်မြင်ပါသည်။'} (သက်တမ်း: ${expStr} အထိ)`);
+
+          // Redirect to dashboard
+          setTimeout(() => {
+            window.location.href = DASHBOARD_URL;
+          }, 800);
+
+        } else {
+          showError('❌ ' + (data.message || 'Login မအောင်မြင်ပါ။ Key သို့မဟုတ် Username စစ်ပါ။'));
+        }
+
+      } catch (err) {
+        console.error('Login error:', err);
+        setLoading(false);
+        showError('⚠️ ကွန်ရက် အမှား ဖြစ်ပွားသည်။ Internet စစ်ပြီး ထပ်ကြိုးစားပါ။');
+      }
+    }
+
+    // ================================================================
+    // 🔄 AUTO-REDIRECT if already logged in
+    // ================================================================
+    (function checkExistingSession() {
+      const s = getSession();
+      if (!s || !s.username) return;
+      if (sessionExpired(s)) {
+        localStorage.removeItem(SESSION_KEY);
+        return;
+      }
+      // Valid session → go straight to dashboard
+      showSuccess('✅ သင်သည် Login ဝင်ပြီးသား ဖြစ်ပါသည်။ Dashboard သို့ ပို့နေသည်...');
+      setTimeout(() => {
+        window.location.href = DASHBOARD_URL;
+      }, 600);
+    })();
+  </script>
+
+</body>
+</html>
