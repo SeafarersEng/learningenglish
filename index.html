@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -9,12 +8,15 @@
 
   <meta name="description" content="Independent Maritime English Self-Study and MEPT Preparation Platform for Myanmar Seafarers.">
 
+  <!-- Adds .js class so reveal animations only run when JS is available -->
+  <script>document.documentElement.classList.add('js');</script>
+
   <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-<!-- NAVIGATION -->
+<!-- ============================ NAVIGATION ============================ -->
 <nav class="navbar">
   <div class="nav-container">
 
@@ -37,7 +39,7 @@
   </div>
 </nav>
 
-<!-- HERO SECTION -->
+<!-- ============================ HERO SECTION ============================ -->
 <header class="hero">
 
   <div class="hero-overlay"></div>
@@ -96,7 +98,7 @@
 
 </header>
 
-<!-- IMPORTANT NOTICE -->
+<!-- ============================ IMPORTANT NOTICE ============================ -->
 <section class="notice-section">
 
   <div class="notice-container">
@@ -126,7 +128,73 @@
 
 </section>
 
-<!-- FEATURES -->
+<!-- ============================ TOTAL VISITOR COUNTER (ANIMATED) ============================ -->
+<section id="visitors" class="visitors-section">
+
+  <div class="visitors-glow glow-a"></div>
+  <div class="visitors-glow glow-b"></div>
+
+  <div class="visitors-inner">
+
+    <div class="visitors-head">
+      <span class="live-badge">
+        <span class="live-dot"></span> LIVE
+      </span>
+
+      <span class="section-label light">OUR GROWING COMMUNITY</span>
+
+      <h2>
+        Learners Around<br>
+        <span>the World.</span>
+      </h2>
+
+      <p>
+        Every visit counts. Join a growing community of
+        maritime learners improving their English every day.
+      </p>
+    </div>
+
+    <div class="visitors-grid">
+
+      <div class="visitor-card" style="--d:.05s">
+        <div class="visitor-icon">🌐</div>
+        <div class="visitor-number" id="totalVisits" data-count="128450">0</div>
+        <div class="visitor-label">Total Visits</div>
+      </div>
+
+      <div class="visitor-card" style="--d:.15s">
+        <div class="visitor-icon">📈</div>
+        <div class="visitor-number" data-count="386" data-suffix="">0</div>
+        <div class="visitor-label">Visits Today</div>
+      </div>
+
+      <div class="visitor-card" style="--d:.25s">
+        <div class="visitor-icon">🧑‍✈️</div>
+        <div class="visitor-number" data-count="2180" data-suffix="+">0</div>
+        <div class="visitor-label">Active Learners</div>
+      </div>
+
+      <div class="visitor-card" style="--d:.35s">
+        <div class="visitor-icon">🌏</div>
+        <div class="visitor-number" data-count="26">0</div>
+        <div class="visitor-label">Countries Reached</div>
+      </div>
+
+    </div>
+
+    <div class="visitors-footer">
+      <span class="pulse-ring"></span>
+      <span>
+        You are visitor
+        <strong id="visitorNumber">#—</strong>
+        — thank you for learning with us.
+      </span>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================ FEATURES ============================ -->
 <section id="features" class="features-section">
 
   <div class="section-heading">
@@ -237,7 +305,7 @@
 
 </section>
 
-<!-- FREE TEST CTA -->
+<!-- ============================ FREE TEST CTA ============================ -->
 <section class="free-cta">
 
   <div class="free-cta-inner">
@@ -263,7 +331,7 @@
 
 </section>
 
-<!-- CHALLENGE -->
+<!-- ============================ CHALLENGE ============================ -->
 <section id="challenge" class="challenge-section">
 
   <div class="challenge-content">
@@ -298,7 +366,7 @@
 
 </section>
 
-<!-- ABOUT -->
+<!-- ============================ ABOUT ============================ -->
 <section id="about" class="about-section">
 
   <span class="section-label">ABOUT THE PLATFORM</span>
@@ -333,7 +401,7 @@
 
 </section>
 
-<!-- FOOTER -->
+<!-- ============================ FOOTER ============================ -->
 <footer class="footer">
 
   <div class="footer-container">
@@ -376,6 +444,15 @@
   </div>
 
 </footer>
+
+<!-- ============================ FLOATING VISITOR PILL ============================ -->
+<a href="#visitors" class="visitor-pill" aria-label="View total visitors">
+  <span class="pill-eye">👁️</span>
+  <span class="pill-text"><strong id="pillCount">0</strong> visits</span>
+  <span class="pill-live"></span>
+</a>
+
+<script src="visitor-counter.js"></script>
 
 </body>
 </html>
