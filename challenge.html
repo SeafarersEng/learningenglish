@@ -105,7 +105,6 @@ body::after{width:450px;height:450px;background:#0891b2;bottom:-200px;right:-150
 .category-card .cc-done{position:absolute;top:8px;right:8px;width:20px;height:20px;border-radius:50%;background:var(--green);display:grid;place-items:center;font-size:11px;color:#fff;font-weight:900;box-shadow:0 2px 8px rgba(34,197,94,.6);animation:pop .3s ease}
 @keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
 
-/* Category color accents */
 .category-card.cat-grammar{border-left:3px solid var(--sky)}
 .category-card.cat-reading{border-left:3px solid var(--green)}
 .category-card.cat-writing{border-left:3px solid var(--gold)}
@@ -120,7 +119,6 @@ body::after{width:450px;height:450px;background:#0891b2;bottom:-200px;right:-150
 .ex-title-wrap{flex:1;min-width:0}
 .ex-day-tag{display:inline-block;background:linear-gradient(120deg,var(--sky),var(--cyan));color:#081328;font-weight:900;font-size:10.5px;padding:2px 9px;border-radius:100px;margin-right:6px}
 .ex-cat-title{font-size:15px;font-weight:800;color:#fff;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-
 .ex-body{padding-bottom:24px}
 
 /* ==================== BLOCKS ==================== */
@@ -136,7 +134,6 @@ body::after{width:450px;height:450px;background:#0891b2;bottom:-200px;right:-150
 .example-item .ex-en .hl{color:var(--sky);font-weight:800;text-decoration:underline}
 .example-item .ex-my{color:var(--muted);font-size:11.5px;line-height:1.6}
 
-/* Questions */
 .question{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:11px;padding:12px 13px;margin-bottom:10px}
 .q-num{display:inline-block;background:linear-gradient(120deg,var(--blue),var(--cyan));color:#fff;font-weight:800;font-size:10.5px;padding:2px 9px;border-radius:100px;margin-right:5px}
 .q-text{font-size:13px;color:#fff;font-weight:600;line-height:1.6;margin-bottom:10px}
@@ -155,7 +152,6 @@ body::after{width:450px;height:450px;background:#0891b2;bottom:-200px;right:-150
 .explanation.hidden{display:none}
 .explanation b{color:#fff}
 
-/* Reading */
 .reading-block{background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:var(--radius);padding:14px;margin-bottom:13px}
 .reading-title{font-size:13.5px;font-weight:800;color:#fff;margin-bottom:10px;display:flex;align-items:center;gap:7px;flex-wrap:wrap;line-height:1.4}
 .reading-title .rt-tag{padding:2px 8px;border-radius:100px;font-size:9.5px;font-weight:800;text-transform:uppercase}
@@ -172,7 +168,6 @@ body::after{width:450px;height:450px;background:#0891b2;bottom:-200px;right:-150
 .tf-btn.wrong{border-color:var(--red);background:rgba(239,68,68,.15);color:#fecaca}
 .tf-btn:disabled{cursor:not-allowed}
 
-/* Writing */
 .writing-item{background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:var(--radius);padding:14px;margin-bottom:13px}
 .writing-item h4{font-size:13.5px;color:#fff;margin-bottom:9px;display:flex;align-items:center;gap:7px;flex-wrap:wrap;line-height:1.4}
 .writing-item h4 .wtag{background:linear-gradient(120deg,var(--sky),var(--cyan));color:#fff;padding:2px 9px;border-radius:100px;font-size:9.5px;font-weight:800;flex-shrink:0}
@@ -190,7 +185,6 @@ body::after{width:450px;height:450px;background:#0891b2;bottom:-200px;right:-150
 .sample-answer{background:rgba(34,197,94,.1);border-left:3px solid var(--green);border-radius:7px;padding:11px 12px;margin-top:9px;font-size:12px;color:#d1fae5;line-height:1.75;animation:fadeUp .25s}
 .sample-answer.hidden{display:none}
 
-/* Speaking */
 .speaking-cat-tag{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(120deg,rgba(56,189,248,.2),rgba(6,182,212,.15));border:1px solid rgba(56,189,248,.4);color:#7dd3fc;padding:5px 13px;border-radius:100px;font-size:11px;font-weight:800;margin-bottom:12px}
 .speaking-hint{background:rgba(245,158,11,.1);border-left:3px solid var(--gold);border-radius:8px;padding:11px 12px;font-size:11.5px;color:var(--gold-l);line-height:1.8;margin-bottom:13px}
 .speaking-q-card{background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:var(--radius);padding:14px;margin-bottom:12px;position:relative;animation:fadeUp .3s both}
@@ -205,8 +199,6 @@ body::after{width:450px;height:450px;background:#0891b2;bottom:-200px;right:-150
 .sq-btn{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);color:#fff;padding:10px 8px;border-radius:9px;font-size:11px;font-weight:700;cursor:pointer;font-family:inherit;transition:.15s;min-height:42px;display:inline-flex;align-items:center;justify-content:center;gap:4px;line-height:1.2;text-align:center}
 .sq-btn:active{transform:scale(.96)}
 .sq-btn.record{background:linear-gradient(135deg,var(--red),#dc2626);border:none;color:#fff;grid-column:1/-1}
-.sq-btn.record.recording{background:linear-gradient(135deg,var(--gold),#f97316);animation:recPulse 1s ease-in-out infinite}
-@keyframes recPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
 .sq-btn.en{background:linear-gradient(135deg,var(--sky),var(--cyan));border:none;color:#fff}
 .sq-btn.my{background:linear-gradient(135deg,var(--gold),var(--gold-l));border:none;color:#1a1208}
 .sq-btn.show{background:linear-gradient(135deg,var(--purple),#5e35b1);border:none;color:#fff;grid-column:1/-1}
@@ -222,7 +214,22 @@ body::after{width:450px;height:450px;background:#0891b2;bottom:-200px;right:-150
 .sq-sample .sq-text.en{color:#86efac}
 .sq-sample .sq-text.my{color:var(--gold-l)}
 
-/* Picture */
+/* ==================== AUDIO RECORDING ==================== */
+.audio-playback-wrap{width:100%}
+.audio-playback{background:linear-gradient(135deg,rgba(56,189,248,.12),rgba(6,182,212,.06));border:1px solid rgba(56,189,248,.35);border-radius:10px;padding:11px 12px;margin-top:10px;animation:fadeUp .3s}
+.audio-playback .ap-label{font-size:11px;font-weight:800;color:#7dd3fc;margin-bottom:7px;display:flex;align-items:center;gap:6px}
+.audio-playback audio{width:100%;height:38px;margin-bottom:7px;display:block;border-radius:6px}
+.audio-playback .ap-actions{display:flex;gap:6px;flex-wrap:wrap}
+.audio-playback .del-audio-btn{background:rgba(239,68,68,.15);border:1px solid rgba(239,68,68,.4);color:#fecaca;padding:7px 14px;border-radius:100px;font-size:11px;font-weight:700;cursor:pointer;font-family:inherit;transition:.15s;min-height:34px;display:inline-flex;align-items:center;gap:5px}
+.audio-playback .del-audio-btn:active{transform:scale(.95);background:rgba(239,68,68,.25)}
+.sq-btn.record.recording{background:linear-gradient(135deg,#ef4444,#dc2626);animation:recPulse 1s ease-in-out infinite}
+@keyframes recPulse{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(239,68,68,.6)}50%{transform:scale(1.02);box-shadow:0 0 0 8px rgba(239,68,68,0)}}
+.mic-permission-hint{background:linear-gradient(135deg,rgba(245,158,11,.15),rgba(239,68,68,.08));border:1px solid rgba(245,158,11,.4);border-radius:10px;padding:12px 14px;margin-bottom:13px;font-size:12px;color:#fde68a;line-height:1.75}
+.mic-permission-hint b{color:#fff}
+.mic-permission-hint ol{padding-left:18px;margin-top:5px}
+.mic-permission-hint li{margin-bottom:3px}
+
+/* ==================== PICTURE ==================== */
 .picture-block{background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:var(--radius);padding:14px;margin-bottom:13px}
 .picture-img-wrap{background:#fff;border-radius:10px;padding:8px;text-align:center;margin-bottom:13px;min-height:160px;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .picture-img-wrap img{max-width:100%;max-height:320px;border-radius:6px;object-fit:contain}
@@ -234,8 +241,9 @@ body::after{width:450px;height:450px;background:#0891b2;bottom:-200px;right:-150
 .pic-step b{color:#fff}
 .sample-pic-answer{background:rgba(34,197,94,.1);border-left:3px solid var(--green);border-radius:9px;padding:12px 13px;margin-top:13px;font-size:12.5px;color:#d1fae5;line-height:1.8}
 .sample-pic-answer h5{color:#86efac;font-size:11px;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px;font-weight:800}
+.sample-pic-answer.hidden{display:none}
 
-/* Mock */
+/* ==================== MOCK ==================== */
 .mock-intro{background:linear-gradient(135deg,rgba(245,158,11,.12),rgba(239,68,68,.08));border:1px solid rgba(245,158,11,.4);border-radius:11px;padding:13px 14px;margin-bottom:13px;text-align:center}
 .mock-intro h4{color:var(--gold-l);font-size:14px;font-weight:800;margin-bottom:5px}
 .mock-intro p{font-size:11.5px;color:var(--gold-l);line-height:1.65}
@@ -272,8 +280,8 @@ body::after{width:450px;height:450px;background:#0891b2;bottom:-200px;right:-150
 .complete-day-btn{background:linear-gradient(135deg,var(--green),#16a34a);color:#fff;border:none;padding:12px 22px;border-radius:100px;font-size:13px;font-weight:800;cursor:pointer;font-family:inherit;margin-top:10px;transition:.2s;min-height:46px}
 .complete-day-btn:active{transform:scale(.96)}
 
-/* Toast */
-#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(20px);background:linear-gradient(135deg,#22c55e,#16a34a);color:#fff;padding:13px 20px;border-radius:12px;font-size:13px;font-weight:700;z-index:9999;box-shadow:0 16px 40px -14px rgba(0,0,0,.9);max-width:calc(100vw - 40px);text-align:center;opacity:0;transition:.3s;line-height:1.5;pointer-events:none}
+/* ==================== TOAST ==================== */
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(20px);background:linear-gradient(135deg,#22c55e,#16a34a);color:#fff;padding:13px 20px;border-radius:12px;font-size:13px;font-weight:700;z-index:9999;box-shadow:0 16px 40px -14px rgba(0,0,0,.9);max-width:calc(100vw - 40px);text-align:center;opacity:0;transition:.3s;line-height:1.5;pointer-events:none;white-space:pre-line}
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
 /* ==================== RESPONSIVE ==================== */
@@ -314,8 +322,6 @@ body::after{width:450px;height:450px;background:#0891b2;bottom:-200px;right:-150
 <body>
 
 <div class="container">
-
-  <!-- ==================== SCREEN 1: DAY GRID ==================== -->
   <div id="screen-days" class="screen">
     <nav class="nav">
       <a href="dashboard.html" class="logo">
@@ -324,13 +330,11 @@ body::after{width:450px;height:450px;background:#0891b2;bottom:-200px;right:-150
       </a>
       <a href="dashboard.html" class="btn-icon"><i class="fas fa-arrow-left"></i> Back</a>
     </nav>
-
     <div class="header">
       <div class="ch-badge"><span class="dot"></span> MEPT 30-Day Challenge</div>
       <h1>နေ့စဉ် <span class="grad">30 ရက်</span> လေ့ကျင့်ခန်း</h1>
       <p>Grammar · Reading · Writing · Speaking · Picture · Mock Test</p>
     </div>
-
     <div class="progress-panel">
       <div class="pp-top">
         <h3>📊 Progress</h3>
@@ -341,34 +345,26 @@ body::after{width:450px;height:450px;background:#0891b2;bottom:-200px;right:-150
       </div>
       <div class="pp-bar"><div class="pp-fill" id="ppFill" style="width:0%"></div></div>
     </div>
-
     <div class="day-grid" id="dayGrid"></div>
   </div>
 
-  <!-- ==================== SCREEN 2: 6 CATEGORIES ==================== -->
   <div id="screen-categories" class="screen hidden">
     <div class="cat-header">
       <div class="ch-row">
         <span class="ch-num" id="catDayNum">Day 1</span>
-        <button class="ch-back" onclick="backToDays()" aria-label="Back">
-          <i class="fas fa-arrow-left"></i>
-        </button>
+        <button class="ch-back" onclick="backToDays()" aria-label="Back"><i class="fas fa-arrow-left"></i></button>
       </div>
       <h2 id="catDayTitle">Fire Extinguisher</h2>
       <div class="ch-meta" id="catDayMeta">Choose a category to start practicing</div>
       <div class="ch-progress-bar"><div class="ch-progress-fill" id="catProgressFill" style="width:0%"></div></div>
       <div class="ch-progress-txt" id="catProgressTxt">0 of 6 completed</div>
     </div>
-
     <div class="category-grid" id="categoryGrid"></div>
   </div>
 
-  <!-- ==================== SCREEN 3: EXERCISE ==================== -->
   <div id="screen-exercise" class="screen hidden">
     <div class="ex-header">
-      <button class="ex-back" onclick="backToCategories()" aria-label="Back">
-        <i class="fas fa-arrow-left"></i>
-      </button>
+      <button class="ex-back" onclick="backToCategories()" aria-label="Back"><i class="fas fa-arrow-left"></i></button>
       <div class="ex-title-wrap">
         <span class="ex-day-tag" id="exDayTag">Day 1</span>
         <span class="ex-cat-title" id="exCatTitle">Grammar</span>
@@ -376,7 +372,6 @@ body::after{width:450px;height:450px;background:#0891b2;bottom:-200px;right:-150
     </div>
     <div class="ex-body" id="exerciseContent"></div>
   </div>
-
 </div>
 
 <div id="toast"></div>
@@ -429,7 +424,6 @@ const GRAMMAR_TOPICS = [
   "Word Formation","Pronouns","Demonstratives","Imperatives","Mixed Review"
 ];
 
-/* SPEAKING — 10 categories × 6 questions */
 const SPEAKING_CATS = [
   { name:"Personal Information", type:"general", qs:[
     {q:"What is your full name?", s:"My full name is Maung Maung. My friends call me Maung.", smy:"ကျွန်တော့်နာမည်အပြည့်အစုံက မောင်မောင် ဖြစ်ပါတယ်။ သူငယ်ချင်းတွေက မောင်လို့ ခေါ်ပါတယ်။", st:"နာမည်အပြည့်အစုံ ရှင်းရှင်းပြောပါ။", v:"full name, called me"},
@@ -530,7 +524,7 @@ function showToast(msg) {
   el.textContent = msg;
   el.classList.add('show');
   clearTimeout(el._t);
-  el._t = setTimeout(() => el.classList.remove('show'), 3000);
+  el._t = setTimeout(() => el.classList.remove('show'), 3500);
 }
 
 /* ============================================================
@@ -542,6 +536,7 @@ const PROGRESS = JSON.parse(localStorage.getItem(PROGRESS_KEY) || '{}');
 const VISITED = JSON.parse(localStorage.getItem(VISITED_KEY) || '{}');
 let currentDay = 1;
 let currentCategory = null;
+window.__mockAnswers = {};
 
 /* ============================================================
    DAY 1 DATA
@@ -723,25 +718,16 @@ function openDay(d) {
   currentDay = d;
   const data = DAYS[d];
   if (!data) { showToast('⚠️ Day ' + d + ' not found'); return; }
-
   const pic = PICTURES.find(p => p.day === d) || PICTURES[0];
   document.getElementById('catDayNum').textContent = 'Day ' + d;
   document.getElementById('catDayTitle').textContent = pic.title;
   document.getElementById('catDayMeta').textContent = 'Choose a category to start practicing';
-
   renderCategories();
   showScreen('categories');
 }
 
-function backToDays() {
-  initDayGrid();
-  showScreen('days');
-}
-
-function backToCategories() {
-  renderCategories();
-  showScreen('categories');
-}
+function backToDays() { initDayGrid(); showScreen('days'); }
+function backToCategories() { renderCategories(); showScreen('categories'); }
 
 function markVisited(d, cat) {
   if (!VISITED[d]) VISITED[d] = [];
@@ -769,13 +755,10 @@ function renderCategories() {
   const d = currentDay;
   const stats = getCategoryStats(d);
   const visited = VISITED[d] || [];
-
-  // Update progress
   const done = visited.length;
   document.getElementById('catProgressFill').style.width = (done / 6 * 100) + '%';
   document.getElementById('catProgressTxt').textContent = done + ' of 6 completed';
 
-  // Render grid
   const grid = document.getElementById('categoryGrid');
   grid.innerHTML = '';
   stats.forEach(function(cat) {
@@ -800,13 +783,9 @@ function openCategory(d, category) {
   currentCategory = category;
   const data = DAYS[d];
   if (!data) return;
-
   markVisited(d, category);
-
   document.getElementById('exDayTag').textContent = 'Day ' + d;
-  document.getElementById('exCatTitle').textContent =
-    category.charAt(0).toUpperCase() + category.slice(1);
-
+  document.getElementById('exCatTitle').textContent = category.charAt(0).toUpperCase() + category.slice(1);
   const content = document.getElementById('exerciseContent');
   if (!content) return;
 
@@ -814,12 +793,18 @@ function openCategory(d, category) {
     case 'grammar': content.innerHTML = renderGrammar(data.grammar, d); break;
     case 'reading': content.innerHTML = renderReading(data.reading, d); break;
     case 'writing': content.innerHTML = renderWriting(data.writing, d); break;
-    case 'speaking': content.innerHTML = renderSpeaking(data.speaking, d); break;
+    case 'speaking':
+      content.innerHTML = renderSpeaking(data.speaking, d);
+      setTimeout(function() {
+        if (currentCategory !== 'speaking' || currentDay !== d) return;
+        const cat = SPEAKING_CATS[data.speaking.catIdx];
+        cat.qs.forEach(function(_, i) { renderAudioPlayer(d, i); });
+      }, 0);
+      break;
     case 'picture': content.innerHTML = renderPicture(data.picture, d); break;
     case 'mock': content.innerHTML = renderMock(data.mockTest, d); break;
     default: content.innerHTML = '<p>Not found</p>';
   }
-
   showScreen('exercise');
 }
 
@@ -837,7 +822,6 @@ function initDayGrid() {
     const pic = PICTURES.find(p => p.day === d) || PICTURES[0];
     const isDone = PROGRESS[d] === 'done';
     const isToday = d === todayDay && !isDone;
-
     const card = document.createElement('div');
     card.className = 'day-card' + (isDone ? ' done' : '') + (isToday ? ' today' : '');
     card.style.animationDelay = (d * 0.015) + 's';
@@ -951,7 +935,7 @@ function renderWriting(items, d) {
 }
 
 /* ============================================================
-   RENDER: SPEAKING
+   RENDER: SPEAKING (with audio player slot)
    ============================================================ */
 function renderSpeaking(sp, d) {
   const cat = SPEAKING_CATS[sp.catIdx];
@@ -961,7 +945,15 @@ function renderSpeaking(sp, d) {
   const catLabel = isMaritime ? 'Maritime English' : 'General English';
 
   let html = '<div class="speaking-cat-tag">' + catIcon + ' ' + catLabel + ' — ' + escapeHtml(cat.name) + '</div>' +
-    '<div class="speaking-hint"><b>🎯 လေ့ကျင့်နည်း:</b> မေးခွန်းတစ်ခုချင်းစီအတွက် <b>Record</b> ကို နှိပ်ပြီး အင်္ဂလိပ်လို ဖြေပါ။ သင့်အသံကို text အလိုအလျောက် ပြောင်းပြီး localStorage မှာ သိမ်းထားမည်။ <b>Show Answer</b> ကို နှိပ်ရင် စံပြအဖြေ (English + မြန်မာ) + Strategy + Vocabulary ကြည့်နိုင်သည်။</div>';
+    '<div class="mic-permission-hint">' +
+      '<b>🎙️ Record နှိပ်ရင် Microphone ခွင့်ပြုချက် တောင်းပါမယ်</b>' +
+      '<ol>' +
+        '<li>Browser က "Allow microphone" မေးလာရင် <b>Allow</b> ကို နှိပ်ပါ</li>' +
+        '<li>မမေးလာရင် address bar ရှိ 🔒 icon → Microphone → <b>Allow</b> ပြောင်းပါ</li>' +
+        '<li>အသံကို <b>သင့်ဖုနင်း/ကွန်ပျူတာ localStorage</b> မှာပဲ သိမ်းထားပါတယ် (ဘယ်သူမှ မမြင်ပါ)</li>' +
+      '</ol>' +
+    '</div>' +
+    '<div class="speaking-hint"><b>🎯 လေ့ကျင့်နည်း:</b> မေးခွန်းတစ်ခုချင်းစီအတွက် <b>Record</b> နှိပ်ပြီး အင်္ဂလိပ်လို ဖြေပါ။ Record ကို ထပ်နှိပ်ရင် ရပ်ပြီး အလိုအလျောက် သိမ်းပါမယ်။ <b>Show Answer</b> ကို နှိပ်ရင် စံပြအဖြေ (English + မြန်မာ) + Strategy + Vocabulary ကြည့်နိုင်သည်။</div>';
 
   cat.qs.forEach(function(q, i) {
     const savedAns = localStorage.getItem('mept_speak_' + d + '_' + i) || '';
@@ -975,6 +967,7 @@ function renderSpeaking(sp, d) {
         '<button type="button" class="sq-btn my" data-action="play-sample" data-cat="' + sp.catIdx + '" data-i="' + i + '" data-lang="my"><i class="fas fa-volume-up"></i> မြန်မာ</button>' +
         '<button type="button" class="sq-btn show" data-action="toggle-sample" data-day="' + d + '" data-i="' + i + '"><i class="fas fa-eye"></i> Show Answer</button>' +
       '</div>' +
+      '<div class="audio-playback-wrap" id="ap_' + d + '_' + i + '"></div>' +
       '<div class="sq-sample hidden" id="sqs_' + d + '_' + i + '">' +
         '<span class="sq-label en">✅ Sample Answer (English)</span>' +
         '<div class="sq-text en">' + escapeHtml(q.s) + '</div>' +
@@ -995,419 +988,518 @@ function renderSpeaking(sp, d) {
    ============================================================ */
 function renderPicture(picInfo, d) {
   const pic = PICTURES.find(p => p.day === d) || PICTURES[0];
-  return '<div class="picture-block">' +
+  const steps = [
+    {num:1, text:"<b>Overview:</b> Look at the whole picture first. What is the main subject?"},
+    {num:2, text:"<b>Details:</b> Describe what you see — people, objects, actions, weather, time of day."},
+    {num:3, text:"<b>Relationships:</b> How are things connected? Who is doing what?"},
+    {num:4, text:"<b>Speculation:</b> What might have happened before / after? (may, might, could)"},
+    {num:5, text:"<b>Opinion:</b> What do you think about this situation?"}
+  ];
+  const saved = localStorage.getItem('mept_pic_' + d) || '';
+  let html = '<div class="picture-block">' +
     '<div class="block-title"><span class="bt-icon">🖼️</span> ' + escapeHtml(pic.title) + '</div>' +
     '<div class="picture-img-wrap">' +
-      '<img src="' + escapeHtml(pic.img) + '" alt="' + escapeHtml(pic.title) + '" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'block\'">' +
-      '<div class="img-placeholder" style="display:none">' +
-        '<i class="fas fa-image"></i>' +
-        '<div><b>' + escapeHtml(pic.img) + '</b></div>' +
-        '<div style="margin-top:5px;font-size:10px">ပုံကို folder ထဲသို့ ထည့်ပါ</div>' +
-      '</div>' +
+      '<img src="' + escapeHtml(pic.img) + '" alt="' + escapeHtml(pic.title) + '" onerror="this.style.display=\'none\';if(this.nextElementSibling)this.nextElementSibling.style.display=\'block\'">' +
+      '<div class="img-placeholder" style="display:none"><i class="fas fa-image"></i> ' + escapeHtml(pic.title) + '<br><small>' + escapeHtml(pic.img) + '</small></div>' +
     '</div>' +
-    '<div class="block-title" style="margin-top:14px"><span class="bt-icon">📝</span> Step-by-Step ဖြေဆိုနည်း</div>' +
-    '<div class="picture-steps">' +
-      '<div class="pic-step"><span class="step-num">1</span><b>စပြောပါ:</b> "This picture shows..." / "In this picture, I can see..."</div>' +
-      '<div class="pic-step"><span class="step-num">2</span><b>အဓိကအရာ ဖော်ပြပါ:</b> who / what is in the picture</div>' +
-      '<div class="pic-step"><span class="step-num">3</span><b>လုပ်ဆောင်ချက်:</b> "They are..." / "He is..."</div>' +
-      '<div class="pic-step"><span class="step-num">4</span><b>နေရာ/အခြေအနေ:</b> "in the engine room" / "on deck"</div>' +
-      '<div class="pic-step"><span class="step-num">5</span><b>ဘေးကင်းရေး:</b> safety gear, warning, procedure</div>' +
-      '<div class="pic-step"><span class="step-num">6</span><b>ထင်မြင်ချက်:</b> "I think this is important because..."</div>' +
-    '</div>' +
-    '<div class="sample-pic-answer">' +
-      '<h5>✅ စံပြအဖြေ (Sample)</h5>' +
-      'This picture shows <b>' + escapeHtml(pic.title.toLowerCase()) + '</b>. In this picture, I can see people reacting to a situation. They are following safety procedures carefully. The scene takes place on board a ship or near the port. Everyone is wearing appropriate safety equipment. I think this situation is very important because safety depends on preparation and quick action.' +
+    '<div class="picture-steps">';
+  steps.forEach(function(s) {
+    html += '<div class="pic-step"><span class="step-num">STEP ' + s.num + '</span> ' + s.text + '</div>';
+  });
+  html += '</div>' +
+    '<div class="writing-prompt" style="margin-top:13px"><b>📝 သင့်ဖော်ပြချက်:</b> ဒီပုံကို အင်္ဂလိပ်လို ၅-၆ ကြောင်း ဖော်ပြပါ။</div>' +
+    '<textarea class="writing-area" id="pic_ta_' + d + '" placeholder="Describe the picture here..." data-action="save-picture" data-day="' + d + '">' + escapeHtml(saved) + '</textarea>' +
+    '<div class="word-counter" id="pic_wc_' + d + '">0 words</div>' +
+    '<button type="button" class="sample-answer-btn" data-action="toggle-picture" data-day="' + d + '"><i class="fas fa-lightbulb"></i> Sample Answer</button>' +
+    '<div class="sample-pic-answer hidden" id="pic_sample_' + d + '">' +
+      '<h5>✅ စံပြအဖြေ (Template)</h5>' +
+      '<p>This picture shows <b>' + escapeHtml(pic.title.toLowerCase()) + '</b>. In the foreground, I can see... In the background, there is... The people are... It appears to be a [maritime / daily-life] situation. In my opinion, this is important because...</p>' +
     '</div>' +
     '</div>';
+  setTimeout(function() {
+    const ta = document.getElementById('pic_ta_' + d);
+    if (ta && ta.value) updatePicWordCount(d, ta.value);
+  }, 0);
+  return html;
 }
 
 /* ============================================================
-   RENDER: MOCK
+   RENDER: MOCK TEST
    ============================================================ */
 function renderMock(mock, d) {
-  let html = '<div class="mock-intro">' +
-    '<h4>📝 Mock Test — Day ' + d + '</h4>' +
-    '<p>4 sections: Grammar (5) · Reading (3 T/F) · Writing (1) · Speaking (2)<br>ဖြေပြီးရင် Submit နှိပ်ပါ</p>' +
-    '</div>';
+  let html = '<div class="mock-intro"><h4>📋 Mock Test — Day ' + d + '</h4><p>Grammar 5 + Reading 3 + Writing + Speaking — အားလုံးဖြေပြီးရင် Submit နှိပ်ပါ</p></div>';
 
   // Grammar
-  html += '<div class="mock-section">' +
-    '<div class="mock-section-head"><div class="ms-icon">📝</div><h5>Section 1: Grammar</h5><span class="ms-count">5 Qs</span></div>';
+  html += '<div class="mock-section"><div class="mock-section-head"><span class="ms-icon">📝</span><h5>Section 1: Grammar</h5><span class="ms-count">5 questions</span></div>';
   mock.grammar.forEach(function(q, i) {
     const qText = q.q.replace(/______/g, '<span class="blank">______</span>');
-    html += '<div class="mock-q-item">' +
-      '<div class="mq-text">Q' + (i+1) + '. ' + qText + '</div>' +
-      '<div class="options" id="mgopts_' + d + '_' + i + '">';
+    html += '<div class="mock-q-item"><div class="mq-text"><span class="q-num">Q' + (i+1) + '</span> ' + qText + '</div><div class="options" id="mg_' + d + '_' + i + '">';
     q.opts.forEach(function(opt, j) {
-      html += '<button type="button" class="opt-btn" data-action="sel-mock-gram" data-day="' + d + '" data-q="' + i + '" data-o="' + j + '">' + String.fromCharCode(65+j) + '. ' + escapeHtml(opt) + '</button>';
+      html += '<button type="button" class="opt-btn" data-action="mock-grammar" data-day="' + d + '" data-q="' + i + '" data-o="' + j + '">' + String.fromCharCode(65+j) + '. ' + escapeHtml(opt) + '</button>';
     });
     html += '</div></div>';
   });
   html += '</div>';
 
   // Reading
-  html += '<div class="mock-section">' +
-    '<div class="mock-section-head"><div class="ms-icon">📖</div><h5>Section 2: Reading</h5><span class="ms-count">3 T/F</span></div>' +
-    '<div class="reading-text" style="font-size:12px;margin-bottom:12px">' + escapeHtml(mock.reading.passage) + '</div>';
+  html += '<div class="mock-section"><div class="mock-section-head"><span class="ms-icon">📖</span><h5>Section 2: Reading</h5><span class="ms-count">3 T/F questions</span></div>';
+  html += '<div class="reading-text" style="margin-bottom:11px">' + escapeHtml(mock.reading.passage) + '</div>';
   mock.reading.questions.forEach(function(q, i) {
-    html += '<div class="mock-q-item">' +
-      '<div class="mq-text">Q' + (i+1) + '. ' + escapeHtml(q.q) + '</div>' +
-      '<div class="tf-options" id="mrtf_' + d + '_' + i + '">' +
-        '<button type="button" class="tf-btn" data-action="sel-mock-tf" data-day="' + d + '" data-q="' + i + '" data-v="true">✓ True</button>' +
-        '<button type="button" class="tf-btn" data-action="sel-mock-tf" data-day="' + d + '" data-q="' + i + '" data-v="false">✗ False</button>' +
+    html += '<div class="mock-q-item"><div class="mq-text">Q' + (i+1) + '. ' + escapeHtml(q.q) + '</div><div class="tf-options" id="mrtf_' + d + '_' + i + '">' +
+      '<button type="button" class="tf-btn" data-action="mock-tf" data-day="' + d + '" data-q="' + i + '" data-v="true">✓ True</button>' +
+      '<button type="button" class="tf-btn" data-action="mock-tf" data-day="' + d + '" data-q="' + i + '" data-v="false">✗ False</button>' +
       '</div></div>';
   });
   html += '</div>';
 
   // Writing
-  html += '<div class="mock-section">' +
-    '<div class="mock-section-head"><div class="ms-icon">✍️</div><h5>Section 3: Writing</h5><span class="ms-count">1 prompt</span></div>' +
-    '<div class="mock-q-item">' +
-      '<div class="mq-text" style="font-size:12px"><b>Prompt:</b> ' + escapeHtml(mock.writing.prompt) + '</div>' +
-      '<textarea class="mock-textarea" id="mwrite_' + d + '" placeholder="သင့်အဖြေကို ဒီမှာ ရေးပါ (အနည်းဆုံး 25 words)..." data-action="save-mock-write" data-day="' + d + '"></textarea>' +
-      '<div class="word-counter" id="mwcp_' + d + '">0 words</div>' +
-    '</div></div>';
+  html += '<div class="mock-section"><div class="mock-section-head"><span class="ms-icon">✍️</span><h5>Section 3: Writing</h5><span class="ms-count">1 prompt</span></div>' +
+    '<div class="mock-q-item"><div class="mq-text"><b>📝 Prompt:</b> ' + escapeHtml(mock.writing.prompt) + '</div>' +
+    '<textarea class="mock-textarea" id="mwrite_' + d + '" data-action="mock-writing" data-day="' + d + '" placeholder="Write your answer here (min 15 words)...">' + escapeHtml(localStorage.getItem('mept_mock_write_' + d) || '') + '</textarea></div>' +
+    '</div>';
 
   // Speaking
   const cat = SPEAKING_CATS[mock.speaking.catIdx];
-  if (cat) {
-    html += '<div class="mock-section">' +
-      '<div class="mock-section-head"><div class="ms-icon">🎤</div><h5>Section 4: Speaking</h5><span class="ms-count">2 Qs</span></div>';
-    cat.qs.slice(0, 2).forEach(function(q, i) {
-      html += '<div class="mock-q-item">' +
-        '<div class="mq-text">Q' + (i+1) + '. ' + escapeHtml(q.q) + '</div>' +
-        '<textarea class="mock-textarea" id="mspeak_' + d + '_' + i + '" placeholder="သင့်အဖြေကို English ဖြင့် ရိုက်ထည့်ပါ..." data-action="save-mock-speak" data-day="' + d + '" data-i="' + i + '"></textarea>' +
-        '</div>';
-    });
-    html += '</div>';
+  html += '<div class="mock-section"><div class="mock-section-head"><span class="ms-icon">🎤</span><h5>Section 4: Speaking</h5><span class="ms-count">' + mock.speaking.count + ' questions</span></div>';
+  for (let i = 0; i < mock.speaking.count && i < cat.qs.length; i++) {
+    const q = cat.qs[i];
+    html += '<div class="mock-q-item"><div class="mq-text">Q' + (i+1) + '. ' + escapeHtml(q.q) + '</div>' +
+      '<textarea class="mock-textarea" id="mspeak_' + d + '_' + i + '" data-action="mock-speaking" data-day="' + d + '" data-i="' + i + '" placeholder="သင့်အဖြေကို ရိုက်ထည့်ပါ...">' + escapeHtml(localStorage.getItem('mept_mock_speak_' + d + '_' + i) || '') + '</textarea></div>';
   }
+  html += '</div>';
 
-  html += '<button type="button" class="mock-submit-btn" data-action="submit-mock" data-day="' + d + '"><i class="fas fa-check-circle"></i> Submit & Get Result</button>' +
-    '<div id="mockResult_' + d + '"></div>';
+  html += '<button type="button" class="mock-submit-btn" data-action="mock-submit" data-day="' + d + '"><i class="fas fa-check-circle"></i> Submit Mock Test</button>';
+  html += '<div id="mock_result_' + d + '"></div>';
   return html;
 }
 
 /* ============================================================
-   EVENT DELEGATION
+   VOICE RECORDING — PERMISSION → AUTO RECORD → SAVE → PLAYBACK
+   ============================================================ */
+let mediaRecorder = null;
+let audioChunks = [];
+let recordingStream = null;
+let currentRecBtn = null;
+let currentRecKey = null;
+let recordingStartTime = 0;
+const MAX_RECORD_SECONDS = 90;
+
+async function startRecording(day, idx, btn) {
+  if (mediaRecorder && mediaRecorder.state === 'recording') {
+    try { mediaRecorder.stop(); } catch(e){}
+    return;
+  }
+
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    showToast('❌ သင့်ဘရောက်ဇာက microphone မပံ့ပိုးပါ။\nChrome/Safari အသစ်ကို သုံးပါ။');
+    return;
+  }
+  if (typeof MediaRecorder === 'undefined') {
+    showToast('❌ MediaRecorder API မပံ့ပိုးပါ။');
+    return;
+  }
+
+  try {
+    showToast('🎙️ Microphone ခွင့်ပြုချက် တောင်းနေသည်...');
+    recordingStream = await navigator.mediaDevices.getUserMedia({
+      audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }
+    });
+
+    let mimeType = 'audio/webm';
+    if (MediaRecorder.isTypeSupported) {
+      if (!MediaRecorder.isTypeSupported('audio/webm')) {
+        if (MediaRecorder.isTypeSupported('audio/mp4')) mimeType = 'audio/mp4';
+        else if (MediaRecorder.isTypeSupported('audio/ogg')) mimeType = 'audio/ogg';
+        else mimeType = '';
+      }
+    }
+    const options = mimeType ? { mimeType } : {};
+    mediaRecorder = new MediaRecorder(recordingStream, options);
+    audioChunks = [];
+    currentRecKey = day + '_' + idx;
+    currentRecBtn = btn;
+    recordingStartTime = Date.now();
+
+    mediaRecorder.ondataavailable = function(e) {
+      if (e.data && e.data.size > 0) audioChunks.push(e.data);
+    };
+
+    mediaRecorder.onstop = function() {
+      const duration = (Date.now() - recordingStartTime) / 1000;
+      if (recordingStream) {
+        recordingStream.getTracks().forEach(t => t.stop());
+        recordingStream = null;
+      }
+      if (audioChunks.length === 0) {
+        showToast('⚠️ အသံ မဖမ်းမိပါ။ ပြန်ကြိုးစားပါ။');
+        resetRecBtn(currentRecBtn);
+        return;
+      }
+      const blob = new Blob(audioChunks, { type: mimeType || 'audio/webm' });
+      if (blob.size > 1.2 * 1024 * 1024) {
+        showToast('⚠️ အသံဖိုင် ကြီးလွန်းသည်။ တိုတို (၉၀ စက္ကန့်အောက်) ပြောပါ။');
+        resetRecBtn(currentRecBtn);
+        return;
+      }
+      const reader = new FileReader();
+      reader.onloadend = function() {
+        try {
+          localStorage.setItem('mept_audio_' + currentRecKey, reader.result);
+          showToast('✅ အသံ သိမ်းပြီးပါပြီ (' + duration.toFixed(1) + 's)\nအောက်မှာ နားထောင်နိုင်ပါပြီ');
+          const parts = currentRecKey.split('_');
+          renderAudioPlayer(parseInt(parts[0], 10), parseInt(parts[1], 10));
+        } catch (err) {
+          showToast('❌ သိမ်းမရပါ။ Storage ပြည့်နေနိုင်သည်။\nDelete လုပ်ပြီး ပြန်ကြိုးစားပါ။');
+          console.error(err);
+        }
+        resetRecBtn(currentRecBtn);
+      };
+      reader.readAsDataURL(blob);
+    };
+
+    mediaRecorder.onerror = function(e) {
+      showToast('❌ Recording error: ' + (e.error && e.error.message ? e.error.message : 'unknown'));
+      resetRecBtn(btn);
+      if (recordingStream) {
+        recordingStream.getTracks().forEach(t => t.stop());
+        recordingStream = null;
+      }
+    };
+
+    mediaRecorder.start();
+    btn.classList.add('recording');
+    btn.innerHTML = '<i class="fas fa-stop"></i> Stop (0s)';
+
+    btn._autoStop = setTimeout(function() {
+      if (mediaRecorder && mediaRecorder.state === 'recording') {
+        try { mediaRecorder.stop(); } catch(e){}
+      }
+    }, MAX_RECORD_SECONDS * 1000);
+
+    btn._timer = setInterval(function() {
+      const elapsed = Math.floor((Date.now() - recordingStartTime) / 1000);
+      btn.innerHTML = '<i class="fas fa-stop"></i> Stop (' + elapsed + 's)';
+    }, 500);
+
+  } catch (err) {
+    console.error('Recording error:', err);
+    if (recordingStream) {
+      recordingStream.getTracks().forEach(t => t.stop());
+      recordingStream = null;
+    }
+    if (err.name === 'NotAllowedError' || err.name === 'PermissionDeniedError' || err.name === 'SecurityError') {
+      showToast('❌ Microphone ခွင့်ပြုချက် မရပါ။\n\n• Address bar ရှိ 🔒 icon နှိပ်ပါ\n• Microphone → Allow ရွေးပါ\n• Page reload လုပ်ပြီး Record ပြန်နှိပ်ပါ');
+    } else if (err.name === 'NotFoundError' || err.name === 'DevicesNotFoundError') {
+      showToast('❌ Microphone မတွေ့ပါ။\nဖုန်း/ကွန်ပျူတာတွင် microphone ရှိမရှိ စစ်ပါ။');
+    } else if (err.name === 'NotReadableError') {
+      showToast('❌ Microphone ကို အခြား app တစ်ခုက သုံးနေသည်။\nအခြား app များကို ပိတ်ပါ။');
+    } else {
+      showToast('❌ အသံဖမ်းမရပါ: ' + (err.message || err.name));
+    }
+    resetRecBtn(btn);
+  }
+}
+
+function resetRecBtn(btn) {
+  if (!btn) return;
+  if (btn._autoStop) { clearTimeout(btn._autoStop); btn._autoStop = null; }
+  if (btn._timer) { clearInterval(btn._timer); btn._timer = null; }
+  btn.classList.remove('recording');
+  btn.innerHTML = '<i class="fas fa-microphone"></i> Record';
+}
+
+function renderAudioPlayer(day, idx) {
+  const container = document.getElementById('ap_' + day + '_' + idx);
+  if (!container) return;
+  const base64 = localStorage.getItem('mept_audio_' + day + '_' + idx);
+  if (!base64) { container.innerHTML = ''; return; }
+  container.innerHTML =
+    '<div class="audio-playback">' +
+      '<div class="ap-label"><i class="fas fa-headphones"></i> 🔊 သင့်အသံ (Local Storage)</div>' +
+      '<audio controls preload="metadata" src="' + base64 + '"></audio>' +
+      '<div class="ap-actions">' +
+        '<button type="button" class="del-audio-btn" data-action="del-audio" data-day="' + day + '" data-i="' + idx + '">' +
+          '<i class="fas fa-trash"></i> Delete Recording' +
+        '</button>' +
+      '</div>' +
+    '</div>';
+}
+
+function deleteRecording(day, idx) {
+  if (!confirm('ဒီအသံကို ဖျက်မလား? (ပြန်ရနိုင်မည် မဟုတ်ပါ)')) return;
+  localStorage.removeItem('mept_audio_' + day + '_' + idx);
+  renderAudioPlayer(day, idx);
+  showToast('🗑️ အသံ ဖျက်ပြီးပါပြီ');
+}
+
+function playSample(catIdx, idx, lang) {
+  if (!('speechSynthesis' in window)) {
+    showToast('❌ Speech Synthesis မပံ့ပိုးပါ');
+    return;
+  }
+  const cat = SPEAKING_CATS[catIdx];
+  if (!cat) return;
+  const q = cat.qs[idx];
+  if (!q) return;
+  const text = lang === 'my' ? q.smy : q.s;
+  const utt = new SpeechSynthesisUtterance(text);
+  utt.lang = lang === 'my' ? 'my-MM' : 'en-US';
+  utt.rate = lang === 'my' ? 0.9 : 0.85;
+  window.speechSynthesis.cancel();
+  window.speechSynthesis.speak(utt);
+}
+
+/* ============================================================
+   WORD COUNT HELPERS
+   ============================================================ */
+function updateWordCount(day, i, val) {
+  const el = document.getElementById('wc_' + day + '_' + i);
+  if (!el) return;
+  const words = val.trim().split(/\s+/).filter(Boolean).length;
+  el.textContent = words + ' words';
+  el.classList.toggle('good', words >= 15);
+}
+function updatePicWordCount(day, val) {
+  const el = document.getElementById('pic_wc_' + day);
+  if (!el) return;
+  const words = val.trim().split(/\s+/).filter(Boolean).length;
+  el.textContent = words + ' words';
+  el.classList.toggle('good', words >= 30);
+}
+
+/* ============================================================
+   MOCK TEST SUBMIT
+   ============================================================ */
+function submitMock(d) {
+  const mock = DAYS[d].mockTest;
+  let grammarScore = 0, readingScore = 0;
+  const a = (window.__mockAnswers[d]) || {};
+
+  mock.grammar.forEach(function(q, i) {
+    if (a['g' + i] === q.ans) grammarScore++;
+  });
+  mock.reading.questions.forEach(function(q, i) {
+    if (a['r' + i] === q.ans) readingScore++;
+  });
+
+  const wText = (document.getElementById('mwrite_' + d) || {}).value || '';
+  const wDone = wText.trim().split(/\s+/).filter(Boolean).length >= 15 ? 1 : 0;
+
+  let sDone = 0;
+  for (let i = 0; i < mock.speaking.count; i++) {
+    const st = (document.getElementById('mspeak_' + d + '_' + i) || {}).value || '';
+    const audio = localStorage.getItem('mept_audio_' + d + '_' + i);
+    if (st.trim().length >= 10 || audio) { sDone = 1; break; }
+  }
+
+  const total = grammarScore + readingScore + wDone + sDone;
+  const max = 10;
+  const pct = Math.round(total / max * 100);
+
+  let grade, gClass, msg;
+  if (pct >= 80) { grade = 'A'; gClass = 'a'; msg = 'အလွန်ကောင်းသည်! ဆက်လေ့ကျင့်ပါ။'; }
+  else if (pct >= 60) { grade = 'B'; gClass = 'b'; msg = 'ကောင်းသည်! နည်းနည်း ပိုလေ့ကျင့်ပါ။'; }
+  else { grade = 'C'; gClass = 'c'; msg = 'ထပ်ကြိုးစားပါ။ Grammar/Reading ကို ပြန်လေ့လာပါ။'; }
+
+  // Highlight grammar answers
+  mock.grammar.forEach(function(q, i) {
+    const wrap = document.getElementById('mg_' + d + '_' + i);
+    if (!wrap) return;
+    wrap.querySelectorAll('.opt-btn').forEach(function(b) {
+      b.disabled = true;
+      const o = parseInt(b.dataset.o, 10);
+      if (o === q.ans) b.classList.add('correct');
+      else if (a['g' + i] === o) b.classList.add('wrong');
+    });
+  });
+  // Highlight reading answers
+  mock.reading.questions.forEach(function(q, i) {
+    const wrap = document.getElementById('mrtf_' + d + '_' + i);
+    if (!wrap) return;
+    wrap.querySelectorAll('.tf-btn').forEach(function(b) {
+      b.disabled = true;
+      const v = b.dataset.v === 'true';
+      if (v === q.ans) b.classList.add('correct');
+      else if (a['r' + i] === v) b.classList.add('wrong');
+    });
+  });
+
+  const resultDiv = document.getElementById('mock_result_' + d);
+  resultDiv.innerHTML = '<div class="result-box">' +
+    '<h3>🎯 သင့်ရမှတ်</h3>' +
+    '<div class="result-score">' + total + '<span>/' + max + '</span></div>' +
+    '<div class="result-grade ' + gClass + '">Grade ' + grade + ' — ' + pct + '%</div>' +
+    '<div class="result-msg">' + msg + '</div>' +
+    '<div class="result-breakdown">' +
+      '<div class="rb-row"><span>Grammar</span><b>' + grammarScore + '/5</b></div>' +
+      '<div class="rb-row"><span>Reading</span><b>' + readingScore + '/3</b></div>' +
+      '<div class="rb-row"><span>Writing (≥15 words)</span><b>' + (wDone ? '✓ Done' : '✗ Not done') + '</b></div>' +
+      '<div class="rb-row"><span>Speaking</span><b>' + (sDone ? '✓ Done' : '✗ Not done') + '</b></div>' +
+    '</div>' +
+    '<button type="button" class="complete-day-btn" data-action="complete-day" data-day="' + d + '">✅ Mark Day ' + d + ' as Complete</button>' +
+    '</div>';
+
+  resultDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  showToast('📊 Mock Test ရမှတ်: ' + total + '/' + max + ' (Grade ' + grade + ')');
+}
+
+/* ============================================================
+   EVENT DELEGATION — CLICK
    ============================================================ */
 document.addEventListener('click', function(e) {
   const btn = e.target.closest('[data-action]');
   if (!btn) return;
   const action = btn.dataset.action;
-  const d = parseInt(btn.dataset.day, 10);
+  const day = parseInt(btn.dataset.day, 10) || currentDay;
 
-  if (action === 'sel-grammar') {
-    const qi = parseInt(btn.dataset.q, 10);
-    const oi = parseInt(btn.dataset.o, 10);
-    const box = document.getElementById('gopts_' + d + '_' + qi);
-    if (!box || box.dataset.locked === 'true') return;
-    box.querySelectorAll('.opt-btn').forEach(function(b, i) { b.classList.toggle('selected', i === oi); });
-  }
-  else if (action === 'show-grammar') {
-    showGrammarAnswer(d, parseInt(btn.dataset.q, 10), btn);
-  }
-  else if (action === 'sel-tf') {
-    selectTF(d, parseInt(btn.dataset.p, 10), parseInt(btn.dataset.q, 10), btn.dataset.v === 'true');
-  }
-  else if (action === 'toggle-writing') {
-    const el = document.getElementById('ws_' + d + '_' + parseInt(btn.dataset.i, 10));
-    if (el) el.classList.toggle('hidden');
-  }
-  else if (action === 'record') {
-    recordVoice(d, parseInt(btn.dataset.i, 10), btn);
-  }
-  else if (action === 'play-sample') {
-    playSample(parseInt(btn.dataset.cat, 10), parseInt(btn.dataset.i, 10), btn.dataset.lang);
-  }
-  else if (action === 'toggle-sample') {
-    const el = document.getElementById('sqs_' + d + '_' + parseInt(btn.dataset.i, 10));
-    if (el) el.classList.toggle('hidden');
-  }
-  else if (action === 'sel-mock-gram') {
-    const qi = parseInt(btn.dataset.q, 10);
-    const oi = parseInt(btn.dataset.o, 10);
-    const box = document.getElementById('mgopts_' + d + '_' + qi);
-    if (!box) return;
-    box.querySelectorAll('.opt-btn').forEach(function(b, i) { b.classList.toggle('selected', i === oi); });
-  }
-  else if (action === 'sel-mock-tf') {
-    const qi = parseInt(btn.dataset.q, 10);
-    const sel = btn.dataset.v === 'true';
-    const box = document.getElementById('mrtf_' + d + '_' + qi);
-    if (!box) return;
-    box.querySelectorAll('.tf-btn').forEach(function(b, i) {
-      const isTrue = i === 0;
-      b.classList.toggle('selected', (isTrue && sel === true) || (!isTrue && sel === false));
-    });
-  }
-  else if (action === 'submit-mock') {
-    submitMock(d);
-  }
-  else if (action === 'complete-day') {
-    PROGRESS[d] = 'done';
-    localStorage.setItem(PROGRESS_KEY, JSON.stringify(PROGRESS));
-    showToast('✅ Day ' + d + ' ပြီးမြောက်ပါပြီ!');
-    initDayGrid();
-    setTimeout(function() {
-      showScreen('days');
-      updateProgress();
-    }, 1200);
-  }
-});
-
-document.addEventListener('input', function(e) {
-  const el = e.target;
-  const action = el.dataset.action;
-  if (!action) return;
-  const d = parseInt(el.dataset.day, 10);
-
-  if (action === 'save-writing') {
-    const wi = parseInt(el.dataset.i, 10);
-    localStorage.setItem('mept_write_' + d + '_' + wi, el.value);
-    updateWordCount(d, wi, el.value);
-  }
-  else if (action === 'save-speak') {
-    localStorage.setItem('mept_speak_' + d + '_' + parseInt(el.dataset.i, 10), el.value);
-  }
-  else if (action === 'save-mock-write') {
-    const wc = document.getElementById('mwcp_' + d);
-    if (wc) {
-      const words = el.value.trim().split(/\s+/).filter(function(w) { return w.length > 0; }).length;
-      wc.textContent = words + ' words';
-      wc.classList.toggle('good', words >= 25);
+  switch (action) {
+    case 'sel-grammar': {
+      const q = parseInt(btn.dataset.q, 10);
+      const o = parseInt(btn.dataset.o, 10);
+      const ex = DAYS[day].grammar.exercises[q];
+      const wrap = document.getElementById('gopts_' + day + '_' + q);
+      wrap.querySelectorAll('.opt-btn').forEach(function(b) { b.classList.remove('selected','correct','wrong'); });
+      if (o === ex.ans) {
+        btn.classList.add('correct');
+      } else {
+        btn.classList.add('wrong');
+        const correctBtn = wrap.querySelector('[data-o="' + ex.ans + '"]');
+        if (correctBtn) correctBtn.classList.add('correct');
+      }
+      const exp = document.getElementById('gexp_' + day + '_' + q);
+      if (exp) {
+        exp.innerHTML = '<b>✅ Correct:</b> ' + String.fromCharCode(65+ex.ans) + '. ' + escapeHtml(ex.opts[ex.ans]) + '<br><b>💡 Why:</b> ' + escapeHtml(ex.why);
+        exp.classList.remove('hidden');
+      }
+      break;
+    }
+    case 'show-grammar': {
+      const q = parseInt(btn.dataset.q, 10);
+      const ex = DAYS[day].grammar.exercises[q];
+      const exp = document.getElementById('gexp_' + day + '_' + q);
+      if (exp) {
+        exp.innerHTML = '<b>✅ Correct:</b> ' + String.fromCharCode(65+ex.ans) + '. ' + escapeHtml(ex.opts[ex.ans]) + '<br><b>💡 Why:</b> ' + escapeHtml(ex.why);
+        exp.classList.toggle('hidden');
+      }
+      break;
+    }
+    case 'sel-tf': {
+      const pi = parseInt(btn.dataset.p, 10);
+      const q = parseInt(btn.dataset.q, 10);
+      const v = btn.dataset.v === 'true';
+      const passage = DAYS[day].reading[pi];
+      const correct = passage.questions[q].ans;
+      const wrap = document.getElementById('tfq_' + day + '_' + pi + '_' + q);
+      wrap.querySelectorAll('.tf-btn').forEach(function(b) { b.classList.remove('selected','correct','wrong'); });
+      if (v === correct) {
+        btn.classList.add('correct');
+      } else {
+        btn.classList.add('wrong');
+        wrap.querySelectorAll('.tf-btn').forEach(function(b) {
+          if ((b.dataset.v === 'true') === correct) b.classList.add('correct');
+        });
+      }
+      const exp = document.getElementById('tfexp_' + day + '_' + pi + '_' + q);
+      if (exp) {
+        exp.innerHTML = '<b>💡 Why:</b> ' + escapeHtml(passage.questions[q].why);
+        exp.classList.remove('hidden');
+      }
+      break;
+    }
+    case 'toggle-writing': {
+      const i = parseInt(btn.dataset.i, 10);
+      const el = document.getElementById('ws_' + day + '_' + i);
+      if (el) el.classList.toggle('hidden');
+      break;
+    }
+    case 'record':
+      startRecording(day, parseInt(btn.dataset.i, 10), btn);
+      break;
+    case 'del-audio':
+      deleteRecording(day, parseInt(btn.dataset.i, 10));
+      break;
+    case 'play-sample':
+      playSample(parseInt(btn.dataset.cat, 10), parseInt(btn.dataset.i, 10), btn.dataset.lang);
+      break;
+    case 'toggle-sample': {
+      const i = parseInt(btn.dataset.i, 10);
+      const el = document.getElementById('sqs_' + day + '_' + i);
+      if (el) el.classList.toggle('hidden');
+      break;
+    }
+    case 'toggle-picture': {
+      const el = document.getElementById('pic_sample_' + day);
+      if (el) el.classList.toggle('hidden');
+      break;
+    }
+    case 'mock-grammar': {
+      const q = parseInt(btn.dataset.q, 10);
+      const o = parseInt(btn.dataset.o, 10);
+      if (!window.__mockAnswers[day]) window.__mockAnswers[day] = {};
+      window.__mockAnswers[day]['g' + q] = o;
+      const wrap = document.getElementById('mg_' + day + '_' + q);
+      wrap.querySelectorAll('.opt-btn').forEach(function(b) { b.classList.remove('selected'); });
+      btn.classList.add('selected');
+      break;
+    }
+    case 'mock-tf': {
+      const q = parseInt(btn.dataset.q, 10);
+      const v = btn.dataset.v === 'true';
+      if (!window.__mockAnswers[day]) window.__mockAnswers[day] = {};
+      window.__mockAnswers[day]['r' + q] = v;
+      const wrap = document.getElementById('mrtf_' + day + '_' + q);
+      wrap.querySelectorAll('.tf-btn').forEach(function(b) { b.classList.remove('selected'); });
+      btn.classList.add('selected');
+      break;
+    }
+    case 'mock-submit':
+      submitMock(day);
+      break;
+    case 'complete-day': {
+      PROGRESS[day] = 'done';
+      localStorage.setItem(PROGRESS_KEY, JSON.stringify(PROGRESS));
+      showToast('🎉 Day ' + day + ' ပြီးပါပြီ!');
+      setTimeout(function() { backToDays(); }, 900);
+      break;
     }
   }
 });
 
 /* ============================================================
-   HELPERS — ANSWER HANDLERS
+   EVENT DELEGATION — INPUT (textareas)
    ============================================================ */
-function updateWordCount(d, wi, val) {
-  const wc = document.getElementById('wc_' + d + '_' + wi);
-  if (!wc) return;
-  const words = val.trim().split(/\s+/).filter(function(w) { return w.length > 0; }).length;
-  wc.textContent = words + ' words';
-  wc.classList.toggle('good', words >= 20);
-}
+document.addEventListener('input', function(e) {
+  const target = e.target;
+  if (!target || !target.dataset || !target.dataset.action) return;
+  const action = target.dataset.action;
+  const day = parseInt(target.dataset.day, 10) || currentDay;
 
-function showGrammarAnswer(d, qi, btn) {
-  const data = DAYS[d];
-  if (!data) return;
-  const ex = data.grammar.exercises[qi];
-  if (!ex) return;
-  const box = document.getElementById('gopts_' + d + '_' + qi);
-  if (box) {
-    box.dataset.locked = 'true';
-    box.querySelectorAll('.opt-btn').forEach(function(b, i) {
-      b.disabled = true;
-      if (i === ex.ans) b.classList.add('correct');
-      else if (b.classList.contains('selected')) b.classList.add('wrong');
-    });
+  if (action === 'save-writing') {
+    const i = parseInt(target.dataset.i, 10);
+    localStorage.setItem('mept_write_' + day + '_' + i, target.value);
+    updateWordCount(day, i, target.value);
+  } else if (action === 'save-speak') {
+    const i = parseInt(target.dataset.i, 10);
+    localStorage.setItem('mept_speak_' + day + '_' + i, target.value);
+  } else if (action === 'save-picture') {
+    localStorage.setItem('mept_pic_' + day, target.value);
+    updatePicWordCount(day, target.value);
+  } else if (action === 'mock-writing') {
+    localStorage.setItem('mept_mock_write_' + day, target.value);
+  } else if (action === 'mock-speaking') {
+    const i = parseInt(target.dataset.i, 10);
+    localStorage.setItem('mept_mock_speak_' + day + '_' + i, target.value);
   }
-  const exp = document.getElementById('gexp_' + d + '_' + qi);
-  if (exp) {
-    exp.innerHTML = '<b>✅ မှန်ကန်သောအဖြေ:</b> ' + String.fromCharCode(65 + ex.ans) + '. ' + escapeHtml(ex.opts[ex.ans]) + '<br><b>💡 ဘာကြောင့်:</b> ' + escapeHtml(ex.why);
-    exp.classList.remove('hidden');
-  }
-  if (btn) btn.style.display = 'none';
-}
-
-function selectTF(d, pi, qi, sel) {
-  const data = DAYS[d];
-  if (!data || !data.reading[pi]) return;
-  const q = data.reading[pi].questions[qi];
-  if (!q) return;
-  const card = document.getElementById('tfq_' + d + '_' + pi + '_' + qi);
-  if (!card || card.dataset.locked === 'true') return;
-  card.dataset.locked = 'true';
-
-  card.querySelectorAll('.tf-btn').forEach(function(b, i) {
-    b.disabled = true;
-    const isTrue = i === 0;
-    if ((isTrue && q.ans === true) || (!isTrue && q.ans === false)) b.classList.add('correct');
-    else if ((isTrue && sel === true) || (!isTrue && sel === false)) b.classList.add('wrong');
-  });
-  const exp = document.getElementById('tfexp_' + d + '_' + pi + '_' + qi);
-  if (exp) {
-    exp.innerHTML = '<b>✅ မှန်ကန်သောအဖြေ:</b> ' + (q.ans ? 'True' : 'False') + '<br><b>💡 ရှင်းလင်းချက်:</b> ' + escapeHtml(q.why);
-    exp.classList.remove('hidden');
-  }
-}
-
-/* ============================================================
-   VOICE — TTS + STT
-   ============================================================ */
-function playSample(catIdx, qIdx, lang) {
-  const cat = SPEAKING_CATS[catIdx];
-  if (!cat) return;
-  const q = cat.qs[qIdx];
-  if (!q) return;
-  playTTS(lang === 'my' ? q.smy : q.s, lang);
-}
-
-function playTTS(text, lang) {
-  if (!('speechSynthesis' in window)) { showToast('⚠️ TTS not supported'); return; }
-  window.speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(text);
-  u.rate = 0.9;
-  if (lang === 'my') {
-    u.lang = 'my-MM';
-    const voices = window.speechSynthesis.getVoices();
-    const myVoice = voices.find(function(v) {
-      return v.lang && (v.lang.toLowerCase().indexOf('my') === 0 || v.lang.toLowerCase().indexOf('burm') !== -1);
-    });
-    if (myVoice) u.voice = myVoice;
-    else showToast('ℹ️ မြန်မာ voice မရှိ — English voice ဖြင့် ဖတ်ပါမည်');
-  } else {
-    u.lang = 'en-US';
-  }
-  window.speechSynthesis.speak(u);
-}
-
-function recordVoice(d, qi, btn) {
-  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if (!SR) { showToast('⚠️ Voice recording ကို Chrome/Safari တွင်သာ ရနိုင်သည်'); return; }
-  if (window._recognition) { try { window._recognition.abort(); } catch(e) {} }
-
-  const ta = document.getElementById('sqa_' + d + '_' + qi);
-  if (!ta) return;
-
-  const rec = new SR();
-  window._recognition = rec;
-  rec.lang = 'en-US';
-  rec.interimResults = false;
-  rec.maxAlternatives = 1;
-
-  btn.disabled = true;
-  btn.classList.add('recording');
-  btn.innerHTML = '<i class="fas fa-circle"></i> Recording...';
-
-  rec.onresult = function(e) {
-    const text = e.results[0][0].transcript;
-    ta.value = (ta.value ? ta.value + ' ' : '') + text;
-    localStorage.setItem('mept_speak_' + d + '_' + qi, ta.value);
-    showToast('✅ အသံကို text အဖြစ် ပြောင်းပြီးပါပြီ');
-  };
-  rec.onerror = function(e) {
-    if (e.error !== 'aborted') showToast('❌ Voice error: ' + e.error);
-  };
-  rec.onend = function() {
-    btn.disabled = false;
-    btn.classList.remove('recording');
-    btn.innerHTML = '<i class="fas fa-microphone"></i> Record';
-  };
-  try { rec.start(); } catch (err) {
-    showToast('❌ Voice start error');
-    btn.disabled = false;
-    btn.classList.remove('recording');
-    btn.innerHTML = '<i class="fas fa-microphone"></i> Record';
-  }
-}
-
-/* ============================================================
-   MOCK SUBMIT
-   ============================================================ */
-function submitMock(d) {
-  const data = DAYS[d];
-  if (!data) return;
-  const mock = data.mockTest;
-  let gramScore = 0, readScore = 0;
-
-  mock.grammar.forEach(function(q, i) {
-    const box = document.getElementById('mgopts_' + d + '_' + i);
-    if (!box) return;
-    const btns = box.querySelectorAll('.opt-btn');
-    let sel = -1;
-    btns.forEach(function(b, j) {
-      if (b.classList.contains('selected')) sel = j;
-      b.disabled = true;
-      if (j === q.ans) b.classList.add('correct');
-      else if (j === sel && sel !== q.ans) b.classList.add('wrong');
-    });
-    if (sel === q.ans) gramScore++;
-  });
-
-  mock.reading.questions.forEach(function(q, i) {
-    const box = document.getElementById('mrtf_' + d + '_' + i);
-    if (!box) return;
-    const btns = box.querySelectorAll('.tf-btn');
-    let sel = null;
-    btns.forEach(function(b, j) {
-      const isTrue = j === 0;
-      if (b.classList.contains('selected')) sel = isTrue;
-      b.disabled = true;
-      if ((isTrue && q.ans === true) || (!isTrue && q.ans === false)) b.classList.add('correct');
-      else if ((isTrue && sel === true) || (!isTrue && sel === false)) b.classList.add('wrong');
-    });
-    if (sel === q.ans) readScore++;
-  });
-
-  const wtEl = document.getElementById('mwrite_' + d);
-  const wt = wtEl ? wtEl.value.trim() : '';
-  const wCount = wt.split(/\s+/).filter(function(w) { return w.length > 0; }).length;
-
-  let sCount = 0;
-  const cat = SPEAKING_CATS[mock.speaking.catIdx];
-  if (cat) {
-    cat.qs.slice(0, 2).forEach(function(q, i) {
-      const ta = document.getElementById('mspeak_' + d + '_' + i);
-      if (ta) sCount += ta.value.trim().split(/\s+/).filter(function(w) { return w.length > 0; }).length;
-    });
-  }
-
-  const gramTotal = mock.grammar.length;
-  const readTotal = mock.reading.questions.length;
-  const writePct = Math.min(100, Math.round((wCount / 25) * 100));
-  const speakPct = Math.min(100, Math.round((sCount / 20) * 100));
-  const overall = Math.round(
-    (gramScore / gramTotal * 40) +
-    (readScore / readTotal * 30) +
-    (writePct / 100 * 15) +
-    (speakPct / 100 * 15)
-  );
-
-  let grade = 'C', gcls = 'c', msg = '';
-  if (overall >= 90) { grade = 'A'; gcls = 'a'; msg = '🏆 အလွန်ကောင်းပါသည်!'; }
-  else if (overall >= 70) { grade = 'B'; gcls = 'b'; msg = '👍 ကောင်းပါသည်။ နောက်ထပ် အနည်းငယ် လေ့ကျင့်ပါ။'; }
-  else { grade = 'C'; gcls = 'c'; msg = '📚 ပြန်လေ့ကျင့်ဖို့ လိုပါသည်။'; }
-
-  const resultEl = document.getElementById('mockResult_' + d);
-  if (!resultEl) return;
-  resultEl.innerHTML = '<div class="result-box">' +
-    '<h3>🎉 Result — Day ' + d + '</h3>' +
-    '<div class="result-score">' + overall + '<span> / 100</span></div>' +
-    '<div class="result-grade ' + gcls + '">Grade ' + grade + '</div>' +
-    '<div class="result-msg">' + msg + '</div>' +
-    '<div class="result-breakdown">' +
-      '<div class="rb-row"><span>📝 Grammar</span><b>' + gramScore + '/' + gramTotal + '</b></div>' +
-      '<div class="rb-row"><span>📖 Reading</span><b>' + readScore + '/' + readTotal + '</b></div>' +
-      '<div class="rb-row"><span>✍️ Writing</span><b>' + wCount + ' words (' + writePct + '%)</b></div>' +
-      '<div class="rb-row"><span>🎤 Speaking</span><b>' + sCount + ' words (' + speakPct + '%)</b></div>' +
-    '</div>' +
-    '<button type="button" class="complete-day-btn" data-action="complete-day" data-day="' + d + '"><i class="fas fa-check-circle"></i> Day ' + d + ' ပြီးမြောက်အဖြစ် မှတ်ရန်</button>' +
-    '</div>';
-  resultEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-}
+});
 
 /* ============================================================
    INIT
    ============================================================ */
-document.addEventListener('DOMContentLoaded', function() {
-  initDayGrid();
-});
+initDayGrid();
 
-document.addEventListener('keydown', function(e) {
-  if (e.key === 'Escape') {
-    if (!document.getElementById('screen-exercise').classList.contains('hidden')) backToCategories();
-    else if (!document.getElementById('screen-categories').classList.contains('hidden')) backToDays();
-  }
-});
-
-if ('speechSynthesis' in window) {
-  window.speechSynthesis.getVoices();
-  window.speechSynthesis.onvoiceschanged = function() { window.speechSynthesis.getVoices(); };
-}
+// Expose globals used by inline onclick
+window.backToDays = backToDays;
+window.backToCategories = backToCategories;
 </script>
-
 </body>
 </html>
