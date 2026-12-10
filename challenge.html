@@ -185,7 +185,7 @@ body::after{width:450px;height:450px;background:#0891b2;bottom:-200px;right:-150
 .mic-permission-hint li{margin-bottom:3px}
 .picture-block{background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:var(--radius);padding:14px;margin-bottom:13px}
 .picture-img-wrap{background:#fff;border-radius:10px;padding:8px;text-align:center;margin-bottom:13px;min-height:160px;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.picture-img-wrap img{max-width:100%;max-height:320px;border-radius:6px;object-fit:contain}
+.picture-img-wrap img{display:block;width:100%;max-width:900px;max-height:420px;min-height:190px;border-radius:8px;object-fit:contain;background:#eaf6fc}
 .picture-img-wrap .img-placeholder{color:#667;font-size:12px;padding:28px 12px;text-align:center}
 .picture-img-wrap .img-placeholder i{font-size:32px;margin-bottom:8px;display:block;color:#9aa9b8}
 .picture-steps{display:flex;flex-direction:column;gap:8px;margin-top:11px}
@@ -838,65 +838,67 @@ const SB = [
 ];
 
 /* ============================================================
-   DAYS GENERATION
+   DAYS GENERATION — PRACTICAL & MOCK BANKS ARE SEPARATE
    ============================================================ */
 const DAYS = {};
 const GT = Object.keys(GB);
 
 for (let d = 1; d <= 30; d++) {
-  const topic = GT[d - 1] || "Mixed Review";
+  const topicIndex = (d - 1) % GT.length;
+  const topic = GT[topicIndex] || "Mixed Review";
   const gb = GB[topic] || GB["Mixed Review"];
-  const pic = PICTURES[d - 1] || PICTURES[0];
-  const rbItem = RB[d - 1] || RB[0];
-  const wbItem = WB[d - 1] || WB[0];
-  const sbItem = SB[d - 1] || SB[0];
-  
-  // Grammar exercises
+  const pic = PICTURES[(d - 1) % PICTURES.length] || PICTURES[0];
+  const rbItem = RB[(d - 1) % RB.length] || RB[0];
+  const wbItem = WB[(d - 1) % WB.length] || WB[0];
+  const sbItem = SB[(d - 1) % SB.length] || SB[0];
+
+  // Practical Exercise bank — current day's lesson content.
   const exercises = gb.qs.map(function(q) {
     return {q:q[0], opts:q[1], ans:q[2], why:q[3]};
   });
-  
-  // Reading
   const reading = [{
     title: rbItem.t, tag: rbItem.g, text: rbItem.x,
     questions: rbItem.qs.map(function(q) {
       return {q:q[0], ans:q[1], why:q[2]};
     })
   }];
-  
-  // Writing
   const writing = [{
     type: wbItem.t, prompt: wbItem.p, guide: wbItem.g, sample: wbItem.s
   }];
-  
-  // Speaking
-  const speaking = { catIdx: d - 1, questions: sbItem.qs.map(function(q) {
-    return {q:q[0], s:q[1], smy:q[2], st:q[3], v:q[4]};
-  }) };
-  
-  // Mock test speaking (6 questions)
-  const mockSpeaking = sbItem.qs.slice(0, 5).map(function(q) {
-    return {q:q[0], s:q[1], smy:q[2]};
+  const speaking = {
+    catIdx: d - 1,
+    questions: sbItem.qs.map(function(q) {
+      return {q:q[0], s:q[1], smy:q[2], st:q[3], v:q[4]};
+    })
+  };
+
+  // Mock Test bank — use the NEXT lesson's content so questions do not
+  // repeat the Practical Exercise questions on the same day.
+  const mockTopicIndex = (topicIndex + 1) % GT.length;
+  const mockTopic = GT[mockTopicIndex];
+  const mockGb = GB[mockTopic] || gb;
+  const mockRbItem = RB[d % RB.length] || rbItem;
+  const mockWbItem = WB[d % WB.length] || wbItem;
+  const mockSbItem = SB[d % SB.length] || sbItem;
+
+  const mockGrammar = mockGb.qs.slice(0, 5).map(function(q) {
+    return {q:q[0], opts:q[1], ans:q[2], why:q[3]};
   });
-  const extraIdx = (d % 30);
-  const extraQ = SB[extraIdx].qs[0];
-  mockSpeaking.push({q:extraQ[0], s:extraQ[1], smy:extraQ[2]});
-  
   const mockReading = {
-    passage: rbItem.x,
-    questions: rbItem.qs.map(function(q) {
+    title: mockRbItem.t,
+    passage: mockRbItem.x,
+    questions: mockRbItem.qs.map(function(q) {
       return {q:q[0], ans:q[1], why:q[2]};
     })
   };
-  
-  const mockGrammar = gb.qs.slice(0, 5).map(function(q) {
-    return {q:q[0], opts:q[1], ans:q[2]};
-  });
-  
   const mockWriting = {
-    prompt: "Day " + d + ": " + wbItem.p
+    prompt: mockWbItem.p,
+    topic: mockWbItem.t
   };
-  
+  const mockSpeaking = mockSbItem.qs.slice(0, 6).map(function(q) {
+    return {q:q[0], s:q[1], smy:q[2]};
+  });
+
   DAYS[d] = {
     grammar: {
       topic: topic,
@@ -910,6 +912,7 @@ for (let d = 1; d <= 30; d++) {
     speaking: speaking,
     picture: {day: d},
     mockTest: {
+      topic: mockTopic,
       grammar: mockGrammar,
       reading: mockReading,
       writing: mockWriting,
@@ -1198,6 +1201,52 @@ function renderSpeaking(sp, d) {
 }
 
 /* ============================================================
+   PICTURE IMAGE LOADER
+   Tries assets/pictures/, then the HTML folder, then a built-in
+   illustration so the picture panel never stays blank.
+   ============================================================ */
+function makePictureFallback(title) {
+  const safeTitle = String(title || "Picture Practice")
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="480" viewBox="0 0 900 480">
+    <defs>
+      <linearGradient id="sea" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#dff5ff"/><stop offset="1" stop-color="#a7d8ef"/></linearGradient>
+      <linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#2686b5"/><stop offset="1" stop-color="#075985"/></linearGradient>
+    </defs>
+    <rect width="900" height="480" rx="24" fill="url(#sea)"/>
+    <circle cx="760" cy="95" r="48" fill="#ffd166"/>
+    <path d="M0 285 Q120 250 240 285 T480 285 T720 285 T960 285 V480 H0Z" fill="url(#water)"/>
+    <path d="M185 285 L705 285 L635 365 L270 365Z" fill="#183b56"/>
+    <rect x="390" y="205" width="170" height="80" rx="8" fill="#f8fafc" stroke="#183b56" stroke-width="7"/>
+    <rect x="430" y="165" width="65" height="40" rx="5" fill="#f8fafc" stroke="#183b56" stroke-width="6"/>
+    <path d="M460 165 V120" stroke="#183b56" stroke-width="8"/>
+    <path d="M465 125 L530 150 L465 150Z" fill="#ef4444"/>
+    <g fill="#fff" opacity=".9"><path d="M0 390 Q90 365 180 390 T360 390 T540 390 T720 390 T900 390 V480 H0Z"/></g>
+    <rect x="40" y="35" width="820" height="78" rx="18" fill="#082f49" opacity=".92"/>
+    <text x="450" y="84" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" font-weight="700" fill="#fff">${safeTitle}</text>
+    <text x="450" y="440" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" fill="#e0f2fe">MEPT Picture Practice • Describe what you can see</text>
+  </svg>`;
+  return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+}
+
+function handlePictureError(img) {
+  const stage = Number(img.dataset.fallbackStage || 0);
+  const file = img.dataset.filename || "";
+  if (stage === 0) {
+    img.dataset.fallbackStage = "1";
+    img.src = "./" + file;
+    return;
+  }
+  if (stage === 1) {
+    img.dataset.fallbackStage = "2";
+    img.src = makePictureFallback(img.dataset.title || "Picture Practice");
+    return;
+  }
+  img.onerror = null;
+  img.alt = (img.dataset.title || "Picture") + " illustration";
+}
+
+/* ============================================================
    RENDER: PICTURE
    ============================================================ */
 function renderPicture(p, d) {
@@ -1211,7 +1260,7 @@ function renderPicture(p, d) {
   ];
   let html = '<div class="picture-block">' +
     '<div class="block-title"><span class="bt-icon">🖼️</span> Picture Description — ' + escapeHtml(pic.title) + '</div>' +
-    '<div class="picture-img-wrap"><div class="img-placeholder"><i class="fas fa-image"></i><div>' + escapeHtml(pic.img) + '</div><div style="font-size:11px;color:#889">Place this image in the same folder as this file</div></div></div>' +
+    '<div class="picture-img-wrap"><img class="challenge-picture" src="assets/pictures/' + encodeURIComponent(pic.img) + '" alt="' + escapeHtml(pic.title) + '" data-filename="' + escapeHtml(pic.img) + '" data-title="' + escapeHtml(pic.title) + '" data-fallback-stage="0" onerror="handlePictureError(this)"></div>' +
     '<div class="picture-steps">';
   steps.forEach(function(s) {
     html += '<div class="pic-step"><span class="step-num">' + s.step + '</span>' + s.text + '</div>';
@@ -1234,7 +1283,7 @@ function renderPicture(p, d) {
 function renderMock(mt, d) {
   window.__mockAnswers = {};
   let html = '<div class="mock-intro"><h4>📋 Day ' + d + ' Full Mock Test</h4>' +
-    '<p>Grammar (5) + Reading (3) + Writing (1) + Speaking (6) = Complete practice test<br>အားလုံးဖြေပြီးရင် Submit နှိပ်ပါ။</p></div>';
+    '<p>ဒီ Mock Test သည် Practical Exercise နှင့် မတူသော သီးခြားမေးခွန်းအစုကို အသုံးပြုထားသည်။<br>Grammar (5) + Reading (' + mt.reading.questions.length + ') + Writing (1) + Speaking (' + mt.speaking.length + ')<br>အားလုံးဖြေပြီးရင် Submit နှိပ်ပါ။</p></div>';
 
   // Grammar
   html += '<div class="mock-section"><div class="mock-section-head"><div class="ms-icon">📝</div><h5>Section 1: Grammar</h5><span class="ms-count">' + mt.grammar.length + ' questions</span></div>';
@@ -1250,7 +1299,7 @@ function renderMock(mt, d) {
 
   // Reading
   html += '<div class="mock-section"><div class="mock-section-head"><div class="ms-icon">📖</div><h5>Section 2: Reading</h5><span class="ms-count">' + mt.reading.questions.length + ' T/F</span></div>' +
-    '<div class="reading-text">' + escapeHtml(mt.reading.passage) + '</div>';
+    '<div class="reading-title">' + escapeHtml(mt.reading.title || "Reading Passage") + '</div><div class="reading-text">' + escapeHtml(mt.reading.passage) + '</div>';
   mt.reading.questions.forEach(function(q, i) {
     html += '<div class="mock-q-item"><div class="mq-text">Q' + (i+1) + '. ' + escapeHtml(q.q) + '</div><div class="tf-options">' +
       '<button type="button" class="tf-btn" data-action="mock-tf" data-q="' + i + '" data-v="true">✓ True</button>' +
