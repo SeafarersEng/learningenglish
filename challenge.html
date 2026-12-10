@@ -185,7 +185,7 @@ body::after{width:450px;height:450px;background:#0891b2;bottom:-200px;right:-150
 .mic-permission-hint li{margin-bottom:3px}
 .picture-block{background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:var(--radius);padding:14px;margin-bottom:13px}
 .picture-img-wrap{background:#fff;border-radius:10px;padding:8px;text-align:center;margin-bottom:13px;min-height:160px;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.picture-img-wrap img{display:block;width:100%;max-width:900px;max-height:420px;min-height:190px;border-radius:8px;object-fit:contain;background:#eaf6fc}
+.picture-img-wrap img{max-width:100%;max-height:320px;border-radius:6px;object-fit:contain;margin:0 auto;display:block}
 .picture-img-wrap .img-placeholder{color:#667;font-size:12px;padding:28px 12px;text-align:center}
 .picture-img-wrap .img-placeholder i{font-size:32px;margin-bottom:8px;display:block;color:#9aa9b8}
 .picture-steps{display:flex;flex-direction:column;gap:8px;margin-top:11px}
@@ -332,7 +332,7 @@ const PICTURES = [
 ];
 
 /* ============================================================
-   GRAMMAR BANK
+   GRAMMAR BANK (For Practice)
    ============================================================ */
 const GB = {
 "Present Simple":{
@@ -728,7 +728,7 @@ const GB = {
 };
 
 /* ============================================================
-   READING BANK
+   READING BANK (For Practice)
    ============================================================ */
 const RB = [
 {t:"The Fire Extinguisher",g:"maritime",x:"Fire extinguishers are among the most important safety equipment on any ship. Every vessel must have a sufficient number in different locations such as the bridge, engine room, galley, and accommodation areas. Fire extinguishers are classified by the type of fire they fight: Class A for solid materials, Class B for flammable liquids, Class C for gases. Crew must know the PASS technique: Pull the pin, Aim at the base of the fire, Squeeze the handle, and Sweep side to side. They must be inspected regularly and recharged after use.",qs:[["Every ship must have fire extinguishers on board.",true,"'Every vessel must have a sufficient number' — အမှန်။"],["Fire extinguishers are only kept in the engine room.",false,"Bridge, engine room, galley, accommodation — နေရာများစွာ။ မှားသည်။"],["PASS stands for Pull, Aim, Squeeze, Sweep.",true,"PASS ၏ အဓိပ္ပာယ်ကို ဖော်ပြထားသည်။"]]},
@@ -764,7 +764,7 @@ const RB = [
 ];
 
 /* ============================================================
-   WRITING BANK
+   WRITING BANK (For Practice)
    ============================================================ */
 const WB = [
 {t:"Short (25 words)",p:"Write a message to the Bosun reporting a slippery deck near the gangway.",g:["Greeting: Dear Bosun","What: slippery deck","Where: near the gangway","Why: crew might slip","Action: clean and warn"],s:"Dear Bosun,\nThe deck near the gangway is very slippery due to water. Crew might slip and get injured. Please clean it and place a warning sign immediately.\nThanks,\n[Your Name]"},
@@ -802,7 +802,7 @@ const WB = [
 ];
 
 /* ============================================================
-   SPEAKING BANK (30 UNIQUE SETS)
+   SPEAKING BANK (For Practice)
    ============================================================ */
 const SB = [
 {n:"Personal Info",t:"g",qs:[["What is your full name?","My full name is Maung Maung. My friends call me Maung.","ကျွန်တော့်နာမည်အပြည့်အစုံက မောင်မောင် ဖြစ်ပါတယ်။ သူငယ်ချင်းတွေက မောင်လို့ ခေါ်ပါတယ်။","နာမည်အပြည့်အစုံ ရှင်းရှင်းပြောပါ။","full name, called me"],["How old are you?","I am twenty-eight years old. I was born in 1996.","ကျွန်တော် အသက် ၂၈ နှစ် ရှိပါပြီ။ ၁၉၉၆ ခုနှစ်မှာ မွေးပါတယ်။","အသက်ကို အတိအကျပြောပါ။","years old, born in"],["Where are you from?","I am from Yangon, Myanmar. I was born and raised there.","ကျွန်တော် မြန်မာနိုင်ငံ ရန်ကုန်ကနေ ဖြစ်ပါတယ်။ အဲဒီမှာ မွေးပြီး ကြီးပြင်းခဲ့ပါတယ်။","မြို့/တိုင်းပြည် ပြောပါ။","from, born and raised"],["How long have you worked at sea?","I have worked at sea for about 3 years. I started as a cadet and now I am an Ordinary Seaman.","ပင်လယ်မှာ ၃ နှစ်လောက် အလုပ်လုပ်ခဲ့ပါပြီ။ Cadet အနေနဲ့ စပြီး အခု OS ဖြစ်ပါတယ်။","နှစ်အတိအကျ + career path ပြောပါ။","worked, career, cadet"],["Tell me about your family.","I live with my wife and two children. My parents live in Mandalay.","ကျွန်တော် ဇနီးနဲ့ ကလေးနှစ်ယောက်နဲ့ နေပါတယ်။ မိဘတွေက မန္တလေးမှာ နေပါတယ်။","မိသားစုဝင် အရေအတွက်နဲ့ နေထိုင်မှု ပြောပါ။","live with, parents, miss them"]]},
@@ -821,84 +821,755 @@ const SB = [
 {n:"Emergency Response",t:"m",qs:[["What would you do if you saw a fire?","I would raise the alarm, inform the bridge, and use a fire extinguisher if safe.","Alarm မှုတ်၊ bridge ကို အသိပေးပြီး လုံခြုံရင် မီးသတ်ဆေးဘူး သုံးပါမယ်။","'would' + အဆင့် ပြောပါ။","fire, raise alarm, extinguisher"],["What is the abandon ship signal?","It is seven short blasts followed by one long blast.","ခုနစ်ချက် တိုတောင်းပြီး တစ်ချက် ရှည်တဲ့ အသံပါ။","အသံအရေအတွက် ပြောပါ။","seven short blasts, one long"],["What is your muster station?","My muster station is on the port side of the main deck.","ကျွန်တော့် muster station က main deck ရဲ့ port side မှာပါ။","တည်နေရာ ပြောပါ။","muster station, port side"],["How do you help an injured crew member?","I check if they are breathing, give first aid, and call for medical help.","အသက်ရှူနေလား စစ်၊ first aid ပေးပြီး ဆေးအကူအညီ ခေါ်ပါတယ်။","အဆင့် ၃ ခု ပြောပါ။","injured, breathing, first aid"],["What is the emergency contact on board?","The emergency contact is the officer on watch or the captain.","Officer on watch ဒါမှမဟုတ် ကပ္ပတိန်ပါ။","အဆက်အသွယ် ပြောပါ။","emergency contact, officer on watch"]]},
 {n:"Weather & Sea",t:"m",qs:[["How do you prepare for bad weather?","I secure loose items, close watertight doors, and use handrails.","လျော့ရှိတဲ့ ပစ္စည်းတွေ လုံခြုံအောင်၊ watertight door တွေ ပိတ်၊ handrail ကိုင်ပါတယ်။","အဆင့် ၃ ခု ပြောပါ။","secure items, watertight doors"],["What is heavy weather?","Heavy weather means strong winds and rough seas.","ရာသီဥတု ကြမ်းတာဆိုတာ လေပြင်းနဲ့ လှိုင်းကြမ်းတာပါ။","အဓိပ္ပာယ် ပြောပါ။","heavy weather, strong winds"],["How does weather affect ship operations?","Bad weather can delay operations and make work dangerous.","ရာသီဥတု ဆိုးရင် လုပ်ငန်းတွေ နောက်ကျပြီး အလုပ်က အန္တရာယ်များပါတယ်။","'affect' ဖြင့် ဖြေပါ။","weather, delay operations, dangerous"],["What do you do when the ship rolls heavily?","I hold handrails, avoid stairs, and secure items.","Handrail ကိုင်၊ လှေကားရှောင်၊ ပစ္စည်းတွေ လုံခြုံအောင်လုပ်ပါတယ်။","အဆင့် ၃ ခု ပြောပါ။","rolls heavily, handrails, secure"],["How do you check weather forecast?","We check the weather forecast on the bridge and via weather fax.","Bridge မှာ ရာသီဥတု ခန့်မှန်းချက်နဲ့ weather fax ကနေ စစ်ပါတယ်။","နည်းလမ်း ၂ ခု ပြောပါ။","weather forecast, weather fax"]]},
 {n:"Ship Life",t:"m",qs:[["How do you spend your free time on board?","I read, exercise, and call my family using the internet.","စာဖတ်၊ လေ့ကျင့်ခန်းလုပ်ပြီး အင်တာနက်နဲ့ မိသားစုကို ဖုန်းဆက်ပါတယ်။","လုပ်ဆောင်ချက် ၃ ခု ပြောပါ။","free time, exercise, call family"],["How do you stay in touch with family?","I use email, WhatsApp, and satellite phone when available.","အီးမေးလ်၊ WhatsApp နဲ့ ရရှိတဲ့အခါ satellite phone သုံးပါတယ်။","နည်းလမ်း ၃ ခု ပြောပါ။","stay in touch, email, satellite phone"],["What food do you eat on board?","We eat rice, curry, vegetables, and sometimes fresh fish.","ထမင်း၊ ဟင်းနဲ့ ဟင်းသီးဟင်းရွက်တွေ စားပြီး တခါတလေ ငါးလတ်လတ်ဆတ်ဆတ် စားပါတယ်။","အစားအစာ ၃-၄ မျိုး ပြောပါ။","rice, curry, vegetables, fish"],["Who do you live with on the ship?","I share a cabin with another crew member.","အခြား သင်္ဘောသားတစ်ယောက်နဲ့ cabin တူတူ နေပါတယ်။","'share a cabin' ပြောပါ။","share a cabin, crew member"],["What is your favorite thing about life at sea?","My favorite thing is the beautiful ocean views and the teamwork.","အကြိုက်ဆုံးက လှပတဲ့ သမုဒ္ဒရာ ရှုခင်းတွေနဲ့ အဖွဲ့အစည်းစိတ်ဓာတ်ပါ။","'favorite thing is...' ဖြင့် ဖြေပါ။","favorite, ocean views, teamwork"]]},
-{n:"Ship Safety Rules",t:"m",qs:[["What are the most important safety rules on board?","Always wear PPE, follow procedures, and report hazards immediately.","PPE အမြဲဝတ်၊ procedure လိုက်နာ၊ အန္တရာယ်ကို ချက်ချင်း report လုပ်ပါ။","စည်းမျဉ်း ၃ ခု ပြောပါ။","safety rules, PPE, procedures"],["What do you do before entering a tank?","I test the atmosphere, ventilate, and get permission.","Atmosphere စစ်၊ လေဝင်လေထွက်လုပ်ပြီး ခွင့်ပြုချက်ရပါတယ်။","အဆင့် ၃ ခု ပြောပါ။","tank, test atmosphere, ventilate"],["Why is a permit needed for hot work?","A permit ensures the area is safe and someone is watching for fire.","ဧရိယာ လုံခြုံကြောင်း သေချာစေပြီး မီးစောင့်ကြည့်ဖို့ တစ်ယောက်ရှိစေပါတယ်။","'because' ဖြင့် ဖြေပါ။","permit, safe area, fire watch"],["How do you prevent falls from height?","I wear a harness, secure equipment, and have a standby person.","Harness ဝတ်၊ ကိရိယာ လုံခြုံအောင်၊ standby တစ်ယောက်ထားပါတယ်။","အဆင့် ၃ ခု ပြောပါ။","harness, secure equipment, standby"],["What do you do if you see someone not wearing PPE?","I remind them politely and report to the safety officer if needed.","ယဉ်ကျေးစွာ သတိပေးပြီး လိုအပ်ရင် safety officer ကို အသိပေးပါတယ်။","'remind politely' + report ပြောပါ။","PPE, remind, report"]]},
-{n:"Health & Fitness",t:"g",qs:[["Do you eat healthy food?","Yes, I try to eat a balanced diet with vegetables and fruits.","ဟုတ်ပါတယ်၊ ဟင်းသီးဟင်းရွက်နဲ့ သစ်သီးတွေ ပါတဲ့ အာဟာရမျှတတဲ့ အစားအစာ စားဖို့ ကြိုးစားပါတယ်။","Yes + diet details","balanced diet, vegetables"],["How do you stay fit on board?","I exercise in the gym and walk on deck every day.","အားကစားခန်းမှာ လေ့ကျင့်ခန်းလုပ်ပြီး နေ့တိုင်း ကုန်းပတ်ပေါ်မှာ လမ်းလျှောက်ပါတယ်။","နည်းလမ်း ၂ ခု ပြောပါ။","exercise, gym, walk on deck"],["What is your favorite sport?","My favorite sport is football because it is exciting.","ကျွန်တော့်အကြိုက်ဆုံး အားကစားက ဘောလုံးပါ။ စိတ်လှုပ်ရှားဖို့ကောင်းလို့ပါ။","အားကစား + အကြောင်းရင်း","favorite sport, exciting"],["How much water do you drink daily?","I drink about two liters of water every day.","တစ်နေ့ကို ရေ ၂ လီတာလောက် သောက်ပါတယ်။","ပမာဏ ပြောပါ။","liters of water"],["Do you get enough sleep?","Yes, I try to sleep seven to eight hours every night.","ဟုတ်ပါတယ်၊ ညတိုင်း ၇ နာရီကနေ ၈ နာရီလောက် အိပ်ဖို့ ကြိုးစားပါတယ်။","Yes + နာရီ","enough sleep, seven to eight hours"]]},
-{n:"Food & Drink",t:"g",qs:[["What is your favorite food?","My favorite food is Myanmar curry with rice.","ကျွန်တော့်အကြိုက်ဆုံး အစားအစာက မြန်မာဟင်းနဲ့ ထမင်းပါ။","အစားအစာ + အကြောင်းရင်း","favorite food, curry"],["Can you cook?","Yes, I can cook simple dishes like fried rice and soup.","ဟုတ်ပါတယ်၊ ကြော်ထားတဲ့ ထမင်းနဲ့ ဟင်းချိုလို့ ရိုးရှင်းတဲ့ ဟင်းတွေ ချက်နိုင်ပါတယ်။","Yes + ဥပမာ","cook, simple dishes"],["What do you usually drink?","I usually drink water and green tea.","ပုံမှန်အားဖြင့် ရေနဲ့ လက်ဖက်ရည်စိမ်း သောက်ပါတယ်။","အချိုရည် ၂ မျိုး","water, green tea"],["What food do you miss from home?","I miss my mother's cooking, especially her fish soup.","အမေ့ချက်တဲ့ ဟင်းကို လွမ်းပါတယ်။ အထူးသဖြင့် ငါးဟင်းချိုပါ။","မိသားစု အစားအစာ","miss, mother's cooking"],["Describe a traditional meal.","A traditional Myanmar meal includes rice, curry, and soup.","မြန်မာ့ရိုးရာ အစားအစာမှာ ထမင်း၊ ဟင်းနဲ့ ဟင်းချို ပါဝင်ပါတယ်။","အစားအစာ ၃ မျိုး","traditional meal, rice, curry"]]},
-{n:"Technology",t:"g",qs:[["How often do you use the internet?","I use the internet every day for work and communication.","အလုပ်နဲ့ ဆက်သွယ်ရေးအတွက် နေ့တိုင်း အင်တာနက် သုံးပါတယ်။","Frequency + အကြောင်းရင်း","internet, every day"],["What is your favorite app?","My favorite app is WhatsApp because it keeps me connected with my family.","အကြိုက်ဆုံး App က WhatsApp ပါ။ မိသားစုနဲ့ ဆက်သွယ်နိုင်လို့ပါ။","App + အကြောင်းရင်း","favorite app, connected"],["How does technology help at sea?","Technology helps with navigation, weather forecasting, and communication.","နည်းပညာက လမ်းညွှန်မှု၊ ရာသီဥတု ခန့်မှန်းချက်နဲ့ ဆက်သွယ်ရေးမှာ ကူညီပါတယ်။","နည်းပညာ ၃ ခု","navigation, weather, communication"],["Do you play video games?","Sometimes I play simple games on my phone to relax.","တခါတလေ စိတ်အပန်းပြေဖို့ ဖုန်းမှာ ဂိမ်းလွယ်လွယ် ကစားပါတယ်။","ဂိမ်း + ရည်ရွယ်ချက်","video games, relax"],["What new technology do you want to try?","I want to try virtual reality for training simulations.","လေ့ကျင့်ရေး simulation တွေအတွက် VR ကို စမ်းသုံးချင်ပါတယ်။","နည်းပညာအသစ်","virtual reality, training"]]},
-{n:"Environment",t:"g",qs:[["Why is recycling important?","Recycling is important because it reduces waste and protects the environment.","အမှိုက်တွေ လျှော့ချပြီး ပတ်ဝန်းကျင်ကို ကာကွယ်ပေးလို့ အသုံးပြန်ခြင်း အရေးကြီးပါတယ်။","'because' + အကြောင်းရင်း","recycling, reduces waste"],["What do you do to protect the environment?","I reduce plastic use and save water and electricity.","ပလတ်စတစ် သုံးစွဲမှု လျှော့ချပြီး ရေနဲ့ လျှပ်စစ် ချွေတာပါတယ်။","လုပ်ဆောင်ချက် ၂ ခု","reduce plastic, save water"],["Are you worried about climate change?","Yes, I am worried because it affects weather and sea levels.","ဟုတ်ပါတယ်၊ ရာသီဥတုနဲ့ ပင်လယ်ရေမျက်နှာပြင်ကို သက်ရောက်မှုရှိလို့ စိုးရိမ်ပါတယ်။","Yes + အကြောင်းရင်း","worried, climate change"],["How can ships reduce pollution?","Ships can reduce pollution by using cleaner fuel and managing waste properly.","သန့်ရှင်းတဲ့ လောင်စာသုံးပြီး အမှိုက်တွေ စနစ်တကျ စီမံခြင်းဖြင့် သင်္ဘောတွေ ညစ်ညမ်းမှု လျှော့ချနိုင်ပါတယ်။","နည်းလမ်း ၂ ခု","reduce pollution, cleaner fuel"],["What is your favorite nature place?","My favorite place is the beach because it is peaceful.","အကြိုက်ဆုံးနေရာက ကမ်းခြေပါ။ အေးချမ်းလို့ပါ။","နေရာ + အကြောင်းရင်း","nature place, peaceful"]]},
-{n:"Teamwork & Leadership",t:"m",qs:[["What makes a good leader?","A good leader listens to the team, stays calm, and leads by example.","ကောင်းတဲ့ ခေါင်းဆောင်က အဖွဲ့ကို နားထောင်ပြီး ငြိမ်ငြိမ်နေကာ စံပြပြပါတယ်။","ခေါင်းဆောင်ကောင်း လက္ခဏာ ၃ ခု","good leader, listens, leads by example"],["How do you handle conflict with a teammate?","I talk to them calmly and try to find a solution together.","ငြိမ်ငြိမ်ဆွေးနွေးပြီး အတူတူ အဖြေရှာဖို့ ကြိုးစားပါတယ်။","ငြိမ်ငြိမ်ဆွေးနွေးခြင်း","handle conflict, calmly, solution"],["Do you prefer working alone or in a team?","I prefer working in a team because we can share ideas and help each other.","အဖွဲ့နဲ့ အလုပ်လုပ်တာကို ပိုကြိုက်ပါတယ်။ အကြံဉာဏ်တွေ မျှဝေပြီး ကူညီနိုင်လို့ပါ။","Team + အကြောင်းရင်း","prefer, team, share ideas"],["Tell me about a time you helped a teammate.","I once helped a new crew member learn the safety procedures.","တစ်ခါက သင်္ဘောသားအသစ်ကို ဘေးကင်းရေး procedure တွေ သင်ပေးခဲ့ပါတယ်။","ဥပမာ + ကူညီခြင်း","helped, new crew, safety procedures"],["Who is your role model?","My role model is my father because he is hardworking and honest.","ကျွန်တော့်စံပြက အဖေပါ။ အလုပ်ကြိုးစားပြီး ရိုးသားလို့ပါ။","Role model + အကြောင်းရင်း","role model, hardworking, honest"]]},
-{n:"Cultural Awareness",t:"m",qs:[["Have you worked with different nationalities?","Yes, I have worked with Filipinos, Indians, and Europeans.","ဟုတ်ပါတယ်၊ ဖိလစ်ပိုင်၊ အိန္ဒိယနဲ့ ဥရောပ သင်္ဘောသားတွေနဲ့ အလုပ်လုပ်ခဲ့ပါတယ်။","Yes + နိုင်ငံအမျိုးအစား","worked, nationalities"],["How do you communicate with people who don't speak your language?","I use simple English, gestures, and standard marine phrases.","ရိုးရှင်းတဲ့ အင်္ဂလိပ်၊ အမူအရာနဲ့ စံသင်္ဘောသုံး စကားလုံးတွေ သုံးပါတယ်။","နည်းလမ်း ၃ ခု","simple English, gestures, marine phrases"],["What is interesting about other cultures?","I find their food, music, and traditions very interesting.","သူတို့ရဲ့ အစားအစာ၊ ဂီတနဲ့ ရိုးရာဓလေ့တွေက အရမ်းစိတ်ဝင်စားဖို့ကောင်းပါတယ်။","ယဉ်ကျေးမှု ၃ ခု","interesting, food, music"],["What food from another culture do you like?","I like Filipino adobo and Indian curry.","ဖိလစ်ပိုင် adobo နဲ့ အိန္ဒိယ ဟင်းတွေ ကြိုက်ပါတယ်။","အစားအစာ ၂ မျိုး","adobo, curry"],["Why is cultural respect important?","Cultural respect is important because it builds teamwork and prevents conflict.","အဖွဲ့အစည်းစိတ်ဓာတ် တည်ဆောက်ပြီး ပဋိပက္ခ ကာကွယ်ပေးလို့ ယဉ်ကျေးမှု လေးစားမှု အရေးကြီးပါတယ်။","'because' + အကြောင်းရင်း","cultural respect, teamwork"]]},
-{n:"Future Plans",t:"g",qs:[["What are your goals for next year?","My goal is to pass the MEPT exam and get promoted.","MEPT စာမေးပွဲအောင်‌ပြီး ရာထူးတိုးချင်ပါတယ်။","ပန်းတိုင် ၂ ခု","goals, pass MEPT, promoted"],["Where do you want to travel?","I want to travel to Japan and see the culture.","ဂျပန်ကို သွားပြီး ယဉ်ကျေးမှု ကြည့်ချင်ပါတယ်။","နိုင်ငံ + အကြောင်းရင်း","travel, Japan, culture"],["What job do you want in 10 years?","In 10 years, I want to be a ship captain.","၁၀ နှစ်အတွင်းမှာ သင်္ဘောကပ္ပတိန် ဖြစ်ချင်ပါတယ်။","ရာထူး + အချိန်","job, ship captain"],["Do you want to buy a house?","Yes, I want to buy a house for my family.","ဟုတ်ပါတယ်၊ မိသားစုအတွက် အိမ်တစ်လုံး ဝယ်ချင်ပါတယ်။","Yes + အကြောင်းရင်း","buy a house, family"],["How will you achieve your goals?","I will study hard, work safely, and save money.","ကြိုးစားလေ့လာ၊ ဘေးကင်းစွာ အလုပ်လုပ်ပြီး ပိုက်ဆံ စုဆောင်းပါမယ်။","နည်းလမ်း ၃ ခု","achieve, study hard, save money"]]},
-{n:"Problem Solving",t:"m",qs:[["How do you handle stress?","I take deep breaths, focus on the task, and talk to someone.","အသက်ပြင်းပြင်း ရှုပြီး အလုပ်ကို အာရုံစိုက်ကာ တစ်ယောက်ယောက်နဲ့ စကားပြောပါတယ်။","Stress ကိုင်တွယ်နည်း ၃ ခု","handle stress, deep breaths, focus"],["Tell me about a time you solved a difficult problem.","I once fixed a leaking pipe in the engine room with the team.","တစ်ခါက အဖွဲ့နဲ့အတူ အင်ဂျင်ခန်းထဲက ပိုက်ယိုတာကို ပြင်ခဲ့ပါတယ်။","ဥပမာ + အဖြေ","solved, leaking pipe"],["What do you do when equipment fails?","I report it, follow the checklist, and try to fix it safely.","Report လုပ်၊ checklist လိုက်နာပြီး လုံခြုံစွာ ပြင်ဖို့ ကြိုးစားပါတယ်။","အဆင့် ၃ ခု","equipment fails, checklist"],["How do you make decisions quickly?","I rely on training, check the facts, and consider the safest option.","လေ့ကျင့်မှုကို အားကိုး၊ အချက်အလက်စစ်ပြီး အန္တရာယ်အကင်းဆုံး ရွေးချယ်မှု လုပ်ပါတယ်။","အဆင့် ၃ ခု","make decisions, training, safest"],["Who do you ask for help?","I ask the duty officer or my senior for guidance.","Duty officer ဒါမှမဟုတ် အကြီးအကဲဆီက လမ်းညွှန်မှု တောင်းပါတယ်။","အကူအညီ တောင်းသူ","ask for help, duty officer"]]},
-{n:"Time Management",t:"g",qs:[["Are you usually on time?","Yes, I am always on time because I plan ahead.","ဟုတ်ပါတယ်၊ ကြိုတင်ပြီး အစီအစဉ်ဆွဲထားလို့ အချိန်မှီပါတယ်။","Yes + အကြောင်းရင်း","on time, plan ahead"],["How do you plan your day?","I make a to-do list and prioritize important tasks.","To-do list လုပ်ပြီး အရေးကြီးတဲ့ အလုပ်တွေကို ဦးစားပေးပါတယ်။","အစီအစဉ် ၂ ခု","plan, to-do list, prioritize"],["Do you use a calendar?","Yes, I use my phone calendar for appointments and reminders.","ဟုတ်ပါတယ်၊ ချိန်းဆိုမှုတွေနဲ့ သတိပေးချက်တွေအတွက် ဖုန်း calendar သုံးပါတယ်။","Yes + ကိရိယာ","calendar, appointments"],["What is the hardest thing about managing time?","Balancing work and rest is the hardest thing.","အလုပ်နဲ့ အနားယူမှုကို ဟန်ချက်ညီအောင် လုပ်တာ အခက်ခဲဆုံးပါ။","အခက်အခဲ","balancing work, rest"],["What do you do when you are busy?","I focus on one task at a time and avoid distractions.","တစ်ကြိမ်ကို အလုပ်တစ်ခုပဲ အာရုံစိုက်ပြီး အနှောင့်အယှက်တွေ ရှောင်ပါတယ်။","မဟာဗျူဟာ","focus, avoid distractions"]]},
-{n:"Motivation",t:"g",qs:[["What motivates you to work hard?","My family motivates me to work hard for a better future.","ပိုကောင်းတဲ့ အနာဂတ်အတွက် မိသားစုက ကျွန်တော့်ကို ကြိုးစားဖို့ လှုံ့ဆော်ပေးပါတယ်။","Motivation + အကြောင်းရင်း","motivates, family, future"],["What makes you happy?","Spending time with my family and seeing them happy makes me happy.","မိသားစုနဲ့ အချိန်ဖြုန်းပြီး သူတို့ ပျော်နေတာမြင်ရတာ ပျော်ပါတယ်။","ပျော်ရွှင်မှု","happy, family time"],["How do you handle failure?","I learn from my mistakes and try again with a better plan.","အမှားတွေကနေ သင်ယူပြီး ပိုကောင်းတဲ့ အစီအစဉ်နဲ့ ထပ်ကြိုးစားပါတယ်။","Failure ကိုင်တွယ်နည်း","failure, learn, try again"],["What is your biggest achievement?","My biggest achievement is becoming an officer on a ship.","အကြီးမားဆုံး အောင်မြင်မှုက သင်္ဘောပေါ်မှာ officer ဖြစ်လာတာပါ။","အောင်မြင်မှု","achievement, officer"],["What advice would you give to a new sailor?","Stay safe, listen carefully, and never be afraid to ask questions.","ဘေးကင်းအောင်နေ၊ ဂရုတစိုက် နားထောင်ပြီး မေးခွန်းမေးဖို့ ဘယ်တော့မှ မကြောက်ပါနဲ့။","အကြံဉာဏ် ၃ ခု","advice, stay safe, ask questions"]]},
-{n:"Port & Customs",t:"m",qs:[["What documents do you need in port?","I need my passport, seaman's book, and shore leave pass.","ပတ်စ်ပို့၊ သင်္ဘောသားစာအုပ်နဲ့ ကမ်းတက်ခွင့်လက်မှတ် လိုပါတယ်။","စာရွက်စာတမ်း ၃ ခု","documents, passport, seaman's book"],["How do you interact with port authorities?","I communicate politely and provide the required documents.","ယဉ်ကျေးစွာ ဆက်သွယ်ပြီး လိုအပ်တဲ့ စာရွက်စာတမ်းတွေ ပေးပါတယ်။","ဆက်သွယ်နည်း","port authorities, politely, documents"],["What is a port state control inspection?","It is an inspection by port officials to check ship safety and compliance.","သင်္ဘော ဘေးကင်းရေးနဲ့ လိုက်နာမှုကို စစ်ဆေးဖို့ ဆိပ်ကမ်းအရာရှိတွေ လုပ်တဲ့ စစ်ဆေးမှုပါ။","အဓိပ္ပာယ်","port state control, inspection, safety"],["What do you do during shore leave?","I buy supplies, call my family, and sometimes visit the city.","ပစ္စည်းတွေ ဝယ်၊ မိသားစုကို ဖုန်းဆက်ပြီး တခါတလေ မြို့ထဲ သွားပါတယ်။","Shore leave လုပ်ဆောင်ချက် ၃ ခု","shore leave, supplies, visit city"],["Have you ever had a problem in port?","No, I have never had a serious problem in port.","မဟုတ်ပါဘူး၊ ဆိပ်ကမ်းမှာ အကြီးအကျယ် ပြဿနာ မကြုံဖူးပါဘူး။","No + ရှင်းလင်းချက်","never had problem, port"]]},
-{n:"Pollution Control",t:"m",qs:[["What is MARPOL?","MARPOL is the international convention for preventing pollution from ships.","MARPOL ဆိုတာ သင်္ဘောတွေကနေ ညစ်ညမ်းမှု ကာကွယ်ဖို့ နိုင်ငံတကာ သဘောတူစာချုပ်ပါ။","အဓိပ္ပာယ်","MARPOL, preventing pollution"],["How do you handle garbage on the ship?","We separate garbage into categories and dispose of it at port.","အမှိုက်တွေကို အမျိုးအစားခွဲပြီး ဆိပ်ကမ်းမှာ စွန့်ပစ်ပါတယ်။","အမှိုက် စီမံခန့်ခွဲမှု","handle garbage, separate, dispose"],["What do you do if you see an oil spill?","I report it immediately, stop the source, and use absorbent materials.","ချက်ချင်း report လုပ်၊ အရင်းအမြစ် ရပ်ပြီး စုပ်ယူတဲ့ ပစ္စည်းတွေ သုံးပါတယ်။","အဆင့် ၃ ခု","oil spill, report, absorbent"],["Why is the ocean important?","The ocean is important because it supports marine life and regulates climate.","သမုဒ္ဒရာက ရေနေသတ္တဝါတွေကို ထောက်ပံ့ပြီး ရာသီဥတုကို ထိန်းညှိပေးလို့ အရေးကြီးပါတယ်။","'because' + အကြောင်းရင်း","ocean important, marine life, climate"],["How can we protect marine life?","We can protect marine life by reducing plastic and avoiding harmful chemicals.","ပလတ်စတစ် လျှော့ချပြီး အန္တရာယ်ရှိတဲ့ ဓာတုပစ္စည်းတွေ ရှောင်ခြင်းဖြင့် ရေနေသတ္တဝါတွေကို ကာကွယ်နိုင်ပါတယ်။","နည်းလမ်း ၂ ခု","protect marine life, reduce plastic"]]},
-{n:"Final Review / Mixed",t:"m",qs:[["What was the best part of this 30-day challenge?","The best part was learning new vocabulary and practicing speaking daily.","အကောင်းဆုံးအပိုင်းက ဝေါဟာရအသစ်တွေ သင်ယူရပြီး နေ့စဉ် စကားပြော လေ့ကျင့်ရတာပါ။","အတွေ့အကြုံ","best part, vocabulary, speaking"],["What is the most important safety rule?","The most important rule is always wear your PPE on deck.","အရေးကြီးဆုံး စည်းမျဉ်းက ကုန်းပတ်ပေါ်မှာ PPE အမြဲဝတ်ဖို့ပါ။","စည်းမျဉ်း","safety rule, wear PPE"],["How do you improve your English?","I practice every day, read books, and listen to native speakers.","နေ့တိုင်း လေ့ကျင့်၊ စာဖတ်ပြီး မူရင်းစကားပြောသူတွေ နားထောင်ပါတယ်။","နည်းလမ်း ၃ ခု","improve English, practice, listen"],["Describe your ideal ship.","My ideal ship is safe, clean, and has a supportive crew.","ကျွန်တော့်အတွက် စံပြသင်္ဘောက ဘေးကင်း၊ သန့်ရှင်းပြီး အဖွဲ့သားတွေ ကူညီတတ်တဲ့ သင်္ဘောပါ။","သင်္ဘော လက္ခဏာ ၃ ခု","ideal ship, safe, supportive"],["Are you ready for the MEPT exam?","Yes, I feel confident because I have practiced all sections.","ဟုတ်ပါတယ်၊ အပိုင်းအားလုံး လေ့ကျင့်ပြီးလို့ ယုံကြည်မှု ရှိပါတယ်။","Yes + အကြောင်းရင်း","ready, confident, practiced"]]}
+{n:"Ship Safety Rules",t:"m",qs:[["What are the most important safety rules on board?","Always wear PPE, follow procedures, and report hazards immediately.","PPE အမြဲဝတ်၊ procedure လိုက်နာ၊ အန္တရာယ်ကို ချက်ချင်း report လုပ်ပါ။","စည်းမျဉ်း ၃ ခု ပြောပါ။","safety rules, PPE, procedures"],["What do you do before entering a tank?","I test the atmosphere, ventilate, and get permission.","Atmosphere စစ်၊ လေဝင်လေထွက်လုပ်ပြီး ခွင့်ပြုချက်ရပါတယ်။","အဆင့် ၃ ခု ပြောပါ။","tank, test atmosphere, ventilate"],["Why is a permit needed for hot work?","A permit ensures the area is safe and someone is watching for fire.","ဧရိယာ လုံခြုံကြောင်း သေချာစေပြီး မီးစောင့်ကြည့်ဖို့ တစ်ယောက်ရှိစေပါတယ်။","'because' ဖြင့် ဖြေပါ။","permit, safe area, fire watch"],["How do you prevent falls from height?","I wear a harness, secure equipment, and have a standby person.","Harness ဝတ်၊ ကိရိယာ လုံခြုံအောင်၊ standby တစ်ယောက်ထားပါတယ်။","အဆင့် ၃ ခု ပြောပါ။","harness, secure equipment, standby"],["What do you do if you see someone not wearing PPE?","I remind them politely and report to the safety officer if needed.","ယဉ်ကျေးစွာ သတိပေးပြီး လိုအပ်ရင် safety officer ကို အသိပေးပါတယ်။","'remind politely' + report ပြောပါ။","PPE, remind, report"]]}
 ];
 
 /* ============================================================
-   DAYS GENERATION — PRACTICAL & MOCK BANKS ARE SEPARATE
+   MOCK TEST BANK (Dedicated 30-day Unique Mock Tests)
+   ============================================================ */
+const MOCK_TESTS = [
+  // Day 1
+  {
+    g: [
+      {q:"The ship ______ to Singapore last week.",opts:["sails","sailed","is sailing","has sailed"],ans:1},
+      {q:"I ______ dinner right now.",opts:["cook","cooked","am cooking","have cooked"],ans:2},
+      {q:"He ______ this movie three times.",opts:["sees","saw","has seen","is seeing"],ans:2},
+      {q:"We ______ when the alarm rang.",opts:["sleep","slept","were sleeping","have slept"],ans:2},
+      {q:"She ______ visit us next week.",opts:["will","is","does","has"],ans:0}
+    ],
+    r: {
+      p: "The captain ordered the crew to prepare for heavy weather. All loose items were secured, and the watertight doors were closed. The crew was ready for the storm.",
+      qs: [["The crew prepared for heavy weather.", true, "Passage says 'prepare for heavy weather'"],["Watertight doors were left open.", false, "Passage says 'were closed'"],["The captain gave an order.", true, "Passage says 'captain ordered'"]]
+    },
+    w: "Write a short message to the bosun about a broken light on deck.",
+    s: [
+      {q:"What is your job?", s:"I am an Able Seaman.", smy:"ကျွန်တော် AB ပါ။"},
+      {q:"How long have you worked here?", s:"I have worked here for 3 years.", smy:"၃ နှစ်ရှိပါပြီ။"},
+      {q:"What do you do in an emergency?", s:"I follow the safety procedures.", smy:"ဘေးကင်းရေး procedure လိုက်နာပါတယ်။"},
+      {q:"Who is your captain?", s:"Captain Smith is our captain.", smy:"ကပ္ပတိန် Smith ပါ။"},
+      {q:"Why is safety important?", s:"It protects lives.", smy:"အသက်ကို ကာကွယ်ပေးလို့ပါ။"},
+      {q:"Do you like your job?", s:"Yes, I enjoy working at sea.", smy:"ဟုတ်ကဲ့၊ ပင်လယ်မှာ အလုပ်လုပ်ရတာ နှစ်သက်ပါတယ်။"}
+    ]
+  },
+  // Day 2
+  {
+    g: [
+      {q:"They ______ to the port every Monday.",opts:["sail","sailed","are sailing","have sailed"],ans:0},
+      {q:"The engineer ______ the engine now.",opts:["checks","checked","is checking","has checked"],ans:2},
+      {q:"I ______ this book already.",opts:["read","have read","am reading","reads"],ans:1},
+      {q:"She ______ TV when I called her.",opts:["watches","watched","was watching","has watched"],ans:2},
+      {q:"We ______ attend the meeting tomorrow.",opts:["will","do","are","have"],ans:0}
+    ],
+    r: {
+      p: "A fire drill was conducted on the ship yesterday. All crew members mustered at their stations. The drill was successful and everyone followed the procedures.",
+      qs: [["A fire drill happened yesterday.", true, "Passage says 'yesterday'"],["The crew ignored the drill.", false, "Passage says 'followed the procedures'"],["The drill was successful.", true, "Passage says 'drill was successful'"]]
+    },
+    w: "Write a short note to the chief officer about a missing safety helmet.",
+    s: [
+      {q:"What is your favorite food?", s:"My favorite food is rice and fish.", smy:"ထမင်းနဲ့ ငါးပါ။"},
+      {q:"Where do you live?", s:"I live in Yangon.", smy:"ရန်ကုန်မှာပါ။"},
+      {q:"Do you have a family?", s:"Yes, I have a wife and two children.", smy:"ဟုတ်ကဲ့၊ ဇနီးနဲ့ ကလေးနှစ်ယောက် ရှိပါတယ်။"},
+      {q:"What do you do in your free time?", s:"I read books and watch movies.", smy:"စာဖတ်ပြီး ရုပ်ရှင်ကြည့်ပါတယ်။"},
+      {q:"Why did you choose this job?", s:"I love the sea and traveling.", smy:"ပင်လယ်နဲ့ ခရီးသွားရတာ ကြိုက်လို့ပါ။"},
+      {q:"How is the weather today?", s:"It is sunny and hot.", smy:"နေသာပြီး ပူပါတယ်။"}
+    ]
+  },
+  // Day 3
+  {
+    g: [
+      {q:"The cargo ______ to the warehouse yesterday.",opts:["delivers","delivered","was delivered","is delivered"],ans:2},
+      {q:"If it ______ tomorrow, we will cancel the trip.",opts:["rains","will rain","rained","had rained"],ans:0},
+      {q:"He asked me where I ______ from.",opts:["come","came","am coming","have come"],ans:1},
+      {q:"You ______ to wear a helmet here.",opts:["must","can","may","might"],ans:0},
+      {q:"This is ______ ship I have ever seen.",opts:["large","larger","the largest","largest"],ans:2}
+    ],
+    r: {
+      p: "An oil spill occurred during a transfer operation. The crew immediately stopped the transfer and used absorbent materials to contain the spill. The master reported the incident to the port authority.",
+      qs: [["An oil spill occurred during transfer.", true, "Passage says 'occurred during a transfer'"],["The crew ignored the spill.", false, "Passage says 'immediately stopped'"],["The master reported the incident.", true, "Passage says 'master reported'"]]
+    },
+    w: "Write a short incident report about a small oil spill on deck.",
+    s: [
+      {q:"What is your name?", s:"My name is Ko Aung.", smy:"ကိုအောင်ပါ။"},
+      {q:"What is your rank?", s:"I am an Oiler.", smy:"Oiler ပါ။"},
+      {q:"How long have you been at sea?", s:"For about 5 years.", smy:"၅ နှစ်လောက်ပါ။"},
+      {q:"What is your main duty?", s:"I maintain the engine room.", smy:"အင်ဂျင်ခန်း ထိန်းသိမ်းရေးပါ။"},
+      {q:"Do you like working in the engine room?", s:"Yes, I like mechanical work.", smy:"ဟုတ်ကဲ့၊ စက်ပိုင်းဆိုင်ရာ အလုပ်ကြိုက်ပါတယ်။"},
+      {q:"What do you do after watch?", s:"I rest and listen to music.", smy:"အနားယူပြီး ဂီတနားထောင်ပါတယ်။"}
+    ]
+  },
+  // Day 4
+  {
+    g: [
+      {q:"______ you ever been to Japan?",opts:["Did","Have","Are","Do"],ans:1},
+      {q:"The safety drill ______ every Friday.",opts:["holds","is held","holding","held"],ans:1},
+      {q:"She ______ the report when the lights went out.",opts:["writes","wrote","was writing","has written"],ans:2},
+      {q:"You ______ smoke in the engine room.",opts:["must not","don't have to","can","may"],ans:0},
+      {q:"The officer ______ car is red is my friend.",opts:["who","which","whose","where"],ans:2}
+    ],
+    r: {
+      p: "Before entering an enclosed space, the atmosphere must be tested for oxygen and toxic gases. The space must be well ventilated. A standby person must remain at the entrance at all times.",
+      qs: [["Atmosphere must be tested before entry.", true, "Passage says 'atmosphere must be tested'"],["A standby person is not needed.", false, "Passage says 'standby person must remain'"],["The space must be ventilated.", true, "Passage says 'well ventilated'"]]
+    },
+    w: "Write a warning message to the crew about the dangers of enclosed spaces.",
+    s: [
+      {q:"What is the most important safety rule?", s:"Always wear your PPE.", smy:"PPE အမြဲဝတ်ဖို့ပါ။"},
+      {q:"What do you do during a fire drill?", s:"I go to my muster station.", smy:"Muster station ကို သွားပါတယ်။"},
+      {q:"How do you report a hazard?", s:"I tell the officer on watch immediately.", smy:"Officer on watch ကို ချက်ချင်း ပြောပါတယ်။"},
+      {q:"Why is teamwork important?", s:"It keeps everyone safe.", smy:"လူတိုင်း ဘေးကင်းအောင် ထိန်းသိမ်းပေးလို့ပါ။"},
+      {q:"What is your muster station?", s:"It is on the port side.", smy:"Port side မှာပါ။"},
+      {q:"How often do you have drills?", s:"We have drills every month.", smy:"လစဉ် drill ရှိပါတယ်။"}
+    ]
+  },
+  // Day 5
+  {
+    g: [
+      {q:"How ______ water is in the tank?",opts:["many","much","few","a few"],ans:1},
+      {q:"I enjoy ______ books in my free time.",opts:["read","reading","to read","reads"],ans:1},
+      {q:"The ship ______ in 2010.",opts:["builds","built","was built","is built"],ans:2},
+      {q:"You ______ rest if you feel tired.",opts:["should","can","may","might"],ans:0},
+      {q:"It was raining, ______ we stayed inside.",opts:["but","or","so","because"],ans:2}
+    ],
+    r: {
+      p: "Rest is very important for seafarers. Fatigue can lead to mistakes and accidents. Crew members should get at least seven hours of sleep every day. Good rest improves focus and reaction time.",
+      qs: [["Rest is important for seafarers.", true, "Passage says 'Rest is very important'"],["Fatigue improves focus.", false, "Passage says 'Fatigue can lead to mistakes'"],["Crew should get at least 7 hours of sleep.", true, "Passage says 'at least seven hours'"]]
+    },
+    w: "Write a short note to your family about your daily routine at sea.",
+    s: [
+      {q:"Where are you from?", s:"I am from Mandalay.", smy:"မန္တလေးကပါ။"},
+      {q:"How many people are in your family?", s:"There are four people in my family.", smy:"မိသားစုဝင် ၄ ယောက် ရှိပါတယ်။"},
+      {q:"What does your father do?", s:"He is a farmer.", smy:"သူက လယ်သမားပါ။"},
+      {q:"Do you miss your family?", s:"Yes, I miss them very much.", smy:"ဟုတ်ကဲ့၊ အရမ်းလွမ်းပါတယ်။"},
+      {q:"How do you contact them?", s:"I call them via satellite phone.", smy:"Satellite phone နဲ့ ဖုန်းဆက်ပါတယ်။"},
+      {q:"What will you do when you go home?", s:"I will spend time with my family.", smy:"မိသားစုနဲ့ အချိန်ဖြုန်းပါမယ်။"}
+    ]
+  },
+  // Day 6
+  {
+    g: [
+      {q:"He is ______ honest man.",opts:["a","an","the","no article"],ans:1},
+      {q:"The lifeboat ______ last week.",opts:["tests","tested","was tested","is tested"],ans:2},
+      {q:"If I ______ you, I would apply for the job.",opts:["am","was","were","be"],ans:2},
+      {q:"She ______ to Singapore three times.",opts:["goes","went","has been","is going"],ans:2},
+      {q:"The captain ______ the order yesterday.",opts:["gives","gave","given","giving"],ans:1}
+    ],
+    r: {
+      p: "Personal Protective Equipment (PPE) is essential on ships. Hard hats protect the head from falling objects. Safety shoes protect the feet. Gloves protect the hands. Damaged PPE must be replaced immediately.",
+      qs: [["PPE is essential on ships.", true, "Passage says 'essential on ships'"],["Damaged PPE can still be used.", false, "Passage says 'must be replaced'"],["Gloves protect the hands.", true, "Passage says 'Gloves protect the hands'"]]
+    },
+    w: "Write a short memo to the crew about wearing PPE on deck.",
+    s: [
+      {q:"What is your favorite hobby?", s:"I like playing football.", smy:"ဘောလုံးကစားရတာ ကြိုက်ပါတယ်။"},
+      {q:"How often do you play?", s:"I play every weekend.", smy:"အားလပ်ရက်တိုင်း ကစားပါတယ်။"},
+      {q:"Who do you play with?", s:"I play with my friends.", smy:"သူငယ်ချင်းတွေနဲ့ ကစားပါတယ်။"},
+      {q:"Why do you like it?", s:"It keeps me healthy and happy.", smy:"ကျန်းမာပြီး ပျော်ရွှင်စေလို့ပါ။"},
+      {q:"Do you watch football on TV?", s:"Yes, I watch matches every week.", smy:"ဟုတ်ကဲ့၊ အပတ်တိုင်း ကြည့်ပါတယ်။"},
+      {q:"What is your favorite team?", s:"My favorite team is Manchester United.", smy:"Manchester United ပါ။"}
+    ]
+  },
+  // Day 7
+  {
+    g: [
+      {q:"They ______ working when the alarm sounded.",opts:["is","was","were","are"],ans:2},
+      {q:"The engine ______ by the engineers now.",opts:["checks","checked","is being checked","has checked"],ans:2},
+      {q:"You ______ wear a life jacket on the small boat.",opts:["must","can","may","might"],ans:0},
+      {q:"This is the port ______ we docked last year.",opts:["which","who","where","whose"],ans:2},
+      {q:"I ______ here since 2020.",opts:["work","worked","have worked","am working"],ans:2}
+    ],
+    r: {
+      p: "Before heavy weather, all loose items on deck must be secured. Watertight doors must be closed. The crew should use handrails when moving around the ship. The captain may change course to avoid the worst weather.",
+      qs: [["Loose items must be secured.", true, "Passage says 'must be secured'"],["Watertight doors should be left open.", false, "Passage says 'must be closed'"],["The captain may change course.", true, "Passage says 'may change course'"]]
+    },
+    w: "Write a message to the captain reporting that you have secured all loose items on deck.",
+    s: [
+      {q:"What time do you usually wake up?", s:"I wake up at 6 a.m.", smy:"မနက် ၆ နာရီပါ။"},
+      {q:"What do you eat for breakfast?", s:"I eat bread and eggs.", smy:"ပေါင်မုန့်နဲ့ ကြက်ဥပါ။"},
+      {q:"How do you go to work?", s:"I walk to the bridge.", smy:"Bridge ကို လမ်းလျှောက်သွားပါတယ်။"},
+      {q:"What do you do after work?", s:"I take a shower and rest.", smy:"ရေချိုးပြီး အနားယူပါတယ်။"},
+      {q:"What time do you go to bed?", s:"I go to bed around 10 p.m.", smy:"ည ၁၀ နာရီလောက် အိပ်ပါတယ်။"},
+      {q:"Do you sleep well on the ship?", s:"Yes, I sleep well.", smy:"ဟုတ်ကဲ့၊ ကောင်းကောင်းအိပ်ပါတယ်။"}
+    ]
+  },
+  // Day 8
+  {
+    g: [
+      {q:"There are ______ sailors on the deck.",opts:["much","many","a little","little"],ans:1},
+      {q:"He said he ______ tired.",opts:["is","was","has been","will be"],ans:1},
+      {q:"The cargo ______ tomorrow.",opts:["will load","will be loaded","loads","is loading"],ans:1},
+      {q:"I look forward to ______ from you.",opts:["hear","hearing","heard","to hear"],ans:1},
+      {q:"She is ______ officer in our team.",opts:["more experienced","most experienced","the most experienced","experiencest"],ans:2}
+    ],
+    r: {
+      p: "MARPOL Annex V regulates garbage disposal from ships. Plastic must never be thrown overboard because it harms marine life. Garbage must be separated and stored in designated containers.",
+      qs: [["MARPOL Annex V regulates garbage.", true, "Passage says 'regulates garbage disposal'"],["Plastic can be thrown overboard.", false, "Passage says 'must never be thrown overboard'"],["Garbage must be separated.", true, "Passage says 'must be separated'"]]
+    },
+    w: "Write a short report about the garbage management on your ship.",
+    s: [
+      {q:"Do you like traveling?", s:"Yes, I love traveling.", smy:"ဟုတ်ကဲ့၊ ခရီးသွားရတာ ကြိုက်ပါတယ်။"},
+      {q:"Where did you go last year?", s:"I went to Singapore.", smy:"စင်္ကာပူကို သွားခဲ့ပါတယ်။"},
+      {q:"How did you travel?", s:"I traveled by airplane.", smy:"လေယာဉ်နဲ့ သွားခဲ့ပါတယ်။"},
+      {q:"Who did you go with?", s:"I went with my friends.", smy:"သူငယ်ချင်းတွေနဲ့ သွားခဲ့ပါတယ်။"},
+      {q:"What did you do there?", s:"I visited famous places and ate local food.", smy:"နေရာတွေ သွားပြီး အစားအစာတွေ စားခဲ့ပါတယ်။"},
+      {q:"Would you go again?", s:"Yes, I would love to go again.", smy:"ဟုတ်ကဲ့၊ ထပ်သွားချင်ပါတယ်။"}
+    ]
+  },
+  // Day 9
+  {
+    g: [
+      {q:"The deck is wet, ______ be careful.",opts:["so","because","but","or"],ans:0},
+      {q:"I ______ my homework already.",opts:["do","did","have done","am doing"],ans:2},
+      {q:"If you see a fire, ______ the alarm.",opts:["sound","sounding","sounded","sounds"],ans:0},
+      {q:"English ______ on all ships.",opts:["speaks","is spoken","spoke","has spoken"],ans:1},
+      {q:"She ______ to the radio when I entered.",opts:["listens","listened","was listening","has listened"],ans:2}
+    ],
+    r: {
+      p: "Slips, trips, and falls are common accidents on ships. Spills must be cleaned up immediately. Warning signs must be placed in wet areas. Crew should wear non-slip safety shoes at all times.",
+      qs: [["Slips are common on ships.", true, "Passage says 'common accidents on ships'"],["Spills do not need immediate cleanup.", false, "Passage says 'cleaned up immediately'"],["Non-slip shoes prevent falls.", true, "Passage says 'wear non-slip safety shoes'"]]
+    },
+    w: "Write a short incident report about a crew member who slipped on deck.",
+    s: [
+      {q:"Do you know how to cook?", s:"Yes, I can cook simple meals.", smy:"ဟုတ်ကဲ့၊ ရိုးရှင်းတဲ့ ဟင်းတွေ ချက်နိုင်ပါတယ်။"},
+      {q:"What is your favorite dish?", s:"My favorite dish is fried rice.", smy:"ကြော်ထားတဲ့ ထမင်းပါ။"},
+      {q:"Who taught you to cook?", s:"My mother taught me.", smy:"အမေက သင်ပေးခဲ့တာပါ။"},
+      {q:"How often do you cook?", s:"I cook on weekends.", smy:"အားလပ်ရက်တွေမှာ ချက်ပါတယ်။"},
+      {q:"Do you like trying new food?", s:"Yes, I love trying new dishes.", smy:"ဟုတ်ကဲ့၊ အစားအစာအသစ်တွေ စမ်းစားရတာ ကြိုက်ပါတယ်။"},
+      {q:"What food do you dislike?", s:"I don't like very spicy food.", smy:"အရမ်းစပ်တဲ့ အစားအစာမကြိုက်ပါဘူး။"}
+    ]
+  },
+  // Day 10
+  {
+    g: [
+      {q:"You ______ not enter the engine room without permission.",opts:["must","can","may","might"],ans:0},
+      {q:"The ship ______ at 6 a.m. every morning.",opts:["depart","departs","is departing","departed"],ans:1},
+      {q:"The report ______ by the chief officer yesterday.",opts:["writes","wrote","was written","is written"],ans:2},
+      {q:"There is ______ water in the tank.",opts:["many","much","few","a few"],ans:1},
+      {q:"I will call you ______ I arrive.",opts:["but","or","when","because"],ans:2}
+    ],
+    r: {
+      p: "Explosions on ships are usually caused by flammable gases or fuel leaks. Smoking is strictly forbidden in hazardous areas. Hot work requires a permit and fire watch.",
+      qs: [["Explosions can be caused by gas leaks.", true, "Passage says 'caused by flammable gases'"],["Smoking is allowed in hazardous areas.", false, "Passage says 'strictly forbidden'"],["Hot work requires a permit.", true, "Passage says 'requires a permit'"]]
+    },
+    w: "Write a message to the safety officer reporting a gas smell in the pump room.",
+    s: [
+      {q:"Do you use social media?", s:"Yes, I use Facebook and Instagram.", smy:"ဟုတ်ကဲ့၊ Facebook နဲ့ Instagram သုံးပါတယ်။"},
+      {q:"How often do you use it?", s:"I use it every day.", smy:"နေ့တိုင်း သုံးပါတယ်။"},
+      {q:"What do you do on social media?", s:"I chat with friends and read news.", smy:"သူငယ်ချင်းတွေနဲ့ chat လုပ်ပြီး သတင်းဖတ်ပါတယ်။"},
+      {q:"Is social media good?", s:"It is good if used wisely.", smy:"ပညာရှိရှိသုံးရင် ကောင်းပါတယ်။"},
+      {q:"How much time do you spend?", s:"About one hour a day.", smy:"တစ်နေ့ တစ်နာရီလောက်ပါ။"},
+      {q:"What is your favorite app?", s:"My favorite app is YouTube.", smy:"YouTube ပါ။"}
+    ]
+  },
+  // Day 11
+  {
+    g: [
+      {q:"The lifeboat ______ tomorrow.",opts:["will test","will be tested","tests","is testing"],ans:1},
+      {q:"He asked me if I ______ ready.",opts:["am","was","have been","will be"],ans:1},
+      {q:"You ______ rest more if you feel sick.",opts:["should","can","may","might"],ans:0},
+      {q:"This is the sailor ______ saved the passenger.",opts:["which","who","whose","where"],ans:1},
+      {q:"I enjoy ______ in the sea.",opts:["swim","swimming","to swim","swam"],ans:1}
+    ],
+    r: {
+      p: "A man overboard situation is a critical emergency. The crew must act immediately. Shout 'Man overboard!' and throw a lifebuoy. Inform the bridge to mark the position.",
+      qs: [["Man overboard is a critical emergency.", true, "Passage says 'critical emergency'"],["The crew should wait before acting.", false, "Passage says 'must act immediately'"],["Throw a lifebuoy into the water.", true, "Passage says 'throw a lifebuoy'"]]
+    },
+    w: "Write a short radio message requesting assistance for a man overboard.",
+    s: [
+      {q:"How do you stay safe on deck?", s:"I wear PPE and use handrails.", smy:"PPE ဝတ်ပြီး handrail ကိုင်ပါတယ်။"},
+      {q:"What is the biggest danger on deck?", s:"Slips and falls.", smy:"ချော်လဲတာပါ။"},
+      {q:"How do you prevent slips?", s:"Clean spills immediately.", smy:"ရေဖိတ်စင်တာတွေ ချက်ချင်း သန့်ရှင်းရေးလုပ်ပါတယ်။"},
+      {q:"Why wear a helmet?", s:"To protect my head.", smy:"ခေါင်းကို ကာကွယ်ဖို့ပါ။"},
+      {q:"What shoes do you wear?", s:"I wear non-slip safety shoes.", smy:"မချော်တဲ့ safety shoes ဝတ်ပါတယ်။"},
+      {q:"Do you follow all safety rules?", s:"Yes, safety is my priority.", smy:"ဟုတ်ကဲ့၊ ဘေးကင်းရေးက ဦးစားပေးပါ။"}
+    ]
+  },
+  // Day 12
+  {
+    g: [
+      {q:"There are ______ apples on the table.",opts:["much","many","a little","little"],ans:1},
+      {q:"The captain ______ the ship yesterday.",opts:["commands","commanded","is commanding","has commanded"],ans:1},
+      {q:"If I had known, I ______ you.",opts:["will tell","would tell","would have told","tell"],ans:2},
+      {q:"The bridge ______ by the officer on watch.",opts:["manages","is managed","managing","managed"],ans:1},
+      {q:"Please ______ the door.",opts:["closes","closing","close","closed"],ans:2}
+    ],
+    r: {
+      p: "Personal information is important during an interview. You should speak clearly and confidently. Talk about your experience and skills. Keep your answers short and relevant.",
+      qs: [["You should speak clearly in an interview.", true, "Passage says 'speak clearly'"],["You should talk for a long time.", false, "Passage says 'keep answers short'"],["Talk about your experience.", true, "Passage says 'talk about your experience'"]]
+    },
+    w: "Write a paragraph introducing yourself and your job.",
+    s: [
+      {q:"What is your name?", s:"My name is Kyaw Kyaw.", smy:"ကျော်ကျော်ပါ။"},
+      {q:"Where do you work?", s:"I work on a cargo ship.", smy:"ကုန်တင်သင်္ဘောပေါ်မှာ အလုပ်လုပ်ပါတယ်။"},
+      {q:"What is your position?", s:"I am an Ordinary Seaman.", smy:"Ordinary Seaman ပါ။"},
+      {q:"What are your duties?", s:"I do deck maintenance and watchkeeping.", smy:"ကုန်းပတ်ထိန်းသိမ်းရေးနဲ့ watch ပါ။"},
+      {q:"How long have you worked there?", s:"For about 2 years.", smy:"၂ နှစ်လောက်ပါ။"},
+      {q:"Do you like your job?", s:"Yes, I enjoy it very much.", smy:"ဟုတ်ကဲ့၊ အရမ်းနှစ်သက်ပါတယ်။"}
+    ]
+  },
+  // Day 13
+  {
+    g: [
+      {q:"I ______ here since 2015.",opts:["work","worked","have worked","am working"],ans:2},
+      {q:"The engine ______ smoothly at the moment.",opts:["runs","is running","ran","has run"],ans:1},
+      {q:"You ______ wear a helmet on the deck.",opts:["must","can","may","might"],ans:0},
+      {q:"She said she ______ come later.",opts:["will","would","has","did"],ans:1},
+      {q:"This is the port ______ we docked.",opts:["which","who","where","whose"],ans:2}
+    ],
+    r: {
+      p: "Walking in the park is good for your health. It reduces stress and improves mood. You can walk alone or with friends. Try to walk for at least 30 minutes every day.",
+      qs: [["Walking is good for health.", true, "Passage says 'good for your health'"],["Walking increases stress.", false, "Passage says 'reduces stress'"],["Walk for at least 30 minutes.", true, "Passage says 'at least 30 minutes'"]]
+    },
+    w: "Write a short message to a friend inviting them to walk in the park.",
+    s: [
+      {q:"Do you like walking?", s:"Yes, I walk every morning.", smy:"ဟုတ်ကဲ့၊ မနက်တိုင်း လမ်းလျှောက်ပါတယ်။"},
+      {q:"Where do you walk?", s:"I walk in the park near my house.", smy:"အိမ်နားက ပန်းခြံမှာ လမ်းလျှောက်ပါတယ်။"},
+      {q:"Who do you walk with?", s:"I usually walk alone.", smy:"များသောအားဖြင့် တစ်ယောက်တည်း လမ်းလျှောက်ပါတယ်။"},
+      {q:"Why do you like it?", s:"It helps me relax and stay healthy.", smy:"စိတ်အပန်းပြေပြီး ကျန်းမာစေလို့ပါ။"},
+      {q:"How long do you walk?", s:"For about 30 minutes.", smy:"မိနစ် ၃၀ လောက်ပါ။"},
+      {q:"Do you listen to music while walking?", s:"Yes, I listen to soft music.", smy:"ဟုတ်ကဲ့၊ ဂီတနားထောင်ပါတယ်။"}
+    ]
+  },
+  // Day 14
+  {
+    g: [
+      {q:"They ______ football when it started raining.",opts:["play","played","were playing","have played"],ans:2},
+      {q:"The report ______ already.",opts:["writes","wrote","has been written","is writing"],ans:2},
+      {q:"You ______ smoke in the engine room.",opts:["must not","don't have to","can","may"],ans:0},
+      {q:"I enjoy ______ movies on weekends.",opts:["watch","watching","to watch","watched"],ans:1},
+      {q:"______ you ever been to Singapore?",opts:["Did","Have","Are","Do"],ans:1}
+    ],
+    r: {
+      p: "A birthday party was held at a restaurant. Friends and family attended. There was a big cake and lots of food. The party was full of laughter and joy.",
+      qs: [["The party was at a restaurant.", true, "Passage says 'held at a restaurant'"],["There was no cake.", false, "Passage says 'big cake'"],["The party was joyful.", true, "Passage says 'laughter and joy'"]]
+    },
+    w: "Write a short message to a friend about a birthday party you attended.",
+    s: [
+      {q:"Do you like parties?", s:"Yes, I enjoy celebrating with friends.", smy:"ဟုတ်ကဲ့၊ သူငယ်ချင်းတွေနဲ့ ဆင်နွှဲရတာ ကြိုက်ပါတယ်။"},
+      {q:"What was your best party?", s:"My best party was my 20th birthday.", smy:"ကျွန်တော့် အသက် ၂၀ ပြည့် မွေးနေ့ပါ။"},
+      {q:"What did you eat?", s:"We ate cake, pizza, and snacks.", smy:"ကိတ်၊ ပီဇာနဲ့ သရေစာတွေ စားခဲ့ပါတယ်။"},
+      {q:"Who was there?", s:"My family and close friends.", smy:"မိသားစုနဲ့ ရင်းနှီးတဲ့ သူငယ်ချင်းတွေပါ။"},
+      {q:"What did you do?", s:"We danced and played games.", smy:"ကခုန်ပြီး ဂိမ်းတွေ ကစားခဲ့ပါတယ်။"},
+      {q:"Do you prefer small or big parties?", s:"I prefer small, cozy parties.", smy:"သေးသေးလေးနဲ့ နွေးထွေးတဲ့ ပါတီကို ပိုကြိုက်ပါတယ်။"}
+    ]
+  },
+  // Day 15
+  {
+    g: [
+      {q:"I ______ my hand while cooking yesterday.",opts:["cut","cuts","am cutting","have cut"],ans:0},
+      {q:"First aid ______ immediately in an emergency.",opts:["gives","is given","gave","giving"],ans:1},
+      {q:"You ______ check for breathing first.",opts:["should","can","may","might"],ans:0},
+      {q:"The injured man ______ to the hospital.",opts:["takes","took","was taken","is taking"],ans:2},
+      {q:"She asked me if I ______ first aid.",opts:["know","knew","have known","will know"],ans:1}
+    ],
+    r: {
+      p: "First aid is immediate care for injured people. Check if the scene is safe. Check breathing. If not breathing, start CPR. Control bleeding with a clean cloth.",
+      qs: [["First aid is immediate care.", true, "Passage says 'immediate care'"],["Check breathing first.", true, "Passage says 'Check breathing'"],["CPR should not be used.", false, "Passage says 'start CPR'"]]
+    },
+    w: "Write a short first aid note about a crew member who cut his hand.",
+    s: [
+      {q:"Do you know first aid?", s:"Yes, I know basic first aid.", smy:"ဟုတ်ကဲ့၊ အခြေခံ first aid သိပါတယ်။"},
+      {q:"What do you do if someone is bleeding?", s:"I apply pressure with a clean cloth.", smy:"သန့်ရှင်းတဲ့ အဝတ်နဲ့ ဖိထားပါတယ်။"},
+      {q:"What if someone is not breathing?", s:"I start CPR immediately.", smy:"ချက်ချင်း CPR လုပ်ပါတယ်။"},
+      {q:"Why is first aid important?", s:"It can save lives.", smy:"အသက်ကို ကယ်တင်နိုင်လို့ပါ။"},
+      {q:"Where is the first aid kit?", s:"It is in the mess room.", smy:"Mess room မှာပါ။"},
+      {q:"Have you ever used first aid?", s:"Yes, I helped a crew member once.", smy:"ဟုတ်ကဲ့၊ တစ်ခါ သင်္ဘောသားတစ်ယောက်ကို ကူညီခဲ့ပါတယ်။"}
+    ]
+  },
+  // Day 16
+  {
+    g: [
+      {q:"Travel packages ______ flights and hotels.",opts:["includes","include","including","included"],ans:1},
+      {q:"I ______ to travel next summer.",opts:["plan","planned","am planning","have planned"],ans:2},
+      {q:"The tickets ______ online last week.",opts:["book","booked","were booked","are booked"],ans:2},
+      {q:"You ______ read the details before booking.",opts:["should","can","may","might"],ans:0},
+      {q:"This is the best hotel ______ I have stayed in.",opts:["which","who","that","where"],ans:2}
+    ],
+    r: {
+      p: "A travel package includes flights, hotel, and sometimes meals. It is often cheaper than booking separately. Always read the details before booking. Travel insurance is recommended.",
+      qs: [["Travel packages include flights and hotels.", true, "Passage says 'includes flights, hotel'"],["Travel insurance is not needed.", false, "Passage says 'recommended'"],["Packages can be cheaper.", true, "Passage says 'often cheaper'"]]
+    },
+    w: "Write a short message to a travel agency asking about a holiday package.",
+    s: [
+      {q:"Do you like traveling?", s:"Yes, I love traveling.", smy:"ဟုတ်ကဲ့၊ ခရီးသွားရတာ ကြိုက်ပါတယ်။"},
+      {q:"What is your favorite destination?", s:"My favorite destination is Ngwe Saung.", smy:"ငွေဆောင်ပါ။"},
+      {q:"Do you prefer the beach or the mountains?", s:"I prefer the beach.", smy:"ကမ်းခြေကို ပိုကြိုက်ပါတယ်။"},
+      {q:"Who do you travel with?", s:"I travel with my family.", smy:"မိသားစုနဲ့ သွားပါတယ်။"},
+      {q:"What do you bring?", s:"I bring clothes, money, and a camera.", smy:"အဝတ်အစား၊ ပိုက်ဆံနဲ့ ကင်မရာ ယူသွားပါတယ်။"},
+      {q:"Do you prefer planes or trains?", s:"I prefer planes because they are fast.", smy:"မြန်လို့ လေယာဉ်ကို ပိုကြိုက်ပါတယ်။"}
+    ]
+  },
+  // Day 17
+  {
+    g: [
+      {q:"I ______ shopping online right now.",opts:["do","did","am doing","have done"],ans:2},
+      {q:"The package ______ yesterday.",opts:["delivers","delivered","was delivered","is delivered"],ans:2},
+      {q:"You ______ check reviews before buying.",opts:["should","can","may","might"],ans:0},
+      {q:"I have ______ information about the product.",opts:["many","much","a few","few"],ans:1},
+      {q:"I will buy it ______ the price is good.",opts:["but","or","if","because"],ans:2}
+    ],
+    r: {
+      p: "Online shopping is convenient and popular. You can compare prices easily. However, you cannot try products before buying. Always buy from trusted websites and check reviews.",
+      qs: [["Online shopping is convenient.", true, "Passage says 'convenient'"],["You can try products before buying.", false, "Passage says 'cannot try products'"],["Check reviews before buying.", true, "Passage says 'check reviews'"]]
+    },
+    w: "Write a short message to a friend about a product you bought online.",
+    s: [
+      {q:"Do you shop online?", s:"Yes, I shop online sometimes.", smy:"ဟုတ်ကဲ့၊ တခါတလေ အွန်လိုင်းကနေ ဝယ်ပါတယ်။"},
+      {q:"What do you buy?", s:"I buy clothes and electronics.", smy:"အဝတ်အစားနဲ့ အီလက်ထရောနစ်ပစ္စည်းတွေ ဝယ်ပါတယ်။"},
+      {q:"Why do you shop online?", s:"It is convenient and has more choices.", smy:"အဆင်ပြေပြီး ရွေးချယ်စရာတွေ များလို့ပါ။"},
+      {q:"Do you prefer online or in-store?", s:"I prefer in-store for clothes.", smy:"အဝတ်အစားဆိုရင် ဆိုင်တိုက်ရိုက်ဝယ်တာကို ပိုကြိုက်ပါတယ်။"},
+      {q:"Have you ever had a problem?", s:"Yes, once I got a damaged item.", smy:"ဟုတ်ကဲ့၊ တစ်ခါ ပစ္စည်းပျက်စီးလာခဲ့ပါတယ်။"},
+      {q:"What is the safest payment?", s:"Cash on delivery is safest for me.", smy:"ကျွန်တော့်အတွက် ပစ္စည်းရောက်မှ ငွေချေတာက အလုံခြုံဆုံးပါ။"}
+    ]
+  },
+  // Day 18
+  {
+    g: [
+      {q:"I ______ for the bus for 30 minutes.",opts:["wait","waited","am waiting","have been waiting"],ans:3},
+      {q:"The bus ______ late because of traffic.",opts:["is","was","has been","will be"],ans:1},
+      {q:"You ______ arrive early at the station.",opts:["should","can","may","might"],ans:0},
+      {q:"There were ______ people at the station.",opts:["much","many","a little","little"],ans:1},
+      {q:"The bus arrived ______ I was reading.",opts:["but","or","while","because"],ans:2}
+    ],
+    r: {
+      p: "Last Monday, I waited at the bus station. It was crowded. The bus was delayed because of heavy traffic. I read a book while waiting. When the bus arrived, I felt relieved.",
+      qs: [["The writer waited at the bus station.", true, "Passage says 'waited at the bus station'"],["The bus was on time.", false, "Passage says 'delayed'"],["The writer read a book.", true, "Passage says 'read a book'"]]
+    },
+    w: "Write a message to a colleague saying you will be late for the bus.",
+    s: [
+      {q:"How do you usually travel?", s:"I usually travel by bus.", smy:"များသောအားဖြင့် ဘတ်စ်ကားနဲ့ သွားပါတယ်။"},
+      {q:"Do you like taking the bus?", s:"It is okay, but sometimes crowded.", smy:"အဆင်ပြေပါတယ်၊ ဒါပေမယ့် တခါတလေ လူကျပ်ပါတယ်။"},
+      {q:"How long is your commute?", s:"About 45 minutes.", smy:"၄၅ မိနစ်လောက်ပါ။"},
+      {q:"What do you do on the bus?", s:"I listen to music or read.", smy:"ဂီတနားထောင်တာ ဒါမှမဟုတ် စာဖတ်ပါတယ်။"},
+      {q:"Have you ever missed the bus?", s:"Yes, once I missed it.", smy:"ဟုတ်ကဲ့၊ တစ်ခါ လွတ်သွားဖူးပါတယ်။"},
+      {q:"Do you prefer trains?", s:"Yes, trains are faster.", smy:"ဟုတ်ကဲ့၊ ရထားက ပိုမြန်ပါတယ်။"}
+    ]
+  },
+  // Day 19
+  {
+    g: [
+      {q:"A life jacket ______ a person floating.",opts:["keeps","kept","is keeping","has kept"],ans:0},
+      {q:"The life jackets ______ before every voyage.",opts:["check","checked","are checked","checking"],ans:2},
+      {q:"You ______ wear a life jacket on the small boat.",opts:["must","can","may","might"],ans:0},
+      {q:"There are ______ life jackets on board.",opts:["much","many","a little","little"],ans:1},
+      {q:"This is the life jacket ______ saved my life.",opts:["which","who","whose","where"],ans:0}
+    ],
+    r: {
+      p: "A lifejacket is a personal flotation device. It keeps a person floating in water. Lifejackets must be checked for damage. Damaged lifejackets must be replaced immediately.",
+      qs: [["A lifejacket keeps a person floating.", true, "Passage says 'keeps a person floating'"],["Damaged lifejackets can be used.", false, "Passage says 'must be replaced'"],["Lifejackets must be checked.", true, "Passage says 'must be checked'"]]
+    },
+    w: "Write a short note to the safety officer requesting a new life jacket.",
+    s: [
+      {q:"Do you know how to swim?", s:"Yes, I can swim.", smy:"ဟုတ်ကဲ့၊ ရေကူးတတ်ပါတယ်။"},
+      {q:"Have you ever worn a life jacket?", s:"Yes, during drills.", smy:"ဟုတ်ကဲ့၊ drill တွေမှာ ဝတ်ဖူးပါတယ်။"},
+      {q:"Where are the life jackets kept?", s:"In the cabin and on deck.", smy:"Cabin နဲ့ ကုန်းပတ်ပေါ်မှာပါ။"},
+      {q:"Why is a life jacket important?", s:"It saves lives in water.", smy:"ရေထဲမှာ အသက်ကို ကယ်တင်ပေးလို့ပါ။"},
+      {q:"How do you check a life jacket?", s:"I check for damage and straps.", smy:"ပျက်စီးမှုနဲ့ ကြိုးတွေကို စစ်ပါတယ်။"},
+      {q:"What do you do if it is damaged?", s:"I report it and get a new one.", smy:"Report လုပ်ပြီး အသစ်လဲပါတယ်။"}
+    ]
+  },
+  // Day 20
+  {
+    g: [
+      {q:"I ______ to the doctor yesterday.",opts:["go","went","am going","have gone"],ans:1},
+      {q:"The doctor ______ me to rest.",opts:["tells","told","is telling","has told"],ans:1},
+      {q:"You ______ drink more water.",opts:["should","can","may","might"],ans:0},
+      {q:"I have ______ headaches recently.",opts:["many","much","a little","little"],ans:0},
+      {q:"The medicine ______ three times a day.",opts:["takes","took","is taken","taking"],ans:2}
+    ],
+    r: {
+      p: "Last month, I visited the doctor for a headache. The doctor said I was stressed. He advised me to rest more and drink water. I followed his advice and felt better.",
+      qs: [["The writer visited the doctor.", true, "Passage says 'visited the doctor'"],["The doctor said the writer was stressed.", true, "Passage says 'I was stressed'"],["The writer ignored the advice.", false, "Passage says 'followed his advice'"]]
+    },
+    w: "Write a short message to your captain requesting sick leave.",
+    s: [
+      {q:"How do you stay healthy?", s:"I eat well and exercise.", smy:"ကောင်းကောင်းစားပြီး လေ့ကျင့်ခန်းလုပ်ပါတယ်။"},
+      {q:"Do you get sick often?", s:"No, I rarely get sick.", smy:"မဟုတ်ပါဘူး၊ တော်တော်နည်းတယ်။"},
+      {q:"What do you do if you have a fever?", s:"I rest and take medicine.", smy:"အနားယူပြီး ဆေးသောက်ပါတယ်။"},
+      {q:"Who do you see when you are sick?", s:"I see the medical officer.", smy:"Medical officer နဲ့ ပြပါတယ်။"},
+      {q:"Do you exercise regularly?", s:"Yes, three times a week.", smy:"ဟုတ်ကဲ့၊ တစ်ပတ် ၃ ကြိမ်ပါ။"},
+      {q:"How much water do you drink?", s:"About two liters a day.", smy:"တစ်နေ့ ၂ လီတာလောက်ပါ။"}
+    ]
+  },
+  // Day 21
+  {
+    g: [
+      {q:"We ______ football every Sunday.",opts:["play","played","are playing","have played"],ans:0},
+      {q:"The match ______ by our team last week.",opts:["wins","won","was won","is won"],ans:2},
+      {q:"You ______ warm up before playing.",opts:["should","can","may","might"],ans:0},
+      {q:"There are ______ players in a team.",opts:["much","many","a little","little"],ans:1},
+      {q:"I play football ______ I enjoy it.",opts:["but","or","because","so"],ans:2}
+    ],
+    r: {
+      p: "Playing football is good for health. It builds teamwork and fitness. We play every Sunday. It is fun and keeps us active. We always warm up before playing.",
+      qs: [["Football is good for health.", true, "Passage says 'good for health'"],["We play every Saturday.", false, "Passage says 'every Sunday'"],["We warm up before playing.", true, "Passage says 'warm up'"]]
+    },
+    w: "Write a paragraph about your favorite sport.",
+    s: [
+      {q:"What is your favorite sport?", s:"My favorite sport is football.", smy:"ဘောလုံးပါ။"},
+      {q:"Why do you like it?", s:"It is exciting and keeps me fit.", smy:"စိတ်လှုပ်ရှားဖို့ကောင်းပြီး ကျန်းမာစေလို့ပါ။"},
+      {q:"How often do you play?", s:"I play every weekend.", smy:"အားလပ်ရက်တိုင်း ကစားပါတယ်။"},
+      {q:"Who do you play with?", s:"My friends from work.", smy:"အလုပ်က သူငယ်ချင်းတွေပါ။"},
+      {q:"Do you watch matches?", s:"Yes, I watch on TV.", smy:"ဟုတ်ကဲ့၊ TV မှာ ကြည့်ပါတယ်။"},
+      {q:"What is your favorite team?", s:"I like Liverpool.", smy:"Liverpool ကို ကြိုက်ပါတယ်။"}
+    ]
+  },
+  // Day 22
+  {
+    g: [
+      {q:"Social media ______ very popular now.",opts:["is","was","were","are"],ans:0},
+      {q:"I ______ my friends on Facebook every day.",opts:["message","messaged","am messaging","have messaged"],ans:2},
+      {q:"You ______ limit your screen time.",opts:["should","can","may","might"],ans:0},
+      {q:"Too ______ screen time is bad for sleep.",opts:["many","much","few","a few"],ans:1},
+      {q:"It is useful ______ used wisely.",opts:["but","or","if","because"],ans:2}
+    ],
+    r: {
+      p: "Social media connects people. It has benefits and downsides. Too much screen time can affect sleep. Experts suggest setting limits. It should not replace real relationships.",
+      qs: [["Social media has benefits and downsides.", true, "Passage says 'benefits and downsides'"],["Too much screen time is good.", false, "Passage says 'can affect sleep'"],["Experts suggest setting limits.", true, "Passage says 'setting limits'"]]
+    },
+    w: "Write a short message to a friend about your social media habits.",
+    s: [
+      {q:"Do you use social media?", s:"Yes, I use Facebook and Instagram.", smy:"ဟုတ်ကဲ့၊ Facebook နဲ့ Instagram သုံးပါတယ်။"},
+      {q:"How many hours a day?", s:"About one hour.", smy:"တစ်နာရီလောက်ပါ။"},
+      {q:"What do you post?", s:"I post photos of my travels.", smy:"ခရီးသွားဓာတ်ပုံတွေ တင်ပါတယ်။"},
+      {q:"Do you think it is addictive?", s:"Yes, sometimes it is.", smy:"ဟုတ်ကဲ့၊ တခါတလေ စွဲလမ်းစေပါတယ်။"},
+      {q:"How do you manage your time?", s:"I set a timer for 1 hour.", smy:"၁ နာရီ timer ထားပါတယ်။"},
+      {q:"Is it useful for work?", s:"Yes, for networking.", smy:"ဟုတ်ကဲ့၊ networking အတွက် ကောင်းပါတယ်။"}
+    ]
+  },
+  // Day 23
+  {
+    g: [
+      {q:"Enclosed spaces ______ dangerous gases.",opts:["can contain","can contains","containing","contained"],ans:0},
+      {q:"The atmosphere ______ before entry.",opts:["tests","tested","must be tested","testing"],ans:2},
+      {q:"You ______ enter without permission.",opts:["must not","don't have to","can","may"],ans:0},
+      {q:"A standby person ______ outside.",opts:["remain","remains","remained","remaining"],ans:1},
+      {q:"This is the tank ______ we cleaned yesterday.",opts:["which","who","whose","where"],ans:0}
+    ],
+    r: {
+      p: "Enclosed spaces have limited ventilation. They can contain dangerous gases. Never enter without authorization. Test the atmosphere and ventilate first. A standby person must remain outside.",
+      qs: [["Enclosed spaces can contain dangerous gases.", true, "Passage says 'contain dangerous gases'"],["You can enter without authorization.", false, "Passage says 'Never enter without authorization'"],["A standby person must remain outside.", true, "Passage says 'remain outside'"]]
+    },
+    w: "Write a warning message to the crew about entering enclosed spaces.",
+    s: [
+      {q:"What is an enclosed space?", s:"A space with limited ventilation.", smy:"လေဝင်လေထွက် နည်းတဲ့ နေရာပါ။"},
+      {q:"Have you entered one?", s:"Yes, with a permit.", smy:"ဟုတ်ကဲ့၊ ခွင့်ပြုချက်နဲ့ ဝင်ဖူးပါတယ်။"},
+      {q:"What is the danger?", s:"Toxic gases and low oxygen.", smy:"အဆိပ်ငွေ့တွေနဲ့ အောက်ဆီဂျင်နည်းတာပါ။"},
+      {q:"What do you do before entry?", s:"Test the atmosphere.", smy:"Atmosphere စစ်ပါတယ်။"},
+      {q:"Who stays outside?", s:"A standby person.", smy:"Standby တစ်ယောက်ပါ။"},
+      {q:"What equipment do you use?", s:"Gas detector and harness.", smy:"Gas detector နဲ့ harness ပါ။"}
+    ]
+  },
+  // Day 24
+  {
+    g: [
+      {q:"We ______ dinner at a restaurant last night.",opts:["have","had","are having","have had"],ans:1},
+      {q:"The food ______ delicious.",opts:["is","was","were","are"],ans:1},
+      {q:"You ______ try the local dishes.",opts:["should","can","may","might"],ans:0},
+      {q:"There were ______ people at the restaurant.",opts:["much","many","a little","little"],ans:1},
+      {q:"We went home ______ we finished eating.",opts:["but","or","after","because"],ans:2}
+    ],
+    r: {
+      p: "I had dinner at an Italian restaurant. The atmosphere was cozy. We ordered pasta and pizza. The waiter was friendly. We shared a chocolate cake for dessert.",
+      qs: [["The writer went to an Italian restaurant.", true, "Passage says 'Italian restaurant'"],["They ordered sushi.", false, "Passage says 'pasta and pizza'"],["They shared a chocolate cake.", true, "Passage says 'shared a chocolate cake'"]]
+    },
+    w: "Write a short review of a restaurant you visited.",
+    s: [
+      {q:"Do you like eating out?", s:"Yes, I enjoy it.", smy:"ဟုတ်ကဲ့၊ နှစ်သက်ပါတယ်။"},
+      {q:"What is your favorite restaurant?", s:"A small local place.", smy:"ဒေသခံစားသောက်ဆိုင်လေးပါ။"},
+      {q:"What do you usually order?", s:"Fried rice and chicken.", smy:"ကြော်ထားတဲ့ ထမင်းနဲ့ ကြက်သားပါ။"},
+      {q:"Why do you like it?", s:"The food is tasty and cheap.", smy:"အရသာရှိပြီး စျေးချိုလို့ပါ။"},
+      {q:"Do you prefer eating out or at home?", s:"I prefer at home.", smy:"အိမ်မှာစားတာကို ပိုကြိုက်ပါတယ်။"},
+      {q:"Who do you eat out with?", s:"With my family.", smy:"မိသားစုနဲ့ပါ။"}
+    ]
+  },
+  // Day 25
+  {
+    g: [
+      {q:"Passengers ______ check in first.",opts:["must","can","may","might"],ans:0},
+      {q:"The flight ______ at 9 a.m.",opts:["departs","departed","is departing","has departed"],ans:0},
+      {q:"Security ______ before boarding.",opts:["checks","checked","is checked","checking"],ans:2},
+      {q:"You should arrive ______ two hours early.",opts:["at least","much","many","a few"],ans:0},
+      {q:"I will call you ______ I arrive.",opts:["but","or","when","because"],ans:2}
+    ],
+    r: {
+      p: "At the airport, passengers check in and receive a boarding pass. Then they go through security. Passengers should arrive two hours early. Missing a flight is stressful.",
+      qs: [["Passengers must check in first.", true, "Passage says 'check in first'"],["Security is not required.", false, "Passage says 'go through security'"],["Arrive two hours early.", true, "Passage says 'two hours early'"]]
+    },
+    w: "Write a message to a friend about your airport experience.",
+    s: [
+      {q:"Have you ever flown?", s:"Yes, many times.", smy:"ဟုတ်ကဲ့၊ အကြိမ်ကြိမ်ပါ။"},
+      {q:"Do you like flying?", s:"Yes, it is fast.", smy:"ဟုတ်ကဲ့၊ မြန်ပါတယ်။"},
+      {q:"Where did you fly to?", s:"To Bangkok.", smy:"ဘန်ကောက်ကိုပါ။"},
+      {q:"What do you do at the airport?", s:"I check in and wait at the gate.", smy:"Check in လုပ်ပြီး gate မှာ စောင့်ပါတယ်။"},
+      {q:"Do you prefer window or aisle?", s:"I prefer window.", smy:"Window ကို ပိုကြိုက်ပါတယ်။"},
+      {q:"What do you bring on the plane?", s:"I bring a book and headphones.", smy:"စာအုပ်နဲ့ နားကြပ်ပါ။"}
+    ]
+  },
+  // Day 26
+  {
+    g: [
+      {q:"I often ______ to the coffee shop.",opts:["go","goes","went","am going"],ans:0},
+      {q:"The coffee ______ fresh every morning.",opts:["is","was","were","are"],ans:0},
+      {q:"You ______ try the banana bread.",opts:["should","can","may","might"],ans:0},
+      {q:"There are ______ tables inside.",opts:["much","many","a little","little"],ans:1},
+      {q:"I go there ______ I want to relax.",opts:["but","or","because","so"],ans:2}
+    ],
+    r: {
+      p: "I go to a small coffee shop near my office. It has a warm atmosphere. I order a cappuccino and banana bread. The staff are friendly. It is a relaxing place.",
+      qs: [["The writer goes to a small coffee shop.", true, "Passage says 'small coffee shop'"],["The staff are unfriendly.", false, "Passage says 'staff are friendly'"],["The writer orders cappuccino.", true, "Passage says 'order a cappuccino'"]]
+    },
+    w: "Write a short review of a coffee shop.",
+    s: [
+      {q:"Do you drink coffee?", s:"Yes, every morning.", smy:"ဟုတ်ကဲ့၊ မနက်တိုင်းပါ။"},
+      {q:"How do you like it?", s:"I like it with milk.", smy:"နို့နဲ့ ကြိုက်ပါတယ်။"},
+      {q:"Do you go to coffee shops?", s:"Yes, on weekends.", smy:"ဟုတ်ကဲ့၊ အားလပ်ရက်တွေမှာပါ။"},
+      {q:"Why do you go there?", s:"To relax and read.", smy:"အနားယူပြီး စာဖတ်ဖို့ပါ။"},
+      {q:"What do you order?", s:"Cappuccino and a snack.", smy:"Cappuccino နဲ့ သရေစာပါ။"},
+      {q:"Do you prefer tea or coffee?", s:"I prefer coffee.", smy:"ကော်ဖီကို ပိုကြိုက်ပါတယ်။"}
+    ]
+  },
+  // Day 27
+  {
+    g: [
+      {q:"I ______ a train to Mandalay last year.",opts:["take","took","am taking","have taken"],ans:1},
+      {q:"The train ______ at 8 a.m.",opts:["leaves","left","is leaving","has left"],ans:0},
+      {q:"You ______ buy a ticket early.",opts:["should","can","may","might"],ans:0},
+      {q:"There were ______ passengers on the train.",opts:["much","many","a little","little"],ans:1},
+      {q:"I read a book ______ the journey.",opts:["but","or","during","because"],ans:2}
+    ],
+    r: {
+      p: "Last year, I took a train to Mandalay. The station was busy. I had a window seat. I read and talked to the passenger. The journey took 14 hours.",
+      qs: [["The writer took a train to Mandalay.", true, "Passage says 'train to Mandalay'"],["The writer had an aisle seat.", false, "Passage says 'window seat'"],["The journey took 14 hours.", true, "Passage says '14 hours'"]]
+    },
+    w: "Write a short note about a train journey you took.",
+    s: [
+      {q:"Do you like traveling by train?", s:"Yes, it is relaxing.", smy:"ဟုတ်ကဲ့၊ စိတ်အေးချမ်းပါတယ်။"},
+      {q:"Where did you go last time?", s:"To Mandalay.", smy:"မန္တလေးကိုပါ။"},
+      {q:"How long was the journey?", s:"About 14 hours.", smy:"၁၄ နာရီလောက်ပါ။"},
+      {q:"What did you do?", s:"I read and slept.", smy:"စာဖတ်ပြီး အိပ်ပါတယ်။"},
+      {q:"Do you prefer trains or buses?", s:"Trains, because they are comfortable.", smy:"သက်တောင့်သက်သာရှိလို့ ရထားကို ပိုကြိုက်ပါတယ်။"},
+      {q:"Who did you travel with?", s:"I traveled alone.", smy:"တစ်ယောက်တည်း သွားခဲ့ပါတယ်။"}
+    ]
+  },
+  // Day 28
+  {
+    g: [
+      {q:"Slips and falls ______ common on ships.",opts:["is","are","was","were"],ans:1},
+      {q:"Spills must ______ immediately.",opts:["clean","cleaned","be cleaned","cleaning"],ans:2},
+      {q:"You ______ wear non-slip shoes.",opts:["should","can","may","might"],ans:0},
+      {q:"There is ______ water on the deck.",opts:["many","much","few","a few"],ans:1},
+      {q:"Report hazards ______ they cause accidents.",opts:["but","or","before","because"],ans:2}
+    ],
+    r: {
+      p: "Slips and falls are common on ships. Clean spills immediately. Use warning signs in wet areas. Wear non-slip shoes. Report hazards immediately.",
+      qs: [["Slips are common on ships.", true, "Passage says 'common on ships'"],["Warning signs are not needed.", false, "Passage says 'Use warning signs'"],["Wear non-slip shoes.", true, "Passage says 'Wear non-slip shoes'"]]
+    },
+    w: "Write a short incident report about a slip hazard on deck.",
+    s: [
+      {q:"Have you ever slipped on deck?", s:"No, I haven't.", smy:"မဟုတ်ပါဘူး။"},
+      {q:"How do you prevent slips?", s:"I clean spills and wear non-slip shoes.", smy:"ရေဖိတ်စင်တာတွေ သန့်ရှင်းပြီး မချော်တဲ့ဖိနပ် ဝတ်ပါတယ်။"},
+      {q:"What do you do if you see water?", s:"I put a warning sign.", smy:"သတိပေးဆိုင်းဘုတ် ချပါတယ်။"},
+      {q:"Why is it important?", s:"To prevent injuries.", smy:"ထိခိုက်ဒဏ်ရာမရအောင်ပါ။"},
+      {q:"Do you wear safety shoes?", s:"Yes, always.", smy:"ဟုတ်ကဲ့၊ အမြဲဝတ်ပါတယ်။"},
+      {q:"Who do you report to?", s:"The safety officer.", smy:"Safety officer ပါ။"}
+    ]
+  },
+  // Day 29
+  {
+    g: [
+      {q:"Teamwork ______ essential on a ship.",opts:["is","are","was","were"],ans:0},
+      {q:"Meetings ______ every Monday.",opts:["hold","held","are held","holding"],ans:2},
+      {q:"You ______ listen to your team members.",opts:["should","can","may","might"],ans:0},
+      {q:"There are ______ crew members in the team.",opts:["much","many","a little","little"],ans:1},
+      {q:"We work together ______ we are a team.",opts:["but","or","because","so"],ans:2}
+    ],
+    r: {
+      p: "Teamwork is important on a ship. Meetings are held to discuss operations. Crew members share ideas. Good communication prevents accidents. Everyone must understand their role.",
+      qs: [["Teamwork is important.", true, "Passage says 'Teamwork is important'"],["Meetings are not held.", false, "Passage says 'Meetings are held'"],["Good communication prevents accidents.", true, "Passage says 'prevents accidents'"]]
+    },
+    w: "Write a short note about why teamwork is important on a ship.",
+    s: [
+      {q:"Do you like teamwork?", s:"Yes, it is important.", smy:"ဟုတ်ကဲ့၊ အရေးကြီးပါတယ်။"},
+      {q:"Why is teamwork needed?", s:"To keep everyone safe.", smy:"လူတိုင်း ဘေးကင်းဖို့ပါ။"},
+      {q:"How do you communicate?", s:"Clearly and politely.", smy:"ရှင်းရှင်းလင်းလင်းနဲ့ ယဉ်ကျေးစွာပါ။"},
+      {q:"What if there is a problem?", s:"We discuss it together.", smy:"အတူတူ ဆွေးနွေးပါတယ်။"},
+      {q:"Who is the leader?", s:"The captain.", smy:"ကပ္ပတိန်ပါ။"},
+      {q:"Do you enjoy working with others?", s:"Yes, I learn a lot.", smy:"ဟုတ်ကဲ့၊ အများကြီး သင်ယူရပါတယ်။"}
+    ]
+  },
+  // Day 30
+  {
+    g: [
+      {q:"Festivals ______ every year.",opts:["hold","held","are held","holding"],ans:2},
+      {q:"People ______ traditional music at the festival.",opts:["play","played","are playing","have played"],ans:0},
+      {q:"You ______ visit the festival.",opts:["should","can","may","might"],ans:0},
+      {q:"There are ______ food stalls.",opts:["much","many","a little","little"],ans:1},
+      {q:"I like festivals ______ they are fun.",opts:["but","or","because","so"],ans:2}
+    ],
+    r: {
+      p: "A town festival is held every December. It lasts for three days. People enjoy music, food, and fireworks. Everyone wears their best clothes. It is a time of joy and community.",
+      qs: [["The festival is held every December.", true, "Passage says 'every December'"],["The festival lasts for one day.", false, "Passage says 'lasts for three days'"],["People enjoy fireworks.", true, "Passage says 'fireworks'"]]
+    },
+    w: "Write a paragraph about a festival you enjoyed.",
+    s: [
+      {q:"Do you like festivals?", s:"Yes, I love them.", smy:"ဟုတ်ကဲ့၊ အရမ်းကြိုက်ပါတယ်။"},
+      {q:"What is your favorite festival?", s:"Thingyan (Water Festival).", smy:"သင်္ကြန်ပါ။"},
+      {q:"Why do you like it?", s:"It is fun and refreshing.", smy:"ပျော်စရာကောင်းပြီး လန်းဆန်းစေလို့ပါ။"},
+      {q:"What do you do?", s:"We splash water and eat traditional food.", smy:"ရေပက်ပြီး ရိုးရာအစားအစာတွေ စားပါတယ်။"},
+      {q:"Who do you celebrate with?", s:"My family and friends.", smy:"မိသားစုနဲ့ သူငယ်ချင်းတွေပါ။"},
+      {q:"Do you prefer local or international festivals?", s:"I prefer local festivals.", smy:"ဒေသခံပွဲတော်တွေကို ပိုကြိုက်ပါတယ်။"}
+    ]
+  }
+];
+
+/* ============================================================
+   DAYS GENERATION
    ============================================================ */
 const DAYS = {};
 const GT = Object.keys(GB);
 
 for (let d = 1; d <= 30; d++) {
-  const topicIndex = (d - 1) % GT.length;
-  const topic = GT[topicIndex] || "Mixed Review";
+  const topic = GT[d - 1] || "Mixed Review";
   const gb = GB[topic] || GB["Mixed Review"];
-  const pic = PICTURES[(d - 1) % PICTURES.length] || PICTURES[0];
-  const rbItem = RB[(d - 1) % RB.length] || RB[0];
-  const wbItem = WB[(d - 1) % WB.length] || WB[0];
-  const sbItem = SB[(d - 1) % SB.length] || SB[0];
+  const pic = PICTURES[d - 1] || PICTURES[0];
+  const rbItem = RB[d - 1] || RB[0];
+  const wbItem = WB[d - 1] || WB[0];
+  const sbItem = SB[d - 1] || SB[0];
+  const mockItem = MOCK_TESTS[d - 1] || MOCK_TESTS[0];
 
-  // Practical Exercise bank — current day's lesson content.
+  // Grammar exercises
   const exercises = gb.qs.map(function(q) {
     return {q:q[0], opts:q[1], ans:q[2], why:q[3]};
   });
+  
+  // Reading
   const reading = [{
     title: rbItem.t, tag: rbItem.g, text: rbItem.x,
     questions: rbItem.qs.map(function(q) {
       return {q:q[0], ans:q[1], why:q[2]};
     })
   }];
+  
+  // Writing
   const writing = [{
     type: wbItem.t, prompt: wbItem.p, guide: wbItem.g, sample: wbItem.s
   }];
-  const speaking = {
-    catIdx: d - 1,
-    questions: sbItem.qs.map(function(q) {
-      return {q:q[0], s:q[1], smy:q[2], st:q[3], v:q[4]};
-    })
-  };
-
-  // Mock Test bank — use the NEXT lesson's content so questions do not
-  // repeat the Practical Exercise questions on the same day.
-  const mockTopicIndex = (topicIndex + 1) % GT.length;
-  const mockTopic = GT[mockTopicIndex];
-  const mockGb = GB[mockTopic] || gb;
-  const mockRbItem = RB[d % RB.length] || rbItem;
-  const mockWbItem = WB[d % WB.length] || wbItem;
-  const mockSbItem = SB[d % SB.length] || sbItem;
-
-  const mockGrammar = mockGb.qs.slice(0, 5).map(function(q) {
-    return {q:q[0], opts:q[1], ans:q[2], why:q[3]};
-  });
+  
+  // Speaking
+  const speaking = { catIdx: d - 1, questions: sbItem.qs.map(function(q) {
+    return {q:q[0], s:q[1], smy:q[2], st:q[3], v:q[4]};
+  }) };
+  
+  // Mock test speaking (6 questions)
   const mockReading = {
-    title: mockRbItem.t,
-    passage: mockRbItem.x,
-    questions: mockRbItem.qs.map(function(q) {
+    passage: mockItem.r.p,
+    questions: mockItem.r.qs.map(function(q) {
       return {q:q[0], ans:q[1], why:q[2]};
     })
   };
-  const mockWriting = {
-    prompt: mockWbItem.p,
-    topic: mockWbItem.t
-  };
-  const mockSpeaking = mockSbItem.qs.slice(0, 6).map(function(q) {
-    return {q:q[0], s:q[1], smy:q[2]};
-  });
-
+  
+  const mockGrammar = mockItem.g;
+  const mockWriting = { prompt: mockItem.w };
+  const mockSpeaking = mockItem.s;
+  
   DAYS[d] = {
     grammar: {
       topic: topic,
@@ -912,7 +1583,6 @@ for (let d = 1; d <= 30; d++) {
     speaking: speaking,
     picture: {day: d},
     mockTest: {
-      topic: mockTopic,
       grammar: mockGrammar,
       reading: mockReading,
       writing: mockWriting,
@@ -924,8 +1594,8 @@ for (let d = 1; d <= 30; d++) {
 /* ============================================================
    STATE
    ============================================================ */
-const PROGRESS_KEY = 'mept_challenge_progress_v3';
-const VISITED_KEY = 'mept_challenge_visited_v3';
+const PROGRESS_KEY = 'mept_challenge_progress_v4';
+const VISITED_KEY = 'mept_challenge_visited_v4';
 const PROGRESS = JSON.parse(localStorage.getItem(PROGRESS_KEY) || '{}');
 const VISITED = JSON.parse(localStorage.getItem(VISITED_KEY) || '{}');
 let currentDay = 1;
@@ -1201,52 +1871,6 @@ function renderSpeaking(sp, d) {
 }
 
 /* ============================================================
-   PICTURE IMAGE LOADER
-   Tries assets/pictures/, then the HTML folder, then a built-in
-   illustration so the picture panel never stays blank.
-   ============================================================ */
-function makePictureFallback(title) {
-  const safeTitle = String(title || "Picture Practice")
-    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="480" viewBox="0 0 900 480">
-    <defs>
-      <linearGradient id="sea" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#dff5ff"/><stop offset="1" stop-color="#a7d8ef"/></linearGradient>
-      <linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#2686b5"/><stop offset="1" stop-color="#075985"/></linearGradient>
-    </defs>
-    <rect width="900" height="480" rx="24" fill="url(#sea)"/>
-    <circle cx="760" cy="95" r="48" fill="#ffd166"/>
-    <path d="M0 285 Q120 250 240 285 T480 285 T720 285 T960 285 V480 H0Z" fill="url(#water)"/>
-    <path d="M185 285 L705 285 L635 365 L270 365Z" fill="#183b56"/>
-    <rect x="390" y="205" width="170" height="80" rx="8" fill="#f8fafc" stroke="#183b56" stroke-width="7"/>
-    <rect x="430" y="165" width="65" height="40" rx="5" fill="#f8fafc" stroke="#183b56" stroke-width="6"/>
-    <path d="M460 165 V120" stroke="#183b56" stroke-width="8"/>
-    <path d="M465 125 L530 150 L465 150Z" fill="#ef4444"/>
-    <g fill="#fff" opacity=".9"><path d="M0 390 Q90 365 180 390 T360 390 T540 390 T720 390 T900 390 V480 H0Z"/></g>
-    <rect x="40" y="35" width="820" height="78" rx="18" fill="#082f49" opacity=".92"/>
-    <text x="450" y="84" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" font-weight="700" fill="#fff">${safeTitle}</text>
-    <text x="450" y="440" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" fill="#e0f2fe">MEPT Picture Practice • Describe what you can see</text>
-  </svg>`;
-  return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
-}
-
-function handlePictureError(img) {
-  const stage = Number(img.dataset.fallbackStage || 0);
-  const file = img.dataset.filename || "";
-  if (stage === 0) {
-    img.dataset.fallbackStage = "1";
-    img.src = "./" + file;
-    return;
-  }
-  if (stage === 1) {
-    img.dataset.fallbackStage = "2";
-    img.src = makePictureFallback(img.dataset.title || "Picture Practice");
-    return;
-  }
-  img.onerror = null;
-  img.alt = (img.dataset.title || "Picture") + " illustration";
-}
-
-/* ============================================================
    RENDER: PICTURE
    ============================================================ */
 function renderPicture(p, d) {
@@ -1260,7 +1884,10 @@ function renderPicture(p, d) {
   ];
   let html = '<div class="picture-block">' +
     '<div class="block-title"><span class="bt-icon">🖼️</span> Picture Description — ' + escapeHtml(pic.title) + '</div>' +
-    '<div class="picture-img-wrap"><img class="challenge-picture" src="assets/pictures/' + encodeURIComponent(pic.img) + '" alt="' + escapeHtml(pic.title) + '" data-filename="' + escapeHtml(pic.img) + '" data-title="' + escapeHtml(pic.title) + '" data-fallback-stage="0" onerror="handlePictureError(this)"></div>' +
+    '<div class="picture-img-wrap">' +
+      '<img src="' + pic.img + '" alt="' + pic.title + '" onerror="this.style.display=\'none\'; this.nextElementSibling.style.display=\'block\';" style="max-width:100%; max-height:320px; border-radius:6px; object-fit:contain; margin:0 auto; display:block;">' +
+      '<div class="img-placeholder" style="display:none;"><i class="fas fa-image"></i><div>' + escapeHtml(pic.img) + '</div><div style="font-size:11px;color:#889">Image not found. Place this image in the same folder as this file.</div></div>' +
+    '</div>' +
     '<div class="picture-steps">';
   steps.forEach(function(s) {
     html += '<div class="pic-step"><span class="step-num">' + s.step + '</span>' + s.text + '</div>';
@@ -1283,7 +1910,7 @@ function renderPicture(p, d) {
 function renderMock(mt, d) {
   window.__mockAnswers = {};
   let html = '<div class="mock-intro"><h4>📋 Day ' + d + ' Full Mock Test</h4>' +
-    '<p>ဒီ Mock Test သည် Practical Exercise နှင့် မတူသော သီးခြားမေးခွန်းအစုကို အသုံးပြုထားသည်။<br>Grammar (5) + Reading (' + mt.reading.questions.length + ') + Writing (1) + Speaking (' + mt.speaking.length + ')<br>အားလုံးဖြေပြီးရင် Submit နှိပ်ပါ။</p></div>';
+    '<p>Grammar (5) + Reading (3) + Writing (1) + Speaking (6) = Complete practice test<br>အားလုံးဖြေပြီးရင် Submit နှိပ်ပါ။</p></div>';
 
   // Grammar
   html += '<div class="mock-section"><div class="mock-section-head"><div class="ms-icon">📝</div><h5>Section 1: Grammar</h5><span class="ms-count">' + mt.grammar.length + ' questions</span></div>';
@@ -1299,7 +1926,7 @@ function renderMock(mt, d) {
 
   // Reading
   html += '<div class="mock-section"><div class="mock-section-head"><div class="ms-icon">📖</div><h5>Section 2: Reading</h5><span class="ms-count">' + mt.reading.questions.length + ' T/F</span></div>' +
-    '<div class="reading-title">' + escapeHtml(mt.reading.title || "Reading Passage") + '</div><div class="reading-text">' + escapeHtml(mt.reading.passage) + '</div>';
+    '<div class="reading-text">' + escapeHtml(mt.reading.passage) + '</div>';
   mt.reading.questions.forEach(function(q, i) {
     html += '<div class="mock-q-item"><div class="mq-text">Q' + (i+1) + '. ' + escapeHtml(q.q) + '</div><div class="tf-options">' +
       '<button type="button" class="tf-btn" data-action="mock-tf" data-q="' + i + '" data-v="true">✓ True</button>' +
