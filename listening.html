@@ -170,6 +170,15 @@
             background: rgba(255,255,255,.06);
             color: var(--muted);
         }
+        .badge-tts {
+            font-size: 9.5px; font-weight: 800;
+            padding: 3px 10px; border-radius: 100px;
+            background: rgba(34,197,94,.15);
+            color: #86efac;
+            border: 1px solid rgba(34,197,94,.35);
+            display: inline-flex; align-items: center; gap: 4px;
+            letter-spacing: .3px;
+        }
 
         .exercise-title {
             font-size: 16px; font-weight: 800; color: #fff;
@@ -198,6 +207,79 @@
         .audio-wrap audio {
             flex: 1; width: 100%; height: 38px;
             border-radius: 8px;
+        }
+
+        /* ===== AI VOICE (TTS) PLAYER ===== */
+        .tts-wrap { align-items: center; gap: 12px; }
+        .tts-btn {
+            width: 46px; height: 46px; border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent), var(--accent-2));
+            border: none; color: #fff; font-size: 16px;
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer; flex-shrink: 0;
+            box-shadow: 0 6px 16px -6px rgba(6,182,212,.8);
+            transition: transform .15s;
+        }
+        .tts-btn:active { transform: scale(.9); }
+        .tts-body { flex: 1; min-width: 0; }
+        .tts-top { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+        .tts-badge {
+            font-size: 9.5px; font-weight: 800; letter-spacing: .5px;
+            text-transform: uppercase; color: #67e8f9;
+            display: flex; align-items: center; gap: 4px;
+        }
+        .tts-rate-sel {
+            margin-left: auto;
+            background: rgba(0,0,0,.3); color: var(--soft);
+            border: 1px solid rgba(255,255,255,.15); border-radius: 8px;
+            font-size: 11px; font-family: inherit; font-weight: 700;
+            padding: 3px 6px; cursor: pointer;
+        }
+        .tts-stop {
+            width: 26px; height: 26px; border-radius: 8px;
+            background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.12);
+            color: var(--soft); font-size: 10px; cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            transition: transform .15s;
+        }
+        .tts-stop:active { transform: scale(.9); }
+        .tts-status { font-size: 11px; color: var(--muted); font-weight: 600; margin-bottom: 6px; }
+        .tts-bar { height: 4px; background: rgba(255,255,255,.1); border-radius: 100px; overflow: hidden; }
+        .tts-bar-fill {
+            height: 100%; width: 0%;
+            background: linear-gradient(90deg, var(--accent), var(--accent-2));
+            border-radius: 100px; transition: width .3s ease;
+        }
+
+        /* ===== SCRIPT TOGGLE ===== */
+        .script-toggle {
+            display: inline-flex; align-items: center; gap: 6px;
+            margin-top: 2px; margin-bottom: 12px;
+            padding: 8px 14px;
+            background: rgba(255,255,255,.05);
+            border: 1px solid rgba(255,255,255,.12);
+            border-radius: 100px;
+            color: var(--muted); font-size: 11.5px; font-weight: 700;
+            font-family: inherit; cursor: pointer;
+            transition: all .2s;
+        }
+        .script-toggle:active { transform: scale(.96); }
+        .script-toggle.active {
+            color: #67e8f9;
+            border-color: rgba(6,182,212,.4);
+            background: rgba(6,182,212,.1);
+        }
+        .script-box {
+            margin-top: -6px; margin-bottom: 14px;
+            padding: 14px;
+            background: rgba(0,0,0,.25);
+            border: 1px dashed rgba(255,255,255,.15);
+            border-radius: 12px;
+            font-size: 12.5px; line-height: 1.85;
+            color: var(--soft);
+            white-space: pre-wrap;
+            max-height: 320px; overflow-y: auto;
+            animation: slideIn .25s ease;
         }
 
         /* ===== PROGRESS BAR ===== */
@@ -406,6 +488,7 @@
             .question-text { font-size: 13px; }
             .option { font-size: 12.5px; padding: 10px 12px; }
             .tab { font-size: 12px; padding: 9px 10px; }
+            .tts-btn { width: 42px; height: 42px; font-size: 15px; }
         }
     </style>
 </head>
@@ -431,7 +514,7 @@
     <div class="tabs">
         <button class="tab active" id="tabRegular">
             <i class="fas fa-microphone"></i> Regular
-            <span class="tab-count" id="regularCount">12</span>
+            <span class="tab-count" id="regularCount">22</span>
         </button>
         <a href="listeningtask4.html" class="tab">
             <i class="fas fa-tasks"></i> Task 4
@@ -460,14 +543,14 @@
 
     <!-- FOOTER -->
     <div class="footer">
-        <i class="fas fa-check-circle"></i> Regular: 12 exercises &bull; Task 4: dedicated page &bull; MEPT
+        <i class="fas fa-check-circle"></i> Regular: <span id="footerCount">22</span> exercises &bull; Task 4: dedicated page &bull; MEPT
     </div>
 
 </div>
 
 <script>
 /* ============================================================
-   LISTENING DATA (unchanged)
+   LISTENING DATA
    ============================================================ */
 var LISTENING_DATA = [{
     id: 1,
@@ -823,6 +906,405 @@ var LISTENING_DATA = [{
         options: ["a) Yes", "b) No", "c) Sometimes"],
         correct: "b) No"
     }]
+},
+/* ============================================================
+   NEW — AI VOICE (TTS) EXERCISES 13 – 22
+   Maritime + General English topics
+   ============================================================ */
+{
+    id: 13,
+    type: "short",
+    useTTS: true,
+    title: "Exercise 13: Engine Room Night Report",
+    description: "Maritime · Listen to the second engineer's night report to the chief engineer.",
+    script: [
+        "Good morning, Chief. This is the second engineer. I have the night report for you.",
+        "Everything was normal during the night watch. The main engine ran smoothly at ninety revolutions per minute. The fuel oil purifier was cleaned at midnight as planned.",
+        "However, at about three o'clock in the morning, the alarm for the number two generator sounded. I checked it immediately. The cooling water temperature was a little high, so I opened the valve a little more, and the temperature returned to normal.",
+        "I also found a small leak on the air compressor pipe. It is not serious, but we should repair it this morning.",
+        "The bilge level in the engine room is normal. I pumped out the bilges at four o'clock.",
+        "That is all for the night report. I am waiting for your instructions."
+    ].join(' '),
+    questions: [{
+        id: 55,
+        question: "1. What time did the number two generator alarm sound?",
+        options: ["a) 01:00", "b) 02:00", "c) 03:00"],
+        correct: "c) 03:00"
+    }, {
+        id: 56,
+        question: "2. What was the problem with the number two generator?",
+        options: ["a) Low oil pressure", "b) High cooling water temperature", "c) A fuel leak"],
+        correct: "b) High cooling water temperature"
+    }, {
+        id: 57,
+        question: "3. What small problem did the second engineer find?",
+        options: ["a) A leak on the air compressor pipe", "b) A broken pump", "c) A blocked filter"],
+        correct: "a) A leak on the air compressor pipe"
+    }, {
+        id: 58,
+        question: "4. When did he pump out the bilges?",
+        options: ["a) At 03:00", "b) At 04:00", "c) At 05:00"],
+        correct: "b) At 04:00"
+    }]
+}, {
+    id: 14,
+    type: "short",
+    useTTS: true,
+    title: "Exercise 14: Fire Drill on Board",
+    description: "Maritime · The captain announces a fire drill to all crew members.",
+    script: [
+        "Attention all crew. This is the captain speaking.",
+        "We will carry out a fire drill at eleven o'clock this morning. The drill will start with the fire alarm signal — one long continuous bell for ten seconds.",
+        "When you hear the alarm, everyone must go to the muster station on the boat deck. The deck crew will check that all stations are clear. The engine room team will close the fuel valves and stop the ventilation.",
+        "The fire team will wear fire suits and breathing apparatus, and they will use the fire hoses on the port side.",
+        "After the drill, we will have a short meeting on the bridge to discuss the results.",
+        "Please take the drill seriously. It could save your life one day. Thank you."
+    ].join(' '),
+    questions: [{
+        id: 59,
+        question: "1. What time is the fire drill?",
+        options: ["a) 10:00", "b) 11:00", "c) 12:00"],
+        correct: "b) 11:00"
+    }, {
+        id: 60,
+        question: "2. Where is the muster station?",
+        options: ["a) On the bridge", "b) In the engine room", "c) On the boat deck"],
+        correct: "c) On the boat deck"
+    }, {
+        id: 61,
+        question: "3. What does the fire alarm sound like?",
+        options: ["a) One long continuous bell", "b) Three short bells", "c) A loud whistle"],
+        correct: "a) One long continuous bell"
+    }, {
+        id: 62,
+        question: "4. Where will the meeting after the drill be held?",
+        options: ["a) On the bridge", "b) In the mess room", "c) On the boat deck"],
+        correct: "a) On the bridge"
+    }]
+}, {
+    id: 15,
+    type: "long",
+    useTTS: true,
+    title: "Exercise 15: Pilot Boarding",
+    description: "Maritime · The chief officer briefs the deck crew before the pilot comes on board.",
+    script: [
+        "Good afternoon, everyone. Listen carefully. We are going to take the pilot on board in about thirty minutes.",
+        "The pilot boat will come along our port side. The officer on watch will reduce speed to about six knots. We will lower the pilot ladder on the port side, about two metres above the water.",
+        "Two seamen will stand by at the ladder with a lifebuoy and a heaving line. One of them must wear a safety harness and keep a good lookout.",
+        "The deck must be clear of all loose equipment. Please make sure the deck lights are switched on. The pilot will carry a radio with him.",
+        "When the pilot arrives, the third officer will escort him to the bridge. After the pilot is on the bridge, we will start preparing the mooring stations — the forward station and the aft station. Make sure all the mooring lines are ready and the winches are tested.",
+        "The weather forecast says there will be a fresh breeze from the west, so be careful on the ladder and hold the handrail at all times. Any questions?"
+    ].join(' '),
+    questions: [{
+        id: 63,
+        question: "1. Which side will the pilot boat come along?",
+        options: ["a) Starboard side", "b) Port side", "c) Stern"],
+        correct: "b) Port side"
+    }, {
+        id: 64,
+        question: "2. What speed will the ship reduce to?",
+        options: ["a) 4 knots", "b) 6 knots", "c) 8 knots"],
+        correct: "b) 6 knots"
+    }, {
+        id: 65,
+        question: "3. How high above the water should the pilot ladder be?",
+        options: ["a) About one metre", "b) About two metres", "c) About three metres"],
+        correct: "b) About two metres"
+    }, {
+        id: 66,
+        question: "4. Who will escort the pilot to the bridge?",
+        options: ["a) The bosun", "b) The third officer", "c) The captain"],
+        correct: "b) The third officer"
+    }, {
+        id: 67,
+        question: "5. What does the weather forecast say?",
+        options: ["a) A fresh breeze from the west", "b) Heavy rain", "c) Fog"],
+        correct: "a) A fresh breeze from the west"
+    }]
+}, {
+    id: 16,
+    type: "short",
+    useTTS: true,
+    title: "Exercise 16: Heavy Weather Preparation",
+    description: "Maritime · The master gives instructions before a storm.",
+    script: [
+        "Good evening. This is the master. The weather report shows a strong storm coming from the northeast. Wind speed will increase to forty knots by midnight, and the sea will become rough.",
+        "I want all departments to prepare the ship for heavy weather immediately.",
+        "The deck department must check all hatch covers, secure all cargo lashings, and close all watertight doors. The chief officer will report to the bridge when the deck is secured.",
+        "The engine room must test the steering gear and make sure all pumps are working. If the main engine has any problem, report it immediately.",
+        "All crew members must stay inside the accommodation. No one is allowed on deck without permission from the officer on watch.",
+        "Please keep the alleyways clear. Check that all loose items in your cabins are put away. That is all. Thank you."
+    ].join(' '),
+    questions: [{
+        id: 68,
+        question: "1. Where is the storm coming from?",
+        options: ["a) Northwest", "b) Northeast", "c) Southeast"],
+        correct: "b) Northeast"
+    }, {
+        id: 69,
+        question: "2. What will the wind speed be by midnight?",
+        options: ["a) Twenty knots", "b) Thirty knots", "c) Forty knots"],
+        correct: "c) Forty knots"
+    }, {
+        id: 70,
+        question: "3. What must the deck department check?",
+        options: ["a) The main engine", "b) Hatch covers and cargo lashings", "c) The galley"],
+        correct: "b) Hatch covers and cargo lashings"
+    }, {
+        id: 71,
+        question: "4. Who must report to the bridge when the deck is secured?",
+        options: ["a) The bosun", "b) The chief officer", "c) The second engineer"],
+        correct: "b) The chief officer"
+    }]
+}, {
+    id: 17,
+    type: "long",
+    useTTS: true,
+    title: "Exercise 17: Medical Emergency on Board",
+    description: "Maritime · A radio medical call about an injured crew member.",
+    script: [
+        "Radio medical, radio medical, this is motor vessel Sea Star, Sea Star, calling radio medical. Over.",
+        "Good evening, doctor. We have a medical emergency on board. A crew member, a twenty-eight-year-old male oiler, has fallen from a ladder in the engine room. He was working about two metres above the floor.",
+        "He has a cut on the left side of his head, and he has pain in his right wrist. He did not lose consciousness. His blood pressure is one hundred and twenty over eighty, and his pulse is ninety.",
+        "He is conscious and speaking normally, but he feels dizzy. His wrist looks swollen, and I think it may be broken.",
+        "We have cleaned and bandaged the cut, and we have put ice on the wrist. We have also given him pain medicine.",
+        "We will arrive at the next port in about thirty-six hours. Do we need to change course, or arrange a helicopter evacuation? Over."
+    ].join(' '),
+    questions: [{
+        id: 72,
+        question: "1. Who had the accident?",
+        options: ["a) A twenty-eight-year-old oiler", "b) A fifty-year-old cook", "c) A young officer"],
+        correct: "a) A twenty-eight-year-old oiler"
+    }, {
+        id: 73,
+        question: "2. Where did the accident happen?",
+        options: ["a) On the deck", "b) In the engine room", "c) In the galley"],
+        correct: "b) In the engine room"
+    }, {
+        id: 74,
+        question: "3. Which parts of his body are injured?",
+        options: ["a) His head and his right wrist", "b) His leg and his shoulder", "c) His back and his neck"],
+        correct: "a) His head and his right wrist"
+    }, {
+        id: 75,
+        question: "4. What is his pulse?",
+        options: ["a) 70", "b) 80", "c) 90"],
+        correct: "c) 90"
+    }, {
+        id: 76,
+        question: "5. What is his blood pressure?",
+        options: ["a) 120 over 80", "b) 130 over 90", "c) 110 over 70"],
+        correct: "a) 120 over 80"
+    }, {
+        id: 77,
+        question: "6. When will the ship reach the next port?",
+        options: ["a) In about 12 hours", "b) In about 24 hours", "c) In about 36 hours"],
+        correct: "c) In about 36 hours"
+    }]
+}, {
+    id: 18,
+    type: "short",
+    useTTS: true,
+    title: "Exercise 18: At the Airport",
+    description: "General English · A conversation at the check-in desk.",
+    script: [
+        "Good morning. Passport, please. Thank you. Are you checking any bags today?",
+        "Yes, just this one suitcase.",
+        "Please put it on the scale. That is twenty-two kilos. That is fine. Would you like a window seat or an aisle seat?",
+        "An aisle seat, please. I have a connecting flight in Singapore.",
+        "Your flight leaves from gate twenty-two at ten forty-five. Boarding starts at ten fifteen. Please be at the gate thirty minutes before departure.",
+        "Is there anything you need to declare?",
+        "No, nothing.",
+        "Here is your boarding pass. Have a nice flight."
+    ].join(' '),
+    questions: [{
+        id: 78,
+        question: "1. How many bags is the passenger checking?",
+        options: ["a) One", "b) Two", "c) Three"],
+        correct: "a) One"
+    }, {
+        id: 79,
+        question: "2. How heavy is the bag?",
+        options: ["a) 20 kilos", "b) 22 kilos", "c) 25 kilos"],
+        correct: "b) 22 kilos"
+    }, {
+        id: 80,
+        question: "3. What kind of seat does the passenger want?",
+        options: ["a) A window seat", "b) An aisle seat", "c) A middle seat"],
+        correct: "b) An aisle seat"
+    }, {
+        id: 81,
+        question: "4. What gate does the flight leave from?",
+        options: ["a) Gate 12", "b) Gate 22", "c) Gate 45"],
+        correct: "b) Gate 22"
+    }]
+}, {
+    id: 19,
+    type: "short",
+    useTTS: true,
+    title: "Exercise 19: A Job Interview",
+    description: "General English · A short job interview conversation.",
+    script: [
+        "Good morning, please sit down. Can you tell me about yourself?",
+        "Yes, my name is Aung Min. I am twenty-six years old. I studied accounting at the university, and I have worked in a bank for two years.",
+        "Why do you want to work for this company?",
+        "I want to work for a bigger company where I can learn more and improve my skills. Your company is well known, and I think I can grow here.",
+        "What are your strengths?",
+        "I am hard-working and careful with numbers. I also work well in a team.",
+        "And your weakness?",
+        "Sometimes I spend too much time on small details. But I am learning to manage my time better.",
+        "Thank you, Aung Min. We will contact you next week."
+    ].join(' '),
+    questions: [{
+        id: 82,
+        question: "1. How old is Aung Min?",
+        options: ["a) Twenty-two", "b) Twenty-four", "c) Twenty-six"],
+        correct: "c) Twenty-six"
+    }, {
+        id: 83,
+        question: "2. Where did he work before?",
+        options: ["a) At a school", "b) At a bank", "c) At a hotel"],
+        correct: "b) At a bank"
+    }, {
+        id: 84,
+        question: "3. What is one of his strengths?",
+        options: ["a) He is careful with numbers", "b) He speaks four languages", "c) He works very fast"],
+        correct: "a) He is careful with numbers"
+    }, {
+        id: 85,
+        question: "4. When will the company contact him?",
+        options: ["a) Today", "b) Next week", "c) Next month"],
+        correct: "b) Next week"
+    }]
+}, {
+    id: 20,
+    type: "short",
+    useTTS: true,
+    title: "Exercise 20: At the Restaurant",
+    description: "General English · Ordering food in a restaurant.",
+    script: [
+        "Good evening. A table for two, please. Near the window if possible.",
+        "Of course. This way, please. Here are your menus. Can I get you something to drink?",
+        "I would like a glass of water, please. And a lemonade for my friend.",
+        "Are you ready to order?",
+        "Yes. I would like the chicken with rice, and my friend will have the fish and salad.",
+        "Would you like any soup or starters?",
+        "No, thank you. Just the main courses.",
+        "How would you like your chicken — grilled or fried?",
+        "Grilled, please.",
+        "And your fish?",
+        "Grilled as well. Thank you."
+    ].join(' '),
+    questions: [{
+        id: 86,
+        question: "1. How many people are eating?",
+        options: ["a) Two", "b) Three", "c) Four"],
+        correct: "a) Two"
+    }, {
+        id: 87,
+        question: "2. What does the first speaker order?",
+        options: ["a) Chicken with rice", "b) Fish and salad", "c) Soup"],
+        correct: "a) Chicken with rice"
+    }, {
+        id: 88,
+        question: "3. How would the first speaker like the chicken?",
+        options: ["a) Fried", "b) Grilled", "c) Boiled"],
+        correct: "b) Grilled"
+    }, {
+        id: 89,
+        question: "4. What drink does the friend order?",
+        options: ["a) Water", "b) Lemonade", "c) Coffee"],
+        correct: "b) Lemonade"
+    }]
+}, {
+    id: 21,
+    type: "long",
+    useTTS: true,
+    title: "Exercise 21: A Doctor's Appointment",
+    description: "General English · A patient visits the doctor.",
+    script: [
+        "Good afternoon. What seems to be the problem?",
+        "Good afternoon, doctor. I have had a sore throat and a headache for three days. I also feel tired, and I have a slight fever.",
+        "Let me take your temperature. It is thirty-eight point two. That is a mild fever. Let me look at your throat. Yes, your throat is quite red. Do you have a cough?",
+        "Yes, a little, especially at night.",
+        "Are you taking any medicine at the moment?",
+        "Just some paracetamol for the headache.",
+        "I see. It looks like a viral infection. You do not need antibiotics. I will give you some medicine to relieve the pain and the fever. You should rest for two or three days.",
+        "Should I stay home from work?",
+        "Yes, please stay at home and rest. Drink plenty of warm water, and avoid cold drinks. If the fever continues for more than five days, or if you have difficulty breathing, please come back immediately.",
+        "Thank you very much, doctor. How often should I take the medicine?",
+        "Three times a day after meals. Here is the prescription. Get well soon."
+    ].join(' '),
+    questions: [{
+        id: 90,
+        question: "1. How long has the patient been sick?",
+        options: ["a) One day", "b) Two days", "c) Three days"],
+        correct: "c) Three days"
+    }, {
+        id: 91,
+        question: "2. What is the patient's temperature?",
+        options: ["a) 37.0", "b) 38.2", "c) 39.5"],
+        correct: "b) 38.2"
+    }, {
+        id: 92,
+        question: "3. What did the doctor see in the patient's throat?",
+        options: ["a) It is red", "b) It is normal", "c) There is a wound"],
+        correct: "a) It is red"
+    }, {
+        id: 93,
+        question: "4. What kind of infection is it?",
+        options: ["a) A bacterial infection", "b) A viral infection", "c) An allergic reaction"],
+        correct: "b) A viral infection"
+    }, {
+        id: 94,
+        question: "5. How many days should the patient rest?",
+        options: ["a) One or two days", "b) Two or three days", "c) About a week"],
+        correct: "b) Two or three days"
+    }, {
+        id: 95,
+        question: "6. How often should the medicine be taken?",
+        options: ["a) Twice a day before meals", "b) Three times a day after meals", "c) Once a day at night"],
+        correct: "b) Three times a day after meals"
+    }]
+}, {
+    id: 22,
+    type: "short",
+    useTTS: true,
+    title: "Exercise 22: Weekend Plans",
+    description: "General English · Two friends talk about their weekend plans.",
+    script: [
+        "Hi Sara, what are you doing this weekend?",
+        "I am not sure yet. Maybe I will visit my parents. What about you?",
+        "I want to go hiking on Saturday if the weather is good. Would you like to come?",
+        "That sounds nice. Where would we go?",
+        "There is a trail in the national park about one hour from here. It is not too difficult, and there is a nice view from the top.",
+        "What time would we leave?",
+        "Early — about six in the morning, so we can start hiking before it gets too hot.",
+        "Oh, that is too early for me! Can we leave at seven?",
+        "OK, seven is fine. I will pick you up at your house.",
+        "Great. I will bring some sandwiches and water. See you on Saturday."
+    ].join(' '),
+    questions: [{
+        id: 96,
+        question: "1. What is Sara's plan for the weekend?",
+        options: ["a) Maybe visit her parents", "b) Go shopping", "c) Stay at home"],
+        correct: "a) Maybe visit her parents"
+    }, {
+        id: 97,
+        question: "2. Where will they go hiking?",
+        options: ["a) At the beach", "b) In the national park", "c) In the city centre"],
+        correct: "b) In the national park"
+    }, {
+        id: 98,
+        question: "3. What time will they leave?",
+        options: ["a) Six in the morning", "b) Seven in the morning", "c) Eight in the morning"],
+        correct: "b) Seven in the morning"
+    }, {
+        id: 99,
+        question: "4. What will Sara bring?",
+        options: ["a) Sandwiches and water", "b) A camera", "c) A tent"],
+        correct: "a) Sandwiches and water"
+    }]
 }];
 
 /* ============================================================
@@ -839,8 +1321,307 @@ function esc(s) {
 }
 
 /* ============================================================
+   AI VOICE (Web Speech API)
+   ============================================================ */
+var TTS = {
+    supported: (typeof window !== 'undefined' && 'speechSynthesis' in window),
+    id: null,          // exercise id currently playing
+    chunks: [],        // sentence chunks
+    index: 0,          // current chunk index
+    rate: 1,
+    voice: null,
+    token: 0,          // guards stale callbacks
+    paused: false
+};
+
+/* Pick a good English voice */
+function pickVoice() {
+    if (!TTS.supported) return null;
+    var synth = window.speechSynthesis;
+    var voices = synth.getVoices();
+    if (!voices || !voices.length) return null;
+
+    var preferredNames = [
+        'Google US English',
+        'Microsoft Aria Online (Natural) - English (United States)',
+        'Microsoft Jenny Online (Natural) - English (United States)',
+        'Samantha',
+        'Microsoft Zira - English (United States)',
+        'Google UK English Female',
+        'Daniel'
+    ];
+    for (var i = 0; i < preferredNames.length; i++) {
+        for (var j = 0; j < voices.length; j++) {
+            if (voices[j].name === preferredNames[i]) return voices[j];
+        }
+    }
+    var enUS = null, enAny = null;
+    for (var k = 0; k < voices.length; k++) {
+        var lang = voices[k].lang || '';
+        if (/^en[-_]US/i.test(lang) && !enUS) enUS = voices[k];
+        if (/^en[-_]/i.test(lang) && !enAny) enAny = voices[k];
+    }
+    return enUS || enAny || voices[0];
+}
+
+/* Split a long script into short sentence chunks (safer for mobile TTS) */
+function makeChunks(text) {
+    var clean = String(text).replace(/\s+/g, ' ').trim();
+    var parts = clean.match(/[^.!?]+[.!?]*/g) || [clean];
+    var chunks = [];
+    var buf = '';
+    for (var i = 0; i < parts.length; i++) {
+        var s = parts[i].trim();
+        if (!s) continue;
+        if (buf && (buf.length + s.length + 1) > 200) {
+            chunks.push(buf);
+            buf = s;
+        } else {
+            buf = buf ? (buf + ' ' + s) : s;
+        }
+    }
+    if (buf) chunks.push(buf);
+    return chunks.length ? chunks : [clean];
+}
+
+/* ---- UI helpers ---- */
+function setPlayIcon(exId, kind) {
+    var btn = document.querySelector('[data-tts="' + exId + '"]');
+    if (!btn) return;
+    var icon = kind === 'pause' ? 'fa-pause' : 'fa-play';
+    btn.innerHTML = '<i class="fas ' + icon + '"></i>';
+}
+function setStatus(exId, text) {
+    var el = document.getElementById('ttsStatus_' + exId);
+    if (el) el.textContent = text;
+}
+function setTTSProgress(exId, pct) {
+    var el = document.getElementById('ttsProgress_' + exId);
+    if (el) el.style.width = Math.max(0, Math.min(100, pct)) + '%';
+}
+function resetTTSUI(exId) {
+    setPlayIcon(exId, 'play');
+    setStatus(exId, 'Tap play to listen');
+    setTTSProgress(exId, 0);
+}
+
+/* ---- Core speak loop ---- */
+function speakChunk() {
+    if (!TTS.supported || TTS.id === null) return;
+
+    if (TTS.index >= TTS.chunks.length) {
+        var doneId = TTS.id;
+        TTS.id = null;
+        TTS.chunks = [];
+        TTS.index = 0;
+        TTS.paused = false;
+        setPlayIcon(doneId, 'play');
+        setStatus(doneId, 'Finished ✓');
+        setTTSProgress(doneId, 100);
+        return;
+    }
+
+    var token = TTS.token;
+    var myId = TTS.id;
+    var text = TTS.chunks[TTS.index];
+
+    var u = new SpeechSynthesisUtterance(text);
+    if (TTS.voice) {
+        u.voice = TTS.voice;
+        u.lang = TTS.voice.lang;
+    } else {
+        u.lang = 'en-US';
+    }
+    u.rate = TTS.rate;
+    u.pitch = 1;
+    u.volume = 1;
+
+    u.onend = function() {
+        if (token !== TTS.token) return;
+        TTS.index++;
+        setTTSProgress(myId, (TTS.index / TTS.chunks.length) * 100);
+        speakChunk();
+    };
+    u.onerror = function(ev) {
+        if (token !== TTS.token) return;
+        if (ev.error === 'interrupted' || ev.error === 'canceled') return;
+        setStatus(myId, 'Voice error: ' + ev.error);
+        setPlayIcon(myId, 'play');
+        TTS.id = null;
+        TTS.chunks = [];
+        TTS.index = 0;
+        TTS.paused = false;
+    };
+
+    window.speechSynthesis.speak(u);
+}
+
+/* ---- Play / Pause toggle ---- */
+function ttsToggle(exId) {
+    if (!TTS.supported) {
+        alert('Sorry — your browser does not support speech. Please use Chrome, Edge or Safari.');
+        return;
+    }
+    var synth = window.speechSynthesis;
+    var ex = null;
+    for (var i = 0; i < LISTENING_DATA.length; i++) {
+        if (LISTENING_DATA[i].id === exId) { ex = LISTENING_DATA[i]; break; }
+    }
+    if (!ex || !ex.script) return;
+
+    /* Same exercise: pause / resume */
+    if (TTS.id === exId) {
+        if (TTS.paused) {
+            TTS.paused = false;
+            synth.resume();
+            setPlayIcon(exId, 'pause');
+            setStatus(exId, 'Playing… (AI voice)');
+            return;
+        }
+        if (synth.speaking) {
+            TTS.paused = true;
+            synth.pause();
+            setPlayIcon(exId, 'play');
+            setStatus(exId, 'Paused — tap to continue');
+            return;
+        }
+    }
+
+    /* Different exercise: stop everything first */
+    var previous = TTS.id;
+    TTS.token++;
+    var token = TTS.token;
+    synth.cancel();
+
+    if (previous !== null && previous !== exId) resetTTSUI(previous);
+    resetTTSUI(exId);
+
+    var rateSel = document.querySelector('[data-rate-for="' + exId + '"]');
+    TTS.rate = rateSel ? parseFloat(rateSel.value) : 1;
+    TTS.voice = pickVoice();
+
+    TTS.id = exId;
+    TTS.chunks = makeChunks(ex.script);
+    TTS.index = 0;
+    TTS.paused = false;
+
+    setPlayIcon(exId, 'pause');
+    setStatus(exId, 'Playing… (AI voice)');
+    setTTSProgress(exId, 0);
+
+    /* small delay so cancel() completes before speak() */
+    setTimeout(function() {
+        if (token !== TTS.token) return;
+        speakChunk();
+    }, 120);
+}
+
+/* ---- Stop everything ---- */
+function ttsStopAll() {
+    if (!TTS.supported) return;
+    TTS.token++;
+    TTS.id = null;
+    TTS.chunks = [];
+    TTS.index = 0;
+    TTS.paused = false;
+    window.speechSynthesis.cancel();
+
+    var btns = document.querySelectorAll('.tts-btn');
+    for (var i = 0; i < btns.length; i++) btns[i].innerHTML = '<i class="fas fa-play"></i>';
+
+    var sts = document.querySelectorAll('.tts-status');
+    for (var j = 0; j < sts.length; j++) sts[j].textContent = 'Tap play to listen';
+
+    var bars = document.querySelectorAll('.tts-bar-fill');
+    for (var k = 0; k < bars.length; k++) bars[k].style.width = '0%';
+}
+
+/* ---- Change speed mid-playback ---- */
+function ttsChangeRate(exId, rate) {
+    TTS.rate = rate;
+    if (!TTS.supported) return;
+    if (TTS.id === exId && window.speechSynthesis.speaking) {
+        TTS.token++;
+        var token = TTS.token;
+        window.speechSynthesis.cancel();
+        TTS.paused = false;
+        setPlayIcon(exId, 'pause');
+        setStatus(exId, 'Playing… (AI voice) · ' + rate + '×');
+        setTimeout(function() {
+            if (token !== TTS.token) return;
+            speakChunk();
+        }, 150);
+    }
+}
+
+/* ---- Show / hide transcript ---- */
+function toggleScript(exId) {
+    var box = document.getElementById('scriptBox_' + exId);
+    var btn = document.querySelector('[data-script-toggle="' + exId + '"]');
+    if (!box || !btn) return;
+    var isHidden = (box.style.display === 'none');
+    box.style.display = isHidden ? 'block' : 'none';
+    if (isHidden) {
+        btn.classList.add('active');
+        btn.innerHTML = '<i class="fas fa-eye-slash"></i> Hide Script';
+    } else {
+        btn.classList.remove('active');
+        btn.innerHTML = '<i class="fas fa-file-lines"></i> Show Script';
+    }
+}
+
+/* Preload voices */
+if (TTS.supported) {
+    window.speechSynthesis.getVoices();
+    if (typeof window.speechSynthesis.onvoiceschanged !== 'undefined') {
+        window.speechSynthesis.onvoiceschanged = function() {
+            TTS.voice = pickVoice();
+        };
+    }
+    window.addEventListener('pagehide', function() {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+    });
+}
+
+/* ============================================================
    RENDER
    ============================================================ */
+function buildPlayerHtml(ex) {
+    if (ex.useTTS) {
+        return '<div class="audio-wrap tts-wrap">' +
+            '<button class="tts-btn" data-tts="' + ex.id + '" aria-label="Play or pause">' +
+                '<i class="fas fa-play"></i>' +
+            '</button>' +
+            '<div class="tts-body">' +
+                '<div class="tts-top">' +
+                    '<span class="tts-badge"><i class="fas fa-robot"></i> AI Voice</span>' +
+                    '<select class="tts-rate-sel" data-rate-for="' + ex.id + '" aria-label="Speed">' +
+                        '<option value="0.75">0.75×</option>' +
+                        '<option value="1" selected>1×</option>' +
+                        '<option value="1.25">1.25×</option>' +
+                        '<option value="1.5">1.5×</option>' +
+                    '</select>' +
+                    '<button class="tts-stop" data-tts-stop="' + ex.id + '" aria-label="Stop">' +
+                        '<i class="fas fa-stop"></i>' +
+                    '</button>' +
+                '</div>' +
+                '<div class="tts-status" id="ttsStatus_' + ex.id + '">Tap play to listen</div>' +
+                '<div class="tts-bar"><div class="tts-bar-fill" id="ttsProgress_' + ex.id + '"></div></div>' +
+            '</div>' +
+        '</div>' +
+        '<button class="script-toggle" data-script-toggle="' + ex.id + '">' +
+            '<i class="fas fa-file-lines"></i> Show Script' +
+        '</button>' +
+        '<div class="script-box" id="scriptBox_' + ex.id + '" style="display:none;">' +
+            esc(ex.script) +
+        '</div>';
+    }
+    return '<div class="audio-wrap">' +
+        '<div class="audio-icon"><i class="fas fa-play"></i></div>' +
+        '<audio id="audio_' + ex.id + '" src="' + ex.audioUrl + '" controls preload="metadata"></audio>' +
+    '</div>';
+}
+
 function renderListening() {
     var container = document.getElementById('listeningList');
     if (!container) return;
@@ -849,6 +1630,9 @@ function renderListening() {
         var badgeClass = ex.type === 'short' ? 'short' : 'long';
         var badgeLabel = ex.type === 'short' ? 'Short' : 'Long';
         var qCount = ex.questions.length;
+        var ttsBadge = ex.useTTS
+            ? '<span class="badge-tts"><i class="fas fa-robot"></i> AI Voice</span>'
+            : '';
 
         var questionsHtml = ex.questions.map(function(q) {
             var optionsHtml = q.options.map(function(opt) {
@@ -862,18 +1646,16 @@ function renderListening() {
             '</div>';
         }).join('');
 
-        return '<div class="exercise-card" data-exercise="' + ex.id + '" style="animation-delay:' + (exIdx * 0.03) + 's">' +
+        return '<div class="exercise-card" data-exercise="' + ex.id + '" style="animation-delay:' + (exIdx * 0.02) + 's">' +
             '<div class="exercise-badges">' +
                 '<span class="badge-type ' + badgeClass + '">' + badgeLabel + '</span>' +
                 '<span class="badge-count">' + qCount + ' questions</span>' +
+                ttsBadge +
             '</div>' +
             '<h3 class="exercise-title">' + esc(ex.title) + '</h3>' +
             '<p class="exercise-desc">' + esc(ex.description) + '</p>' +
 
-            '<div class="audio-wrap">' +
-                '<div class="audio-icon"><i class="fas fa-play"></i></div>' +
-                '<audio id="audio_' + ex.id + '" src="' + ex.audioUrl + '" controls preload="metadata"></audio>' +
-            '</div>' +
+            buildPlayerHtml(ex) +
 
             '<div class="progress-wrap">' +
                 '<div class="progress-bar"><div class="progress-fill" id="progress_' + ex.id + '"></div></div>' +
@@ -890,7 +1672,7 @@ function renderListening() {
         '</div>';
     }).join('');
 
-    // Init state
+    /* Init answer state */
     LISTENING_DATA.forEach(function(ex) {
         selectedAnswers[ex.id] = {};
         ex.questions.forEach(function(q) {
@@ -1000,7 +1782,7 @@ function checkAnswers(exId) {
         }
     });
 
-    // Score display
+    /* Score display */
     var scoreEl = document.getElementById('score_' + exId);
     if (scoreEl) {
         var pct = Math.round((correctCount / total) * 100);
@@ -1031,22 +1813,53 @@ function checkAnswers(exId) {
    EVENT DELEGATION
    ============================================================ */
 document.addEventListener('click', function(e) {
-    // Option click
+
+    /* AI voice — play / pause */
+    var ttsBtn = e.target.closest('[data-tts]');
+    if (ttsBtn) {
+        ttsToggle(parseInt(ttsBtn.getAttribute('data-tts'), 10));
+        return;
+    }
+
+    /* AI voice — stop */
+    var stopBtn = e.target.closest('[data-tts-stop]');
+    if (stopBtn) {
+        ttsStopAll();
+        return;
+    }
+
+    /* Script toggle */
+    var scriptBtn = e.target.closest('[data-script-toggle]');
+    if (scriptBtn) {
+        toggleScript(parseInt(scriptBtn.getAttribute('data-script-toggle'), 10));
+        return;
+    }
+
+    /* Option click */
     var opt = e.target.closest('.option');
     if (opt) {
-        var exId = parseInt(opt.getAttribute('data-ex'));
-        var qId = parseInt(opt.getAttribute('data-qid'));
+        var exId = parseInt(opt.getAttribute('data-ex'), 10);
+        var qId = parseInt(opt.getAttribute('data-qid'), 10);
         var optText = opt.getAttribute('data-opt');
         selectOption(exId, qId, optText);
         return;
     }
 
-    // Check button
+    /* Check button */
     var checkBtn = e.target.closest('[data-check]');
     if (checkBtn) {
-        var id = parseInt(checkBtn.getAttribute('data-check'));
+        var id = parseInt(checkBtn.getAttribute('data-check'), 10);
         checkAnswers(id);
         return;
+    }
+});
+
+/* Speed selector */
+document.addEventListener('change', function(e) {
+    var sel = e.target.closest('[data-rate-for]');
+    if (sel) {
+        var exId = parseInt(sel.getAttribute('data-rate-for'), 10);
+        ttsChangeRate(exId, parseFloat(sel.value));
     }
 });
 
@@ -1054,7 +1867,11 @@ document.addEventListener('click', function(e) {
    INIT
    ============================================================ */
 document.addEventListener('DOMContentLoaded', function() {
-    document.getElementById('regularCount').textContent = LISTENING_DATA.length;
+    var total = LISTENING_DATA.length;
+    var rc = document.getElementById('regularCount');
+    var fc = document.getElementById('footerCount');
+    if (rc) rc.textContent = total;
+    if (fc) fc.textContent = total;
     renderListening();
 });
 </script>
