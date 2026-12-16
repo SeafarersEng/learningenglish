@@ -517,6 +517,7 @@
     .cards-grid > .dash-card:nth-child(2) { animation-delay: 0.18s; }
     .cards-grid > .dash-card:nth-child(3) { animation-delay: 0.26s; }
     .cards-grid > .dash-card:nth-child(4) { animation-delay: 0.34s; }
+    .cards-grid > .dash-card:nth-child(5) { animation-delay: 0.42s; }
 
     .dash-card-icon {
       font-size: 34px;
@@ -625,10 +626,15 @@
     }
     .badge-pill.blue { background: #3b82f6; }
     .badge-pill.cyan { background: #06b6d4; }
+    .badge-pill.purple { background: #7e57c2; }
 
     .dash-card.featured-challenge {
       border: 1.5px solid rgba(59, 130, 246, 0.5);
       background: linear-gradient(145deg, rgba(59, 130, 246, 0.12), rgba(255, 255, 255, 0.04));
+    }
+    .dash-card.featured-voice {
+      border: 1.5px solid rgba(126, 87, 194, 0.55);
+      background: linear-gradient(145deg, rgba(126, 87, 194, 0.14), rgba(255, 255, 255, 0.04));
     }
     .dash-card.featured-hot {
       border: 1.5px solid rgba(245, 158, 11, 0.5);
@@ -855,12 +861,12 @@
   </a>
 
   <!-- ============================================================
-       MAIN PRACTICE (4 boxes)
+       MAIN PRACTICE (5 boxes)
        ============================================================ -->
   <div class="section-head">
     <div class="sh-icon">🎯</div>
     <h2>Main Practice</h2>
-    <span class="sh-sub">4 core areas</span>
+    <span class="sh-sub">5 core areas</span>
   </div>
 
   <div class="cards-grid">
@@ -883,6 +889,17 @@
 
       <a href="challenge.html" class="dash-card-btn">
         <span>Continue →</span>
+      </a>
+    </div>
+
+    <!-- BOX 1.5: Speaking Voice Test  ⭐ NEW -->
+    <div class="dash-card featured-voice">
+      <span class="badge-pill purple">VOICE</span>
+      <div class="dash-card-icon" style="color:#a78bfa;">🎙️</div>
+      <h3>Speaking Voice Test</h3>
+      <p>သင့်အသံကို အသုံးပြုပြီး အသံထွက် (pronunciation) နှင့် စကားပြောစွမ်းရည်ကို စမ်းသပ်အကဲဖြတ်ပါ။ ရလဒ်ကို ချက်ချင်း ကြည့်ရှုနိုင်သည်။</p>
+      <a href="voice-test.html" class="dash-card-btn purple">
+        <span>Start Voice Test →</span>
       </a>
     </div>
 
