@@ -1,0 +1,1257 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GED Math — Full Exam Practice</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#0f2b46; --navy2:#173d61; --teal:#0aa1a1; --teal2:#088585;
+  --green:#16a34a; --red:#dc2626; --amber:#f59e0b; --bg:#eef2f7;
+  --card:#ffffff; --line:#dbe3ec; --muted:#64748b;
+}
+body{
+  font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Myanmar Text",sans-serif;
+  background:var(--bg); color:#16233a; line-height:1.65; min-height:100vh;
+}
+.hidden{display:none !important}
+button{font-family:inherit;cursor:pointer;border:none;font-size:15px}
+.screen{min-height:100vh}
+
+/* ---------- HOME ---------- */
+.home-wrap{max-width:960px;margin:0 auto;padding:40px 20px 60px}
+.logo{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.logo .badge{
+  background:var(--navy);color:#fff;font-weight:800;letter-spacing:1px;
+  padding:8px 14px;border-radius:10px;font-size:20px;
+}
+h1{font-size:30px;color:var(--navy);margin-bottom:6px}
+.sub{color:var(--muted);margin-bottom:28px;font-size:15px}
+.exam-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-bottom:28px}
+.exam-card{
+  background:var(--card);border:2px solid var(--line);border-radius:16px;
+  padding:22px;text-align:left;transition:.18s;box-shadow:0 2px 8px rgba(15,43,70,.05);
+}
+.exam-card:hover{border-color:var(--teal);transform:translateY(-3px);box-shadow:0 10px 24px rgba(10,161,161,.18)}
+.exam-card .setname{font-size:22px;font-weight:800;color:var(--navy);margin-bottom:4px}
+.exam-card .meta{font-size:13px;color:var(--muted)}
+.exam-card .go{margin-top:14px;display:inline-block;background:var(--teal);color:#fff;padding:8px 18px;border-radius:8px;font-weight:700;font-size:14px}
+.info-box{background:#fff;border-left:5px solid var(--teal);border-radius:12px;padding:18px 22px;box-shadow:0 2px 8px rgba(15,43,70,.05)}
+.info-box h3{color:var(--navy);font-size:16px;margin-bottom:8px}
+.info-box ul{margin-left:18px;font-size:14px;color:#334155}
+.info-box li{margin:4px 0}
+
+/* ---------- EXAM ---------- */
+.exam-header{
+  position:sticky;top:0;z-index:50;background:var(--navy);color:#fff;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:12px 20px;flex-wrap:wrap;box-shadow:0 3px 12px rgba(0,0,0,.18);
+}
+.exam-header .exam-name{font-weight:800;font-size:16px;letter-spacing:.3px}
+.exam-header .qpos{font-size:13px;opacity:.8}
+.exam-header .right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.timer{
+  background:#fff;color:var(--navy);font-weight:800;font-size:19px;
+  padding:7px 16px;border-radius:10px;font-variant-numeric:tabular-nums;
+  min-width:112px;text-align:center;
+}
+.timer.warn{background:var(--amber);color:#fff}
+.timer.danger{background:var(--red);color:#fff;animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.65}}
+.btn-ghost{background:rgba(255,255,255,.14);color:#fff;padding:9px 16px;border-radius:9px;font-weight:600}
+.btn-ghost:hover{background:rgba(255,255,255,.26)}
+.btn-ghost:disabled{opacity:.42;cursor:not-allowed}
+.btn-danger{background:var(--red);color:#fff;padding:9px 18px;border-radius:9px;font-weight:700}
+.btn-danger:hover{background:#b91c1c}
+
+.part-banner{padding:9px 20px;font-size:14px;font-weight:700;text-align:center}
+.part-banner.nocalc{background:#fee2e2;color:#991b1b}
+.part-banner.calc{background:#dcfce7;color:#166534}
+
+.exam-main{display:grid;grid-template-columns:1fr 250px;gap:20px;max-width:1200px;margin:0 auto;padding:20px}
+@media(max-width:900px){.exam-main{grid-template-columns:1fr}.palette{order:-1}}
+
+.question-panel{background:var(--card);border-radius:16px;padding:26px;box-shadow:0 2px 12px rgba(15,43,70,.07)}
+.qnum{font-size:13px;font-weight:800;color:var(--teal);letter-spacing:1px;text-transform:uppercase;margin-bottom:10px}
+.qtext{font-size:18px;line-height:1.8;margin-bottom:22px;color:#12263f}
+.qtext table.qtable{border-collapse:collapse;margin:12px 0;font-size:15px}
+.qtext table.qtable th,.qtext table.qtable td{border:1px solid var(--line);padding:7px 16px;text-align:center}
+.qtext table.qtable th{background:#f1f5f9;font-weight:700}
+
+.choices{display:flex;flex-direction:column;gap:10px}
+.choice{
+  display:flex;align-items:center;gap:12px;background:#f8fafc;border:2px solid var(--line);
+  border-radius:11px;padding:13px 16px;text-align:left;font-size:16px;transition:.14s;color:#16233a;
+}
+.choice:hover{border-color:#9dd6d6;background:#f0fbfb}
+.choice .letter{
+  width:30px;height:30px;flex:none;border-radius:50%;background:#e2e8f0;
+  display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;color:#475569;
+}
+.choice.selected{border-color:var(--teal);background:#e6f7f7}
+.choice.selected .letter{background:var(--teal);color:#fff}
+
+.num-input{
+  width:100%;max-width:320px;padding:13px 16px;font-size:18px;border:2px solid var(--line);
+  border-radius:11px;font-family:inherit;outline:none;
+}
+.num-input:focus{border-color:var(--teal)}
+.hint{font-size:13px;color:var(--muted);margin-top:8px}
+
+.nav-row{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+.nav-row button{padding:11px 20px;border-radius:10px;font-weight:700;background:#e2e8f0;color:#334155}
+.nav-row button:hover{background:#cbd5e1}
+.nav-row .primary{background:var(--teal);color:#fff}
+.nav-row .primary:hover{background:var(--teal2)}
+.nav-row .flag.active{background:var(--amber);color:#fff}
+.nav-row .spacer{flex:1}
+
+.palette{background:var(--card);border-radius:16px;padding:18px;box-shadow:0 2px 12px rgba(15,43,70,.07);height:fit-content;position:sticky;top:82px}
+.palette h3{font-size:14px;color:var(--navy);margin-bottom:12px;letter-spacing:.5px}
+.pal-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.pal-btn{
+  aspect-ratio:1;border-radius:8px;background:#eef2f7;color:#475569;font-weight:700;font-size:12.5px;
+  border:2px solid transparent;transition:.12s;
+}
+.pal-btn:hover{background:#dbeafe}
+.pal-btn.answered{background:#bbf7d0;color:#166534}
+.pal-btn.flagged{border-color:var(--amber)}
+.pal-btn.current{outline:3px solid var(--teal);outline-offset:1px}
+.legend{margin-top:14px;font-size:12px;color:var(--muted);display:flex;flex-direction:column;gap:4px}
+.legend span{display:flex;align-items:center;gap:7px}
+.dot{width:13px;height:13px;border-radius:4px;display:inline-block}
+
+/* ---------- CALCULATOR ---------- */
+.calc{
+  position:fixed;right:20px;bottom:20px;width:280px;background:#1e293b;border-radius:16px;
+  padding:14px;box-shadow:0 16px 44px rgba(0,0,0,.42);z-index:200;
+}
+.calc-head{display:flex;justify-content:space-between;align-items:center;color:#94a3b8;font-size:12px;margin-bottom:8px;letter-spacing:1px}
+.calc-head button{background:none;color:#94a3b8;font-size:18px;line-height:1}
+.calc-display{
+  background:#0f172a;color:#5eead4;font-size:23px;font-weight:700;text-align:right;
+  padding:12px;border-radius:10px;min-height:56px;word-break:break-all;
+  font-variant-numeric:tabular-nums;margin-bottom:10px;
+}
+.calc-keys{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.calc-keys button{
+  padding:13px 0;border-radius:9px;background:#334155;color:#e2e8f0;font-weight:700;font-size:16px;
+}
+.calc-keys button:hover{background:#475569}
+.calc-keys .op{background:#0f766e;color:#fff}
+.calc-keys .op:hover{background:#0d9488}
+.calc-keys .eq{background:var(--teal);color:#fff}
+.calc-keys .fn{background:#475569;font-size:14px}
+
+/* ---------- RESULT ---------- */
+.result-wrap{max-width:920px;margin:0 auto;padding:34px 20px 70px}
+.score-card{background:var(--card);border-radius:20px;padding:32px;text-align:center;box-shadow:0 4px 20px rgba(15,43,70,.09);margin-bottom:24px}
+.score-circle{
+  width:170px;height:170px;border-radius:50%;margin:0 auto 18px;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;color:#fff;font-weight:800;
+  background:linear-gradient(140deg,#0aa1a1,#0f2b46);
+}
+.score-circle .big{font-size:44px;line-height:1}
+.score-circle .small{font-size:13px;font-weight:600;opacity:.85;margin-top:4px}
+.score-title{font-size:24px;font-weight:800;color:var(--navy);margin-bottom:6px}
+.score-msg{color:var(--muted);margin-bottom:20px}
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-top:20px}
+.stat{background:#f8fafc;border-radius:12px;padding:14px;border:1px solid var(--line)}
+.stat .v{font-size:22px;font-weight:800;color:var(--navy)}
+.stat .l{font-size:12px;color:var(--muted);margin-top:2px}
+.result-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:26px}
+.result-actions button{padding:12px 24px;border-radius:11px;font-weight:700}
+.btn-primary{background:var(--teal);color:#fff}
+.btn-primary:hover{background:var(--teal2)}
+.btn-outline{background:#fff;border:2px solid var(--line);color:var(--navy)}
+.btn-outline:hover{border-color:var(--teal);color:var(--teal2)}
+
+.filter-row{display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap}
+.filter-row button{padding:8px 18px;border-radius:20px;background:#fff;border:2px solid var(--line);color:#475569;font-weight:700;font-size:14px}
+.filter-row button.active{background:var(--navy);border-color:var(--navy);color:#fff}
+
+.review-item{background:#fff;border-radius:14px;padding:20px 22px;margin-bottom:14px;border-left:6px solid var(--line);box-shadow:0 2px 8px rgba(15,43,70,.05)}
+.review-item.correct{border-left-color:var(--green)}
+.review-item.wrong{border-left-color:var(--red)}
+.review-item.blank{border-left-color:#94a3b8}
+.rev-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.rev-num{font-weight:800;color:var(--navy);font-size:15px}
+.tag{font-size:12px;font-weight:800;padding:3px 12px;border-radius:20px}
+.tag.ok{background:#dcfce7;color:#166534}
+.tag.no{background:#fee2e2;color:#991b1b}
+.tag.na{background:#e2e8f0;color:#475569}
+.rev-q{font-size:15.5px;margin-bottom:12px;line-height:1.75}
+.rev-line{font-size:14.5px;margin:5px 0}
+.rev-line b{color:var(--navy)}
+.rev-expl{background:#f0fdfa;border-radius:10px;padding:12px 15px;margin-top:12px;font-size:14.5px;color:#134e4a;border-left:4px solid var(--teal)}
+.rev-expl b{color:var(--teal2)}
+
+/* ---------- FORMULA MODAL ---------- */
+.modal{position:fixed;inset:0;background:rgba(15,43,70,.65);z-index:300;display:flex;align-items:center;justify-content:center;padding:20px}
+.modal-box{background:#fff;border-radius:16px;max-width:620px;width:100%;max-height:82vh;overflow:auto;padding:26px}
+.modal-box h2{color:var(--navy);font-size:20px;margin-bottom:14px}
+.modal-box h4{color:var(--teal2);margin:14px 0 6px;font-size:15px}
+.modal-box p{font-size:14.5px;color:#334155;margin:3px 0}
+.modal-box .close{margin-top:20px;background:var(--navy);color:#fff;padding:10px 22px;border-radius:9px;font-weight:700}
+</style>
+</head>
+<body>
+
+<!-- ================= HOME ================= -->
+<div class="screen" id="homeScreen">
+  <div class="home-wrap">
+    <div class="logo"><span class="badge">GED</span><span style="font-weight:800;color:#0f2b46;font-size:20px">Mathematical Reasoning</span></div>
+    <h1>Full Exam Practice — မေးခွန်း ၃ စုံ</h1>
+    <p class="sub">GED Official Format အတိုင်း — မေးခွန်း ၄၆ ပုဒ် / အချိန် ၁၁၅ မိနစ် / Part 1 (၅ ပုဒ်) ဂဏန်းပေါင်းစက် မသုံးရ။</p>
+
+    <div class="exam-cards">
+      <button class="exam-card" onclick="startExam(0)">
+        <div class="setname">Exam Set A</div>
+        <div class="meta">46 Questions · 115 Minutes</div>
+        <div class="go">Start Exam →</div>
+      </button>
+      <button class="exam-card" onclick="startExam(1)">
+        <div class="setname">Exam Set B</div>
+        <div class="meta">46 Questions · 115 Minutes</div>
+        <div class="go">Start Exam →</div>
+      </button>
+      <button class="exam-card" onclick="startExam(2)">
+        <div class="setname">Exam Set C</div>
+        <div class="meta">46 Questions · 115 Minutes</div>
+        <div class="go">Start Exam →</div>
+      </button>
+    </div>
+
+    <div class="info-box">
+      <h3>📋 စာမေးပွဲ ပုံစံ</h3>
+      <ul>
+        <li><b>Part 1 (မေးခွန်း 1–5):</b> ဂဏန်းပေါင်းစက် လုံးဝမသုံးရပါ။</li>
+        <li><b>Part 2 (မေးခွန်း 6–46):</b> Calculator ခလုတ်ကို နှိပ်၍ သုံးနိုင်ပါသည်။</li>
+        <li>အချိန် ကုန်သွားလျှင် အလိုအလျောက် Submit ဖြစ်သွားပါမည်။</li>
+        <li>Result တွင် မှန်/မှား၊ ရမှတ်နှင့် <b>အဖြေမှန်ရသည့် အကြောင်းရင်း</b> ကို အသေးစိတ် ပြပေးပါမည်။</li>
+        <li>ခန့်မှန်း GED Score = 100 + (မှန်သောအရေအတွက် ÷ 46) × 100 (အောင်မှတ် 145)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ================= EXAM ================= -->
+<div class="screen hidden" id="examScreen">
+  <header class="exam-header">
+    <div>
+      <div class="exam-name" id="examName">Exam Set A</div>
+      <div class="qpos" id="qPos">Question 1 of 46</div>
+    </div>
+    <div class="right">
+      <div class="timer" id="timer">115:00</div>
+      <button class="btn-ghost" id="calcBtn" onclick="toggleCalc()">🧮 Calculator</button>
+      <button class="btn-ghost" onclick="openFormulas()">📐 Formulas</button>
+      <button class="btn-danger" onclick="askSubmit()">Submit</button>
+    </div>
+  </header>
+
+  <div class="part-banner nocalc" id="partBanner">⛔ Part 1 — Calculator NOT allowed</div>
+
+  <main class="exam-main">
+    <div class="question-panel">
+      <div class="qnum">Question <span id="qNum">1</span></div>
+      <div class="qtext" id="qText"></div>
+      <div id="answerArea"></div>
+      <div class="nav-row">
+        <button id="prevBtn" onclick="prevQ()">← Previous</button>
+        <button class="flag" id="flagBtn" onclick="toggleFlag()">🚩 Flag</button>
+        <div class="spacer"></div>
+        <button class="primary" id="nextBtn" onclick="nextQ()">Next →</button>
+      </div>
+    </div>
+
+    <aside class="palette">
+      <h3>QUESTION MAP</h3>
+      <div class="pal-grid" id="palGrid"></div>
+      <div class="legend">
+        <span><i class="dot" style="background:#bbf7d0"></i> ဖြေပြီး</span>
+        <span><i class="dot" style="background:#eef2f7"></i> မဖြေရသေး</span>
+        <span><i class="dot" style="background:#fff;border:2px solid #f59e0b"></i> Flag ထားသည်</span>
+      </div>
+    </aside>
+  </main>
+</div>
+
+<!-- ================= RESULT ================= -->
+<div class="screen hidden" id="resultScreen">
+  <div class="result-wrap">
+    <div class="score-card">
+      <div class="score-circle">
+        <div class="big" id="scoreBig">0</div>
+        <div class="small" id="scoreSmall">/ 46</div>
+      </div>
+      <div class="score-title" id="scoreTitle">Result</div>
+      <div class="score-msg" id="scoreMsg"></div>
+      <div class="stat-grid">
+        <div class="stat"><div class="v" id="stCorrect">0</div><div class="l">မှန်သောအဖြေ</div></div>
+        <div class="stat"><div class="v" id="stWrong">0</div><div class="l">မှားသောအဖြေ</div></div>
+        <div class="stat"><div class="v" id="stBlank">0</div><div class="l">မဖြေခဲ့</div></div>
+        <div class="stat"><div class="v" id="stPct">0%</div><div class="l">Percentage</div></div>
+        <div class="stat"><div class="v" id="stScaled">0</div><div class="l">ခန့်မှန်း GED Score</div></div>
+        <div class="stat"><div class="v" id="stTime">0:00</div><div class="l">သုံးခဲ့သည့်အချိန်</div></div>
+      </div>
+    </div>
+
+    <div class="result-actions">
+      <button class="btn-primary" onclick="location.reload()">🏠 Home</button>
+      <button class="btn-outline" onclick="retake()">🔄 Retake</button>
+      <button class="btn-outline" onclick="window.print()">🖨️ Print</button>
+    </div>
+
+    <div class="filter-row">
+      <button class="active" data-filter="all" onclick="setFilter('all',this)">အားလုံး</button>
+      <button data-filter="wrong" onclick="setFilter('wrong',this)">မှားသော/မဖြေသော</button>
+      <button data-filter="correct" onclick="setFilter('correct',this)">မှန်သော</button>
+    </div>
+
+    <div id="reviewList"></div>
+  </div>
+</div>
+
+<!-- ================= CALCULATOR ================= -->
+<div class="calc hidden" id="calc">
+  <div class="calc-head"><span>CALCULATOR</span><button onclick="toggleCalc()">✕</button></div>
+  <div class="calc-display" id="calcDisplay">0</div>
+  <div class="calc-keys">
+    <button class="fn" onclick="calcPress('C')">C</button>
+    <button class="fn" onclick="calcPress('DEL')">⌫</button>
+    <button class="fn" onclick="calcPress('(')">(</button>
+    <button class="fn" onclick="calcPress(')')">)</button>
+    <button onclick="calcPress('7')">7</button>
+    <button onclick="calcPress('8')">8</button>
+    <button onclick="calcPress('9')">9</button>
+    <button class="op" onclick="calcPress('÷')">÷</button>
+    <button onclick="calcPress('4')">4</button>
+    <button onclick="calcPress('5')">5</button>
+    <button onclick="calcPress('6')">6</button>
+    <button class="op" onclick="calcPress('×')">×</button>
+    <button onclick="calcPress('1')">1</button>
+    <button onclick="calcPress('2')">2</button>
+    <button onclick="calcPress('3')">3</button>
+    <button class="op" onclick="calcPress('−')">−</button>
+    <button onclick="calcPress('0')">0</button>
+    <button onclick="calcPress('.')">.</button>
+    <button class="fn" onclick="calcPress('√')">√</button>
+    <button class="op" onclick="calcPress('+')">+</button>
+    <button class="eq" style="grid-column:span 4" onclick="calcPress('=')">=</button>
+  </div>
+</div>
+
+<!-- ================= FORMULA MODAL ================= -->
+<div class="modal hidden" id="formulaModal">
+  <div class="modal-box">
+    <h2>📐 GED Formula Sheet</h2>
+    <h4>စတုဂံ / စတုရန်း</h4>
+    <p>Area = length × width &nbsp;|&nbsp; Perimeter = 2(l + w)</p>
+    <h4>တြိဂံ (Triangle)</h4>
+    <p>Area = ½ × base × height &nbsp;|&nbsp; ထောင့်အားလုံးပေါင်း = 180°</p>
+    <h4>စက်ဝိုင်း (Circle)</h4>
+    <p>Area = πr² &nbsp;|&nbsp; Circumference = 2πr = πd &nbsp;(π ≈ 3.14)</p>
+    <h4>ပိုက်သာဂိုရပ်စ်</h4>
+    <p>a² + b² = c²</p>
+    <h4>ထုထည် (Volume)</h4>
+    <p>Rectangular prism = l × w × h</p>
+    <p>Cylinder = πr²h</p>
+    <p>Cone = ⅓πr²h</p>
+    <p>Sphere = (4/3)πr³</p>
+    <h4>မျဉ်းဖြောင့် (Slope)</h4>
+    <p>m = (y₂ − y₁) / (x₂ − x₁)</p>
+    <p>y = mx + b &nbsp;(m = slope, b = y-intercept)</p>
+    <h4>အကွာအဝေး / အလယ်မှတ်</h4>
+    <p>Distance = √[(x₂−x₁)² + (y₂−y₁)²]</p>
+    <p>Midpoint = ((x₁+x₂)/2 , (y₁+y₂)/2)</p>
+    <h4>ရာခိုင်နှုန်း</h4>
+    <p>% change = (အသစ် − အဟောင်း) ÷ အဟောင်း × 100</p>
+    <h4>Simple Interest</h4>
+    <p>I = P × r × t</p>
+    <h4>Pythagorean triples</h4>
+    <p>3-4-5, 5-12-13, 6-8-10, 8-15-17, 9-12-15</p>
+    <button class="close" onclick="closeFormulas()">ပိတ်မည်</button>
+  </div>
+</div>
+
+<script>
+/* =========================================================
+   QUESTION BANK — 3 SETS × 46 QUESTIONS
+   ========================================================= */
+const EXAMS = [
+/* ================= SET A ================= */
+{
+  title: "Exam Set A",
+  questions: [
+/* ---- Part 1 : No Calculator (Q1-5) ---- */
+{p:1,type:'mc',q:'What is 3/4 + 5/8 ?',c:['8/12','11/8','15/32','2/12'],a:1,
+ ex:'ပိုင်းခြေ (denominator) ကို 8 ပြောင်းပါ — 3/4 = 6/8 ။ ထို့နောက် 6/8 + 5/8 = 11/8 (= 1 3/8) ။'},
+
+{p:1,type:'mc',q:'What is 0.25 × 0.4 ?',c:['0.1','0.01','1.0','0.001'],a:0,
+ ex:'25 × 4 = 100 ။ ဒသမကိန်း စုစုပေါင်း ၃ နေရာ (0.25 မှ ၂ နေရာ + 0.4 မှ ၁ နေရာ) ရွှေ့ရသည်။ ထို့ကြောင့် 0.100 = 0.1 ။'},
+
+{p:1,type:'mc',q:'What is 2 + 3 × 4² ?',c:['80','50','144','26'],a:1,
+ ex:'အစဉ်လိုက် လုပ်ပါ — 4² = 16 ၊ 3 × 16 = 48 ၊ 2 + 48 = 50 ။ (အမြှောက်ကို အရင်လုပ်)'},
+
+{p:1,type:'mc',q:'What is 15% of 200 ?',c:['15','30','45','3'],a:1,
+ ex:'15% = 0.15 ။ 200 × 0.15 = 30 ။ (သို့) 200 ၏ 10% = 20 ၊ 5% = 10 ၊ ပေါင်း = 30 ။'},
+
+{p:1,type:'mc',q:'What is −7 + 12 − (−3) ?',c:['8','2','−22','14'],a:0,
+ ex:'−7 + 12 = 5 ။ အနုတ်အနုတ် ဆိုလျှင် အပေါင်းဖြစ်သည် — 5 − (−3) = 5 + 3 = 8 ။'},
+
+/* ---- Part 2 : Calculator allowed (Q6-46) ---- */
+{p:2,type:'num',q:'Solve for x :  <b>3x − 7 = 20</b>',a:9,
+ ex:'နှစ်ဖက်လုံးကို 7 ပေါင်း — 3x = 27 ။ ထို့နောက် 3 ဖြင့် စား — x = 9 ။'},
+
+{p:2,type:'mc',q:'Simplify:  <b>2(3x + 4) − 5x</b>',c:['x + 8','11x + 8','x + 4','6x + 8'],a:0,
+ ex:'ဖြန့်ပါ — 6x + 8 − 5x ။ ကိန်းတူပေါင်းပါ — (6x − 5x) + 8 = x + 8 ။'},
+
+{p:2,type:'mc',q:'What is the slope of the line through (2, 3) and (6, 11) ?',c:['2','1/2','4','8'],a:0,
+ ex:'m = (y₂ − y₁)/(x₂ − x₁) = (11 − 3)/(6 − 2) = 8/4 = 2 ။'},
+
+{p:2,type:'mc',q:'Which equation has slope 3 and y-intercept −4 ?',c:['y = 3x − 4','y = −4x + 3','y = 3x + 4','y = 4x − 3'],a:0,
+ ex:'y = mx + b ပုံစံတွင် m = slope, b = y-intercept ။ ထည့်ရုံပဲ — y = 3x + (−4) = 3x − 4 ။'},
+
+{p:2,type:'mc',q:'Solve the inequality:  <b>5x + 2 > 17</b>',c:['x > 3','x < 3','x > 15','x > 19/5'],a:0,
+ ex:'နှစ်ဖက်မှ 2 နုတ် — 5x > 15 ။ 5 ဖြင့် စား — x > 3 ။ (အပေါင်းကိန်းဖြင့် စားသဖြင့် လက္ခဏာ မပြောင်း)'},
+
+{p:2,type:'mc',q:'If x + y = 10 and x − y = 4, what is the value of x ?',c:['7','3','6','14'],a:0,
+ ex:'ညီမျှခြင်းနှစ်ခုကို ပေါင်းပါ — (x+y)+(x−y) = 10+4 → 2x = 14 → x = 7 ။ (y = 3)'},
+
+{p:2,type:'mc',q:'Factor:  <b>x² − 9</b>',c:['(x − 3)(x − 3)','(x + 3)(x − 3)','(x + 9)(x − 1)','(x + 3)(x + 3)'],a:1,
+ ex:'ဤသည် difference of squares — a² − b² = (a+b)(a−b) ။ x² − 3² = (x+3)(x−3) ။'},
+
+{p:2,type:'mc',q:'Simplify:  <b>x³ · x⁴</b>',c:['x¹²','x⁷','2x⁷','x¹'],a:1,
+ ex:'အခြေတူ ကိန်းများ မြှောက်လျှင် ထပ်ညွှန်းကို ပေါင်းရသည် — x³ · x⁴ = x^(3+4) = x⁷ ။'},
+
+{p:2,type:'num',q:'A circle has a radius of 5 cm. What is its area? (Use π ≈ 3.14)',a:78.5,tol:0.4,
+ ex:'Area = πr² = 3.14 × 5² = 3.14 × 25 = 78.5 cm² ။'},
+
+{p:2,type:'num',q:'A triangle has angles measuring 45° and 65°. What is the third angle, in degrees?',a:70,
+ ex:'တြိဂံ၏ ထောင့်အားလုံးပေါင်း = 180° ။ 180 − 45 − 65 = 70° ။'},
+
+{p:2,type:'num',q:'A right triangle has legs of 6 and 8. What is the length of the hypotenuse?',a:10,
+ ex:'a² + b² = c² → 6² + 8² = 36 + 64 = 100 → c = √100 = 10 ။ (3-4-5 ၏ ၂ ဆ)'},
+
+{p:2,type:'num',q:'A rectangle is 12 cm long and 7 cm wide. What is its perimeter, in cm?',a:38,
+ ex:'Perimeter = 2(l + w) = 2(12 + 7) = 2 × 19 = 38 cm ။'},
+
+{p:2,type:'num',q:'A rectangular box has dimensions 4 × 5 × 6. What is its volume?',a:120,
+ ex:'Volume = l × w × h = 4 × 5 × 6 = 120 ကုဗယူနစ် ။'},
+
+{p:2,type:'mc',q:'A cylinder has radius 3 and height 10. What is its volume? (π ≈ 3.14)',c:['282.6','94.2','188.4','30'],a:0,
+ ex:'V = πr²h = 3.14 × 3² × 10 = 3.14 × 9 × 10 = 282.6 ။'},
+
+{p:2,type:'num',q:'What is the mean (average) of 4, 8, 6, 10, and 12 ?',a:8,
+ ex:'ပေါင်းလဒ် = 4+8+6+10+12 = 40 ။ အရေအတွက် 5 ဖြင့် စား — 40 ÷ 5 = 8 ။'},
+
+{p:2,type:'num',q:'What is the median of 3, 7, 9, 2, 5, 8 ?',a:6,
+ ex:'အစဉ်လိုက် စီပါ — 2, 3, 5, 7, 8, 9 ။ ကိန်းရေ စုံဖြစ်သဖြင့် အလယ်ကိန်းနှစ်ခု ပျမ်းမျှ — (5 + 7) ÷ 2 = 6 ။'},
+
+{p:2,type:'mc',q:'A bag contains 3 red, 5 blue, and 2 green marbles. What is the probability of drawing a red marble?',c:['3/10','1/3','3/7','1/10'],a:0,
+ ex:'P = လိုချင်သောအရေအတွက် ÷ စုစုပေါင်း = 3 ÷ (3+5+2) = 3/10 ။'},
+
+{p:2,type:'num',q:'You deposit $500 at 4% simple interest per year. How much interest do you earn in 3 years? (Enter the dollar amount)',a:60,
+ ex:'I = P × r × t = 500 × 0.04 × 3 = $60 ။'},
+
+{p:2,type:'mc',q:'A price increases from $40 to $50. What is the percent increase?',c:['10%','20%','25%','125%'],a:2,
+ ex:'% change = (အသစ် − အဟောင်း) ÷ အဟောင်း × 100 = (50 − 40) ÷ 40 × 100 = 10/40 × 100 = 25% ။'},
+
+{p:2,type:'num',q:'A sum of money is divided in the ratio 3 : 5. If the total is 40, what is the LARGER share?',a:25,
+ ex:'အပိုင်းအစ စုစုပေါင်း = 3 + 5 = 8 ပိုင်း ။ တစ်ပိုင်း = 40 ÷ 8 = 5 ။ ကြီးသောအပိုင်း = 5 × 5 = 25 ။'},
+
+{p:2,type:'num',q:'12 identical items cost $18. What is the cost per item, in dollars?',a:1.5,
+ ex:'Unit rate = 18 ÷ 12 = $1.50 ပါ ။'},
+
+{p:2,type:'mc',q:'Write 0.00045 in scientific notation.',c:['4.5 × 10⁻⁴','4.5 × 10⁻³','45 × 10⁻⁵','4.5 × 10⁴'],a:0,
+ ex:'ဒသမကိန်းကို ညာဘက်သို့ ၄ နေရာ ရွှေ့ရသည် — 4.5 ။ ဘယ်ဘက်သို့ ရွှေ့သဖြင့် ထပ်ညွှန်း အနုတ် — 4.5 × 10⁻⁴ ။'},
+
+{p:2,type:'num',q:'If f(x) = 2x² − 3x + 1, what is f(−2) ?',a:15,
+ ex:'x = −2 ထည့်ပါ — 2(−2)² − 3(−2) + 1 = 2(4) + 6 + 1 = 8 + 6 + 1 = 15 ။'},
+
+{p:2,type:'mc',q:'Rewrite 4x + 2y = 8 in slope-intercept form.',c:['y = −2x + 4','y = 2x + 4','y = −4x + 8','y = 2x − 4'],a:0,
+ ex:'y ကို သီးသန့်ထုတ်ပါ — 2y = −4x + 8 ။ 2 ဖြင့် စား — y = −2x + 4 ။'},
+
+{p:2,type:'mc',q:'What is the midpoint of the segment joining (2, 4) and (8, 10) ?',c:['(5, 7)','(10, 14)','(3, 3)','(6, 6)'],a:0,
+ ex:'Midpoint = ((x₁+x₂)/2 , (y₁+y₂)/2) = ((2+8)/2 , (4+10)/2) = (5, 7) ။'},
+
+{p:2,type:'num',q:'A cube has an edge length of 5 cm. What is its total surface area, in cm²?',a:150,
+ ex:'မျက်နှာ ၆ ခု ရှိသည်၊ တစ်ခုလျှင် 5 × 5 = 25 ။ စုစုပေါင်း = 6 × 25 = 150 cm² ။'},
+
+{p:2,type:'num',q:'Solve the proportion:  3/4 = x/12',a:9,
+ ex:'မြှောက်ဖြတ် (cross-multiply) — 3 × 12 = 4 × x → 36 = 4x → x = 9 ။'},
+
+{p:2,type:'mc',q:'A town has 5,000 people and grows 2% each year. Which expression gives the population after t years?',c:['5000(1.02)ᵗ','5000(0.02)ᵗ','5000 + 2t','5000(1.2)ᵗ'],a:0,
+ ex:'တိုးပွားမှုနှုန်း r ဖြင့် ပုံသေနည်းမှာ A = P(1 + r)ᵗ ။ ဤနေရာတွင် P = 5000, r = 0.02 → 5000(1.02)ᵗ ။'},
+
+{p:2,type:'mc',q:`The table shows cups of coffee sold each day.
+<table class="qtable"><tr><th>Day</th><th>Cups</th></tr>
+<tr><td>Mon</td><td>25</td></tr><tr><td>Tue</td><td>30</td></tr>
+<tr><td>Wed</td><td>20</td></tr><tr><td>Thu</td><td>35</td></tr>
+<tr><td>Fri</td><td>40</td></tr></table>
+What was the mean number of cups sold per day?`,
+ c:['25','30','35','150'],a:1,
+ ex:'ပေါင်းလဒ် = 25+30+20+35+40 = 150 ။ ရက် ၅ ရက် ဖြင့် စား — 150 ÷ 5 = 30 ခွက် ။'},
+
+{p:2,type:'num',q:'A student scored 75, 85, 90, and 78 on four tests. What score is needed on the fifth test to have a mean of exactly 80 ?',a:72,
+ ex:'မှန်းချေ ပေါင်းလဒ် = 80 × 5 = 400 ။ လက်ရှိပေါင်းလဒ် = 75+85+90+78 = 328 ။ လိုအပ်သောရမှတ် = 400 − 328 = 72 ။'},
+
+{p:2,type:'mc',q:'You have $60. Each item costs $7 and there is a flat $4 shipping fee. What is the greatest number of items you can buy?',c:['8','7','9','56'],a:0,
+ ex:'မညီမျှခြင်း ရေးပါ — 7x + 4 ≤ 60 → 7x ≤ 56 → x ≤ 8 ။ အများဆုံး 8 ခု ။'},
+
+{p:2,type:'num',q:'If f(x) = 3x − 2, what is f(4) ?',a:10,
+ ex:'x = 4 ထည့်ပါ — 3(4) − 2 = 12 − 2 = 10 ။'},
+
+{p:2,type:'mc',q:'Solve:  <b>x² − 5x + 6 = 0</b>',c:['x = 2 and x = 3','x = −2 and x = −3','x = 1 and x = 6','x = −1 and x = −6'],a:0,
+ ex:'မြှောက်လျှင် 6 ရ၍ ပေါင်းလျှင် −5 ရသော ကိန်းနှစ်ခုမှာ −2 နှင့် −3 ။ (x−2)(x−3) = 0 → x = 2 သို့မဟုတ် 3 ။'},
+
+{p:2,type:'mc',q:'Solve:  <b>|x − 3| = 7</b>',c:['x = 10 and x = −4','x = 10 only','x = 4 and x = −4','x = −10 and x = 4'],a:0,
+ ex:'ကိန်းပကတိတန်ဖိုး ညီမျှခြင်းတွင် အခြေအနေ ၂ မျိုး — x − 3 = 7 → x = 10 ၊ သို့မဟုတ် x − 3 = −7 → x = −4 ။'},
+
+{p:2,type:'mc',q:'Simplify:  <b>(2x²)³</b>',c:['8x⁶','6x⁶','8x⁵','2x⁶'],a:0,
+ ex:'အပြင်ထပ်ညွှန်းကို အတွင်းရှိ တစ်ခုချင်းစီသို့ ဖြန့်ရသည် — 2³ × (x²)³ = 8 × x⁶ = 8x⁶ ။'},
+
+{p:2,type:'mc',q:'What is 3/5 ÷ 2/3 ?',c:['9/10','2/5','6/15','5/9'],a:0,
+ ex:'ဒုတိယအပိုင်းကို မှောက်ပြီး မြှောက်ပါ — 3/5 × 3/2 = 9/10 ။'},
+
+{p:2,type:'num',q:'A circle has a diameter of 14 m. What is its circumference? (Use π ≈ 3.14)',a:43.96,tol:0.4,
+ ex:'C = πd = 3.14 × 14 = 43.96 m ။ (radius မဟုတ်၊ diameter ကို တိုက်ရိုက်သုံး)'},
+
+{p:2,type:'mc',q:'Two angles lie on a straight line. One angle is 115°. What is the other angle?',c:['65°','115°','245°','25°'],a:0,
+ ex:'မျဉ်းဖြောင့်ပေါ်ရှိ ထောင့်များ ပေါင်းလျှင် 180° (supplementary) ။ 180 − 115 = 65° ။'},
+
+{p:2,type:'mc',q:`The table shows a linear relationship.
+<table class="qtable"><tr><th>x</th><td>1</td><td>2</td><td>3</td><td>4</td></tr>
+<tr><th>y</th><td>5</td><td>9</td><td>13</td><td>17</td></tr></table>
+Which equation represents the relationship?`,
+ c:['y = 4x + 1','y = 5x','y = 3x + 2','y = x + 4'],a:0,
+ ex:'x တိုးလျှင် y က 4 စီ တိုးသည် → slope = 4 ။ x = 1 တွင် y = 5 ဖြစ်ရန် b = 1 ။ ထို့ကြောင့် y = 4x + 1 ။'},
+
+{p:2,type:'num',q:'A recipe for 4 servings uses 3 cups of flour. How many cups are needed for 10 servings?',a:7.5,
+ ex:'တစ်ယောက်စာ = 3 ÷ 4 = 0.75 ခွက် ။ 10 ယောက်အတွက် = 0.75 × 10 = 7.5 ခွက် ။'},
+
+{p:2,type:'mc',q:'Which point lies in Quadrant III ?',c:['(−3, −5)','(3, −5)','(−3, 5)','(3, 5)'],a:0,
+ ex:'Quadrant III တွင် x နှင့် y နှစ်ခုလုံး အနုတ်ဖြစ်သည် — (−3, −5) ။'}
+  ]
+},
+
+/* ================= SET B ================= */
+{
+  title: "Exam Set B",
+  questions: [
+{p:1,type:'mc',q:'What is 5/6 − 1/3 ?',c:['1/2','4/3','1/3','2/3'],a:0,
+ ex:'ပိုင်းခြေ 6 ပြောင်းပါ — 1/3 = 2/6 ။ 5/6 − 2/6 = 3/6 = 1/2 ။'},
+
+{p:1,type:'mc',q:'What is 0.6 × 0.3 ?',c:['0.18','1.8','0.018','18'],a:0,
+ ex:'6 × 3 = 18 ။ ဒသမ ၂ နေရာ ရွှေ့ — 0.18 ။'},
+
+{p:1,type:'mc',q:'What is 5 + 2(3² − 4) ?',c:['15','45','21','13'],a:0,
+ ex:'ကွင်းအတွင်းအရင် — 3² = 9 ၊ 9 − 4 = 5 ။ ထို့နောက် 2 × 5 = 10 ။ 5 + 10 = 15 ။'},
+
+{p:1,type:'mc',q:'What is 40% of 250 ?',c:['100','62.5','40','125'],a:0,
+ ex:'250 × 0.40 = 100 ။ (250 ၏ 10% = 25 → 4 ဆ = 100)'},
+
+{p:1,type:'mc',q:'What is −3 − (−8) + (−2) ?',c:['3','−13','7','−7'],a:0,
+ ex:'−3 + 8 − 2 = 3 ။ (အနုတ်အနုတ် = အပေါင်း)'},
+
+{p:2,type:'num',q:'Solve for x :  <b>4x + 5 = 29</b>',a:6,
+ ex:'နှစ်ဖက်မှ 5 နုတ် — 4x = 24 ။ 4 ဖြင့် စား — x = 6 ။'},
+
+{p:2,type:'mc',q:'Simplify:  <b>3(x − 2) + 4x</b>',c:['7x − 6','7x − 2','3x + 2','7x + 6'],a:0,
+ ex:'ဖြန့်ပါ — 3x − 6 + 4x ။ ပေါင်းပါ — 7x − 6 ။'},
+
+{p:2,type:'mc',q:'What is the slope of the line through (−1, 4) and (3, −4) ?',c:['−2','2','1/2','−1/2'],a:0,
+ ex:'m = (−4 − 4)/(3 − (−1)) = −8/4 = −2 ။'},
+
+{p:2,type:'mc',q:'Which is the equation of a line with slope −1/2 passing through (0, 3) ?',c:['y = −1/2 x + 3','y = 1/2 x + 3','y = −2x + 3','y = 3x − 1/2'],a:0,
+ ex:'y = mx + b တွင် m = −1/2 နှင့် (0,3) သည် y-intercept ဖြစ်သဖြင့် b = 3 ။ → y = −1/2 x + 3 ။'},
+
+{p:2,type:'mc',q:'Solve:  <b>−2x < 10</b>',c:['x > −5','x < −5','x > 5','x < 5'],a:0,
+ ex:'အနုတ်ကိန်းဖြင့် စားလျှင် မညီမျှခြင်း လက္ခဏာ ပြောင်းရသည် — x > −5 ။'},
+
+{p:2,type:'mc',q:'If 2x + y = 11 and y = x + 2, what is x ?',c:['3','5','4','2'],a:0,
+ ex:'y ကို အစားထိုးပါ — 2x + (x + 2) = 11 → 3x + 2 = 11 → 3x = 9 → x = 3 ။ (y = 5)'},
+
+{p:2,type:'mc',q:'Factor:  <b>x² + 7x + 12</b>',c:['(x + 3)(x + 4)','(x + 2)(x + 6)','(x − 3)(x − 4)','(x + 1)(x + 12)'],a:0,
+ ex:'မြှောက်လျှင် 12 ရ၍ ပေါင်းလျှင် 7 ရသော ကိန်းများ — 3 နှင့် 4 ။ → (x+3)(x+4) ။'},
+
+{p:2,type:'mc',q:'Simplify:  <b>x⁵ ÷ x²</b>',c:['x³','x⁷','x^2.5','1'],a:0,
+ ex:'အခြေတူ ကိန်းများ စားလျှင် ထပ်ညွှန်းကို နုတ်ရသည် — x^(5−2) = x³ ။'},
+
+{p:2,type:'num',q:'A circle has radius 7 cm. What is its area? (Use π ≈ 3.14)',a:153.86,tol:0.5,
+ ex:'A = πr² = 3.14 × 49 = 153.86 cm² ။'},
+
+{p:2,type:'num',q:'A right triangle has angles of 90° and 35°. What is the third angle, in degrees?',a:55,
+ ex:'180 − 90 − 35 = 55° ။'},
+
+{p:2,type:'num',q:'A right triangle has legs 9 and 12. What is the hypotenuse?',a:15,
+ ex:'9² + 12² = 81 + 144 = 225 → c = √225 = 15 ။ (3-4-5 ၏ ၃ ဆ)'},
+
+{p:2,type:'num',q:'A rectangle is 15 m long and 8 m wide. What is its area, in m²?',a:120,
+ ex:'Area = l × w = 15 × 8 = 120 m² ။'},
+
+{p:2,type:'num',q:'A rectangular prism measures 3 × 7 × 10. What is its volume?',a:210,
+ ex:'V = 3 × 7 × 10 = 210 ကုဗယူနစ် ။'},
+
+{p:2,type:'mc',q:'A cylinder has radius 4 and height 5. What is its volume? (π ≈ 3.14)',c:['251.2','62.8','100.5','80'],a:0,
+ ex:'V = πr²h = 3.14 × 16 × 5 = 3.14 × 80 = 251.2 ။'},
+
+{p:2,type:'num',q:'What is the mean of 12, 15, 9, 18, and 16 ?',a:14,
+ ex:'ပေါင်းလဒ် = 12+15+9+18+16 = 70 ။ 70 ÷ 5 = 14 ။'},
+
+{p:2,type:'num',q:'What is the median of 4, 9, 2, 7, 11, 5 ?',a:6,
+ ex:'စီပါ — 2, 4, 5, 7, 9, 11 ။ အလယ်ကိန်းနှစ်ခု = 5 နှင့် 7 → (5+7)/2 = 6 ။'},
+
+{p:2,type:'mc',q:'A fair six-sided die is rolled once. What is the probability of rolling an even number?',c:['1/2','1/3','1/6','2/3'],a:0,
+ ex:'စုံကိန်းများ = 2, 4, 6 → 3 ခု ။ P = 3/6 = 1/2 ။'},
+
+{p:2,type:'num',q:'You deposit $800 at 5% simple interest per year. How much interest is earned in 2 years?',a:80,
+ ex:'I = P·r·t = 800 × 0.05 × 2 = $80 ။'},
+
+{p:2,type:'mc',q:'A price drops from $60 to $45. What is the percent decrease?',c:['25%','15%','33%','75%'],a:0,
+ ex:'(60 − 45) ÷ 60 × 100 = 15/60 × 100 = 25% ။'},
+
+{p:2,type:'num',q:'A quantity is split in the ratio 2 : 7. If the total is 63, what is the SMALLER share?',a:14,
+ ex:'စုစုပေါင်း 9 ပိုင်း ။ တစ်ပိုင်း = 63 ÷ 9 = 7 ။ သေးသောအပိုင်း = 2 × 7 = 14 ။'},
+
+{p:2,type:'num',q:'5 pounds of rice cost $12.50. What is the price per pound, in dollars?',a:2.5,
+ ex:'12.50 ÷ 5 = $2.50 ။'},
+
+{p:2,type:'mc',q:'Write 3,200,000 in scientific notation.',c:['3.2 × 10⁶','3.2 × 10⁵','32 × 10⁵','3.2 × 10⁻⁶'],a:0,
+ ex:'ဒသမကိန်းကို ဘယ်သို့ ၆ နေရာ ရွှေ့ရသည် — 3.2 × 10⁶ ။'},
+
+{p:2,type:'num',q:'If f(x) = 3x² + 2x − 5, what is f(3) ?',a:28,
+ ex:'3(9) + 2(3) − 5 = 27 + 6 − 5 = 28 ။'},
+
+{p:2,type:'mc',q:'Rewrite 6x − 3y = 12 in slope-intercept form.',c:['y = 2x − 4','y = −2x + 4','y = 2x + 4','y = −2x − 4'],a:0,
+ ex:'−3y = −6x + 12 ။ −3 ဖြင့် စား — y = 2x − 4 ။'},
+
+{p:2,type:'mc',q:'What is the distance between the points (1, 2) and (4, 6) ?',c:['5','7','25','√7'],a:0,
+ ex:'d = √[(4−1)² + (6−2)²] = √(9 + 16) = √25 = 5 ။'},
+
+{p:2,type:'num',q:'A cube has an edge length of 4 cm. What is its volume, in cm³?',a:64,
+ ex:'V = s³ = 4³ = 64 cm³ ။'},
+
+{p:2,type:'num',q:'Solve the proportion:  5/8 = x/40',a:25,
+ ex:'5 × 40 = 8 × x → 200 = 8x → x = 25 ။'},
+
+{p:2,type:'mc',q:'A $2,000 item loses 10% of its value each year. Which expression gives its value after t years?',c:['2000(0.9)ᵗ','2000(1.1)ᵗ','2000 − 10t','2000(0.1)ᵗ'],a:0,
+ ex:'တန်ဖိုးကျဆင်းမှုနှုန်း 10% ဆိုလျှင် ကျန်သည်မှာ 90% = 0.9 ။ A = P(1 − r)ᵗ = 2000(0.9)ᵗ ။'},
+
+{p:2,type:'mc',q:`The table shows monthly sales.
+<table class="qtable"><tr><th>Month</th><th>Sales</th></tr>
+<tr><td>Jan</td><td>120</td></tr><tr><td>Feb</td><td>150</td></tr>
+<tr><td>Mar</td><td>90</td></tr><tr><td>Apr</td><td>140</td></tr></table>
+Which month's sales were closest to the mean?`,
+ c:['January','February','March','April'],a:0,
+ ex:'Mean = (120+150+90+140) ÷ 4 = 500 ÷ 4 = 125 ။ ကွာခြားချက်များ — Jan 5 ၊ Feb 25 ၊ Mar 35 ၊ Apr 15 ။ အနီးစပ်ဆုံးမှာ January ။'},
+
+{p:2,type:'num',q:'Four numbers have a mean of 25. Three of them are 20, 30, and 25. What is the fourth number?',a:25,
+ ex:'ပေါင်းလဒ် စုစုပေါင်း = 25 × 4 = 100 ။ သိပြီးသား = 20+30+25 = 75 ။ စတုတ္ထကိန်း = 100 − 75 = 25 ။'},
+
+{p:2,type:'mc',q:'Solve:  <b>12x − 5 ≥ 31</b>',c:['x ≥ 3','x ≤ 3','x ≥ 26/12','x ≥ 2'],a:0,
+ ex:'12x ≥ 36 → x ≥ 3 ။ (≥ ဖြစ်သဖြင့် 3 ပါဝင်သည်)'},
+
+{p:2,type:'num',q:'If f(x) = x² − 4, what is f(5) ?',a:21,
+ ex:'5² − 4 = 25 − 4 = 21 ။'},
+
+{p:2,type:'mc',q:'Solve:  <b>x² − 16 = 0</b>',c:['x = 4 and x = −4','x = 4 only','x = 16 and x = −16','x = 8 and x = −8'],a:0,
+ ex:'x² = 16 → x = ±√16 = ±4 ။ နှစ်ဖက်လုံး ရှိသည် ။'},
+
+{p:2,type:'mc',q:'Solve:  <b>|2x| = 10</b>',c:['x = 5 and x = −5','x = 5 only','x = 10 and x = −10','x = 2 and x = −2'],a:0,
+ ex:'2x = 10 → x = 5 ၊ သို့မဟုတ် 2x = −10 → x = −5 ။'},
+
+{p:2,type:'mc',q:'Simplify:  <b>(3x³)²</b>',c:['9x⁶','6x⁶','9x⁵','3x⁶'],a:0,
+ ex:'3² × (x³)² = 9 × x⁶ = 9x⁶ ။'},
+
+{p:2,type:'mc',q:'What is 2/3 + 1/4 ?',c:['11/12','3/7','2/12','1/2'],a:0,
+ ex:'ပိုင်းခြေ 12 ပြောင်း — 8/12 + 3/12 = 11/12 ။'},
+
+{p:2,type:'num',q:'A circle has a diameter of 10 in. What is its circumference? (Use π ≈ 3.14)',a:31.4,tol:0.4,
+ ex:'C = πd = 3.14 × 10 = 31.4 in ။'},
+
+{p:2,type:'mc',q:'Two angles are complementary. One is 28°. What is the other?',c:['62°','152°','28°','72°'],a:0,
+ ex:'Complementary ထောင့်များ ပေါင်းလျှင် 90° ။ 90 − 28 = 62° ။'},
+
+{p:2,type:'mc',q:`The table shows a linear relationship.
+<table class="qtable"><tr><th>x</th><td>0</td><td>1</td><td>2</td><td>3</td></tr>
+<tr><th>y</th><td>3</td><td>7</td><td>11</td><td>15</td></tr></table>
+Which equation represents the relationship?`,
+ c:['y = 4x + 3','y = 3x + 4','y = 4x − 3','y = x + 3'],a:0,
+ ex:'x တိုးလျှင် y က 4 စီ တိုးသည် → m = 4 ။ x = 0 တွင် y = 3 → b = 3 ။ → y = 4x + 3 ။'},
+
+{p:2,type:'num',q:'6 workers can finish a job in 8 days. How many days will 4 workers take? (Assume equal rates)',a:12,
+ ex:'လုပ်အားစုစုပေါင်း = 6 × 8 = 48 worker-days ။ 48 ÷ 4 = 12 ရက် ။ (အချိုးကျ ပြောင်းပြန်)'},
+
+{p:2,type:'mc',q:'Which point lies in Quadrant IV ?',c:['(4, −2)','(−4, 2)','(−4, −2)','(4, 2)'],a:0,
+ ex:'Quadrant IV တွင် x အပေါင်း၊ y အနုတ် ဖြစ်သည် — (4, −2) ။'}
+  ]
+},
+
+/* ================= SET C ================= */
+{
+  title: "Exam Set C",
+  questions: [
+{p:1,type:'mc',q:'What is 7/8 − 1/4 ?',c:['5/8','6/8','3/4','1/2'],a:0,
+ ex:'1/4 = 2/8 ။ 7/8 − 2/8 = 5/8 ။'},
+
+{p:1,type:'mc',q:'What is 1.2 × 0.5 ?',c:['0.6','6.0','0.06','60'],a:0,
+ ex:'12 × 5 = 60 ။ ဒသမ ၂ နေရာ ရွှေ့ — 0.60 = 0.6 ။'},
+
+{p:1,type:'mc',q:'What is (6 + 4)² ÷ 5 ?',c:['20','8','100','5'],a:0,
+ ex:'ကွင်းအရင် — 10 ။ 10² = 100 ။ 100 ÷ 5 = 20 ။'},
+
+{p:1,type:'mc',q:'What is 75% of 80 ?',c:['60','55','65','600'],a:0,
+ ex:'80 × 0.75 = 60 ။ (80 ၏ 3/4 = 60)'},
+
+{p:1,type:'mc',q:'What is −5 + (−9) − (−4) ?',c:['−10','−18','0','8'],a:0,
+ ex:'−5 − 9 + 4 = −14 + 4 = −10 ။'},
+
+{p:2,type:'num',q:'Solve for x :  <b>7x − 4 = 38</b>',a:6,
+ ex:'7x = 42 → x = 6 ။'},
+
+{p:2,type:'mc',q:'Simplify:  <b>5(2x − 3) − 2x</b>',c:['8x − 15','8x + 15','12x − 15','3x − 15'],a:0,
+ ex:'ဖြန့်ပါ — 10x − 15 − 2x ။ ပေါင်းပါ — 8x − 15 ။'},
+
+{p:2,type:'mc',q:'What is the slope of the line through (0, 5) and (4, 13) ?',c:['2','8','1/2','−2'],a:0,
+ ex:'m = (13 − 5)/(4 − 0) = 8/4 = 2 ။'},
+
+{p:2,type:'mc',q:'In the equation y = −3x + 1, what is the y-intercept?',c:['1','−3','3','−1'],a:0,
+ ex:'y = mx + b ပုံစံတွင် b သည် y-intercept ဖြစ်သည် ။ ဤနေရာတွင် b = 1 ။'},
+
+{p:2,type:'mc',q:'Solve:  <b>3x − 4 ≤ 11</b>',c:['x ≤ 5','x ≥ 5','x ≤ 7','x < 5'],a:0,
+ ex:'3x ≤ 15 → x ≤ 5 ။'},
+
+{p:2,type:'mc',q:'If y = 2x and x + y = 12, what is y ?',c:['8','4','6','12'],a:0,
+ ex:'x + 2x = 12 → 3x = 12 → x = 4 → y = 2(4) = 8 ။'},
+
+{p:2,type:'mc',q:'Factor:  <b>x² − 5x − 14</b>',c:['(x − 7)(x + 2)','(x + 7)(x − 2)','(x − 7)(x − 2)','(x + 7)(x + 2)'],a:0,
+ ex:'မြှောက်လျှင် −14 ရ၍ ပေါင်းလျှင် −5 ရသော ကိန်းများ — −7 နှင့် +2 ။ → (x−7)(x+2) ။'},
+
+{p:2,type:'mc',q:'Simplify:  <b>(2³ × 2⁴) ÷ 2²</b>',c:['32','64','8','16'],a:0,
+ ex:'2^(3+4) = 2⁷ ။ 2⁷ ÷ 2² = 2⁵ = 32 ။'},
+
+{p:2,type:'num',q:'A circle has radius 10 cm. What is its area? (Use π ≈ 3.14)',a:314,tol:0.6,
+ ex:'A = πr² = 3.14 × 100 = 314 cm² ။'},
+
+{p:2,type:'num',q:'An isosceles triangle has a vertex angle of 40°. What is the measure of each base angle, in degrees?',a:70,
+ ex:'ယူနိုက်တက် တြိဂံတွင် base angle နှစ်ခု တူညီသည် ။ (180 − 40) ÷ 2 = 140 ÷ 2 = 70° ။'},
+
+{p:2,type:'num',q:'A right triangle has legs 5 and 12. What is the hypotenuse?',a:13,
+ ex:'5² + 12² = 25 + 144 = 169 → c = √169 = 13 ။'},
+
+{p:2,type:'num',q:'A square has a perimeter of 36 cm. What is its area, in cm²?',c:null,a:81,
+ ex:'အနားတစ်ခု = 36 ÷ 4 = 9 ။ Area = 9 × 9 = 81 cm² ။'},
+
+{p:2,type:'num',q:'A rectangular prism measures 2 × 6 × 9. What is its volume?',a:108,
+ ex:'V = 2 × 6 × 9 = 108 ကုဗယူနစ် ။'},
+
+{p:2,type:'mc',q:'A cylinder has radius 2 and height 9. What is its volume? (π ≈ 3.14)',c:['113.04','36','226.08','56.52'],a:0,
+ ex:'V = πr²h = 3.14 × 4 × 9 = 3.14 × 36 = 113.04 ။'},
+
+{p:2,type:'num',q:'What is the mean of 7, 12, 5, 9, and 17 ?',a:10,
+ ex:'ပေါင်းလဒ် = 7+12+5+9+17 = 50 ။ 50 ÷ 5 = 10 ။'},
+
+{p:2,type:'num',q:'What is the median of 8, 3, 12, 5, 9 ?',a:8,
+ ex:'စီပါ — 3, 5, 8, 9, 12 ။ အလယ်ကိန်း = 8 ။'},
+
+{p:2,type:'mc',q:'A spinner has 8 equal sections numbered 1 to 8. What is the probability of spinning a number greater than 5 ?',c:['3/8','5/8','1/2','3/5'],a:0,
+ ex:'5 ထက်ကြီးသော ကိန်းများ = 6, 7, 8 → 3 ခု ။ P = 3/8 ။'},
+
+{p:2,type:'num',q:'You deposit $1,200 at 3% simple interest per year. How much interest is earned in 4 years?',a:144,
+ ex:'I = 1200 × 0.03 × 4 = $144 ။'},
+
+{p:2,type:'mc',q:'A value increases from 80 to 100. What is the percent increase?',c:['25%','20%','125%','80%'],a:0,
+ ex:'(100 − 80) ÷ 80 × 100 = 20/80 × 100 = 25% ။'},
+
+{p:2,type:'num',q:'A sum is divided in the ratio 4 : 5. If the total is 45, what is the LARGER share?',a:25,
+ ex:'စုစုပေါင်း 9 ပိုင်း ။ တစ်ပိုင်း = 45 ÷ 9 = 5 ။ ကြီးသောအပိုင်း = 5 × 5 = 25 ။'},
+
+{p:2,type:'num',q:'3 pounds of nuts cost $7.50. What is the price per pound, in dollars?',a:2.5,
+ ex:'7.50 ÷ 3 = $2.50 ။'},
+
+{p:2,type:'mc',q:'Write 0.0000067 in scientific notation.',c:['6.7 × 10⁻⁶','6.7 × 10⁻⁵','67 × 10⁻⁷','6.7 × 10⁶'],a:0,
+ ex:'ဒသမကိန်းကို ညာသို့ ၆ နေရာ ရွှေ့ — 6.7 × 10⁻⁶ ။'},
+
+{p:2,type:'num',q:'If f(x) = 4x² − x + 3, what is f(−1) ?',a:8,
+ ex:'4(−1)² − (−1) + 3 = 4(1) + 1 + 3 = 8 ။'},
+
+{p:2,type:'mc',q:'Rewrite 2x + 5y = 10 in slope-intercept form.',c:['y = −2/5 x + 2','y = 2/5 x + 2','y = −2x + 5','y = 5/2 x + 2'],a:0,
+ ex:'5y = −2x + 10 ။ 5 ဖြင့် စား — y = −2/5 x + 2 ။'},
+
+{p:2,type:'mc',q:'What is the distance between (2, 3) and (5, 7) ?',c:['5','7','√7','25'],a:0,
+ ex:'d = √[(5−2)² + (7−3)²] = √(9 + 16) = √25 = 5 ။'},
+
+{p:2,type:'num',q:'A cube has an edge length of 6 cm. What is its total surface area, in cm²?',a:216,
+ ex:'မျက်နှာတစ်ခု = 6 × 6 = 36 ။ မျက်နှာ ၆ ခု = 6 × 36 = 216 cm² ။'},
+
+{p:2,type:'num',q:'Solve the proportion:  2/3 = x/18',a:12,
+ ex:'2 × 18 = 3 × x → 36 = 3x → x = 12 ။'},
+
+{p:2,type:'mc',q:'A bacteria culture of 1,000 halves every hour. Which expression gives the count after t hours?',c:['1000(0.5)ᵗ','1000(2)ᵗ','1000 − 0.5t','1000(1.5)ᵗ'],a:0,
+ ex:'တစ်နာရီလျှင် ထက်ဝက်ဖြစ်သည် → ကျန်သည်မှာ 0.5 ဆ ။ A = 1000(0.5)ᵗ ။'},
+
+{p:2,type:'mc',q:`The table shows customers at four stores, out of 1,000 total.
+<table class="qtable"><tr><th>Store</th><th>Customers</th></tr>
+<tr><td>A</td><td>240</td></tr><tr><td>B</td><td>180</td></tr>
+<tr><td>C</td><td>300</td></tr><tr><td>D</td><td>280</td></tr></table>
+What percent of all customers went to Store C ?`,
+ c:['30%','25%','28%','33%'],a:0,
+ ex:'300 ÷ 1000 = 0.30 = 30% ။'},
+
+{p:2,type:'num',q:'Six numbers have a mean of 15. Five of them are 10, 12, 18, 20, and 15. What is the sixth number?',a:15,
+ ex:'ပေါင်းလဒ် စုစုပေါင်း = 15 × 6 = 90 ။ သိပြီးသား = 10+12+18+20+15 = 75 ။ ဆဋ္ဌမကိန်း = 90 − 75 = 15 ။'},
+
+{p:2,type:'mc',q:'Solve:  <b>9x + 7 < 43</b>',c:['x < 4','x > 4','x < 5','x ≤ 4'],a:0,
+ ex:'9x < 36 → x < 4 ။ (< ဖြစ်သဖြင့် 4 မပါဝင်)'},
+
+{p:2,type:'num',q:'If f(x) = 2x² + 1, what is f(3) ?',a:19,
+ ex:'2(9) + 1 = 18 + 1 = 19 ။'},
+
+{p:2,type:'mc',q:'Solve:  <b>x² + 2x − 8 = 0</b>',c:['x = 2 and x = −4','x = −2 and x = 4','x = 2 and x = 4','x = −2 and x = −4'],a:0,
+ ex:'(x + 4)(x − 2) = 0 → x = −4 သို့မဟုတ် x = 2 ။'},
+
+{p:2,type:'mc',q:'Solve:  <b>|x + 5| = 9</b>',c:['x = 4 and x = −14','x = 4 and x = 14','x = −4 and x = 14','x = 4 only'],a:0,
+ ex:'x + 5 = 9 → x = 4 ၊ သို့မဟုတ် x + 5 = −9 → x = −14 ။'},
+
+{p:2,type:'mc',q:'Simplify:  <b>(x⁴)³</b>',c:['x¹²','x⁶⁴','x⁷','3x⁴'],a:0,
+ ex:'ထပ်ညွှန်းကို မြှောက်ရသည် — x^(4×3) = x¹² ။'},
+
+{p:2,type:'mc',q:'What is 5/6 × 3/10 ?',c:['1/4','2/5','8/16','15/16'],a:0,
+ ex:'5 × 3 = 15 ၊ 6 × 10 = 60 → 15/60 = 1/4 ။'},
+
+{p:2,type:'num',q:'A circle has radius 3 cm. What is its circumference? (Use π ≈ 3.14)',a:18.84,tol:0.3,
+ ex:'C = 2πr = 2 × 3.14 × 3 = 18.84 cm ။'},
+
+{p:2,type:'mc',q:'Two angles are supplementary. One is 72°. What is the other?',c:['108°','18°','72°','288°'],a:0,
+ ex:'Supplementary ထောင့်များ ပေါင်းလျှင် 180° ။ 180 − 72 = 108° ။'},
+
+{p:2,type:'mc',q:`The table shows a linear relationship.
+<table class="qtable"><tr><th>x</th><td>1</td><td>3</td><td>5</td><td>7</td></tr>
+<tr><th>y</th><td>2</td><td>8</td><td>14</td><td>20</td></tr></table>
+Which equation represents the relationship?`,
+ c:['y = 3x − 1','y = 3x + 1','y = 2x','y = 6x − 4'],a:0,
+ ex:'x က 2 စီတိုးလျှင် y က 6 စီတိုးသည် → m = 6/2 = 3 ။ x = 1 တွင် y = 2 → 3(1) + b = 2 → b = −1 ။ → y = 3x − 1 ။'},
+
+{p:2,type:'num',q:'8 machines finish a job in 6 days. How many days will 12 machines take? (Assume equal rates)',a:4,
+ ex:'လုပ်အားစုစုပေါင်း = 8 × 6 = 48 machine-days ။ 48 ÷ 12 = 4 ရက် ။'},
+
+{p:2,type:'mc',q:'Which quadrant contains the point (−6, 9) ?',c:['Quadrant II','Quadrant I','Quadrant III','Quadrant IV'],a:0,
+ ex:'x အနုတ်၊ y အပေါင်း ဖြစ်သော အပိုင်းသည် Quadrant II ဖြစ်သည် ။'}
+  ]
+}
+];
+
+/* =========================================================
+   APP STATE & LOGIC
+   ========================================================= */
+const TOTAL_TIME = 115 * 60; // 115 minutes
+let state = {
+  examIndex: 0,
+  answers: [],
+  flags: [],
+  current: 0,
+  timeLeft: TOTAL_TIME,
+  timerId: null,
+  elapsed: 0,
+  submitted: false,
+  filter: 'all'
+};
+
+const $ = id => document.getElementById(id);
+const show = id => {
+  ['homeScreen','examScreen','resultScreen'].forEach(s => $(s).classList.add('hidden'));
+  $(id).classList.remove('hidden');
+  window.scrollTo(0,0);
+};
+
+/* ---------- START ---------- */
+function startExam(idx){
+  const exam = EXAMS[idx];
+  state = {
+    examIndex: idx,
+    answers: new Array(exam.questions.length).fill(null),
+    flags: new Array(exam.questions.length).fill(false),
+    current: 0,
+    timeLeft: TOTAL_TIME,
+    timerId: null,
+    elapsed: 0,
+    submitted: false,
+    filter: 'all'
+  };
+  $('examName').textContent = exam.title;
+  $('calc').classList.add('hidden');
+  $('calcExpr').value = '';
+  renderPalette();
+  renderQuestion();
+  show('examScreen');
+  startTimer();
+}
+
+function retake(){
+  startExam(state.examIndex);
+}
+
+/* ---------- TIMER ---------- */
+function startTimer(){
+  clearInterval(state.timerId);
+  updateTimerDisplay();
+  state.timerId = setInterval(() => {
+    state.timeLeft--;
+    state.elapsed++;
+    updateTimerDisplay();
+    if(state.timeLeft <= 0){
+      clearInterval(state.timerId);
+      submitExam(true);
+    }
+  }, 1000);
+}
+
+function updateTimerDisplay(){
+  const t = Math.max(0, state.timeLeft);
+  const m = Math.floor(t / 60);
+  const s = t % 60;
+  const el = $('timer');
+  el.textContent = m + ':' + String(s).padStart(2,'0');
+  el.className = 'timer';
+  if(t <= 300) el.classList.add('danger');
+  else if(t <= 900) el.classList.add('warn');
+}
+
+/* ---------- RENDER QUESTION ---------- */
+function renderQuestion(){
+  const exam = EXAMS[state.examIndex];
+  const q = exam.questions[state.current];
+  const n = state.current;
+
+  $('qNum').textContent = n + 1;
+  $('qPos').textContent = 'Question ' + (n+1) + ' of ' + exam.questions.length;
+  $('qText').innerHTML = q.q;
+
+  /* part banner + calculator lock */
+  const banner = $('partBanner');
+  const calcBtn = $('calcBtn');
+  if(n < 5){
+    banner.textContent = '⛔ Part 1 — Calculator NOT allowed (မေးခွန်း 1–5)';
+    banner.className = 'part-banner nocalc';
+    calcBtn.disabled = true;
+    calcBtn.textContent = '🔒 Calculator (Part 2 only)';
+    $('calc').classList.add('hidden');
+  }else{
+    banner.textContent = '✅ Part 2 — Calculator allowed (မေးခွန်း 6–46)';
+    banner.className = 'part-banner calc';
+    calcBtn.disabled = false;
+    calcBtn.textContent = '🧮 Calculator';
+  }
+
+  /* answer area */
+  const area = $('answerArea');
+  area.innerHTML = '';
+
+  if(q.type === 'mc'){
+    const wrap = document.createElement('div');
+    wrap.className = 'choices';
+    const letters = ['A','B','C','D','E'];
+    q.c.forEach((choice, i) => {
+      const b = document.createElement('button');
+      b.className = 'choice' + (state.answers[n] === i ? ' selected' : '');
+      b.innerHTML = '<span class="letter">' + letters[i] + '</span><span>' + choice + '</span>';
+      b.onclick = () => {
+        state.answers[n] = i;
+        wrap.querySelectorAll('.choice').forEach((el,j)=>el.classList.toggle('selected', j===i));
+        updatePalette();
+      };
+      wrap.appendChild(b);
+    });
+    area.appendChild(wrap);
+  }else{
+    const inp = document.createElement('input');
+    inp.type = 'text';
+    inp.className = 'num-input';
+    inp.placeholder = 'Enter your answer';
+    inp.id = 'numInput';
+    inp.value = state.answers[n] !== null ? state.answers[n] : '';
+    inp.oninput = () => {
+      state.answers[n] = inp.value.trim() === '' ? null : inp.value;
+      updatePalette();
+    };
+    area.appendChild(inp);
+
+    const hint = document.createElement('div');
+    hint.className = 'hint';
+    hint.textContent = 'ဂဏန်းသက်သက် ရိုက်ထည့်ပါ (ဥပမာ — 12.5) ။ ဒသမကိန်း ရှိလျှင် ဒသမအမှတ်ဖြင့် ရေးပါ ။';
+    area.appendChild(hint);
+  }
+
+  /* nav buttons */
+  $('prevBtn').disabled = (n === 0);
+  $('prevBtn').style.opacity = (n === 0) ? .45 : 1;
+  $('nextBtn').textContent = (n === exam.questions.length - 1) ? 'Finish & Review →' : 'Next →';
+  const fb = $('flagBtn');
+  fb.classList.toggle('active', state.flags[n]);
+  fb.textContent = state.flags[n] ? '🚩 Flagged' : '🚩 Flag';
+
+  updatePalette();
+}
+
+/* ---------- NAVIGATION ---------- */
+function nextQ(){
+  const total = EXAMS[state.examIndex].questions.length;
+  if(state.current < total - 1){
+    state.current++;
+    renderQuestion();
+  }else{
+    askSubmit();
+  }
+}
+function prevQ(){
+  if(state.current > 0){ state.current--; renderQuestion(); }
+}
+function toggleFlag(){
+  state.flags[state.current] = !state.flags[state.current];
+  renderQuestion();
+}
+
+/* ---------- PALETTE ---------- */
+function renderPalette(){
+  const exam = EXAMS[state.examIndex];
+  const grid = $('palGrid');
+  grid.innerHTML = '';
+  exam.questions.forEach((q, i) => {
+    const b = document.createElement('button');
+    b.className = 'pal-btn';
+    b.textContent = i + 1;
+    b.onclick = () => { state.current = i; renderQuestion(); };
+    grid.appendChild(b);
+  });
+  updatePalette();
+}
+
+function updatePalette(){
+  const btns = document.querySelectorAll('.pal-btn');
+  btns.forEach((b, i) => {
+    b.className = 'pal-btn';
+    const a = state.answers[i];
+    if(a !== null && a !== undefined && a !== '') b.classList.add('answered');
+    if(state.flags[i]) b.classList.add('flagged');
+    if(i === state.current) b.classList.add('current');
+  });
+}
+
+/* ---------- ANSWER CHECKING ---------- */
+function parseNum(s){
+  if(s === null || s === undefined) return null;
+  s = String(s).trim().replace(/[,$\s%]/g,'');
+  if(s === '') return null;
+  if(/^-?\d+(\.\d+)?\/-?\d+(\.\d+)?$/.test(s)){
+    const parts = s.split('/');
+    return parseFloat(parts[0]) / parseFloat(parts[1]);
+  }
+  const v = parseFloat(s);
+  return isNaN(v) ? null : v;
+}
+
+function isCorrect(q, ans){
+  if(ans === null || ans === undefined || ans === '') return false;
+  if(q.type === 'mc') return ans === q.a;
+  const v = parseNum(ans);
+  if(v === null) return false;
+  const tol = q.tol || 0.01;
+  return Math.abs(v - q.a) <= tol;
+}
+
+/* ---------- SUBMIT ---------- */
+function askSubmit(){
+  const unanswered = state.answers.filter(a => a === null || a === '').length;
+  let msg = 'စာမေးပွဲကို Submit တင်မှာလား?';
+  if(unanswered > 0) msg += '\n\nမဖြေရသေးသော မေးခွန်း ' + unanswered + ' ပုဒ် ရှိပါသည် ။';
+  if(confirm(msg)) submitExam(false);
+}
+
+function submitExam(auto){
+  if(state.submitted) return;
+  state.submitted = true;
+  clearInterval(state.timerId);
+
+  const exam = EXAMS[state.examIndex];
+  let correct = 0, wrong = 0, blank = 0;
+
+  exam.questions.forEach((q, i) => {
+    const a = state.answers[i];
+    if(a === null || a === undefined || a === ''){ blank++; }
+    else if(isCorrect(q, a)){ correct++; }
+    else { wrong++; }
+  });
+
+  renderResults(correct, wrong, blank);
+  show('resultScreen');
+}
+
+/* ---------- RESULTS ---------- */
+function renderResults(correct, wrong, blank){
+  const exam = EXAMS[state.examIndex];
+  const total = exam.questions.length;
+  const pct = Math.round(correct / total * 100);
+  const scaled = Math.round(100 + (correct / total) * 100);
+  const used = TOTAL_TIME - state.timeLeft;
+
+  $('scoreBig').textContent = correct;
+  $('scoreSmall').textContent = '/ ' + total;
+  $('stCorrect').textContent = correct;
+  $('stWrong').textContent = wrong;
+  $('stBlank').textContent = blank;
+  $('stPct').textContent = pct + '%';
+  $('stScaled').textContent = scaled;
+  const mm = Math.floor(used/60), ss = used%60;
+  $('stTime').textContent = mm + ':' + String(ss).padStart(2,'0');
+
+  let title, msg;
+  if(scaled >= 175){
+    title = '🏆 College Ready + Credit Level';
+    msg = 'အလွန်ကောင်းသော ရမှတ်ဖြစ်သည် ။ ဤအဆင့်တွင် တက္ကသိုလ် credit အချို့ ရနိုင်သည် ။';
+  }else if(scaled >= 165){
+    title = '🌟 College Ready + Credit';
+    msg = 'အလွန်ကောင်းပါသည် ။ ကောလိပ်အဆင့် သင်္ချာကို ကိုင်တွယ်နိုင်ပြီဖြစ်သည် ။';
+  }else if(scaled >= 145){
+    title = '✅ Passing — College Ready';
+    msg = 'အောင်မြင်ပါသည်! GED သင်္ချာအတွက် လိုအပ်သော အောင်မှတ် (145) ကို ကျော်ပါပြီ ။';
+  }else{
+    title = '📘 Not Yet Passing';
+    msg = 'အောင်မှတ် 145 သို့ မရောက်သေးပါ ။ အောက်တွင် မှားသောအပုဒ်များနှင့် ရှင်းလင်းချက်များကို ပြန်လေ့လာပါ ။';
+  }
+  $('scoreTitle').textContent = title;
+  $('scoreMsg').textContent = msg;
+
+  state.filter = 'all';
+  document.querySelectorAll('.filter-row button').forEach(b => {
+    b.classList.toggle('active', b.dataset.filter === 'all');
+  });
+  renderReview();
+}
+
+function setFilter(f, btn){
+  state.filter = f;
+  document.querySelectorAll('.filter-row button').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderReview();
+}
+
+function renderReview(){
+  const exam = EXAMS[state.examIndex];
+  const list = $('reviewList');
+  list.innerHTML = '';
+  const letters = ['A','B','C','D','E'];
+
+  exam.questions.forEach((q, i) => {
+    const ans = state.answers[i];
+    const answered = !(ans === null || ans === undefined || ans === '');
+    const ok = isCorrect(q, ans);
+
+    if(state.filter === 'wrong' && ok) return;
+    if(state.filter === 'correct' && !ok) return;
+
+    const div = document.createElement('div');
+    div.className = 'review-item ' + (ok ? 'correct' : (answered ? 'wrong' : 'blank'));
+
+    let userTxt, correctTxt;
+    if(q.type === 'mc'){
+      userTxt = answered ? (letters[ans] + ') ' + q.c[ans]) : '— မဖြေခဲ့ပါ —';
+      correctTxt = letters[q.a] + ') ' + q.c[q.a];
+    }else{
+      userTxt = answered ? ans : '— မဖြေခဲ့ပါ —';
+      correctTxt = String(q.a);
+    }
+
+    div.innerHTML = `
+      <div class="rev-head">
+        <div class="rev-num">Question ${i+1} <span style="color:#94a3b8;font-weight:500">· Part ${i<5?1:2}</span></div>
+        <span class="tag ${ok?'ok':(answered?'no':'na')}">${ok?'✓ မှန်သည်':(answered?'✗ မှားသည်':'— မဖြေ')}</span>
+      </div>
+      <div class="rev-q">${q.q}</div>
+      <div class="rev-line"><b>သင့်အဖြေ:</b> ${userTxt}</div>
+      <div class="rev-line"><b>အဖြေမှန်:</b> <span style="color:#16a34a;font-weight:700">${correctTxt}</span></div>
+      <div class="rev-expl"><b>💡 ရှင်းလင်းချက်:</b> ${q.ex}</div>
+    `;
+    list.appendChild(div);
+  });
+
+  if(list.children.length === 0){
+    list.innerHTML = '<div style="text-align:center;padding:40px;color:#64748b;font-size:15px">ဤအမျိုးအစားတွင် မေးခွန်း မရှိပါ ။</div>';
+  }
+}
+
+/* =========================================================
+   CALCULATOR
+   ========================================================= */
+let calcExpr = '';
+const calcDisplay = () => $('calcDisplay');
+
+function toggleCalc(){
+  const c = $('calc');
+  if(c.classList.contains('hidden')){
+    if(state.current < 5){
+      alert('Part 1 (မေးခွန်း 1–5) တွင် ဂဏန်းပေါင်းစက် မသုံးရပါ ။ Part 2 ရောက်မှ သုံးနိုင်ပါမည် ။');
+      return;
+    }
+    c.classList.remove('hidden');
+  }else{
+    c.classList.add('hidden');
+  }
+}
+
+function calcPress(k){
+  if(k === 'C'){ calcExpr = ''; }
+  else if(k === 'DEL'){ calcExpr = calcExpr.slice(0,-1); }
+  else if(k === '='){
+    const r = calcEval(calcExpr);
+    calcExpr = (r === 'Error') ? '' : String(r);
+  }
+  else if(k === '√'){
+    const r = calcEval(calcExpr);
+    if(r !== 'Error' && r !== ''){
+      const v = Math.sqrt(parseFloat(r));
+      calcExpr = isNaN(v) ? '' : String(Math.round(v*1e10)/1e10);
+    }
+  }
+  else { calcExpr += k; }
+
+  calcDisplay().textContent = calcExpr === '' ? '0' : calcExpr;
+}
+
+function calcEval(expr){
+  if(!expr) return '';
+  let e = expr.replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-');
+  if(!/^[0-9+\-*/().\s]+$/.test(e)) return 'Error';
+  try{
+    const r = Function('"use strict";return (' + e + ')')();
+    if(typeof r !== 'number' || !isFinite(r)) return 'Error';
+    return Math.round(r * 1e10) / 1e10;
+  }catch(err){ return 'Error'; }
+}
+
+/* =========================================================
+   FORMULA MODAL
+   ========================================================= */
+function openFormulas(){ $('formulaModal').classList.remove('hidden'); }
+function closeFormulas(){ $('formulaModal').classList.add('hidden'); }
+
+/* keyboard shortcuts */
+document.addEventListener('keydown', e => {
+  if($('examScreen').classList.contains('hidden')) return;
+  if(e.target.tagName === 'INPUT') return;
+  if(e.key === 'ArrowRight') nextQ();
+  if(e.key === 'ArrowLeft') prevQ();
+});
+
+/* prevent accidental page leave during exam */
+window.addEventListener('beforeunload', e => {
+  if(!$('examScreen').classList.contains('hidden') && !state.submitted){
+    e.preventDefault();
+    e.returnValue = '';
+  }
+});
+</script>
+</body>
+</html>
