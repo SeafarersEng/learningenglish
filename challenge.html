@@ -143,7 +143,6 @@ body::after{width:450px;height:450px;background:#0891b2;bottom:-200px;right:-150
 .sample-answer-btn{background:rgba(34,197,94,.15);border:1px solid rgba(34,197,94,.4);color:#bbf7d0;padding:9px 14px;border-radius:100px;font-size:11.5px;font-weight:700;cursor:pointer;font-family:inherit;margin-top:9px;transition:.15s;min-height:38px;display:inline-flex;align-items:center;gap:5px}
 .sample-answer{background:rgba(34,197,94,.1);border-left:3px solid var(--green);border-radius:7px;padding:11px 12px;margin-top:9px;font-size:12px;color:#d1fae5;line-height:1.75;animation:fadeUp .25s}
 .sample-answer.hidden{display:none}
-.speaking-cat-tag{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(120deg,rgba(56,189,248,.2),rgba(6,182,212,.15));border:1px solid rgba(56,189,248,.4);color:#7dd3fc;padding:5px 13px;border-radius:100px;font-size:11px;font-weight:800;margin-bottom:12px}
 .speaking-hint{background:rgba(245,158,11,.1);border-left:3px solid var(--gold);border-radius:8px;padding:11px 12px;font-size:11.5px;color:var(--gold-l);line-height:1.8;margin-bottom:13px}
 .speaking-q-card{background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:var(--radius);padding:14px;margin-bottom:12px;position:relative;animation:fadeUp .3s both}
 .speaking-q-card .sq-num{position:absolute;top:11px;right:11px;background:linear-gradient(120deg,var(--blue),var(--cyan));color:#fff;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:900}
@@ -155,6 +154,7 @@ body::after{width:450px;height:450px;background:#0891b2;bottom:-200px;right:-150
 .sq-textarea:focus{outline:none;border-color:var(--sky);background:rgba(56,189,248,.05)}
 .sq-actions{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px}
 .sq-btn{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);color:#fff;padding:10px 8px;border-radius:9px;font-size:11px;font-weight:700;cursor:pointer;font-family:inherit;transition:.15s;min-height:42px;display:inline-flex;align-items:center;justify-content:center;gap:4px;line-height:1.2;text-align:center}
+.sq-btn:active{transform:scale(.96)}
 .sq-btn.record{background:linear-gradient(135deg,var(--red),#dc2626);border:none;color:#fff;grid-column:1/-1}
 .sq-btn.show{background:linear-gradient(135deg,var(--purple),#5e35b1);border:none;color:#fff;grid-column:1/-1}
 .sq-sample{background:linear-gradient(135deg,rgba(34,197,94,.1),rgba(6,182,212,.05));border-left:3px solid var(--green);border-radius:10px;padding:13px;margin-top:10px;font-size:12.5px;line-height:1.75;animation:fadeUp .25s}
@@ -200,6 +200,9 @@ body::after{width:450px;height:450px;background:#0891b2;bottom:-200px;right:-150
 .mock-q-item .options{gap:4px}
 .mock-q-item .opt-btn{padding:9px 11px;font-size:12px;min-height:42px}
 .mock-q-item .tf-btn{padding:9px 11px;font-size:12px;min-height:42px}
+.mock-textarea{width:100%;padding:11px 12px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.15);border-radius:9px;color:#fff;font-family:inherit;font-size:12.5px;min-height:75px;resize:vertical;line-height:1.65}
+.mock-textarea::placeholder{color:#5a6889}
+.mock-textarea:focus{outline:none;border-color:var(--sky);background:rgba(56,189,248,.05)}
 .mock-submit-btn{background:linear-gradient(135deg,var(--green),#16a34a);color:#fff;border:none;padding:14px 20px;border-radius:100px;font-size:14px;font-weight:800;cursor:pointer;margin-top:10px;font-family:inherit;width:100%;transition:.2s;display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;box-shadow:0 10px 24px -10px rgba(34,197,94,.8)}
 .mock-submit-btn:active{transform:scale(.97)}
 .result-box{background:linear-gradient(160deg,rgba(56,189,248,.1),rgba(245,158,11,.05));border:1px solid rgba(56,189,248,.3);border-radius:11px;padding:20px 15px;text-align:center;margin-top:13px;animation:fadeUp .4s}
@@ -236,7 +239,7 @@ body::after{width:450px;height:450px;background:#0891b2;bottom:-200px;right:-150
     <div class="header">
       <div class="ch-badge"><span class="dot"></span> MEPT 30-Day Challenge</div>
       <h1>နေ့စဉ် <span class="grad">30 ရက်</span> လေ့ကျင့်ခန်း</h1>
-      <p>Grammar · Reading · Writing · Speaking · Picture · Mock Test</p>
+      <p>Grammar · Reading · Writing · Speaking (8/day) · Picture · Mock Test</p>
     </div>
     <div class="progress-panel">
       <div class="pp-top">
@@ -314,39 +317,39 @@ const PICTURES = [
 
 /* ===== PICTURE DESCRIPTIONS (30) ===== */
 const PICTURE_DESC = [
-"On the ship's deck, a crew member is using a red fire extinguisher to put out a small fire. The PASS technique is being applied: pulling the pin, aiming at the base, squeezing the handle, and sweeping side to side. Fire extinguishers are essential safety equipment found in multiple locations on every vessel.",
-"Someone has fallen from the ship into the sea. A crew member is shouting 'Man overboard!' and throwing a lifebuoy into the water. The bridge team is marking the position on the GPS and reducing speed. A rescue boat is being prepared for launch. Speed is critical because survival time in cold water is very short.",
-"The abandon ship order has been given. Crew members are moving to their muster stations wearing life jackets. The ship's whistle is sounding seven short blasts and one long blast. Lifeboats are being prepared for launch. The captain will be the last person to leave the vessel.",
-"A restricted area on the ship is marked with yellow lines and warning signs. Only authorized personnel are allowed to enter. Crew members must obtain permission from the officer on watch and wear proper safety equipment such as helmets and safety shoes. These areas include the engine room and high-voltage spaces.",
-"An oil spill has occurred in the water near the ship. Crew members are using oil absorbent materials to contain and clean up the spill. The oil record book is being updated, and the master is being informed so authorities can be notified. MARPOL regulations govern oil discharge at sea.",
-"A sign on the ship clearly states the no-alcohol policy. Crew members are being reminded that alcohol impairs judgment and reaction time. Random breath tests may be conducted. Being fit for duty at all times is essential for the safety of the ship and everyone on board.",
-"The ship is sailing through heavy weather with rough seas and strong winds. Loose items on deck have been secured. Watertight doors are closed. The bridge team is monitoring weather forecasts and planning the safest route. Crew are using handrails and extra caution when moving around the ship.",
-"Garbage is being separated into different categories: food waste, plastics, paper, and hazardous materials. The garbage is stored in designated containers. Plastic is never thrown overboard. A garbage management plan and record book are maintained on board to comply with MARPOL Annex V.",
-"Personal Protective Equipment (PPE) is displayed: safety helmets, safety shoes, gloves, goggles, and safety harnesses. Each item protects against different hazards. A crew member is putting on the correct PPE for a specific task. Damaged PPE must be replaced immediately.",
-"An oil leak has been discovered in the engine room. A crew member is reporting it to the duty engineer. The source is being identified. Oil absorbent materials are being used to contain the spill. Warning signs are being placed around the area to prevent slipping. The oil record book is being updated.",
-"An explosion has occurred or is being prevented. Flammable gases, fuel leaks, or electrical faults are common causes. Gas detectors are operating in high-risk areas. Smoking is strictly forbidden. Hot work requires a permit and a fire watch. Crew must know escape routes and fire extinguisher locations.",
-"People are enjoying a sunny day at the beach. Some are swimming in the sea, others are building sandcastles or playing with a beach ball. Families are having picnics. Everyone is wearing sunscreen to protect against sunburn. The atmosphere is relaxed and joyful.",
-"A person is walking in a beautiful park with tall trees and colorful flowers. Other people are exercising, walking their dogs, or relaxing on benches. The morning air is fresh and clean. Walking is a great way to stay healthy, reduce stress, and clear the mind.",
-"A birthday party is being celebrated at a restaurant. Colorful balloons and flowers decorate the venue. A big cake with candles is on the table. Friends and family are singing 'Happy Birthday' and clapping. There is food, music, and dancing. The atmosphere is joyful and warm.",
-"Basic first aid is being given to an injured crew member. The scene has been checked for safety. The person's responsiveness and breathing are being assessed. Bleeding is being controlled with pressure. A bandage is being applied. The injury will be reported and recorded in the logbook.",
-"A travel package holiday is being advertised or planned. It includes flights, hotel, and sometimes meals and tours. Travelers are comparing different packages. Travel insurance is recommended. Packages can be flexible or fixed. A good package allows travelers to relax and enjoy their trip.",
-"A person is shopping online using a smartphone or computer. They are comparing prices and reading reviews. Payment is being made with a credit card or e-wallet. Products will be delivered to their home. Online shopping is convenient but requires care and trusted websites.",
-"People are waiting at a busy bus station. Some are sitting on benches, others are standing. There are shops selling food and drinks. A family with children is waiting for a bus. The bus is delayed due to traffic. People are reading, listening to music, or chatting while waiting.",
-"A lifejacket is shown with its straps and fastenings. A crew member is demonstrating how to wear it correctly. The lifejacket must be fastened securely and adjusted for a comfortable fit. Regular checks ensure it is not damaged. Lifejackets are essential personal flotation devices.",
-"A patient is visiting a doctor. The nurse has checked temperature and blood pressure. The doctor is asking about symptoms and examining the patient. Medicine is being prescribed. The doctor is giving advice about rest, water, and sleep. Regular check-ups are important for good health.",
-"A group of friends is playing football in a local park. Two teams are competing in a friendly but competitive match. Everyone is trying their best and having fun. After the game, they will go for a cold drink together. Football keeps them fit and builds strong friendships.",
-"People are using social media on their phones and computers. They are scrolling through feeds, posting photos, and chatting with friends. Social media connects people but can also affect sleep and mental health. Experts suggest setting limits and taking regular breaks from screens.",
-"Crew members are preparing to enter an enclosed space such as a cargo hold or ballast tank. The atmosphere has been tested for oxygen and harmful gases. Ventilation is running. A responsible person is standing by at the entrance. Safety harnesses and gas detectors are being worn. Rescue equipment is ready outside.",
-"A family or group of friends is dining at a nice restaurant. The restaurant is warm and cozy with soft lighting. They have ordered pasta, pizza, and salad. The waiter is friendly and helpful. The food looks and smells delicious. Everyone is enjoying the meal together.",
-"Passengers are at an airport departure area. They have checked in and received boarding passes. They have gone through security screening. They are waiting in the departure lounge for their flight to be announced. Duty-free shops and restaurants are available. Arriving early is important to avoid missing flights.",
-"A person is sitting in a small coffee shop. The atmosphere is warm and welcoming. They have ordered a cappuccino and banana bread. Soft jazz music is playing. They are reading the news or chatting with a friend. The coffee shop is a relaxing break from a busy day.",
-"A train is at a busy station. Passengers are boarding with their luggage. The train is clean and comfortable. A passenger has a window seat and is enjoying the countryside views. The journey is long but relaxing. Trains are a pleasant way to travel and see the country.",
-"A crew member has slipped on a wet deck. Warning signs are being placed to prevent further accidents. The spill is being cleaned up immediately. Non-slip safety shoes are being worn. Handrails are used on stairs. Good lighting and housekeeping help prevent slip and fall accidents on ships.",
-"Crew members are gathered for a ship meeting. The captain or chief officer is assigning duties and explaining the plan. Crew members are raising issues and suggestions. Good communication and teamwork are essential. Safety drills and training sessions are also part of team building.",
-"People are celebrating at a festival. The streets are decorated with colorful lights and flags. There are food stalls, musicians playing traditional music, and people dancing. Children are enjoying games and rides. Fireworks will light up the sky on the final night. The atmosphere is joyful and full of community spirit."
+"On the ship's deck, a crew member is using a red fire extinguisher to put out a small fire. The PASS technique is being applied: pulling the pin, aiming at the base, squeezing the handle, and sweeping side to side.",
+"Someone has fallen from the ship into the sea. A crew member is shouting 'Man overboard!' and throwing a lifebuoy into the water. The bridge team is marking the position on the GPS and reducing speed.",
+"The abandon ship order has been given. Crew members are moving to their muster stations wearing life jackets. The ship's whistle is sounding seven short blasts and one long blast. Lifeboats are being prepared for launch.",
+"A restricted area on the ship is marked with yellow lines and warning signs. Only authorized personnel are allowed to enter. Crew members must obtain permission from the officer on watch and wear proper safety equipment.",
+"An oil spill has occurred in the water near the ship. Crew members are using oil absorbent materials to contain and clean up the spill. The oil record book is being updated and the master is being informed.",
+"A sign on the ship clearly states the no-alcohol policy. Crew members are being reminded that alcohol impairs judgment and reaction time. Being fit for duty at all times is essential for safety.",
+"The ship is sailing through heavy weather with rough seas and strong winds. Loose items on deck have been secured. Watertight doors are closed. The bridge team is monitoring weather forecasts.",
+"Garbage is being separated into different categories: food waste, plastics, paper, and hazardous materials. The garbage is stored in designated containers. Plastic is never thrown overboard.",
+"Personal Protective Equipment (PPE) is displayed: safety helmets, safety shoes, gloves, goggles, and safety harnesses. A crew member is putting on the correct PPE for a specific task. Damaged PPE must be replaced immediately.",
+"An oil leak has been discovered in the engine room. A crew member is reporting it to the duty engineer. Oil absorbent materials are being used to contain the spill. Warning signs are being placed around the area.",
+"An explosion has occurred or is being prevented. Flammable gases, fuel leaks, or electrical faults are common causes. Gas detectors are operating in high-risk areas. Smoking is strictly forbidden.",
+"People are enjoying a sunny day at the beach. Some are swimming in the sea, others are building sandcastles or playing with a beach ball. Families are having picnics. Everyone is wearing sunscreen.",
+"A person is walking in a beautiful park with tall trees and colorful flowers. Other people are exercising, walking their dogs, or relaxing on benches. The morning air is fresh and clean.",
+"A birthday party is being celebrated at a restaurant. Colorful balloons and flowers decorate the venue. A big cake with candles is on the table. Friends and family are singing and clapping.",
+"Basic first aid is being given to an injured crew member. The scene has been checked for safety. The person's responsiveness and breathing are being assessed. Bleeding is being controlled with pressure.",
+"A travel package holiday is being planned. It includes flights, hotel, and sometimes meals and tours. Travelers are comparing different packages. Travel insurance is recommended.",
+"A person is shopping online using a smartphone. They are comparing prices and reading reviews. Payment is being made with a credit card or e-wallet. Products will be delivered to their home.",
+"People are waiting at a busy bus station. Some are sitting on benches, others are standing. There are shops selling food and drinks. A family with children is waiting for a bus.",
+"A lifejacket is shown with its straps and fastenings. A crew member is demonstrating how to wear it correctly. The lifejacket must be fastened securely and adjusted for a comfortable fit.",
+"A patient is visiting a doctor. The nurse has checked temperature and blood pressure. The doctor is asking about symptoms and examining the patient. Medicine is being prescribed.",
+"A group of friends is playing football in a local park. Two teams are competing in a friendly but competitive match. After the game, they will go for a cold drink together.",
+"People are using social media on their phones. They are scrolling through feeds, posting photos, and chatting with friends. Social media connects people but can also affect sleep and mental health.",
+"Crew members are preparing to enter an enclosed space such as a cargo hold or ballast tank. The atmosphere has been tested. Ventilation is running. A responsible person is standing by at the entrance.",
+"A family is dining at a nice restaurant. The restaurant is warm and cozy with soft lighting. They have ordered pasta, pizza, and salad. The waiter is friendly and helpful.",
+"Passengers are at an airport departure area. They have checked in and received boarding passes. They have gone through security screening. They are waiting in the departure lounge.",
+"A person is sitting in a small coffee shop. The atmosphere is warm and welcoming. They have ordered a cappuccino and banana bread. Soft jazz music is playing.",
+"A train is at a busy station. Passengers are boarding with their luggage. The train is clean and comfortable. A passenger has a window seat and is enjoying the countryside views.",
+"A crew member has slipped on a wet deck. Warning signs are being placed to prevent further accidents. The spill is being cleaned up immediately. Non-slip safety shoes are being worn.",
+"Crew members are gathered for a ship meeting. The captain is assigning duties and explaining the plan. Crew members are raising issues and suggestions. Good communication and teamwork are essential.",
+"People are celebrating at a festival. The streets are decorated with colorful lights and flags. There are food stalls, musicians playing traditional music, and people dancing. Fireworks will light up the sky."
 ];
 
-/* ===== GRAMMAR BANK (30 topics) ===== */
+/* ===== GRAMMAR BANK (30) ===== */
 const GB = {
 "Present Simple":{bn:"🔑 <b>ပုံသေနည်း:</b> I/You/We/They + V | He/She/It + V-s/es | Do/Does + S + V? | S + do/does + not + V",
 exs:[["The vessel <span class='hl'>sails</span> every Monday.","သင်္ဘောသည် တနင်္လာနေ့တိုင်း ထွက်ခွာသည်။"],["Crew <span class='hl'>attend</span> drills weekly.","သင်္ဘောသားများ အပတ်စဉ် လေ့ကျင့်ခန်း တက်ရောက်ကြသည်။"],["The captain <span class='hl'>does not allow</span> alcohol.","ကပ္ပတိန်သည် အရက်ခွင့်မပြုပါ။"]],
@@ -372,7 +375,7 @@ qs:[["I saw ______ dolphin near the ship.",["a","an","the","no article"],0,"Firs
 "Prepositions: in/on/at":{bn:"🔑 <b>ပုံသေနည်း:</b> in = enclosed space / months / years | on = surface / days / dates | at = specific point / time",
 exs:[["The crew is <span class='hl'>in</span> the engine room.","သင်္ဘောသားများ အင်ဂျင်ခန်းထဲတွင် ရှိကြသည်။"],["We have drills <span class='hl'>on</span> Monday.","တနင်္လာနေ့တွင် လေ့ကျင့်ခန်း ရှိသည်။"],["The meeting starts <span class='hl'>at</span> 8 a.m.","အစည်းအဝေး မနက် ၈ နာရီတွင် စသည်။"]],
 qs:[["The crew is ______ the engine room.",["in","on","at","of"],0,"Enclosed space → in"],["We have drills ______ Monday.",["in","on","at","of"],1,"Day → on"],["The meeting starts ______ 8 a.m.",["in","on","at","of"],2,"Specific time → at"],["The ship arrived ______ December.",["in","on","at","of"],0,"Month → in"],["The report is ______ the desk.",["in","on","at","of"],1,"Surface → on"],["I will see you ______ the bridge.",["in","on","at","of"],1,"Location surface → on"],["She was born ______ 1995.",["in","on","at","of"],0,"Year → in"]]},
-"Subject-Verb Agreement":{bn:"🔑 <b>စည်းမျဉ်း:</b> Singular subject → singular verb | Plural subject → plural verb | 'Each/Every/Everyone' → singular | Collective nouns → depends",
+"Subject-Verb Agreement":{bn:"🔑 <b>စည်းမျဉ်း:</b> Singular subject → singular verb | Plural subject → plural verb | 'Each/Every/Everyone' → singular",
 exs:[["The captain <span class='hl'>is</span> on the bridge.","ကပ္ပတိန်သည် တံတားပေါ်တွင် ရှိသည်။"],["All crew members <span class='hl'>are</span> present.","သင်္ဘောသားအားလုံး ရှိကြသည်။"],["Everyone <span class='hl'>has</span> a life jacket.","လူတိုင်း life jacket တစ်ခု ရှိသည်။"]],
 qs:[["The captain ______ on the bridge.",["are","is","were","have"],1,"Singular → is"],["All crew members ______ present.",["is","are","was","has"],1,"Plural → are"],["Everyone ______ a life jacket.",["have","has","are","were"],1,"Everyone → singular has"],["Each officer ______ responsible for safety.",["are","is","were","have"],1,"Each → singular is"],["The engine and the pump ______ working.",["is","are","was","has"],1,"Compound → are"],["Neither the captain nor the crew ______ ready.",["is","are","was","has"],1,"Proximity to crew → are"],["The news ______ good today.",["are","is","were","have"],1,"'News' singular → is"]]},
 "Modal: can/could/must":{bn:"🔑 <b>အသုံးပြုပုံ:</b> can = ability/possibility | could = past ability / polite | must = strong obligation",
@@ -387,7 +390,7 @@ qs:[["This ship is ______ than that one.",["large","larger","largest","more larg
 "Superlatives":{bn:"🔑 <b>ပုံသေနည်း:</b> the + short adj + est | the + most + long adj",
 exs:[["Safety is <span class='hl'>the most important</span> rule.","ဘေးကင်းရေးသည် အရေးအကြီးဆုံး စည်းမျဉ်းဖြစ်သည်။"],["This is <span class='hl'>the largest</span> ship in the fleet.","ဤသည် သင်္ဘောအုပ်စုတွင် အကြီးဆုံးဖြစ်သည်။"],["He is <span class='hl'>the best</span> sailor here.","သူသည် ဤနေရာတွင် အကောင်းဆုံး သင်္ဘောသားဖြစ်သည်။"]],
 qs:[["Safety is ______ important rule.",["more","the most","most","the more"],1,"Long adj superlative → the most"],["This is ______ ship in the fleet.",["large","larger","the largest","largest"],2,"Short superlative → the largest"],["He is ______ sailor here.",["good","better","the best","best"],2,"Irregular → the best"],["It was ______ storm of the year.",["bad","worse","the worst","worst"],2,"Irregular → the worst"],["She is ______ officer in our team.",["more experienced","most experienced","the most experienced","experiencest"],2,"Long superlative → the most"],["This is ______ route to the port.",["short","shorter","the shortest","shortest"],2,"Short → the shortest"],["What is ______ time to sail?",["good","better","the best","best"],2,"Irregular → the best"]]},
-"Countable & Uncountable":{bn:"🔑 <b>စည်းမျဉ်း:</b> Countable = can count (a book, two books) | Uncountable = cannot count (water, rice, information) | Use much/little for uncountable; many/few for countable",
+"Countable & Uncountable":{bn:"🔑 <b>စည်းမျဉ်း:</b> Countable = can count | Uncountable = cannot count | Use much/little for uncountable; many/few for countable",
 exs:[["There is <span class='hl'>much</span> water in the tank.","တိုင်ကီထဲတွင် ရေ အများကြီး ရှိသည်။"],["There are <span class='hl'>many</span> sailors on board.","သင်္ဘောပေါ်တွင် သင်္ဘောသား အများအပြား ရှိသည်။"],["I need <span class='hl'>some</span> information.","ကျွန်ုပ် အချက်အလက်အချို့ လိုသည်။"]],
 qs:[["There is ______ water in the tank.",["many","much","few","a few"],1,"Uncountable → much"],["There are ______ sailors on board.",["much","many","little","a little"],1,"Countable → many"],["I need ______ information about the port.",["an","a","some","many"],2,"Uncountable → some"],["How ______ fuel do we have?",["many","much","few","a few"],1,"Uncountable → much"],["There are ______ lifeboats.",["much","a little","a few","little"],2,"Countable plural → a few"],["We have ______ time before departure.",["many","a few","little","few"],2,"Uncountable → little"],["She gave me ______ advice.",["an","a","some","many"],2,"Uncountable → some"]]},
 "Some/Any/Much/Many":{bn:"🔑 <b>အသုံးပြုပုံ:</b> some = positive sentences | any = negative/questions | much + uncountable | many + countable",
@@ -396,7 +399,7 @@ qs:[["I have ______ good news.",["any","some","many","a"],1,"Positive → some"]
 "Conjunctions":{bn:"🔑 <b>အသုံးပြုပုံ:</b> and = addition | but = contrast | or = choice | because = reason | so = result | although = contrast",
 exs:[["I like tea <span class='hl'>and</span> coffee.","ကျွန်ုပ် လက်ဖက်ရည်နဲ့ ကော်ဖီ ကြိုက်သည်။"],["He is tired <span class='hl'>but</span> happy.","သူ ပင်ပန်းပေမယ့် ပျော်သည်။"],["We stayed inside <span class='hl'>because</span> it was raining.","မိုးရွာနေလို့ ကျွန်ုပ်တို့ အတွင်းမှာ နေခဲ့သည်။"]],
 qs:[["I like tea ______ coffee.",["but","and","or","so"],1,"Addition → and"],["He is tired ______ happy.",["and","but","so","because"],1,"Contrast → but"],["We stayed inside ______ it was raining.",["so","but","because","or"],2,"Reason → because"],["It was raining, ______ we stayed inside.",["but","or","so","because"],2,"Result → so"],["Would you like tea ______ coffee?",["and","but","or","because"],2,"Choice → or"],["______ he was tired, he finished the work.",["So","Although","Because","And"],1,"Contrast → Although"],["I will call you ______ I arrive.",["but","or","when","because"],2,"Time → when"]]},
-"Conditionals":{bn:"🔑 <b>အမျိုးအစားများ:</b> Type 0 = If + present, present (fact) | Type 1 = If + present, will + V (real future) | Type 2 = If + past, would + V (unreal) | Type 3 = If + had + V3, would have + V3 (past unreal)",
+"Conditionals":{bn:"🔑 <b>အမျိုးအစားများ:</b> Type 0 = If + present, present | Type 1 = If + present, will + V | Type 2 = If + past, would + V | Type 3 = If + had + V3, would have + V3",
 exs:[["If it <span class='hl'>rains</span>, we <span class='hl'>stay</span> inside.","မိုးရွာရင် ကျွန်ုပ်တို့ အတွင်းမှာ နေသည်။"],["If I <span class='hl'>had</span> time, I <span class='hl'>would</span> study.","အချိန်ရှိရင် ကျွန်ုပ် လေ့လာမည်။"],["If you <span class='hl'>had worn</span> a helmet, you <span class='hl'>would have been</span> safe.","Helmet ဝတ်ခဲ့ရင် သင်သည် လုံခြုံခဲ့မည်။"]],
 qs:[["If it ______ , we will stay inside.",["rains","will rain","rained","had rained"],0,"Type 1 → present"],["If I ______ time, I would study.",["have","had","will have","having"],1,"Type 2 → past"],["If you had worn a helmet, you ______ safe.",["are","will be","would be","would have been"],3,"Type 3 → would have been"],["If water reaches 100°C, it ______ .",["boils","will boil","boiled","would boil"],0,"Type 0 → boils"],["If I ______ you, I would accept the offer.",["am","was","were","be"],2,"Type 2 → were"],["If the alarm ______ , evacuate immediately.",["rings","will ring","rang","had rung"],0,"Type 1 → present"],["She would have passed if she ______ harder.",["studies","studied","had studied","will study"],2,"Type 3 → had studied"]]},
 "Passive Voice":{bn:"🔑 <b>ပုံသေနည်း:</b> Object + be + V3 (+ by agent) | Tenses: is/was/has been/will be + V3",
@@ -423,7 +426,7 @@ qs:[["I ______ check the ropes.",["check always","always check","check sometimes
 "Adverbs of Manner":{bn:"🔑 <b>ပုံသေနည်း:</b> Adjective + ly = adverb | good → well | fast → fast | careful → carefully",
 exs:[["He speaks English <span class='hl'>fluently</span>.","သူ အင်္ဂလိပ်လို ကျွမ်းကျင်စွာ ပြောသည်။"],["Please work <span class='hl'>carefully</span>.","ဂရုတစိုက် အလုပ်လုပ်ပါ။"],["The ship moved <span class='hl'>slowly</span>.","သင်္ဘော နှေးကွေးစွာ ရွေ့ခဲ့သည်။"]],
 qs:[["He speaks English ______ .",["fluent","fluently","fluentness","fluenting"],1,"Adverb → fluently"],["Please work ______ on deck.",["careful","carefully","care","carefulness"],1,"Adverb → carefully"],["The ship moved ______ .",["slow","slowly","slowness","slower"],1,"Adverb → slowly"],["She did the job ______ .",["good","well","better","best"],1,"Irregular → well"],["The crew responded ______ .",["quick","quickly","quickness","quicker"],1,"Adverb → quickly"],["He runs very ______ .",["fast","fastly","fastness","faster"],0,"Fast = adverb unchanged"],["They sang ______ .",["beautiful","beautifully","beauty","beautify"],1,"Adverb → beautifully"]]},
-"Word Formation":{bn:"🔑 <b>ပုံစံ:</b> Noun → Adjective (care→careful) | Verb → Noun (manage→management) | Adjective → Adverb (quick→quickly) | Prefixes: un-, in-, im-, dis-",
+"Word Formation":{bn:"🔑 <b>ပုံစံ:</b> Noun → Adjective | Verb → Noun | Adjective → Adverb | Prefixes: un-, in-, im-, dis-",
 exs:[["His <span class='hl'>carelessness</span> caused the accident.","သူ၏ ဂရုမစိုက်မှုက မတော်တဆမှု ဖြစ်စေခဲ့သည်။"],["This is a <span class='hl'>dangerous</span> route.","ဤသည် အန္တရာယ်များသော လမ်းကြောင်းဖြစ်သည်။"],["She answered <span class='hl'>politely</span>.","သူမ ယဉ်ကျေးစွာ ဖြေခဲ့သည်။"]],
 qs:[["His ______ caused the accident.",["careless","carelessly","carelessness","care"],2,"Noun form → carelessness"],["This is a ______ route.",["danger","dangerous","dangerously","dangerousness"],1,"Adjective → dangerous"],["She answered ______ .",["polite","politely","politeness","impolite"],1,"Adverb → politely"],["The ______ of the ship is impressive.",["long","longer","length","lengthy"],2,"Noun → length"],["It is ______ to smoke here.",["legal","illegal","illegally","legality"],1,"Negative prefix → illegal"],["He is a ______ engineer.",["skill","skilled","skillful","skillfully"],1,"Adjective → skilled"],["The work was done ______ .",["success","successful","successfully","succeed"],2,"Adverb → successfully"]]},
 "Pronouns":{bn:"🔑 <b>အမျိုးအစားများ:</b> Subject (I/he/she) | Object (me/him/her) | Possessive (my/his/her) | Reflexive (myself/himself)",
@@ -435,7 +438,7 @@ qs:[["______ is my life jacket.",["These","This","Those","Them"],1,"Singular nea
 "Imperatives":{bn:"🔑 <b>ပုံသေနည်း:</b> V1 (base form) for positive | Don't + V1 for negative | 'Please' for politeness",
 exs:[["<span class='hl'>Close</span> the door, please.","တံခါးကို ပိတ်ပါ။"],["<span class='hl'>Don't run</span> on the wet deck.","စိုစွတ်သော ကုန်းပတ်တွင် မပြေးပါနှင့်။"],["<span class='hl'>Wear</span> your helmet at all times.","အချိန်တိုင်း helmet ဝတ်ပါ။"]],
 qs:[["______ the door, please.",["Closes","Closing","Close","Closed"],2,"Imperative → base form"],["______ run on the wet deck.",["Not","Don't","Doesn't","No"],1,"Negative imperative → Don't"],["______ your helmet at all times.",["Wears","Wearing","Wear","Wore"],2,"Imperative → base form"],["______ forget to sign the logbook.",["Not","Don't","Doesn't","No"],1,"Negative → Don't"],["______ careful with the ropes.",["Be","Is","Are","Being"],0,"Be imperative"],["______ the safety instructions first.",["Reads","Reading","Read","Reads"],2,"Imperative → base form"],["______ smoke in the engine room.",["Not","No","Don't","Doesn't"],2,"Negative → Don't"]]},
-"Mixed Review":{bn:"🔑 <b>ပြန်လည်သုံးသပ်ခြင်း:</b> Day 1-29 သင်ခန်းစာများမှ ရောနှောမေးခွန်းများ — tenses, modals, articles, prepositions, conditionals စသည်",
+"Mixed Review":{bn:"🔑 <b>ပြန်လည်သုံးသပ်ခြင်း:</b> Day 1-29 သင်ခန်းစာများမှ ရောနှောမေးခွန်းများ",
 exs:[["I <span class='hl'>have worked</span> here since 2020.","ကျွန်ုပ် ၂၀၂၀ ကတည်းက ဒီမှာ အလုပ်လုပ်ခဲ့သည်။"],["If I <span class='hl'>were</span> you, I would apply.","သင် ဖြစ်ရင် လျှောက်မည်။"],["<span class='hl'>The</span> captain who spoke to us is very experienced.","ကျွန်ုပ်တို့နှင့် စကားပြောခဲ့သော ကပ္ပတိန်သည် အတွေ့အကြုံများသည်။"]],
 qs:[["I ______ here since 2020.",["work","worked","have worked","am working"],2,"Since → present perfect"],["If I ______ you, I would apply.",["am","was","were","be"],2,"Type 2 → were"],["______ captain who spoke to us is experienced.",["A","An","The","No article"],2,"Specific → the"],["The cargo ______ already.",["loads","loaded","has been loaded","loading"],2,"Passive perfect → has been loaded"],["She ______ to Singapore last year.",["goes","went","has gone","is going"],1,"Past time → went"],["You ______ wear a helmet on deck.",["can","must","may","might"],1,"Obligation → must"],["The ship is ______ than that one.",["large","larger","largest","more large"],1,"Comparative → larger"]]}
 };
@@ -518,150 +521,403 @@ const WB = [
 {t:"Paragraph (80-100 words)",p:"Describe the annual festival in your town. What happens and why is it special?",g:["When and how long","Who comes","Decorations and food","Music and activities","Highlight: fireworks","Why it matters"],s:"The annual festival in my town is a wonderful event. It is held every December and lasts for three days. People from nearby villages come to celebrate together. The streets are decorated with colorful lights and flags. There are food stalls selling traditional snacks and drinks. Musicians play traditional music on stage, and people dance together. Children enjoy games and rides. The highlight of the festival is the fireworks display on the final night. It is a time of joy, friendship, and community spirit."}
 ];
 
-/* ===== SPEAKING BANK (30) ===== */
+/* ===== SPEAKING BANK - 30 sets × 3 original = 90 questions ===== */
 const SB = [
 {hint:"Describe safety equipment on ships",qs:[
 {q:"What is a fire extinguisher used for?",en:"A fire extinguisher is used to put out small fires. It contains chemicals that smother or cool the fire.",my:"မီးသတ်ဆေးဘူးကို မီးငယ်များ ငြိမ်းသတ်ရန် အသုံးပြုသည်။",st:"A ___ is used to ___ .",voc:"extinguish, smother, portable, fire"},
 {q:"How do you use a fire extinguisher?",en:"Use the PASS technique: Pull the pin, Aim at the base, Squeeze the handle, Sweep side to side.",my:"PASS နည်းလမ်းကို သုံးပါ: ပင်န်ကိုဆွဲ၊ မီးအောက်ခြေကို ချိန်၊ လက်ကိုင်ကို ညှစ်၊ ဘေးတိုက်လှည့်ပါ။",st:"First ___, then ___, next ___, finally ___ .",voc:"pin, base, squeeze, sweep"},
-{q:"Why are fire extinguishers important on ships?",en:"They are important because fires at sea are very dangerous. Crew must be able to fight small fires quickly before they spread.",my:"ပင်လယ်တွင် မီးဘေးသည် အလွန်အန္တရာယ်ကြီးသောကြောင့် အရေးကြီးသည်။ မီးမပြန့်မီ လျင်မြန်စွာ ငြိမ်းသတ်နိုင်ရမည်။",st:"They are important because ___ .",voc:"dangerous, spread, fight, quickly"}]},
+{q:"Why are fire extinguishers important on ships?",en:"They are important because fires at sea are very dangerous. Crew must be able to fight small fires quickly before they spread.",my:"ပင်လယ်တွင် မီးဘေးသည် အလွန်အန္တရာယ်ကြီးသောကြောင့် အရေးကြီးသည်။",st:"They are important because ___ .",voc:"dangerous, spread, fight, quickly"}]},
 {hint:"Describe emergency procedures at sea",qs:[
-{q:"What is a man overboard situation?",en:"A man overboard situation happens when a person falls from the ship into the sea. It is a critical emergency.",my:"လူတစ်ယောက် သင်္ဘောမှ ပင်လယ်ထဲသို့ ကျဆင်းသောအခါ ဖြစ်ပွားသည်။ အရေးကြီးသော အရေးပေါ်အခြေအနေဖြစ်သည်။",st:"A ___ happens when ___ . It is ___ .",voc:"overboard, fall, critical, emergency"},
+{q:"What is a man overboard situation?",en:"A man overboard situation happens when a person falls from the ship into the sea. It is a critical emergency.",my:"လူတစ်ယောက် သင်္ဘောမှ ပင်လယ်ထဲသို့ ကျဆင်းသောအခါ ဖြစ်ပွားသည်။",st:"A ___ happens when ___ . It is ___ .",voc:"overboard, fall, critical, emergency"},
 {q:"What should the crew do first?",en:"The person who sees the fall should shout 'Man overboard!' and throw a lifebuoy into the water immediately.",my:"ကျဆင်းသည်ကို မြင်သူက 'Man overboard!' ဟု အော်ပြီး lifebuoy ကို ချက်ချင်း ပစ်ချရမည်။",st:"The person who ___ should ___ and ___ .",voc:"shout, lifebuoy, throw, immediately"},
-{q:"Why is speed important in a man overboard situation?",en:"Speed is important because survival time in cold water is very short. The faster the rescue, the better the chance of survival.",my:"အအေးရေထဲတွင် ရှင်သန်နိုင်ချိန် အလွန်တိုသောကြောင့် အမြန်နှုန်းသည် အရေးကြီးသည်။",st:"Speed is important because ___ . The faster ___, the better ___ .",voc:"survival, cold water, rescue, chance"}]},
+{q:"Why is speed important in a man overboard situation?",en:"Speed is important because survival time in cold water is very short. The faster the rescue, the better the chance of survival.",my:"အအေးရေထဲတွင် ရှင်သန်နိုင်ချိန် အလွန်တိုသောကြောင့် အမြန်နှုန်းသည် အရေးကြီးသည်။",st:"Speed is important because ___ .",voc:"survival, cold water, rescue, chance"}]},
 {hint:"Describe abandon ship procedures",qs:[
 {q:"When is the abandon ship order given?",en:"The abandon ship order is given by the captain when the ship can no longer be saved and must be left.",my:"သင်္ဘောကို ကယ်တင်၍မရတော့ဘဲ စွန့်ခွာရမည့်အခါ ကပ္ပတိန်က အမိန့်ပေးသည်။",st:"The ___ order is given by ___ when ___ .",voc:"abandon, order, captain, saved"},
 {q:"What is the abandon ship signal?",en:"The abandon ship signal is seven short blasts followed by one long blast on the ship's whistle.",my:"သင်္ဘောစွန့်ခွားရန် အချက်ပြသံသည် တိုတောင်းသော အသံ ၇ ချက် နှင့် ရှည်သော အသံ ၁ ချက် ဖြစ်သည်။",st:"The signal is ___ short blasts followed by ___ long blast.",voc:"blast, whistle, signal, short"},
-{q:"Who is the last person to leave the ship?",en:"The captain is always the last person to leave the ship. This is a tradition and a rule at sea.",my:"ကပ္ပတိန်သည် သင်္ဘောမှ နောက်ဆုံးထွက်ခွာသူ ဖြစ်သည်။ ၎င်းသည် ပင်လယ်ထုံးတမ်းနှင့် စည်းမျဉ်းဖြစ်သည်။",st:"___ is always the last person to ___ .",voc:"captain, last, tradition, rule"}]},
+{q:"Who is the last person to leave the ship?",en:"The captain is always the last person to leave the ship. This is a tradition and a rule at sea.",my:"ကပ္ပတိန်သည် သင်္ဘောမှ နောက်ဆုံးထွက်ခွာသူ ဖြစ်သည်။",st:"___ is always the last person to ___ .",voc:"captain, last, tradition, rule"}]},
 {hint:"Describe restricted areas and safety rules",qs:[
 {q:"What is a restricted area on a ship?",en:"A restricted area is a place where only authorized personnel are allowed to enter. Examples include the engine room and high-voltage spaces.",my:"Restricted area ဆိုသည်မှာ တရားဝင်ခွင့်ပြုထားသူများသာ ဝင်ခွင့်ရှိသော နေရာဖြစ်သည်။",st:"A ___ is a place where only ___ are allowed to ___ .",voc:"restricted, authorized, personnel, enter"},
 {q:"What must you do before entering a restricted area?",en:"You must obtain permission from the officer on watch and wear proper safety equipment such as a helmet and safety shoes.",my:"အချိန်မှူးထံမှ ခွင့်ပြုချက်ရယူပြီး helmet နှင့် safety shoes စသည့် ဘေးကင်းရေးပစ္စည်းများ ဝတ်ဆင်ရမည်။",st:"You must ___ from ___ and wear ___ .",voc:"permission, officer, helmet, safety shoes"},
-{q:"What happens if you ignore restricted area rules?",en:"Ignoring the rules can lead to serious accidents, injury, or even death. Every crew member must follow the procedures.",my:"စည်းမျဉ်းများကို လျစ်လျူရှုပါက ပြင်းထန်သော မတော်တဆမှုများ၊ ထိခိုက်ဒဏ်ရာများ သို့မဟုတ် သေဆုံးနိုင်သည်။",st:"Ignoring the rules can lead to ___ .",voc:"accident, injury, death, procedure"}]},
+{q:"What happens if you ignore restricted area rules?",en:"Ignoring the rules can lead to serious accidents, injury, or even death. Every crew member must follow the procedures.",my:"စည်းမျဉ်းများကို လျစ်လျူရှုပါက ပြင်းထန်သော မတော်တဆမှုများ ဖြစ်နိုင်သည်။",st:"Ignoring the rules can lead to ___ .",voc:"accident, injury, death, procedure"}]},
 {hint:"Describe oil pollution and prevention",qs:[
 {q:"What is oil pollution?",en:"Oil pollution is the release of oil into the sea, which harms marine life and the environment.",my:"Oil pollution ဆိုသည်မှာ ပင်လယ်ထဲသို့ ဆီများ ထွက်ရှိခြင်းဖြစ်ပြီး ရေနေသတ္တဝါများနှင့် ပတ်ဝန်းကျင်ကို ထိခိုက်စေသည်။",st:"___ is the release of ___ into ___ , which harms ___ .",voc:"release, marine life, environment, harm"},
-{q:"What is MARPOL?",en:"MARPOL is the International Convention for the Prevention of Pollution from Ships. It sets rules for oil discharge and garbage disposal.",my:"MARPOL သည် သင်္ဘောများမှ ညစ်ညမ်းမှုကို တားဆီးရန် နိုင်ငံတကာ သဘောတူစာချုပ်ဖြစ်သည်။",st:"___ is the International Convention for ___ . It sets rules for ___ .",voc:"convention, prevention, discharge, disposal"},
+{q:"What is MARPOL?",en:"MARPOL is the International Convention for the Prevention of Pollution from Ships. It sets rules for oil discharge and garbage disposal.",my:"MARPOL သည် သင်္ဘောများမှ ညစ်ညမ်းမှုကို တားဆီးရန် နိုင်ငံတကာ သဘောတူစာချုပ်ဖြစ်သည်။",st:"___ is the International Convention for ___ .",voc:"convention, prevention, discharge, disposal"},
 {q:"What should you do if you see an oil spill?",en:"Report it immediately, stop the source if safe, use oil absorbent materials, and record the incident in the oil record book.",my:"ချက်ချင်းသတင်းပို့ပါ၊ လုံခြုံလျှင် အရင်းအမြစ်ကိုရပ်ပါ၊ oil absorbent များသုံးပါ၊ oil record book တွင် မှတ်တမ်းတင်ပါ။",st:"Report it ___ , stop the ___ if safe, use ___ , and record ___ .",voc:"report, source, absorbent, record"}]},
 {hint:"Describe the no-alcohol policy on ships",qs:[
 {q:"What is the no-alcohol policy?",en:"The no-alcohol policy means that crew members are not allowed to drink alcohol on board the ship at any time.",my:"No-alcohol policy ဆိုသည်မှာ သင်္ဘောသားများသည် သင်္ဘောပေါ်တွင် အရက်သောက်ခွင့်မရှိခြင်းဖြစ်သည်။",st:"The ___ policy means that ___ are not allowed to ___ .",voc:"policy, allowed, alcohol, on board"},
-{q:"Why is alcohol dangerous at sea?",en:"Alcohol impairs judgment and reaction time. A crew member under the influence can cause accidents that endanger the whole ship.",my:"အရက်သည် ဆုံးဖြတ်ချက်ချနိုင်မှုနှင့် တုံ့ပြန်မှုအချိန်ကို ထိခိုက်စေသည်။",st:"Alcohol impairs ___ and ___ . A crew member under the influence can ___ .",voc:"impair, judgment, reaction, endanger"},
+{q:"Why is alcohol dangerous at sea?",en:"Alcohol impairs judgment and reaction time. A crew member under the influence can cause accidents that endanger the whole ship.",my:"အရက်သည် ဆုံးဖြတ်ချက်ချနိုင်မှုနှင့် တုံ့ပြန်မှုအချိန်ကို ထိခိုက်စေသည်။",st:"Alcohol impairs ___ and ___ .",voc:"impair, judgment, reaction, endanger"},
 {q:"What happens if a crew member is found drinking?",en:"They may face serious consequences including dismissal. Many companies also conduct random breath tests.",my:"အလုပ်မှ ထုတ်ပယ်ခြင်းအပါအဝင် ပြင်းထန်သော အကျိုးဆက်များ ခံရနိုင်သည်။",st:"They may face ___ including ___ .",voc:"consequence, dismissal, random, breath test"}]},
 {hint:"Describe heavy weather preparation",qs:[
-{q:"What should you do before heavy weather?",en:"All loose items on deck and inside the accommodation must be secured. Watertight doors must be closed.",my:"ကုန်းပတ်နှင့် အတွင်းပိုင်းရှိ လျော့ရဲပစ္စည်းများအားလုံးကို လုံခြုံအောင်ထားရမည်။ Watertight တံခါးများ ပိတ်ရမည်။",st:"All ___ must be ___ . ___ must be closed.",voc:"loose, secure, watertight, close"},
+{q:"What should you do before heavy weather?",en:"All loose items on deck and inside the accommodation must be secured. Watertight doors must be closed.",my:"ကုန်းပတ်နှင့် အတွင်းပိုင်းရှိ လျော့ရဲပစ္စည်းများအားလုံးကို လုံခြုံအောင်ထားရမည်။",st:"All ___ must be ___ . ___ must be closed.",voc:"loose, secure, watertight, close"},
 {q:"How does the bridge team prepare?",en:"The bridge team monitors weather forecasts, plans the safest route, and may adjust ballast tanks to improve stability.",my:"တံတားအဖွဲ့သည် မိုးလေဝသခန့်မှန်းချက်များကို စောင့်ကြည့်ပြီး လုံခြုံဆုံးလမ်းကြောင်းကို စီစဉ်သည်။",st:"The bridge team ___ weather forecasts and plans ___ .",voc:"monitor, forecast, route, stability"},
 {q:"Why is personal safety important in heavy weather?",en:"The ship rolls and pitches, so crew can fall. Always use handrails and extra caution when moving around.",my:"သင်္ဘောလှုပ်ရှားနေသောကြောင့် လူများလဲကျနိုင်သည်။ လက်တန်းများကို အမြဲသုံးပါ။",st:"The ship ___ , so crew can ___ . Always use ___ .",voc:"roll, pitch, fall, handrail"}]},
 {hint:"Describe garbage management at sea",qs:[
 {q:"What is MARPOL Annex V?",en:"MARPOL Annex V regulates garbage disposal from ships. It sets rules for what can and cannot be thrown overboard.",my:"MARPOL Annex V သည် သင်္ဘောများမှ အမှိုက်စွန့်ပစ်ခြင်းကို ထိန်းချုပ်သည်။",st:"MARPOL Annex V ___ garbage disposal from ___ .",voc:"regulate, disposal, overboard, garbage"},
-{q:"Why must plastic never be thrown overboard?",en:"Plastic harms marine life and pollutes the sea. It does not break down easily and can kill fish, birds, and turtles.",my:"ပလတ်စတစ်သည် ရေနေသတ္တဝါများကို ထိခိုက်စေပြီး ပင်လယ်ကို ညစ်ညမ်းစေသည်။",st:"Plastic harms ___ and pollutes ___ . It can kill ___ .",voc:"harm, pollute, marine life, turtle"},
+{q:"Why must plastic never be thrown overboard?",en:"Plastic harms marine life and pollutes the sea. It does not break down easily and can kill fish, birds, and turtles.",my:"ပလတ်စတစ်သည် ရေနေသတ္တဝါများကို ထိခိုက်စေပြီး ပင်လယ်ကို ညစ်ညမ်းစေသည်။",st:"Plastic harms ___ and pollutes ___ .",voc:"harm, pollute, marine life, turtle"},
 {q:"How should garbage be managed on board?",en:"Garbage must be separated into types, stored in designated containers, and disposed of at port facilities. A garbage record book must be kept.",my:"အမှိုက်များကို အမျိုးအစားခွဲပြီး သတ်မှတ်ထားသော ပုံးများတွင် သိမ်းဆည်းကာ ဆိပ်ကမ်းတွင် စွန့်ပစ်ရမည်။",st:"Garbage must be ___ into types, stored in ___ , and disposed of at ___ .",voc:"separate, container, port, record book"}]},
 {hint:"Describe Personal Protective Equipment (PPE)",qs:[
-{q:"What is PPE?",en:"PPE stands for Personal Protective Equipment. It includes safety helmets, safety shoes, gloves, goggles, and safety harnesses.",my:"PPE ဆိုသည်မှာ Personal Protective Equipment ဖြစ်သည်။ Helmet, safety shoes, လက်အိတ်, မျက်မှန် စသည်တို့ ပါဝင်သည်။",st:"PPE stands for ___ . It includes ___ , ___ , and ___ .",voc:"protective, helmet, gloves, harness"},
-{q:"Why do you need different types of PPE?",en:"Each type of PPE protects against different hazards. A helmet protects the head, safety shoes protect the feet, and gloves protect the hands.",my:"PPE တစ်မျိုးချင်းစီသည် မတူညီသော အန္တရာယ်များကို ကာကွယ်ပေးသည်။",st:"Each type of PPE protects against ___ . A helmet protects ___ .",voc:"hazard, protect, head, feet"},
-{q:"What should you do with damaged PPE?",en:"Damaged PPE must be replaced immediately. Using damaged equipment is dangerous and can cause injury.",my:"ပျက်စီးနေသော PPE ကို ချက်ချင်း အစားထိုးရမည်။ ပျက်စီးသော ပစ္စည်းသုံးခြင်းသည် အန္တရာယ်ရှိသည်။",st:"Damaged PPE must be ___ immediately. Using it is ___ .",voc:"replace, damaged, dangerous, injury"}]},
+{q:"What is PPE?",en:"PPE stands for Personal Protective Equipment. It includes safety helmets, safety shoes, gloves, goggles, and safety harnesses.",my:"PPE ဆိုသည်မှာ Personal Protective Equipment ဖြစ်သည်။",st:"PPE stands for ___ .",voc:"protective, helmet, gloves, harness"},
+{q:"Why do you need different types of PPE?",en:"Each type of PPE protects against different hazards. A helmet protects the head, safety shoes protect the feet, and gloves protect the hands.",my:"PPE တစ်မျိုးချင်းစီသည် မတူညီသော အန္တရာယ်များကို ကာကွယ်ပေးသည်။",st:"Each type of PPE protects against ___ .",voc:"hazard, protect, head, feet"},
+{q:"What should you do with damaged PPE?",en:"Damaged PPE must be replaced immediately. Using damaged equipment is dangerous and can cause injury.",my:"ပျက်စီးနေသော PPE ကို ချက်ချင်း အစားထိုးရမည်။",st:"Damaged PPE must be ___ immediately.",voc:"replace, damaged, dangerous, injury"}]},
 {hint:"Describe oil leak response",qs:[
-{q:"What should you do when you discover an oil leak?",en:"Report it to the duty engineer or officer immediately. Identify and stop the source if it is safe to do so.",my:"အချိန်မှူး သို့မဟုတ် အရာရှိထံ ချက်ချင်းသတင်းပို့ပါ။ လုံခြုံလျှင် အရင်းအမြစ်ကို ရပ်ပါ။",st:"Report it to ___ immediately. Identify and ___ if safe.",voc:"report, duty, source, stop"},
-{q:"How do you contain an oil spill?",en:"Use oil absorbent materials to contain the spill. Place warning signs to prevent slipping and further contamination.",my:"oil absorbent ပစ္စည်းများသုံးပြီး ဖိတ်စင်မှုကို ထိန်းချုပ်ပါ။ ချော်လဲမှုမဖြစ်အောင် သတိပေးဆိုင်းဘုတ်များ ထားပါ။",st:"Use ___ materials to ___ the spill. Place ___ to prevent ___ .",voc:"absorbent, contain, warning sign, slipping"},
-{q:"Why must the incident be recorded?",en:"The oil record book must be updated to document the incident. The master is informed so authorities can be notified if needed.",my:"ဖြစ်ရပ်ကို မှတ်တမ်းတင်ရန် oil record book ကို အသစ်ပြုပြင်ရမည်။ လိုအပ်ပါက အာဏာပိုင်များကို အသိပေးနိုင်ရန် ကပ္ပတိန်ကို အသိပေးရမည်။",st:"The oil record book must be ___ to document ___ .",voc:"update, document, master, notify"}]},
+{q:"What should you do when you discover an oil leak?",en:"Report it to the duty engineer or officer immediately. Identify and stop the source if it is safe to do so.",my:"အချိန်မှူး သို့မဟုတ် အရာရှိထံ ချက်ချင်းသတင်းပို့ပါ။",st:"Report it to ___ immediately.",voc:"report, duty, source, stop"},
+{q:"How do you contain an oil spill?",en:"Use oil absorbent materials to contain the spill. Place warning signs to prevent slipping and further contamination.",my:"oil absorbent ပစ္စည်းများသုံးပြီး ဖိတ်စင်မှုကို ထိန်းချုပ်ပါ။",st:"Use ___ materials to ___ the spill.",voc:"absorbent, contain, warning sign, slipping"},
+{q:"Why must the incident be recorded?",en:"The oil record book must be updated to document the incident. The master is informed so authorities can be notified if needed.",my:"ဖြစ်ရပ်ကို မှတ်တမ်းတင်ရန် oil record book ကို အသစ်ပြုပြင်ရမည်။",st:"The oil record book must be ___ to document ___ .",voc:"update, document, master, notify"}]},
 {hint:"Describe explosion safety",qs:[
 {q:"What causes explosions on ships?",en:"Explosions are usually caused by flammable gases, fuel leaks, or electrical faults.",my:"ပေါက်ကွဲမှုများသည် မီးလောင်လွယ်သော ဓာတ်ငွေ့များ၊ လောင်စာဆီယိုစိမ့်မှုများ သို့မဟုတ် လျှပ်စစ်ချို့ယွင်းမှုများကြောင့် ဖြစ်တတ်သည်။",st:"Explosions are usually caused by ___ , ___ , or ___ .",voc:"flammable, gas, fuel leak, electrical fault"},
-{q:"How can you prevent explosions?",en:"Follow strict safety rules: gas detectors must operate in high-risk areas, smoking is forbidden, and hot work requires a permit.",my:"တင်းကျပ်သော ဘေးကင်းရေးစည်းမျဉ်းများကို လိုက်နာပါ: gas detector များ အလုပ်လုပ်ရမည်၊ ဆေးလိပ်သောက်ခြင်း တားမြစ်သည်၊ hot work အတွက် ခွင့်ပြုချက်လိုသည်။",st:"Follow ___ safety rules: gas detectors must ___ , smoking is ___ , and hot work requires ___ .",voc:"strict, detector, forbidden, permit"},
+{q:"How can you prevent explosions?",en:"Follow strict safety rules: gas detectors must operate in high-risk areas, smoking is forbidden, and hot work requires a permit.",my:"တင်းကျပ်သော ဘေးကင်းရေးစည်းမျဉ်းများကို လိုက်နာပါ။",st:"Follow ___ safety rules: gas detectors must ___ .",voc:"strict, detector, forbidden, permit"},
 {q:"What must you know in case of explosion?",en:"You must know the location of fire extinguishers and escape routes. Prevention is better than cure.",my:"မီးသတ်ဆေးဘူးများနှင့် ထွက်ပေါက်လမ်းကြောင်းများ၏ တည်နေရာကို သိရမည်။",st:"You must know the location of ___ and ___ .",voc:"extinguisher, escape route, prevention"}]},
 {hint:"Describe a day at the beach",qs:[
 {q:"What did you do at the beach?",en:"My family and I swam in the sea, built sandcastles, and played with a beach ball. We also had a picnic lunch.",my:"မိသားစုနှင့်အတူ ပင်လယ်ထဲရေကူးပြီး သဲရဲတိုက်များဆောက်ကာ ဘောလုံးကစားခဲ့သည်။",st:"I ___ , ___ , and ___ .",voc:"swim, sandcastle, beach ball, picnic"},
-{q:"Why did you leave home early?",en:"We left home early in the morning to avoid traffic. The roads are usually busy later in the day.",my:"ယာဉ်ကြောပိတ်ဆို့မှုကို ရှောင်ရန် မနက်စောစော အိမ်မှထွက်ခဲ့သည်။",st:"We left early to avoid ___ . The roads are ___ later.",voc:"avoid, traffic, busy, early"},
-{q:"Why was the day special?",en:"It was special because the whole family was together and relaxed. Everyone was tired but happy.",my:"မိသားစုတစ်ခုလုံး အတူတကွ အနားယူနိုင်သောကြောင့် ထူးခြားခဲ့သည်။",st:"It was special because ___ . Everyone was ___ but ___ .",voc:"together, relaxed, tired, happy"}]},
+{q:"Why did you leave home early?",en:"We left home early in the morning to avoid traffic. The roads are usually busy later in the day.",my:"ယာဉ်ကြောပိတ်ဆို့မှုကို ရှောင်ရန် မနက်စောစော အိမ်မှထွက်ခဲ့သည်။",st:"We left early to avoid ___ .",voc:"avoid, traffic, busy, early"},
+{q:"Why was the day special?",en:"It was special because the whole family was together and relaxed. Everyone was tired but happy.",my:"မိသားစုတစ်ခုလုံး အတူတကွ အနားယူနိုင်သောကြောင့် ထူးခြားခဲ့သည်။",st:"It was special because ___ .",voc:"together, relaxed, tired, happy"}]},
 {hint:"Describe walking in the park",qs:[
-{q:"What do you do in the park every morning?",en:"I walk in the park for about thirty minutes before breakfast. Sometimes I meet my friends there.",my:"မနက်စာမစားမီ ပန်းခြံတွင် မိနစ် ၃၀ ခန့် လမ်းလျှောက်သည်။ တစ်ခါတစ်ရံ သူငယ်ချင်းများနှင့် တွေ့သည်။",st:"I ___ in the park for ___ . Sometimes I ___ .",voc:"walk, breakfast, meet, friend"},
-{q:"Why is walking good for you?",en:"Walking is a great way to stay healthy and reduce stress. It is also a wonderful time to think and clear my mind.",my:"လမ်းလျှောက်ခြင်းသည် ကျန်းမာရေးကောင်းမွန်စေပြီး စိတ်ဖိစီးမှုလျော့ချရန် နည်းလမ်းကောင်းဖြစ်သည်။",st:"Walking is a great way to ___ and ___ . It is also a time to ___ .",voc:"healthy, reduce stress, think, clear mind"},
-{q:"How does walking make you feel?",en:"I believe this daily habit makes me feel energetic and positive. It improves my mood for the whole day.",my:"ဤနေ့စဉ်အလေ့အထက ကျွန်ုပ်ကို တက်ကြွပြီး အကောင်းမြင်စေသည်။",st:"It makes me feel ___ and ___ . It improves my ___ .",voc:"energetic, positive, mood, habit"}]},
+{q:"What do you do in the park every morning?",en:"I walk in the park for about thirty minutes before breakfast. Sometimes I meet my friends there.",my:"မနက်စာမစားမီ ပန်းခြံတွင် မိနစ် ၃၀ ခန့် လမ်းလျှောက်သည်။",st:"I ___ in the park for ___ .",voc:"walk, breakfast, meet, friend"},
+{q:"Why is walking good for you?",en:"Walking is a great way to stay healthy and reduce stress. It is also a wonderful time to think and clear my mind.",my:"လမ်းလျှောက်ခြင်းသည် ကျန်းမာရေးကောင်းမွန်စေပြီး စိတ်ဖိစီးမှုလျော့ချရန် နည်းလမ်းကောင်းဖြစ်သည်။",st:"Walking is a great way to ___ and ___ .",voc:"healthy, reduce stress, think, clear mind"},
+{q:"How does walking make you feel?",en:"I believe this daily habit makes me feel energetic and positive. It improves my mood for the whole day.",my:"ဤနေ့စဉ်အလေ့အထက ကျွန်ုပ်ကို တက်ကြွပြီး အကောင်းမြင်စေသည်။",st:"It makes me feel ___ and ___ .",voc:"energetic, positive, mood, habit"}]},
 {hint:"Describe a birthday party",qs:[
-{q:"Where was the birthday party held?",en:"The birthday party was held at a nice restaurant. It was decorated with colorful balloons and flowers.",my:"မွေးနေ့ပွဲကို စားသောက်ဆိုင်ကောင်းတွင် ကျင်းပခဲ့သည်။ ရောင်စုံပူဖောင်းများနှင့် ပန်းများဖြင့် အလှဆင်ထားသည်။",st:"The party was held at ___ . It was decorated with ___ .",voc:"restaurant, decorate, balloon, flower"},
-{q:"What did you do at the party?",en:"We enjoyed delicious food, listened to music, and danced. My friend made a short speech thanking everyone.",my:"အရသာရှိသော အစားအစာများကို စားပြီး ဂီတနားထောင်ကာ ကခုန်ခဲ့သည်။ သူငယ်ချင်းက ကျေးဇူးတင်စကား ပြောခဲ့သည်။",st:"We enjoyed ___ , listened to ___ , and ___ .",voc:"delicious, music, dance, speech"},
+{q:"Where was the birthday party held?",en:"The birthday party was held at a nice restaurant. It was decorated with colorful balloons and flowers.",my:"မွေးနေ့ပွဲကို စားသောက်ဆိုင်ကောင်းတွင် ကျင်းပခဲ့သည်။",st:"The party was held at ___ .",voc:"restaurant, decorate, balloon, flower"},
+{q:"What did you do at the party?",en:"We enjoyed delicious food, listened to music, and danced. My friend made a short speech thanking everyone.",my:"အရသာရှိသော အစားအစာများကို စားပြီး ဂီတနားထောင်ကာ ကခုန်ခဲ့သည်။",st:"We enjoyed ___ , listened to ___ , and ___ .",voc:"delicious, music, dance, speech"},
 {q:"What made the party special?",en:"The joyful atmosphere and the way people from different parts of her life came together made it special.",my:"ပျော်ရွှင်သော အငွေ့အသက်နှင့် သူမဘဝ၏ မတူညီသော အစိတ်အပိုင်းများမှ လူများ စုစည်းနိုင်ခဲ့ခြင်းက ထူးခြားစေခဲ့သည်။",st:"It was special because ___ .",voc:"joyful, atmosphere, together, grateful"}]},
 {hint:"Describe first aid basics",qs:[
-{q:"What is first aid?",en:"First aid is the immediate care given to someone who is injured or suddenly ill, before professional help arrives.",my:"First aid ဆိုသည်မှာ ထိခိုက်ဒဏ်ရာရသူ သို့မဟုတ် ရုတ်တရက်နာမကျန်းဖြစ်သူအား ပရော်ဖက်ရှင်နယ်အကူအညီ မရောက်မီ ချက်ချင်းပေးသော စောင့်ရှောက်မှုဖြစ်သည်။",st:"___ is the immediate care given to someone who ___ .",voc:"immediate, care, injured, professional"},
-{q:"What is the first step in first aid?",en:"The first step is to check if the scene is safe. Then check the person's responsiveness and breathing.",my:"ပထမအဆင့်မှာ နေရာလုံခြုံမှုရှိမရှိ စစ်ဆေးရန်ဖြစ်သည်။ ထို့နောက် လူနာ၏ တုံ့ပြန်မှုနှင့် အသက်ရှူမှုကို စစ်ဆေးပါ။",st:"The first step is to check ___ . Then check ___ and ___ .",voc:"scene, safe, responsive, breathing"},
-{q:"What should you do if someone is not breathing?",en:"If the person is not breathing, start CPR immediately. Also control bleeding by applying pressure with a clean cloth.",my:"လူနာ အသက်မရှူပါက CPR ကို ချက်ချင်းစတင်ပါ။ သွေးထွက်နေပါက သန့်ရှင်းသောအဝတ်ဖြင့် ဖိအားပေးပါ။",st:"If the person is not ___ , start ___ immediately.",voc:"breathing, CPR, bleeding, pressure"}]},
+{q:"What is first aid?",en:"First aid is the immediate care given to someone who is injured or suddenly ill, before professional help arrives.",my:"First aid ဆိုသည်မှာ ထိခိုက်ဒဏ်ရာရသူ သို့မဟုတ် ရုတ်တရက်နာမကျန်းဖြစ်သူအား ချက်ချင်းပေးသော စောင့်ရှောက်မှုဖြစ်သည်။",st:"___ is the immediate care given to someone who ___ .",voc:"immediate, care, injured, professional"},
+{q:"What is the first step in first aid?",en:"The first step is to check if the scene is safe. Then check the person's responsiveness and breathing.",my:"ပထမအဆင့်မှာ နေရာလုံခြုံမှုရှိမရှိ စစ်ဆေးရန်ဖြစ်သည်။",st:"The first step is to check ___ .",voc:"scene, safe, responsive, breathing"},
+{q:"What should you do if someone is not breathing?",en:"If the person is not breathing, start CPR immediately. Also control bleeding by applying pressure with a clean cloth.",my:"လူနာ အသက်မရှူပါက CPR ကို ချက်ချင်းစတင်ပါ။",st:"If the person is not ___ , start ___ immediately.",voc:"breathing, CPR, bleeding, pressure"}]},
 {hint:"Describe travel package holidays",qs:[
-{q:"What is a travel package?",en:"A travel package is a convenient way to plan a holiday. It usually includes flights, hotel, and sometimes meals and tours.",my:"Travel package ဆိုသည်မှာ အားလပ်ရက်စီစဉ်ရန် အဆင်ပြေသောနည်းလမ်းဖြစ်သည်။ လေယာဉ်လက်မှတ်၊ ဟိုတယ်နှင့် တစ်ခါတစ်ရံ အစားအစာနှင့် ခရီးစဉ်များ ပါဝင်သည်။",st:"A ___ is a convenient way to ___ . It usually includes ___ and ___ .",voc:"convenient, holiday, flight, hotel"},
-{q:"Why are travel packages popular?",en:"Travel packages are often cheaper than booking everything separately. Travel agencies offer many different packages to popular destinations.",my:"အရာအားလုံးကို သီးခြားစီ ကြိုတင်စာရင်းသွင်းခြင်းထက် ပိုမိုသက်သာတတ်သည်။",st:"They are often ___ than booking ___ . Travel agencies offer ___ .",voc:"cheaper, separately, agency, destination"},
-{q:"What should you check before booking?",en:"Read the details carefully, including what is included and what is not. Travel insurance is always recommended.",my:"အသေးစိတ်အချက်အလက်များကို ဂရုတစိုက်ဖတ်ပါ။ ခရီးသွားအာမခံကို အမြဲအကြံပြုထားသည်။",st:"Read the ___ carefully, including what is ___ and what is ___ .",voc:"detail, include, insurance, recommend"}]},
+{q:"What is a travel package?",en:"A travel package is a convenient way to plan a holiday. It usually includes flights, hotel, and sometimes meals and tours.",my:"Travel package ဆိုသည်မှာ အားလပ်ရက်စီစဉ်ရန် အဆင်ပြေသောနည်းလမ်းဖြစ်သည်။",st:"A ___ is a convenient way to ___ .",voc:"convenient, holiday, flight, hotel"},
+{q:"Why are travel packages popular?",en:"Travel packages are often cheaper than booking everything separately. Travel agencies offer many different packages to popular destinations.",my:"အရာအားလုံးကို သီးခြားစီ ကြိုတင်စာရင်းသွင်းခြင်းထက် ပိုမိုသက်သာတတ်သည်။",st:"They are often ___ than booking ___ .",voc:"cheaper, separately, agency, destination"},
+{q:"What should you check before booking?",en:"Read the details carefully, including what is included and what is not. Travel insurance is always recommended.",my:"အသေးစိတ်အချက်အလက်များကို ဂရုတစိုက်ဖတ်ပါ။",st:"Read the ___ carefully, including what is ___ and what is ___ .",voc:"detail, include, insurance, recommend"}]},
 {hint:"Describe online shopping",qs:[
-{q:"Why is online shopping popular?",en:"Online shopping is popular because it is convenient. Shoppers can compare prices and buy products from anywhere.",my:"အဆင်ပြေသောကြောင့် အွန်လိုင်းဈေးဝယ်ခြင်းသည် ရေပန်းစားသည်။ ဈေးနှုန်းများကို နှိုင်းယှဉ်နိုင်ပြီး နေရာမရွေး ဝယ်နိုင်သည်။",st:"It is popular because it is ___ . Shoppers can ___ and buy from ___ .",voc:"convenient, compare, price, anywhere"},
-{q:"What are the disadvantages of online shopping?",en:"You cannot touch or try products before buying. Some items arrive damaged or do not match the description.",my:"မဝယ်မီ ပစ္စည်းများကို မကိုင်ကြည့်နိုင်၊ မစမ်းသပ်နိုင်ပါ။ အချို့ပစ္စည်းများ ပျက်စီးလာနိုင်သည် သို့မဟုတ် ဖော်ပြချက်နှင့် မကိုက်ညီနိုင်ပါ။",st:"You cannot ___ or ___ before buying. Some items arrive ___ .",voc:"touch, try, damaged, description"},
+{q:"Why is online shopping popular?",en:"Online shopping is popular because it is convenient. Shoppers can compare prices and buy products from anywhere.",my:"အဆင်ပြေသောကြောင့် အွန်လိုင်းဈေးဝယ်ခြင်းသည် ရေပန်းစားသည်။",st:"It is popular because it is ___ .",voc:"convenient, compare, price, anywhere"},
+{q:"What are the disadvantages of online shopping?",en:"You cannot touch or try products before buying. Some items arrive damaged or do not match the description.",my:"မဝယ်မီ ပစ္စည်းများကို မကိုင်ကြည့်နိုင်၊ မစမ်းသပ်နိုင်ပါ။",st:"You cannot ___ or ___ before buying.",voc:"touch, try, damaged, description"},
 {q:"How can you shop safely online?",en:"Buy from trusted websites and check reviews before ordering. Never share your bank details with unknown sellers.",my:"ယုံကြည်ရသော ဝဘ်ဆိုက်များမှ ဝယ်ပါ၊ မှာယူမီ သုံးသပ်ချက်များကို စစ်ဆေးပါ။",st:"Buy from ___ websites and check ___ before ordering.",voc:"trusted, review, order, seller"}]},
 {hint:"Describe waiting at a bus station",qs:[
-{q:"Why were you waiting at the bus station?",en:"I was waiting for my bus to go to work. The bus was delayed because of heavy traffic.",my:"အလုပ်သွားရန် ဘတ်စ်ကားကို စောင့်နေခဲ့သည်။ ယာဉ်ကြောပိတ်ဆို့မှုကြောင့် ဘတ်စ်ကား နောက်ကျခဲ့သည်။",st:"I was waiting for ___ . The bus was ___ because of ___ .",voc:"wait, delayed, traffic, work"},
-{q:"What did you do while waiting?",en:"I read a book and listened to music. I also bought a bottle of water from a shop.",my:"စာအုပ်ဖတ်ပြီး ဂီတနားထောင်ခဲ့သည်။ ဆိုင်မှ ရေပုလင်းတစ်လုံး ဝယ်ခဲ့သည်။",st:"I ___ and ___ . I also bought ___ .",voc:"read, listen, music, water"},
+{q:"Why were you waiting at the bus station?",en:"I was waiting for my bus to go to work. The bus was delayed because of heavy traffic.",my:"အလုပ်သွားရန် ဘတ်စ်ကားကို စောင့်နေခဲ့သည်။",st:"I was waiting for ___ .",voc:"wait, delayed, traffic, work"},
+{q:"What did you do while waiting?",en:"I read a book and listened to music. I also bought a bottle of water from a shop.",my:"စာအုပ်ဖတ်ပြီး ဂီတနားထောင်ခဲ့သည်။ ဆိုင်မှ ရေပုလင်းတစ်လုံး ဝယ်ခဲ့သည်။",st:"I ___ and ___ .",voc:"read, listen, music, water"},
 {q:"How did you feel when the bus arrived?",en:"I felt relieved when the bus finally arrived. Sometimes waiting can be boring, but it is also a time to relax.",my:"ဘတ်စ်ကား နောက်ဆုံးရောက်လာသောအခါ စိတ်သက်သာရာရခဲ့သည်။",st:"I felt ___ when the bus finally ___ .",voc:"relieved, finally, boring, relax"}]},
 {hint:"Describe the lifejacket",qs:[
 {q:"What is a lifejacket?",en:"A lifejacket is a personal flotation device designed to keep a person floating in water.",my:"Lifejacket ဆိုသည်မှာ လူတစ်ဦးကို ရေပေါ်တွင် မျောနေစေရန် ဒီဇိုင်းထုတ်ထားသော ကိုယ်ပိုင်ရေပေါ်ပစ္စည်းဖြစ်သည်။",st:"A ___ is a personal ___ designed to keep a person ___ .",voc:"flotation, device, floating, water"},
-{q:"How should a lifejacket be worn?",en:"It must be fastened securely, and the straps should be adjusted for a comfortable fit. It must be worn correctly to work properly.",my:"လုံခြုံစွာ ချိတ်ဆွဲရမည်၊ ကြိုးများကို အဆင်ပြေစွာ ချိန်ညှိရမည်။ မှန်ကန်စွာ ဝတ်ဆင်မှသာ အလုပ်လုပ်မည်။",st:"It must be ___ securely, and the straps should be ___ for a comfortable ___ .",voc:"fasten, adjust, comfortable, fit"},
-{q:"What should you do with a damaged lifejacket?",en:"Any damaged lifejacket must be replaced immediately. Lifejackets should never be used as cushions or for any purpose other than safety.",my:"ပျက်စီးနေသော lifejacket ကို ချက်ချင်း အစားထိုးရမည်။ ဘေးကင်းရေးမှလွဲ၍ အခြားရည်ရွယ်ချက်ဖြင့် မသုံးရ။",st:"Damaged lifejackets must be ___ immediately. They should never be used as ___ .",voc:"replace, cushion, safety, purpose"}]},
+{q:"How should a lifejacket be worn?",en:"It must be fastened securely, and the straps should be adjusted for a comfortable fit. It must be worn correctly to work properly.",my:"လုံခြုံစွာ ချိတ်ဆွဲရမည်၊ ကြိုးများကို အဆင်ပြေစွာ ချိန်ညှိရမည်။",st:"It must be ___ securely, and the straps should be ___ for a comfortable ___ .",voc:"fasten, adjust, comfortable, fit"},
+{q:"What should you do with a damaged lifejacket?",en:"Any damaged lifejacket must be replaced immediately. Lifejackets should never be used as cushions or for any purpose other than safety.",my:"ပျက်စီးနေသော lifejacket ကို ချက်ချင်း အစားထိုးရမည်။",st:"Damaged lifejackets must be ___ immediately.",voc:"replace, cushion, safety, purpose"}]},
 {hint:"Describe a visit to the doctor",qs:[
-{q:"Why did you visit the doctor?",en:"I visited the doctor because I had a severe headache. The nurse took my temperature and checked my blood pressure.",my:"ပြင်းထန်သော ခေါင်းကိုက်ခြင်းကြောင့် ဆရာဝန်နှင့် ပြသခဲ့သည်။ သူနာပြုက အပူချိန်နှင့် သွေးပေါင်ချိန်ကို စစ်ဆေးခဲ့သည်။",st:"I visited the doctor because I had ___ . The nurse checked ___ .",voc:"severe, headache, temperature, blood pressure"},
-{q:"What did the doctor say?",en:"The doctor said I was stressed and needed to rest more. He prescribed medicine and advised me to drink plenty of water and sleep enough.",my:"ဆရာဝန်က စိတ်ဖိစီးမှုများပြီး ပိုအနားယူရန် လိုသည်ဟု ဆိုခဲ့သည်။ ဆေးညွှန်းပြီး ရေများများသောက်ရန်၊ အိပ်ရေးဝဝ်အိပ်ရန် အကြံပြုခဲ့သည်။",st:"The doctor said I was ___ and needed to ___ .",voc:"stressed, rest, prescribe, advise"},
-{q:"What did you learn from the visit?",en:"I learned that small habits like sleep and hydration really affect my health. It is important to see a doctor early rather than ignore symptoms.",my:"အိပ်စက်ခြင်းနှင့် ရေဓာတ်ပြည့်ဝခြင်းကဲ့သို့ အလေ့အထငယ်များက ကျန်းမာရေးကို အမှန်တကယ် ထိခိုက်စေသည်ကို သိရသည်။",st:"I learned that ___ really affect my ___ . It is important to see a doctor ___ .",voc:"habit, hydration, affect, ignore"}]},
+{q:"Why did you visit the doctor?",en:"I visited the doctor because I had a severe headache. The nurse took my temperature and checked my blood pressure.",my:"ပြင်းထန်သော ခေါင်းကိုက်ခြင်းကြောင့် ဆရာဝန်နှင့် ပြသခဲ့သည်။",st:"I visited the doctor because I had ___ .",voc:"severe, headache, temperature, blood pressure"},
+{q:"What did the doctor say?",en:"The doctor said I was stressed and needed to rest more. He prescribed medicine and advised me to drink plenty of water and sleep enough.",my:"ဆရာဝန်က စိတ်ဖိစီးမှုများပြီး ပိုအနားယူရန် လိုသည်ဟု ဆိုခဲ့သည်။",st:"The doctor said I was ___ and needed to ___ .",voc:"stressed, rest, prescribe, advise"},
+{q:"What did you learn from the visit?",en:"I learned that small habits like sleep and hydration really affect my health. It is important to see a doctor early rather than ignore symptoms.",my:"အိပ်စက်ခြင်းနှင့် ရေဓာတ်ပြည့်ဝခြင်းကဲ့သို့ အလေ့အထငယ်များက ကျန်းမာရေးကို အမှန်တကယ် ထိခိုက်စေသည်ကို သိရသည်။",st:"I learned that ___ really affect my ___ .",voc:"habit, hydration, affect, ignore"}]},
 {hint:"Describe playing football with friends",qs:[
 {q:"What do you do every Sunday afternoon?",en:"Every Sunday afternoon, my friends and I play football in a local park. We usually start around 4 p.m. and play until sunset.",my:"တနင်္ဂနွေနေ့ နေ့လယ်တိုင်း သူငယ်ချင်းများနှင့်အတူ ဒေသခံပန်းခြံတွင် ဘောလုံးကစားသည်။",st:"Every ___ , my friends and I ___ in ___ .",voc:"Sunday, football, local park, sunset"},
-{q:"What is the atmosphere of your games?",en:"Our games are friendly but competitive. Everyone tries their best, but the main goal is to have fun.",my:"ကစားပွဲများသည် ခင်မင်ရင်းနှီးသော်လည်း ယှဉ်ပြိုင်မှုရှိသည်။ အားလုံးက အကောင်းဆုံးကြိုးစားကြသော်လည်း အဓိကပန်းတိုင်မှာ ပျော်ရွှင်ရန်ဖြစ်သည်။",st:"Our games are ___ but ___ . The main goal is to ___ .",voc:"friendly, competitive, try best, have fun"},
-{q:"Why is playing football good for you?",en:"Playing football keeps us fit and healthy. It also builds strong friendships and teaches us how to work as a team.",my:"ဘောလုံးကစားခြင်းက ကျန်းမာကြံ့ခိုင်စေသည်။ ခိုင်မာသော မိတ်ဆွေများကိုလည်း တည်ဆောက်ပေးပြီး အဖွဲ့လိုက်လုပ်ဆောင်နည်းကို သင်ပေးသည်။",st:"It keeps us ___ and ___ . It also builds ___ and teaches ___ .",voc:"fit, healthy, friendship, team"}]},
+{q:"What is the atmosphere of your games?",en:"Our games are friendly but competitive. Everyone tries their best, but the main goal is to have fun.",my:"ကစားပွဲများသည် ခင်မင်ရင်းနှီးသော်လည်း ယှဉ်ပြိုင်မှုရှိသည်။",st:"Our games are ___ but ___ .",voc:"friendly, competitive, try best, have fun"},
+{q:"Why is playing football good for you?",en:"Playing football keeps us fit and healthy. It also builds strong friendships and teaches us how to work as a team.",my:"ဘောလုံးကစားခြင်းက ကျန်းမာကြံ့ခိုင်စေသည်။",st:"It keeps us ___ and ___ .",voc:"fit, healthy, friendship, team"}]},
 {hint:"Describe social media usage",qs:[
 {q:"What are the benefits of social media?",en:"Social media connects us with friends and family, helps us share experiences, and lets us learn new things.",my:"ဆိုရှယ်မီဒီယာသည် မိတ်ဆွေများနှင့် မိသားစုကို ချိတ်ဆက်ပေးပြီး အတွေ့အကြုံများကို မျှဝေနိုင်စေကာ အသစ်အဆန်းများ သင်ယူနိုင်စေသည်။",st:"Social media connects us with ___ , helps us ___ , and lets us ___ .",voc:"connect, share, experience, learn"},
-{q:"What are the downsides of social media?",en:"Too much screen time can affect sleep and mental health. It can also create pressure to compare yourself with others.",my:"မျက်နှာပြင်ကြည့်ချိန် များလွန်းပါက အိပ်စက်ခြင်းနှင့် စိတ်ကျန်းမာရေးကို ထိခိုက်နိုင်သည်။ အခြားသူများနှင့် နှိုင်းယှဉ်လိုသော ဖိအားများလည်း ဖြစ်ပေါ်နိုင်သည်။",st:"Too much ___ can affect ___ and ___ .",voc:"screen time, sleep, mental health, compare"},
-{q:"What advice would you give about social media?",en:"Set limits on social media use. Turn off notifications and take regular breaks. Social media should not replace real relationships.",my:"ဆိုရှယ်မီဒီယာအသုံးပြုချိန်ကို ကန့်သတ်ပါ။ အသိပေးချက်များကို ပိတ်ပြီး ပုံမှန်အနားယူပါ။",st:"Set ___ on social media use. Turn off ___ and take regular ___ .",voc:"limit, notification, break, relationship"}]},
+{q:"What are the downsides of social media?",en:"Too much screen time can affect sleep and mental health. It can also create pressure to compare yourself with others.",my:"မျက်နှာပြင်ကြည့်ချိန် များလွန်းပါက အိပ်စက်ခြင်းနှင့် စိတ်ကျန်းမာရေးကို ထိခိုက်နိုင်သည်။",st:"Too much ___ can affect ___ and ___ .",voc:"screen time, sleep, mental health, compare"},
+{q:"What advice would you give about social media?",en:"Set limits on social media use. Turn off notifications and take regular breaks. Social media should not replace real relationships.",my:"ဆိုရှယ်မီဒီယာအသုံးပြုချိန်ကို ကန့်သတ်ပါ။ အသိပေးချက်များကို ပိတ်ပြီး ပုံမှန်အနားယူပါ။",st:"Set ___ on social media use.",voc:"limit, notification, break, relationship"}]},
 {hint:"Describe enclosed space entry",qs:[
 {q:"What is an enclosed space?",en:"An enclosed space is an area with limited ventilation and access. Examples include cargo holds, ballast tanks, and pump rooms.",my:"Enclosed space ဆိုသည်မှာ လေဝင်လေထွက်နှင့် ဝင်ရောက်နိုင်မှု ကန့်သတ်ထားသော နေရာဖြစ်သည်။",st:"An ___ is an area with limited ___ and ___ .",voc:"enclosed, ventilation, access, cargo hold"},
-{q:"What must you do before entering?",en:"The atmosphere must be tested for oxygen and harmful gases. The space must be ventilated continuously.",my:"အောက်ဆီဂျင်နှင့် အန္တရာယ်ရှိသော ဓာတ်ငွေ့များအတွက် စမ်းသပ်ရမည်။ နေရာကို စဉ်ဆက်မပြတ် လေဝင်လေထွက်ပြုလုပ်ရမည်။",st:"The atmosphere must be ___ for ___ and ___ .",voc:"test, oxygen, harmful, ventilate"},
-{q:"What safety equipment is required?",en:"All persons must wear a safety harness and carry a personal gas detector. Rescue equipment must be ready outside.",my:"လူအားလုံး safety harness ဝတ်ဆင်ရမည်ဖြစ်ပြီး ကိုယ်ပိုင် gas detector ယူဆောင်ရမည်။ ကယ်တင်ရေးပစ္စည်းများ အပြင်ဘက်တွင် အသင့်ရှိရမည်။",st:"All persons must wear ___ and carry ___ .",voc:"safety harness, gas detector, rescue, ready"}]},
+{q:"What must you do before entering?",en:"The atmosphere must be tested for oxygen and harmful gases. The space must be ventilated continuously.",my:"အောက်ဆီဂျင်နှင့် အန္တရာယ်ရှိသော ဓာတ်ငွေ့များအတွက် စမ်းသပ်ရမည်။",st:"The atmosphere must be ___ for ___ and ___ .",voc:"test, oxygen, harmful, ventilate"},
+{q:"What safety equipment is required?",en:"All persons must wear a safety harness and carry a personal gas detector. Rescue equipment must be ready outside.",my:"လူအားလုံး safety harness ဝတ်ဆင်ရမည်ဖြစ်ပြီး ကိုယ်ပိုင် gas detector ယူဆောင်ရမည်။",st:"All persons must wear ___ and carry ___ .",voc:"safety harness, gas detector, rescue, ready"}]},
 {hint:"Describe a restaurant dinner",qs:[
-{q:"Where did you have dinner?",en:"Last Friday, I had dinner at a nice Italian restaurant with my family. The restaurant was warm and cozy.",my:"ယမန်သောကြာနေ့က မိသားစုနှင့်အတူ စားသောက်ဆိုင်ကောင်းတွင် ညစာစားခဲ့သည်။ ဆိုင်သည် နွေးထွေးပြီး သက်တောင့်သက်သာရှိသည်။",st:"I had dinner at ___ with ___ . It was ___ and ___ .",voc:"restaurant, family, warm, cozy"},
-{q:"What did you order?",en:"We ordered pasta, pizza, and salad. The waiter recommended a special dish of the day, which we decided to try.",my:"ပါစတာ၊ ပီဇာနှင့် သုပ် မှာခဲ့သည်။ စားပွဲထိုးက နေ့စဉ်အထူးဟင်းကို အကြံပြုပြီး ကျွန်ုပ်တို့ စမ်းကြည့်ရန် ဆုံးဖြတ်ခဲ့သည်။",st:"We ordered ___ , ___ , and ___ . The waiter recommended ___ .",voc:"pasta, pizza, salad, recommend"},
-{q:"Why was the evening special?",en:"It was a great evening with the people I love. The food was delicious and the atmosphere was pleasant.",my:"ချစ်ခင်ရသူများနှင့်အတူ ကောင်းမွန်သော ညနေခင်းဖြစ်ခဲ့သည်။ အစားအစာများ အရသာရှိပြီး အငွေ့အသက်ကောင်းမွန်ခဲ့သည်။",st:"It was a great evening with ___ . The food was ___ .",voc:"loved, delicious, atmosphere, pleasant"}]},
+{q:"Where did you have dinner?",en:"Last Friday, I had dinner at a nice Italian restaurant with my family. The restaurant was warm and cozy.",my:"ယမန်သောကြာနေ့က မိသားစုနှင့်အတူ စားသောက်ဆိုင်ကောင်းတွင် ညစာစားခဲ့သည်။",st:"I had dinner at ___ with ___ .",voc:"restaurant, family, warm, cozy"},
+{q:"What did you order?",en:"We ordered pasta, pizza, and salad. The waiter recommended a special dish of the day, which we decided to try.",my:"ပါစတာ၊ ပီဇာနှင့် သုပ် မှာခဲ့သည်။",st:"We ordered ___ , ___ , and ___ .",voc:"pasta, pizza, salad, recommend"},
+{q:"Why was the evening special?",en:"It was a great evening with the people I love. The food was delicious and the atmosphere was pleasant.",my:"ချစ်ခင်ရသူများနှင့်အတူ ကောင်းမွန်သော ညနေခင်းဖြစ်ခဲ့သည်။",st:"It was a great evening with ___ .",voc:"loved, delicious, atmosphere, pleasant"}]},
 {hint:"Describe airport departure",qs:[
 {q:"What is the first step at the airport?",en:"First, passengers check in at the airline counter and receive their boarding pass.",my:"ပထမဦးစွာ ခရီးသည်များသည် လေကြောင်းကောင်တာတွင် check-in လုပ်ပြီး boarding pass ရယူသည်။",st:"First, passengers ___ at ___ and receive ___ .",voc:"check in, counter, boarding pass, airline"},
-{q:"What happens after check-in?",en:"Then they go through security screening, where bags are scanned and passengers walk through metal detectors.",my:"ထို့နောက် လုံခြုံရေးစစ်ဆေးမှုကို ဖြတ်သန်းရသည်။ အိတ်များကို စကင်ဖတ်ပြီး ခရီးသည်များ သတ္တုရှာဖွေစက်များဖြင့် ဖြတ်သန်းရသည်။",st:"Then they go through ___ , where bags are ___ .",voc:"security screening, scan, metal detector, walk through"},
-{q:"Why should you arrive early?",en:"It is important to arrive at the airport at least two hours before the flight. Missing a flight can be stressful.",my:"လေယာဉ်မထွက်မီ အနည်းဆုံး ၂ နာရီအလိုတွင် လေဆိပ်ရောက်ရန် အရေးကြီးသည်။ လေယာဉ်မှီခြင်းသည် စိတ်ဖိစီးစေနိုင်သည်။",st:"Arrive at least ___ before the flight. Missing a flight can be ___ .",voc:"two hours, before, miss, stressful"}]},
+{q:"What happens after check-in?",en:"Then they go through security screening, where bags are scanned and passengers walk through metal detectors.",my:"ထို့နောက် လုံခြုံရေးစစ်ဆေးမှုကို ဖြတ်သန်းရသည်။",st:"Then they go through ___ , where bags are ___ .",voc:"security screening, scan, metal detector, walk through"},
+{q:"Why should you arrive early?",en:"It is important to arrive at the airport at least two hours before the flight. Missing a flight can be stressful.",my:"လေယာဉ်မထွက်မီ အနည်းဆုံး ၂ နာရီအလိုတွင် လေဆိပ်ရောက်ရန် အရေးကြီးသည်။",st:"Arrive at least ___ before the flight.",voc:"two hours, before, miss, stressful"}]},
 {hint:"Describe a coffee shop visit",qs:[
-{q:"Where do you often go?",en:"I often go to a small coffee shop near my office. It has a warm and welcoming atmosphere.",my:"ရုံးနှင့်နီးသော ကော်ဖီဆိုင်ငယ်လေးကို မကြာခဏသွားသည်။ နွေးထွေးပြီး ကြိုဆိုသော အငွေ့အသက်ရှိသည်။",st:"I often go to ___ near ___ . It has a ___ atmosphere.",voc:"coffee shop, office, warm, welcoming"},
-{q:"What do you usually order?",en:"I usually order a cappuccino and a slice of banana bread. The coffee is always fresh and the bread is homemade.",my:"များသောအားဖြင့် cappuccino တစ်ခွက်နှင့် banana bread တစ်ချပ်မှာသည်။ ကော်ဖီက အမြဲလတ်ဆတ်ပြီး ပေါင်မုန့်က အိမ်လုပ်ဖြစ်သည်။",st:"I usually order ___ and ___ . The coffee is ___ .",voc:"cappuccino, banana bread, fresh, homemade"},
-{q:"Why do you like going there?",en:"It is a nice break from my busy day. The shop plays soft jazz music, which helps me relax.",my:"အလုပ်ရှုပ်နေသောနေ့မှ ကောင်းမွန်သော အနားယူချိန်ဖြစ်သည်။ ဆိုင်က နူးညံ့သော jazz ဂီတကို ဖွင့်ထားပြီး စိတ်အေးစေသည်။",st:"It is a nice ___ from my busy day. The shop plays ___ music.",voc:"break, busy, soft jazz, relax"}]},
+{q:"Where do you often go?",en:"I often go to a small coffee shop near my office. It has a warm and welcoming atmosphere.",my:"ရုံးနှင့်နီးသော ကော်ဖီဆိုင်ငယ်လေးကို မကြာခဏသွားသည်။",st:"I often go to ___ near ___ .",voc:"coffee shop, office, warm, welcoming"},
+{q:"What do you usually order?",en:"I usually order a cappuccino and a slice of banana bread. The coffee is always fresh and the bread is homemade.",my:"များသောအားဖြင့် cappuccino တစ်ခွက်နှင့် banana bread တစ်ချပ်မှာသည်။",st:"I usually order ___ and ___ .",voc:"cappuccino, banana bread, fresh, homemade"},
+{q:"Why do you like going there?",en:"It is a nice break from my busy day. The shop plays soft jazz music, which helps me relax.",my:"အလုပ်ရှုပ်နေသောနေ့မှ ကောင်းမွန်သော အနားယူချိန်ဖြစ်သည်။",st:"It is a nice ___ from my busy day.",voc:"break, busy, soft jazz, relax"}]},
 {hint:"Describe a train journey",qs:[
-{q:"Where did you travel by train?",en:"Last year, I took a train journey from Yangon to Mandalay. The train station was busy with many passengers.",my:"ယမန်နှစ်က ရန်ကုန်မှ မန္တလေးသို့ ရထားဖြင့် ခရီးသွားခဲ့သည်။ ဘူတာရုံတွင် ခရီးသည်များဖြင့် ရှုပ်ထွေးနေခဲ့သည်။",st:"I took a train journey from ___ to ___ .",voc:"train journey, station, busy, passenger"},
-{q:"What did you do during the journey?",en:"I had a window seat, so I could enjoy the beautiful countryside views. I also read a book and talked to the passenger next to me.",my:"ပြတင်းပေါက်ထိုင်ခုံရသဖြင့် လှပသော ကျေးလက်ရှုခင်းများကို ခံစားနိုင်ခဲ့သည်။ စာအုပ်ဖတ်ပြီး ဘေးနားမှ ခရီးသည်နှင့် စကားပြောခဲ့သည်။",st:"I had a ___ seat, so I could enjoy ___ .",voc:"window seat, countryside, view, passenger"},
-{q:"How long did the journey take?",en:"The journey took about fourteen hours. It was long, but I enjoyed the experience. Trains are a relaxing way to travel.",my:"ခရီးစဉ်သည် ၁၄ နာရီခန့် ကြာခဲ့သည်။ ရှည်သော်လည်း အတွေ့အကြုံကို နှစ်သက်ခဲ့သည်။",st:"The journey took about ___ . It was ___ , but I enjoyed ___ .",voc:"fourteen hours, long, experience, relaxing"}]},
+{q:"Where did you travel by train?",en:"Last year, I took a train journey from Yangon to Mandalay. The train station was busy with many passengers.",my:"ယမန်နှစ်က ရန်ကုန်မှ မန္တလေးသို့ ရထားဖြင့် ခရီးသွားခဲ့သည်။",st:"I took a train journey from ___ to ___ .",voc:"train journey, station, busy, passenger"},
+{q:"What did you do during the journey?",en:"I had a window seat, so I could enjoy the beautiful countryside views. I also read a book and talked to the passenger next to me.",my:"ပြတင်းပေါက်ထိုင်ခုံရသဖြင့် လှပသော ကျေးလက်ရှုခင်းများကို ခံစားနိုင်ခဲ့သည်။",st:"I had a ___ seat, so I could enjoy ___ .",voc:"window seat, countryside, view, passenger"},
+{q:"How long did the journey take?",en:"The journey took about fourteen hours. It was long, but I enjoyed the experience. Trains are a relaxing way to travel.",my:"ခရီးစဉ်သည် ၁၄ နာရီခန့် ကြာခဲ့သည်။",st:"The journey took about ___ .",voc:"fourteen hours, long, experience, relaxing"}]},
 {hint:"Describe slip and fall prevention",qs:[
-{q:"Why are slips common on ships?",en:"Slips, trips, and falls are common accidents on ships. They can happen on wet decks, near stairs, or in areas with poor lighting.",my:"ချော်လဲခြင်း၊ ထိမှန်ခြင်းနှင့် လဲကျခြင်းများသည် သင်္ဘောပေါ်တွင် အဖြစ်များသော မတော်တဆမှုများဖြစ်သည်။",st:"Slips, trips, and falls are ___ on ships. They can happen on ___ .",voc:"common, accident, wet deck, poor lighting"},
+{q:"Why are slips common on ships?",en:"Slips, trips, and falls are common accidents on ships. They can happen on wet decks, near stairs, or in areas with poor lighting.",my:"ချော်လဲခြင်း၊ ထိမှန်ခြင်းနှင့် လဲကျခြင်းများသည် သင်္ဘောပေါ်တွင် အဖြစ်များသော မတော်တဆမှုများဖြစ်သည်။",st:"Slips, trips, and falls are ___ on ships.",voc:"common, accident, wet deck, poor lighting"},
 {q:"How can you prevent slips?",en:"Clean up all spills immediately, place warning signs in wet areas, and wear non-slip safety shoes at all times.",my:"ယိုဖိတ်မှုအားလုံးကို ချက်ချင်းသန့်ရှင်းပါ၊ စိုစွတ်သောနေရာများတွင် သတိပေးဆိုင်းဘုတ်များထားပါ၊ non-slip safety shoes များ အမြဲဝတ်ပါ။",st:"Clean up ___ immediately, place ___ in wet areas, and wear ___ .",voc:"spill, warning sign, non-slip, safety shoes"},
-{q:"Why is housekeeping important?",en:"Good lighting is essential in all work areas and walkways. Loose cables and ropes must be secured out of walkways. A clean ship is a safe ship.",my:"အလုပ်နေရာများနှင့် လမ်းကြောင်းများတွင် အလင်းရောင်ကောင်းမွန်ရန် လိုအပ်သည်။ လျော့ရဲသော ကြိုးများကို လမ်းကြောင်းမှ ဖယ်ထားရမည်။",st:"Good ___ is essential in all ___ and ___ .",voc:"lighting, work area, walkway, secure"}]},
+{q:"Why is housekeeping important?",en:"Good lighting is essential in all work areas and walkways. Loose cables and ropes must be secured out of walkways. A clean ship is a safe ship.",my:"အလုပ်နေရာများနှင့် လမ်းကြောင်းများတွင် အလင်းရောင်ကောင်းမွန်ရန် လိုအပ်သည်။",st:"Good ___ is essential in all ___ and ___ .",voc:"lighting, work area, walkway, secure"}]},
 {hint:"Describe ship meetings and teamwork",qs:[
 {q:"Why are meetings important on ships?",en:"Regular meetings are held to discuss daily operations, safety concerns, and upcoming tasks.",my:"နေ့စဉ်လုပ်ငန်းဆောင်တာများ၊ ဘေးကင်းရေးဆိုင်ရာကိစ္စများနှင့် လာမည့်တာဝန်များကို ဆွေးနွေးရန် ပုံမှန်အစည်းအဝေးများ ကျင်းပသည်။",st:"Regular meetings are held to discuss ___ , ___ , and ___ .",voc:"daily operation, safety, upcoming, task"},
-{q:"What happens during a meeting?",en:"The captain or chief officer assigns duties and explains the plan. Crew members can raise any issues or suggestions they have.",my:"ကပ္ပတိန်သည် တာဝန်များကို ခွဲဝေပြီး အစီအစဉ်ကို ရှင်းပြသည်။ သင်္ဘောသားများက ကိစ္စများ သို့မဟုတ် အကြံပြုချက်များ တင်ပြနိုင်သည်။",st:"The captain assigns ___ and explains ___ . Crew can raise ___ .",voc:"assign, duty, plan, raise"},
-{q:"Why is communication important?",en:"Good communication is essential for teamwork. Everyone must clearly understand their responsibilities. A good team supports each other during emergencies.",my:"အဖွဲ့လိုက်လုပ်ဆောင်ရန်အတွက် ဆက်သွယ်ရေးကောင်းမွန်ရန် မရှိမဖြစ်လိုအပ်သည်။ လူတိုင်း ၎င်းတို့၏တာဝန်များကို ရှင်းရှင်းလင်းလင်းနားလည်ရမည်။",st:"Good ___ is essential for ___ . Everyone must understand their ___ .",voc:"communication, teamwork, responsibility, support"}]},
+{q:"What happens during a meeting?",en:"The captain or chief officer assigns duties and explains the plan. Crew members can raise any issues or suggestions they have.",my:"ကပ္ပတိန်သည် တာဝန်များကို ခွဲဝေပြီး အစီအစဉ်ကို ရှင်းပြသည်။",st:"The captain assigns ___ and explains ___ .",voc:"assign, duty, plan, raise"},
+{q:"Why is communication important?",en:"Good communication is essential for teamwork. Everyone must clearly understand their responsibilities. A good team supports each other during emergencies.",my:"အဖွဲ့လိုက်လုပ်ဆောင်ရန်အတွက် ဆက်သွယ်ရေးကောင်းမွန်ရန် မရှိမဖြစ်လိုအပ်သည်။",st:"Good ___ is essential for ___ .",voc:"communication, teamwork, responsibility, support"}]},
 {hint:"Describe a festival celebration",qs:[
 {q:"When and how long is the festival?",en:"The annual festival in my town is held every December and lasts for three days.",my:"ကျွန်ုပ်မြို့၏ နှစ်စဉ်ပွဲတော်ကို ဒီဇင်ဘာလတိုင်း ကျင်းပပြီး သုံးရက်ကြာသည်။",st:"The ___ festival is held every ___ and lasts for ___ .",voc:"annual, December, last, three days"},
-{q:"What happens at the festival?",en:"The streets are decorated with colorful lights and flags. There are food stalls, musicians playing traditional music, and people dancing.",my:"လမ်းများကို ရောင်စုံမီးများနှင့် အလံများဖြင့် အလှဆင်ထားသည်။ အစားအစာဆိုင်များ၊ ရိုးရာဂီတသမားများနှင့် ကခုန်နေသူများ ရှိသည်။",st:"The streets are decorated with ___ and ___ . There are ___ , ___ , and ___ .",voc:"decorate, colorful lights, food stall, traditional music"},
+{q:"What happens at the festival?",en:"The streets are decorated with colorful lights and flags. There are food stalls, musicians playing traditional music, and people dancing.",my:"လမ်းများကို ရောင်စုံမီးများနှင့် အလံများဖြင့် အလှဆင်ထားသည်။",st:"The streets are decorated with ___ and ___ .",voc:"decorate, colorful lights, food stall, traditional music"},
 {q:"What is the highlight of the festival?",en:"The highlight of the festival is the fireworks display on the final night. Everyone wears their best clothes and greets friends with big smiles.",my:"ပွဲတော်၏ အထူးအချက်မှာ နောက်ဆုံးညတွင် မီးရှူးမီးပန်းများ ပစ်ဖောက်ခြင်းဖြစ်သည်။",st:"The highlight is ___ on the final night.",voc:"highlight, fireworks, display, final night"}]}
 ];
+
+/* ===== SPEAKING EXTRA - 30 sets × 5 = 150 more questions ===== */
+const SPEAKING_EXTRA = [
+// Day 1
+[
+{q:"Have you ever used a fire extinguisher in real life?",en:"No, I have only practiced in drills. But I know how to use the PASS technique. Regular practice helps us remember the steps.",my:"မဟုတ်ပါ။ လေ့ကျင့်ခန်းတွင်သာ လေ့ကျင့်ဖူးသည်။ PASS နည်းလမ်းကို သိသည်။",st:"No, I have only ___. But I know ___. Regular practice helps ___.",voc:"practice, drill, technique, step"},
+{q:"What should you do if a fire starts in the galley?",en:"I should raise the alarm immediately, tell the bridge, and use the correct fire extinguisher. I should never use water on oil fires.",my:"ချက်ချင်း အချက်ပေးသံမြည်ပြီး တံတားကို အသိပေးရမည်။ ဆီမီးတွင် ရေမသုံးရ။",st:"I should ___ immediately, tell ___, and use ___. I should never ___.",voc:"raise alarm, bridge, extinguisher, oil fire"},
+{q:"Why is fire safety training important for seafarers?",en:"Fire safety training is important because fires at sea are very dangerous. The crew must know how to prevent, detect, and fight fires quickly. Training saves lives.",my:"ပင်လယ်တွင် မီးဘေးသည် အန္တရာယ်ကြီးသောကြောင့် မီးဘေးကင်းရေးသင်တန်းသည် အရေးကြီးသည်။",st:"Fire safety training is important because ___. The crew must know ___.",voc:"prevent, detect, fight, training"},
+{q:"How often should fire extinguishers be checked?",en:"They should be checked regularly, usually monthly for visual inspection and annually for full service. They must be recharged after every use.",my:"လစဉ် မျက်စိဖြင့်စစ်ပြီး နှစ်စဉ် အပြည့်အဝပြုပြင်ရမည်။ အသုံးပြုပြီးတိုင်း ပြန်ဖြည့်ရမည်။",st:"They should be checked ___, usually ___ for visual inspection and ___ for full service.",voc:"regular, monthly, annual, recharge"},
+{q:"What would you do if you saw smoke in the engine room?",en:"I would raise the alarm, inform the bridge, and not enter alone. I would close doors to contain the smoke and wait for the fire team.",my:"အချက်ပေးသံမြည်ပြီး တံတားကို အသိပေးမည်။ တစ်ယောက်တည်း မဝင်ရ။",st:"I would ___ , inform ___, and not ___. I would ___ to contain the smoke.",voc:"raise alarm, inform, contain, fire team"}
+],
+// Day 2
+[
+{q:"Have you ever witnessed an emergency at sea?",en:"I have seen a drill but not a real emergency. During the drill, the crew acted quickly and followed the correct procedures.",my:"လေ့ကျင့်ခန်းကို မြင်ဖူးပေမယ့် တကယ့်အရေးပေါ်ကို မမြင်ဖူးပါ။",st:"I have seen ___ but not ___.",voc:"witness, emergency, drill, procedure"},
+{q:"What equipment is used to rescue a person from the water?",en:"A lifebuoy, a rescue boat, and a recovery basket are used. The crew also uses a line and a lifejacket.",my:"Lifebuoy, rescue boat နှင့် recovery basket များကို သုံးသည်။",st:"___ , ___ , and ___ are used.",voc:"lifebuoy, rescue boat, recovery basket, line"},
+{q:"Why is the first person who sees the fall so important?",en:"The first person must shout and throw a lifebuoy immediately. They also keep pointing at the person so the bridge can track the position.",my:"ပထမလူက ချက်ချင်းအော်ပြီး lifebuoy ပစ်ရမည်။ လူကို ညွှန်ပြရမည်။",st:"The first person must ___ and ___ immediately.",voc:"shout, throw, point, track"},
+{q:"How do regular drills help in emergencies?",en:"Regular drills help the crew remember what to do. They build speed and confidence. In a real emergency, the crew reacts automatically.",my:"ပုံမှန်လေ့ကျင့်ခန်းများက သင်္ဘောသားများကို သတိရစေပြီး ယုံကြည်မှုတည်ဆောက်ပေးသည်။",st:"Regular drills help the crew ___. They build ___ and ___.",voc:"remember, speed, confidence, panic"},
+{q:"What would you do if you saw someone fall overboard?",en:"I would shout 'Man overboard!' loudly, throw a lifebuoy, and inform the bridge immediately. I would keep pointing at the person.",my:"'Man overboard!' ဟု အော်ပြီး lifebuoy ပစ်ကာ တံတားကို ချက်ချင်းအသိပေးမည်။",st:"I would shout ___ , throw ___ , and inform ___ .",voc:"shout, lifebuoy, bridge, sight"}
+],
+// Day 3
+[
+{q:"Where is your muster station on a ship?",en:"My muster station is usually near the lifeboat deck. Every crew member must know their muster station before sailing.",my:"ကျွန်ုပ်၏ muster station သည် lifeboat deck အနီးတွင် ရှိသည်။",st:"My muster station is ___. Every crew member must know ___ .",voc:"muster station, lifeboat, deck, sailing"},
+{q:"What should you bring when abandoning ship?",en:"You should bring your lifejacket, warm clothing, and any emergency equipment. Do not bring heavy luggage.",my:"Lifejacket, နွေးထွေးသောအဝတ်အစားနှင့် အရေးပေါ်ပစ္စည်းများ ယူဆောင်ရမည်။",st:"You should bring ___ , ___ , and ___ .",voc:"lifejacket, warm clothing, emergency, luggage"},
+{q:"Why must everyone stay calm during abandon ship?",en:"Staying calm is important because panic can cause accidents. The crew must follow orders and move quickly but safely.",my:"ထိတ်လန့်မှုသည် မတော်တဆမှုများ ဖြစ်စေနိုင်သောကြောင့် စိတ်အေးနေရမည်။",st:"Staying calm is important because ___. The crew must follow ___ .",voc:"panic, accident, order, safely"},
+{q:"What is the role of the captain during evacuation?",en:"The captain directs the evacuation and ensures everyone is safely in the lifeboats. The captain is always the last person to leave the ship.",my:"ကပ္ပတိန်သည် စွန့်ခွာရေးကို ညွှန်ကြားပြီး လူအားလုံး lifeboat ထဲ လုံခြုံစွာရောက်ရန် သေချာစေသည်။",st:"The captain directs ___ and ensures ___ .",voc:"direct, evacuation, ensure, lifeboat"},
+{q:"Have you ever participated in an abandon ship drill?",en:"Yes, I have participated in several drills. We practiced putting on lifejackets and going to the muster station. It helped me feel prepared.",my:"ဟုတ်ပါသည်။ လေ့ကျင့်ခန်းများစွာတွင် ပါဝင်ဖူးသည်။",st:"Yes, I have participated in ___. We practiced ___ and ___ .",voc:"participate, drill, practice, prepared"}
+],
+// Day 4
+[
+{q:"Why are some areas on ships restricted?",en:"Some areas are restricted because they contain dangerous equipment or high voltage. Only trained and authorized people can enter safely.",my:"အန္တရာယ်ရှိသော ကိရိယာများ သို့မဟုတ် ဗို့အားမြင့်များ ပါဝင်သောကြောင့် ကန့်သတ်ထားသည်။",st:"Some areas are restricted because ___. Only ___ can enter.",voc:"restricted, dangerous, voltage, authorized"},
+{q:"What equipment is needed to enter a restricted area?",en:"You need a safety helmet, safety shoes, and sometimes a gas detector. You must also have permission from the officer on watch.",my:"Safety helmet, safety shoes နှင့် တစ်ခါတစ်ရံ gas detector လိုသည်။",st:"You need ___ , ___ , and sometimes ___ .",voc:"helmet, safety shoes, gas detector, permission"},
+{q:"Have you ever entered a restricted area by mistake?",en:"No, I have never entered by mistake. I always check the signs and ask for permission first. Safety rules must be respected.",my:"မဟုတ်ပါ။ မှားယွင်းဝင်ဖူးခြင်း မရှိပါ။ ဆိုင်းဘုတ်များကို အမြဲစစ်ပြီး ခွင့်ပြုချက်တောင်းသည်။",st:"No, I have never ___. I always check ___ and ask for ___ .",voc:"mistake, sign, permission, respect"},
+{q:"What should you do if you see an unauthorized person?",en:"I should politely ask them to leave and inform the officer on watch. I should not let them enter the restricted area.",my:"ယဉ်ကျေးစွာ ထွက်ခွာရန် တောင်းဆိုပြီး အချိန်မှူးကို အသိပေးရမည်။",st:"I should politely ___ and inform ___ .",voc:"politely, leave, inform, officer"},
+{q:"Why are warning signs so important on ships?",en:"Warning signs protect the crew from danger. They tell us about hazards like high voltage, slippery floors, or restricted areas. Ignoring signs can cause accidents.",my:"သတိပေးဆိုင်းဘုတ်များသည် သင်္ဘောသားများကို အန္တရာယ်မှ ကာကွယ်ပေးသည်။",st:"Warning signs protect the crew from ___ .",voc:"warning, protect, hazard, accident"}
+],
+// Day 5
+[
+{q:"Why is oil pollution dangerous for marine life?",en:"Oil pollution is dangerous because it kills fish, birds, and sea animals. It also damages beaches and coral reefs. The environment takes many years to recover.",my:"ငါးများ၊ ငှက်များနှင့် ရေနေသတ္တဝါများကို သေစေနိုင်သောကြောင့် အန္တရာယ်ရှိသည်။",st:"Oil pollution is dangerous because ___. It also damages ___ .",voc:"marine life, damage, beach, coral reef"},
+{q:"What can ships do to prevent oil spills?",en:"Ships can follow MARPOL rules, check equipment regularly, and train the crew. They should also have oil spill kits ready.",my:"MARPOL စည်းမျဉ်းများကို လိုက်နာပြီး ကိရိယာများကို ပုံမှန်စစ်ဆေးကာ သင်္ဘောသားများကို လေ့ကျင့်ပေးနိုင်သည်။",st:"Ships can follow ___ , check ___ regularly, and train ___ .",voc:"MARPOL, equipment, crew, oil spill kit"},
+{q:"Have you ever seen an oil spill?",en:"I have seen a small oil spill during a drill. The crew used absorbent materials to clean it up quickly. It showed me how important quick action is.",my:"လေ့ကျင့်ခန်းတွင် ဆီယိုဖိတ်မှုငယ်ကို မြင်ဖူးသည်။",st:"I have seen ___ during ___ .",voc:"oil spill, drill, absorbent, clean up"},
+{q:"What is the role of MARPOL in preventing pollution?",en:"MARPOL is the international convention that sets rules for pollution prevention. It covers oil, garbage, and harmful substances. Ships must follow these rules.",my:"MARPOL သည် ညစ်ညမ်းမှုကို တားဆီးရန် နိုင်ငံတကာ သဘောတူစာချုပ်ဖြစ်သည်။",st:"MARPOL is the international convention that ___ .",voc:"convention, pollution, prevention, harmful"},
+{q:"How can individual crew members help protect the environment?",en:"Crew members can separate garbage, report leaks immediately, and use resources carefully. Small actions by each person protect the ocean.",my:"အမှိုက်များခွဲခြားခြင်း၊ ယိုစိမ့်မှုများကို ချက်ချင်းသတင်းပို့ခြင်းနှင့် အရင်းအမြစ်များကို ဂရုတစိုက်သုံးခြင်းတို့ ပြုလုပ်နိုင်သည်။",st:"Crew members can ___ , ___ , and ___ .",voc:"separate, report, resource, protect"}
+],
+// Day 6
+[
+{q:"Why do you think alcohol is not allowed on ships?",en:"Alcohol is not allowed because it affects judgment and reaction time. At sea, a small mistake can be very dangerous. Clear thinking is essential.",my:"အရက်သည် ဆုံးဖြတ်ချက်ချနိုင်မှုနှင့် တုံ့ပြန်မှုအချိန်ကို ထိခိုက်စေသောကြောင့် ခွင့်မပြုပါ။",st:"Alcohol is not allowed because ___.",voc:"affect, judgment, reaction, essential"},
+{q:"What would you do if a colleague drank before duty?",en:"I would report it to the officer on watch immediately. Safety must come first. I would not let them work until they are fit for duty.",my:"အချိန်မှူးထံ ချက်ချင်းသတင်းပို့မည်။ ဘေးကင်းရေးကို ရှေးဦးစွာထားရမည်။",st:"I would report it to ___ immediately. Safety must come ___ .",voc:"report, officer, safety, fit for duty"},
+{q:"Why is clear thinking important at sea?",en:"Clear thinking is important because emergencies happen quickly. Crew must make fast, correct decisions to protect the ship and everyone on board.",my:"အရေးပေါ်အခြေအနေများ လျင်မြန်စွာဖြစ်ပွားသောကြောင့် ရှင်းလင်းသောတွေးခေါ်မှုသည် အရေးကြီးသည်။",st:"Clear thinking is important because ___. Crew must make ___ decisions.",voc:"emergency, decision, protect, on board"},
+{q:"What other rules help maintain safety on ships?",en:"Other safety rules include wearing PPE, attending drills, reporting hazards, and following the SMS. All rules work together to prevent accidents.",my:"PPE ဝတ်ဆင်ခြင်း၊ လေ့ကျင့်ခန်းတက်ခြင်း၊ အန္တရာယ်များသတင်းပို့ခြင်းနှင့် SMS ကိုလိုက်နာခြင်းတို့ ပါဝင်သည်။",st:"Other safety rules include ___ , ___ , and ___ .",voc:"PPE, drill, hazard, SMS"},
+{q:"How do companies test if crew are fit for duty?",en:"Many companies conduct random breath tests. Some also do fitness checks and medical examinations. Being fit for duty is a legal requirement.",my:"ကုမ္ပဏီများစွာသည် ကျပန်းအသက်ရှူစစ်ဆေးမှုများ ပြုလုပ်သည်။",st:"Many companies conduct ___ . Being fit for duty is ___ .",voc:"random, breath test, medical, legal"}
+],
+// Day 7
+[
+{q:"Have you ever experienced heavy weather at sea?",en:"Yes, I have experienced heavy weather once. The ship rolled a lot and we had to secure everything. It was scary but we followed all safety procedures.",my:"ဟုတ်ပါသည်။ တစ်ကြိမ်ကြုံဖူးသည်။ သင်္ဘောအများကြီးလှုပ်ခဲ့ပြီး အရာအားလုံးကို လုံခြုံအောင်ထားခဲ့ရသည်။",st:"Yes, I have experienced ___. The ship ___ a lot and we had to ___ .",voc:"heavy weather, roll, secure, procedure"},
+{q:"What safety measures do you take during rough seas?",en:"I secure loose items, close watertight doors, and use handrails. I also wear extra clothing and avoid going on deck unless necessary.",my:"လျော့ရဲပစ္စည်းများကို လုံခြုံအောင်ထားပြီး watertight တံခါးများပိတ်ကာ လက်တန်းများကို သုံးသည်။",st:"I secure ___ , close ___ , and use ___ .",voc:"secure, watertight, handrail, avoid"},
+{q:"How does the crew prepare for storms?",en:"The crew secures all equipment, checks weather forecasts, and adjusts the ship's course. The bridge team monitors the storm closely.",my:"သင်္ဘောသားများသည် ကိရိယာများအားလုံးကို လုံခြုံအောင်ထားပြီး မိုးလေဝသခန့်မှန်းချက်များကို စစ်ဆေးကာ သင်္ဘောလမ်းကြောင်းကို ချိန်ညှိသည်။",st:"The crew secures ___ , checks ___ , and adjusts ___ .",voc:"equipment, forecast, course, monitor"},
+{q:"Why is it dangerous to walk on deck in heavy weather?",en:"It is dangerous because waves can wash over the deck and the ship rolls. You can slip, fall, or be swept overboard. Always use handrails and wear a lifejacket.",my:"လှိုင်းများက ကုန်းပတ်ပေါ်သို့ ရောက်နိုင်ပြီး သင်္ဘောလှုပ်နေသောကြောင့် အန္တရာယ်ရှိသည်။",st:"It is dangerous because ___.",voc:"wave, roll, slip, overboard"},
+{q:"What should you do if you feel seasick?",en:"I should go to a quiet place, get fresh air, and drink water. I should also inform the officer. Seasickness medicine can help.",my:"တိတ်ဆိတ်သောနေရာသို့သွားပြီး လေကောင်းလေသန့်ရယူကာ ရေသောက်ရမည်။",st:"I should go to ___ , get ___ , and drink ___ .",voc:"quiet, fresh air, water, medicine"}
+],
+// Day 8
+[
+{q:"Why is garbage separation important on ships?",en:"Garbage separation is important because different types of waste need different disposal methods. It also helps recycling and protects the environment.",my:"အမှိုက်အမျိုးအစားများသည် မတူညီသော စွန့်ပစ်နည်းလမ်းများ လိုအပ်သောကြောင့် ခွဲခြားခြင်းသည် အရေးကြီးသည်။",st:"Garbage separation is important because ___. It also helps ___ .",voc:"separation, waste, disposal, recycle"},
+{q:"What types of garbage are found on ships?",en:"Ships produce food waste, plastics, paper, glass, metal, and hazardous materials. Each type must be handled differently.",my:"သင်္ဘောများတွင် အစားအစာအကြွင်းအကျန်များ၊ ပလတ်စတစ်၊ စက္ကူ၊ ဖန်၊ သတ္တုနှင့် အန္တရာယ်ရှိပစ္စည်းများ ထွက်ရှိသည်။",st:"Ships produce ___ , ___ , ___ , and ___ .",voc:"food waste, plastic, glass, hazardous"},
+{q:"What happens to garbage after it is brought ashore?",en:"Garbage is taken to port reception facilities. It is then sorted, recycled, or disposed of properly. A receipt is given to the ship.",my:"အမှိုက်များကို ဆိပ်ကမ်းလက်ခံသည့်နေရာများသို့ ယူဆောင်သည်။",st:"Garbage is taken to ___ .",voc:"port, facility, sort, receipt"},
+{q:"Have you ever seen plastic waste in the ocean?",en:"Yes, I have seen plastic bags and bottles floating in the sea. It was sad to see. Plastic is very harmful to marine animals.",my:"ဟုတ်ပါသည်။ ပင်လယ်ထဲတွင် ပလတ်စတစ်အိတ်များနှင့် ပုလင်းများ မျောနေသည်ကို မြင်ဖူးသည်။",st:"Yes, I have seen ___ floating in ___ .",voc:"plastic, floating, harmful, marine"},
+{q:"How can seafarers reduce waste on board?",en:"Seafarers can use reusable bottles and containers. They should avoid unnecessary packaging and recycle when possible. Every small action helps.",my:"ပြန်လည်အသုံးပြုနိုင်သော ပုလင်းများနှင့် ပုံးများကို သုံးနိုင်သည်။",st:"Seafarers can use ___ and ___ .",voc:"reusable, bottle, packaging, recycle"}
+],
+// Day 9
+[
+{q:"What PPE do you use on deck every day?",en:"On deck, I use a safety helmet, safety shoes, gloves, and sometimes goggles. The PPE depends on the task and the hazards present.",my:"ကုန်းပတ်တွင် safety helmet, safety shoes, လက်အိတ်နှင့် တစ်ခါတစ်ရံ မျက်မှန်ကို သုံးသည်။",st:"On deck, I use ___ , ___ , and sometimes ___ .",voc:"helmet, safety shoes, gloves, goggles"},
+{q:"Why are safety shoes important?",en:"Safety shoes protect the feet from heavy objects and sharp materials. They also prevent slipping on wet decks. They are essential on every ship.",my:"Safety shoes များသည် ခြေထောက်များကို အလေးချိန်များသောပစ္စည်းများနှင့် ချွန်ထက်သောအရာများမှ ကာကွယ်ပေးသည်။",st:"Safety shoes protect the feet from ___ and ___ .",voc:"protect, heavy, sharp, slip"},
+{q:"Have you ever had an injury because of missing PPE?",en:"No, I have never had an injury because I always wear correct PPE. But I have seen minor accidents when someone forgot their gloves.",my:"မဟုတ်ပါ။ မှန်ကန်သော PPE ကို အမြဲဝတ်သောကြောင့် ထိခိုက်ဒဏ်ရာ မရဖူးပါ။",st:"No, I have never had an injury because I always ___ .",voc:"injury, PPE, wear, minor"},
+{q:"How do you check if your PPE is damaged?",en:"I check for cracks, tears, or broken parts before each use. Damaged PPE must be replaced immediately. I also report any damage to the safety officer.",my:"အသုံးမပြုမီ အက်ကြောင်းများ၊ စုတ်ပြဲမှုများ သို့မဟုတ် ကျိုးနေသောအစိတ်အပိုင်းများကို စစ်ဆေးသည်။",st:"I check for ___ , ___ , or ___ before each use.",voc:"crack, tear, broken, replace"},
+{q:"What should you do if your PPE is lost?",en:"I should report it to the safety officer and request a replacement before starting work. Never work without proper PPE.",my:"အလုပ်မစမီ safety officer ထံ သတင်းပို့ပြီး အစားထိုးပစ္စည်း တောင်းခံရမည်။",st:"I should report it to ___ and request ___ before starting ___ .",voc:"report, replacement, request, proper"}
+],
+// Day 10
+[
+{q:"Have you ever discovered a leak on a ship?",en:"Yes, I once discovered a small oil leak in the engine room. I reported it immediately and the crew contained it quickly. It taught me the importance of vigilance.",my:"ဟုတ်ပါသည်။ တစ်ခါက အင်ဂျင်ခန်းတွင် ဆီယိုစိမ့်မှုငယ်ကို တွေ့ခဲ့သည်။",st:"Yes, I once discovered ___ in ___ . I reported it ___ .",voc:"discover, leak, report, contain"},
+{q:"Why is reporting a leak immediately so important?",en:"Reporting a leak immediately is important because small leaks can become big spills. Quick action prevents pollution and danger. Every second matters.",my:"ယိုစိမ့်မှုငယ်များသည် ကြီးမားသော ဖိတ်စင်မှုများ ဖြစ်လာနိုင်သည်။",st:"Reporting immediately is important because ___.",voc:"immediately, spill, pollution, prevent"},
+{q:"What equipment is used to contain oil spills?",en:"Oil absorbent pads, booms, and spill kits are used. Warning signs are also placed around the area. The equipment must be ready at all times.",my:"Oil absorbent pads, booms နှင့် spill kits များကို သုံးသည်။",st:"___ , ___ , and ___ are used.",voc:"absorbent pad, boom, spill kit, warning"},
+{q:"What should you do if a leak is too dangerous to stop?",en:"If it is too dangerous, I should evacuate the area and inform the bridge. I should not try to stop it alone. The emergency team will handle it.",my:"အန္တရာယ်များလွန်းပါက နေရာမှ ထွက်ခွာပြီး တံတားကို အသိပေးရမည်။",st:"I should evacuate ___ and inform ___ .",voc:"evacuate, inform, alone, emergency"},
+{q:"Why is documentation of leaks important?",en:"Documentation is important for legal and safety records. The oil record book must be updated. It helps authorities understand what happened.",my:"ဥပဒေနှင့် ဘေးကင်းရေးမှတ်တမ်းများအတွက် အရေးကြီးသည်။",st:"Documentation is important for ___ and ___ records.",voc:"documentation, legal, record, authority"}
+],
+// Day 11
+[
+{q:"What causes explosions on ships?",en:"Explosions are usually caused by flammable gases, fuel leaks, or electrical faults. Poor ventilation and hot work without permits can also cause them.",my:"မီးလောင်လွယ်သော ဓာတ်ငွေ့များ၊ လောင်စာဆီယိုစိမ့်မှုများ သို့မဟုတ် လျှပ်စစ်ချို့ယွင်းမှုများကြောင့် ဖြစ်တတ်သည်။",st:"Explosions are usually caused by ___ , ___ , or ___ .",voc:"flammable, fuel leak, electrical, ventilation"},
+{q:"Why is hot work dangerous without proper permits?",en:"Hot work creates sparks and heat that can ignite flammable gases. Without a permit, no gas test is done. This can cause a deadly explosion.",my:"Hot work သည် မီးလောင်လွယ်သော ဓာတ်ငွေ့များကို လောင်ကျွမ်းစေနိုင်သော မီးပွားများနှင့် အပူများ ဖြစ်ပေါ်စေသည်။",st:"Hot work creates ___ and ___ that can ignite ___ .",voc:"spark, heat, ignite, explosion"},
+{q:"How do gas detectors protect the crew?",en:"Gas detectors measure the level of harmful gases in the air. They alarm when levels are dangerous. This gives the crew time to evacuate.",my:"Gas detector များသည် လေထဲရှိ အန္တရာယ်ရှိသော ဓာတ်ငွေ့ပမာဏကို တိုင်းတာသည်။",st:"Gas detectors measure ___ . They alarm when ___ .",voc:"measure, harmful, alarm, evacuate"},
+{q:"What would you do if you smelled fuel gas?",en:"I would not use any electrical switches. I would leave the area immediately and raise the alarm. I would inform the bridge and wait for instructions.",my:"လျှပ်စစ်ခလုတ်များကို မသုံးရ။ နေရာမှ ချက်ချင်းထွက်ခွာပြီး အချက်ပေးသံမြည်ရမည်။",st:"I would not use ___ . I would leave ___ and raise ___ .",voc:"electrical, switch, leave, alarm"},
+{q:"Why is fire prevention better than fire fighting?",en:"Fire prevention is better because it stops fires before they start. Fire fighting is dangerous and can cause injury or death. Prevention saves lives and property.",my:"မီးမဖြစ်မီ တားဆီးခြင်းသည် ပိုကောင်းသည်။",st:"Fire prevention is better because it stops fires ___ .",voc:"prevention, dangerous, injury, property"}
+],
+// Day 12
+[
+{q:"Do you enjoy going to the beach?",en:"Yes, I really enjoy going to the beach. I love the sound of the waves and the fresh sea air. It is a great place to relax with family.",my:"ဟုတ်ပါသည်။ ပင်လယ်ကမ်းခြေသွားရတာ အလွန်နှစ်သက်သည်။",st:"Yes, I really enjoy ___ . I love ___ and ___ .",voc:"beach, waves, fresh air, relax"},
+{q:"What activities do you like at the beach?",en:"I like swimming, building sandcastles, and playing beach volleyball. I also enjoy walking along the shore and watching the sunset.",my:"ရေကူးခြင်း၊ သဲရဲတိုက်ဆောက်ခြင်းနှင့် beach volleyball ကစားခြင်းကို နှစ်သက်သည်။",st:"I like ___ , ___ , and ___ .",voc:"swim, sandcastle, volleyball, sunset"},
+{q:"How do you protect yourself from the sun?",en:"I wear sunscreen and a hat. I also drink plenty of water and stay in the shade during the hottest hours.",my:"Sunscreen နှင့် ဦးထုပ်ဆောင်းသည်။ ရေများများသောက်ပြီး အပူဆုံးအချိန်များတွင် အရိပ်ထဲနေသည်။",st:"I wear ___ and ___ . I also drink ___ .",voc:"sunscreen, hat, water, shade"},
+{q:"Why is the beach a good place for families?",en:"The beach is good for families because there are activities for all ages. Children can play in the sand and adults can relax. It is affordable and fun.",my:"အသက်အရွယ်မရွေး လုပ်ဆောင်စရာများ ရှိသောကြောင့် မိသားစုများအတွက် ကောင်းသည်။",st:"The beach is good for families because ___ .",voc:"family, age, sand, affordable"},
+{q:"What is your best beach memory?",en:"My best beach memory is when my little sister caught a small fish with her hands. Everyone laughed and clapped. It was a joyful moment.",my:"ကျွန်ုပ်၏ အကောင်းဆုံးကမ်းခြေအမှတ်တရမှာ ညီမငယ်က ငါးငယ်တစ်ကောင်ကို လက်ဖြင့်ဖမ်းမိခဲ့ချိန်ဖြစ်သည်။",st:"My best memory is when ___ . It was ___ .",voc:"memory, caught, laughed, joyful"}
+],
+// Day 13
+[
+{q:"Do you like walking in the park?",en:"Yes, I love walking in the park. The fresh air and green trees make me feel calm. It is a great way to start the day.",my:"ဟုတ်ပါသည်။ ပန်းခြံတွင် လမ်းလျှောက်ရတာ နှစ်သက်သည်။",st:"Yes, I love ___ . The ___ and ___ make me feel ___ .",voc:"park, fresh air, green, calm"},
+{q:"How often do you go for a walk?",en:"I go for a walk every morning for about thirty minutes. On weekends, I sometimes walk longer with friends.",my:"မနက်တိုင်း မိနစ် ၃၀ ခန့် လမ်းလျှောက်သည်။",st:"I go for a walk ___ for about ___ .",voc:"every morning, thirty minutes, weekend, longer"},
+{q:"What benefits do you get from walking?",en:"Walking keeps me fit and healthy. It reduces stress and improves my mood. It also gives me time to think and clear my mind.",my:"လမ်းလျှောက်ခြင်းက ကျန်းမာကြံ့ခိုင်စေသည်။",st:"Walking keeps me ___ and ___ .",voc:"fit, healthy, stress, mood"},
+{q:"Why is morning better for walking?",en:"Morning is better because the air is fresh and cool. There are fewer people and less traffic. It gives energy for the whole day.",my:"လေက လတ်ဆတ်ပြီး အေးမြသောကြောင့် မနက်ပိုင်းက ပိုကောင်းသည်။",st:"Morning is better because ___ . It gives ___ for the whole day.",voc:"fresh, cool, traffic, energy"},
+{q:"What would you say to someone who wants to start walking?",en:"I would say start slowly and walk for just ten minutes. Wear comfortable shoes. Make it a daily habit, and soon you will love it.",my:"ဖြည်းဖြည်းချင်း စပြီး ဆယ်မိနစ်ခန့် လမ်းလျှောက်ပါ။",st:"I would say start ___ and walk for ___ .",voc:"slowly, comfortable, daily, habit"}
+],
+// Day 14
+[
+{q:"What was your best birthday party?",en:"My best birthday party was when I turned eighteen. My friends organized a surprise party at a restaurant. I was so happy and surprised.",my:"ကျွန်ုပ်၏ အကောင်းဆုံးမွေးနေ့ပွဲမှာ အသက် ၁၈ နှစ်ပြည့်ချိန်ဖြစ်သည်။",st:"My best party was when I turned ___ .",voc:"birthday, surprise, restaurant, happy"},
+{q:"How do you usually celebrate with friends?",en:"I usually celebrate by having dinner together or going to a café. Sometimes we go to the cinema or have a small party at home.",my:"အတူတူ ညစာစားခြင်း သို့မဟုတ် ကော်ဖီဆိုင်သွားခြင်းဖြင့် ကျင်းပတတ်သည်။",st:"I usually celebrate by ___ or ___ .",voc:"celebrate, dinner, café, party"},
+{q:"Why are celebrations important for families?",en:"Celebrations bring families together. They create happy memories and strengthen relationships. They also give us a break from busy lives.",my:"ပွဲများသည် မိသားစုများကို စုစည်းပေးသည်။",st:"Celebrations bring ___ together.",voc:"celebration, together, memory, relationship"},
+{q:"What food do you enjoy at parties?",en:"I enjoy eating cake, snacks, and barbecue at parties. I also like traditional Myanmar food like mohinga and samosa.",my:"ပွဲများတွင် ကိတ်မုန့်၊ မုန့်ကြွပ်နှင့် barbecue များကို နှစ်သက်သည်။",st:"I enjoy eating ___ , ___ , and ___ at parties.",voc:"cake, snack, barbecue, traditional"},
+{q:"Do you prefer a quiet celebration or a big party?",en:"I prefer a quiet celebration with close family and friends. Big parties are fun, but quiet celebrations feel more meaningful and relaxing.",my:"မိသားစုနှင့် ရင်းနှီးသောသူငယ်ချင်းများနှင့် တိတ်ဆိတ်သောပွဲကို ပိုနှစ်သက်သည်။",st:"I prefer ___ with ___ .",voc:"quiet, close, meaningful, relaxing"}
+],
+// Day 15
+[
+{q:"Have you ever given first aid to someone?",en:"Yes, I once gave first aid to a crew member who cut his hand. I cleaned the wound, applied pressure, and bandaged it. Then I reported it.",my:"ဟုတ်ပါသည်။ တစ်ခါက လက်ဖြတ်သွားသော သင်္ဘောသားတစ်ဦးကို first aid ပေးခဲ့သည်။",st:"Yes, I once gave first aid to ___ who ___ .",voc:"first aid, wound, pressure, bandage"},
+{q:"What basic first aid skills do you know?",en:"I know CPR, how to stop bleeding, how to treat burns, and how to support fractures. I also know how to check breathing and responsiveness.",my:"CPR၊ သွေးထွက်ရပ်အောင်လုပ်နည်း၊ အပူလောင်နည်း ကုသနည်းနှင့် အရိုးကျိုးမှုကို ပံ့ပိုးနည်းတို့ကို သိသည်။",st:"I know ___ , how to ___ , and how to ___ .",voc:"CPR, bleeding, burn, fracture"},
+{q:"Why is first aid training important for everyone?",en:"First aid training is important because accidents can happen anywhere. Knowing what to do can save a life. It also gives confidence in emergencies.",my:"မတော်တဆမှုများသည် နေရာမရွေးဖြစ်နိုင်သောကြောင့် first aid သင်တန်းသည် အရေးကြီးသည်။",st:"First aid training is important because ___ .",voc:"accident, anywhere, save, confidence"},
+{q:"What would you do if someone fainted?",en:"I would lay them down and raise their legs. I would check their breathing and loosen tight clothing. If they do not wake up, I would call for help and start CPR if needed.",my:"လူနာကို လဲလျောင်းစေပြီး ခြေထောက်များကို မြှင့်ပေးမည်။",st:"I would lay them down and raise ___ . I would check ___ .",voc:"faint, lay down, breathing, CPR"},
+{q:"How can you prepare for medical emergencies at sea?",en:"I can keep a first aid kit ready, know the emergency contacts, and attend regular training. I should also know where the medical supplies are kept.",my:"First aid kit ကို အသင့်ထားပြီး အရေးပေါ်ဆက်သွယ်ရန်နံပါတ်များကို သိထားကာ ပုံမှန်လေ့ကျင့်ခန်းများ တက်ရောက်နိုင်သည်။",st:"I can keep ___ ready, know ___ , and attend ___ .",voc:"first aid kit, emergency contact, training, medical"}
+],
+// Day 16
+[
+{q:"Do you prefer package holidays or independent travel?",en:"I prefer package holidays because they are convenient and stress-free. Everything is planned for me. But independent travel gives more freedom.",my:"အဆင်ပြေပြီး စိတ်ဖိစီးမှုမရှိသောကြောင့် package holiday ကို ပိုနှစ်သက်သည်။",st:"I prefer ___ because they are ___ and ___ .",voc:"package, convenient, stress-free, freedom"},
+{q:"What is included in a typical travel package?",en:"A typical package includes flights, hotel, and airport transfers. Some packages also include meals, tours, and travel insurance.",my:"ပုံမှန် package တွင် လေယာဉ်လက်မှတ်၊ ဟိုတယ်နှင့် လေဆိပ်ကူးပြောင်းပို့ဆောင်မှုများ ပါဝင်သည်။",st:"A typical package includes ___ , ___ , and ___ .",voc:"flight, hotel, transfer, insurance"},
+{q:"Why is travel insurance recommended?",en:"Travel insurance is recommended because it covers medical emergencies, lost luggage, and trip cancellations. It gives peace of mind during the trip.",my:"ဆေးဘက်ဆိုင်ရာ အရေးပေါ်မှုများ၊ ပစ္စည်းပျောက်ဆုံးမှုနှင့် ခရီးစဉ်ဖျက်သိမ်းမှုများကို လွှမ်းခြုံပေးသောကြောင့် အကြံပြုထားသည်။",st:"Travel insurance is recommended because it covers ___ , ___ , and ___ .",voc:"insurance, medical, luggage, cancellation"},
+{q:"What is the most important thing when booking a package?",en:"The most important thing is to read the details carefully. Check what is included and what is not. Also check the cancellation policy.",my:"အရေးကြီးဆုံးအချက်မှာ အသေးစိတ်အချက်အလက်များကို ဂရုတစိုက်ဖတ်ရန်ဖြစ်သည်။",st:"The most important thing is to read ___ .",voc:"detail, include, check, cancellation"},
+{q:"Have you ever been on a package holiday?",en:"Yes, I once went on a package holiday to Thailand. The flights, hotel, and tours were all arranged. It was very convenient and relaxing.",my:"ဟုတ်ပါသည်။ တစ်ခါက ထိုင်းနိုင်ငံသို့ package holiday သွားဖူးသည်။",st:"Yes, I once went on ___ to ___ .",voc:"package, Thailand, arranged, convenient"}
+],
+// Day 17
+[
+{q:"Do you shop online? Why or why not?",en:"Yes, I shop online because it is convenient and often cheaper. I can compare prices and read reviews. But I always check the seller first.",my:"ဟုတ်ပါသည်။ အဆင်ပြေပြီး မကြာခဏ ပိုသက်သာသောကြောင့် အွန်လိုင်းဈေးဝယ်သည်။",st:"Yes, I shop online because it is ___ and ___ .",voc:"convenient, cheaper, compare, review"},
+{q:"What are the advantages of online shopping?",en:"Online shopping is convenient, saves time, and offers more choices. You can shop anytime and compare prices easily. Delivery is often fast.",my:"အဆင်ပြေပြီး အချိန်သက်သာကာ ရွေးချယ်စရာများပိုသည်။",st:"Online shopping is ___ , saves ___ , and offers ___ .",voc:"convenient, save time, choice, delivery"},
+{q:"What are the risks of buying online?",en:"The main risks are that you cannot try the product first. Some items may arrive damaged or not match the description. There is also a risk of online fraud.",my:"အဓိကအန္တရာယ်မှာ ပစ္စည်းကို မစမ်းသပ်နိုင်ခြင်းဖြစ်သည်။",st:"The main risks are that you cannot ___ .",voc:"risk, try, damaged, fraud"},
+{q:"How do you choose a trusted website?",en:"I look for well-known websites with good reviews. I check if they have secure payment options and a clear return policy. I never share my bank details with unknown sellers.",my:"သုံးသပ်ချက်ကောင်းသော လူသိများသည့် ဝဘ်ဆိုက်များကို ရှာသည်။",st:"I look for ___ with ___ .",voc:"trusted, review, secure, return policy"},
+{q:"What product do you prefer to buy in person rather than online?",en:"I prefer to buy clothes and shoes in person because I need to try them on. I also prefer to buy fresh food in person.",my:"အဝတ်အစားနှင့် ဖိနပ်များကို စမ်းသပ်ဝတ်ရန် လိုသောကြောင့် ကိုယ်တိုင်ဝယ်ခြင်းကို ပိုနှစ်သက်သည်။",st:"I prefer to buy ___ and ___ in person because ___ .",voc:"clothes, shoes, try on, fresh"}
+],
+// Day 18
+[
+{q:"Do you use buses often?",en:"Yes, I use buses often to go to work. They are cheap and convenient. But sometimes they are crowded and delayed.",my:"ဟုတ်ပါသည်။ အလုပ်သွားရန် ဘတ်စ်ကားများကို မကြာခဏသုံးသည်။",st:"Yes, I use buses often to ___ . They are ___ and ___ .",voc:"bus, work, cheap, crowded"},
+{q:"What is waiting at a bus station like in your city?",en:"In my city, bus stations are often crowded and noisy. There are shops selling food and drinks. People wait on benches or stand near the platform.",my:"ကျွန်ုပ်မြို့တွင် ဘတ်စ်ကားဂိတ်များသည် မကြာခဏ လူများပြီး ဆူညံသည်။",st:"Bus stations are often ___ and ___ .",voc:"crowded, noisy, bench, platform"},
+{q:"How do you spend time when waiting for a bus?",en:"I usually read a book or listen to music. Sometimes I check messages on my phone. I also like to watch people and enjoy the fresh air.",my:"များသောအားဖြင့် စာအုပ်ဖတ်ခြင်း သို့မဟုတ် ဂီတနားထောင်ခြင်း ပြုလုပ်သည်။",st:"I usually ___ or ___ .",voc:"read, listen, message, watch"},
+{q:"Why do buses get delayed?",en:"Buses get delayed because of heavy traffic, accidents, or bad weather. Sometimes there are mechanical problems. In the rainy season, flooding can also cause delays.",my:"ယာဉ်ကြောပိတ်ဆို့မှု၊ မတော်တဆမှုများ သို့မဟုတ် ရာသီဥတုဆိုးရွားမှုကြောင့် ဘတ်စ်ကားများ နောက်ကျတတ်သည်။",st:"Buses get delayed because of ___ , ___ , or ___ .",voc:"traffic, accident, weather, mechanical"},
+{q:"What is your longest bus journey?",en:"My longest bus journey was about eight hours from Yangon to Mandalay. I read, slept, and enjoyed the countryside views. It was tiring but interesting.",my:"ကျွန်ုပ်၏ အရှည်ဆုံးဘတ်စ်ကားခရီးမှာ ရန်ကုန်မှ မန္တလေးသို့ ၈ နာရီခန့်ဖြစ်သည်။",st:"My longest bus journey was about ___ from ___ to ___ .",voc:"journey, Yangon, Mandalay, countryside"}
+],
+// Day 19
+[
+{q:"Why is wearing a lifejacket important?",en:"Wearing a lifejacket is important because it keeps you floating if you fall into the water. It can save your life. Every crew member must know how to wear one.",my:"ရေထဲကျသွားပါက ရေပေါ်မျောနေစေသောကြောင့် lifejacket ဝတ်ဆင်ခြင်းသည် အရေးကြီးသည်။",st:"Wearing a lifejacket is important because ___ .",voc:"lifejacket, floating, save, wear"},
+{q:"Do you know how to put on a lifejacket correctly?",en:"Yes, I know how to put it on. I fasten the straps securely and adjust them for a comfortable fit. I also check that it is not damaged.",my:"ဟုတ်ပါသည်။ ဝတ်ဆင်နည်းကို သိသည်။",st:"Yes, I know how to ___ .",voc:"fasten, strap, adjust, comfortable"},
+{q:"Where are lifejackets kept on your ship?",en:"Lifejackets are kept in cabins and at muster stations. They are also near the lifeboats. Everyone must know where they are located.",my:"Lifejacket များကို အခန်းများနှင့် muster station များတွင် ထားရှိသည်။",st:"Lifejackets are kept in ___ and at ___ .",voc:"cabin, muster station, lifeboat, location"},
+{q:"Why are lifejacket drills important?",en:"Lifejacket drills are important because they help the crew practice. In an emergency, the crew must put on lifejackets quickly. Regular practice builds speed and confidence.",my:"သင်္ဘောသားများကို လေ့ကျင့်ပေးသောကြောင့် lifejacket လေ့ကျင့်ခန်းများသည် အရေးကြီးသည်။",st:"Lifejacket drills are important because they help ___ .",voc:"drill, practice, emergency, confidence"},
+{q:"What should you do if your lifejacket is damaged?",en:"If my lifejacket is damaged, I must report it immediately. I must not use it. It will be replaced with a new one before the next voyage.",my:"ပျက်စီးပါက ချက်ချင်းသတင်းပို့ရမည်။ မသုံးရ။",st:"If it is damaged, I must ___ immediately.",voc:"damage, report, immediately, replace"}
+],
+// Day 20
+[
+{q:"How often do you visit the doctor?",en:"I visit the doctor once a year for a check-up. If I feel unwell, I go sooner. Regular check-ups help me stay healthy.",my:"တစ်နှစ်တစ်ကြိမ် ကျန်းမာရေးစစ်ဆေးရန် ဆရာဝန်နှင့် ပြသသည်။",st:"I visit the doctor ___ for ___ .",voc:"check-up, unwell, regular, healthy"},
+{q:"What was your last visit to the doctor for?",en:"My last visit was for a bad headache. The doctor checked my blood pressure and said I needed more rest. He gave me some medicine.",my:"နောက်ဆုံးပြသမှုမှာ ခေါင်းကိုက်ခြင်းကြောင့်ဖြစ်သည်။",st:"My last visit was for ___ .",voc:"headache, blood pressure, rest, medicine"},
+{q:"Why is a regular check-up important?",en:"Regular check-ups are important because they find problems early. Early treatment is easier and more successful. They also help you stay healthy.",my:"ပြဿနာများကို စောစောတွေ့ရှိသောကြောင့် ပုံမှန်စစ်ဆေးမှုသည် အရေးကြီးသည်။",st:"Regular check-ups are important because they find ___ early.",voc:"check-up, early, treatment, successful"},
+{q:"What advice has a doctor given you?",en:"A doctor once told me to drink more water and sleep at least seven hours. He also advised me to exercise regularly and reduce stress.",my:"ဆရာဝန်တစ်ဦးက ရေပိုသောက်ရန်နှင့် အနည်းဆုံး ၇ နာရီ အိပ်ရန် ပြောခဲ့သည်။",st:"A doctor told me to ___ and ___ .",voc:"advice, water, sleep, exercise"},
+{q:"How do you stay healthy?",en:"I stay healthy by eating vegetables, drinking water, and sleeping well. I also walk every morning and avoid too much sugar. Staying healthy is a daily habit.",my:"ဟင်းသီးဟင်းရွက်စားခြင်း၊ ရေသောက်ခြင်းနှင့် ကောင်းစွာအိပ်စက်ခြင်းဖြင့် ကျန်းမာနေသည်။",st:"I stay healthy by ___ , ___ , and ___ .",voc:"vegetable, water, sleep, avoid"}
+],
+// Day 21
+[
+{q:"Do you play football? When?",en:"Yes, I play football with my friends every Sunday afternoon. We play in a local park. It is a great way to exercise and have fun.",my:"ဟုတ်ပါသည်။ တနင်္ဂနွေနေ့ နေ့လယ်တိုင်း သူငယ်ချင်းများနှင့် ဘောလုံးကစားသည်။",st:"Yes, I play football with ___ every ___ .",voc:"football, Sunday, park, exercise"},
+{q:"What are the benefits of playing football?",en:"Playing football keeps me fit and healthy. It builds teamwork and friendships. It also reduces stress and improves my mood.",my:"ဘောလုံးကစားခြင်းက ကျန်းမာကြံ့ခိုင်စေသည်။",st:"Playing football keeps me ___ and ___ .",voc:"fit, healthy, teamwork, friendship"},
+{q:"Why is teamwork important in football?",en:"Teamwork is important because football is a team sport. Players must pass, communicate, and support each other. A good team works together to win.",my:"ဘောလုံးသည် အဖွဲ့လိုက်အားကစားဖြစ်သောကြောင့် teamwork သည် အရေးကြီးသည်။",st:"Teamwork is important because football is ___ .",voc:"teamwork, pass, communicate, support"},
+{q:"What is your favourite sport and why?",en:"My favourite sport is football because it is exciting and fun. It keeps me active and healthy. I also enjoy watching matches with friends.",my:"ကျွန်ုပ်၏ အနှစ်သက်ဆုံးအားကစားမှာ ဘောလုံးဖြစ်သည်။",st:"My favourite sport is ___ because it is ___ and ___ .",voc:"favourite, exciting, active, match"},
+{q:"Have you ever had a sports injury?",en:"Yes, I once sprained my ankle while playing football. I rested it and used ice. It healed after a few weeks. Now I warm up before playing.",my:"ဟုတ်ပါသည်။ တစ်ခါက ဘောလုံးကစားစဉ် ခြေကျင်းလိမ်ခဲ့သည်။",st:"Yes, I once sprained ___ while ___ .",voc:"injury, sprain, ankle, warm up"}
+],
+// Day 22
+[
+{q:"Which social media platform do you use most?",en:"I use Facebook most often. I use it to stay in touch with friends and family. I also follow news and educational pages.",my:"Facebook ကို အများဆုံးသုံးသည်။",st:"I use ___ most often.",voc:"Facebook, platform, touch, news"},
+{q:"What do you usually post on social media?",en:"I usually post photos of my travels and food. Sometimes I share interesting articles. I do not post too much personal information.",my:"များသောအားဖြင့် ခရီးသွားပုံများနှင့် အစားအစာပုံများ တင်သည်။",st:"I usually post ___ .",voc:"post, photo, travel, article"},
+{q:"How does social media help you stay in touch?",en:"Social media helps me stay in touch with friends who live far away. I can send messages, share photos, and make video calls. It makes distance feel smaller.",my:"အဝေးတွင်နေသော သူငယ်ချင်းများနှင့် ချိတ်ဆက်နိုင်စေသည်။",st:"Social media helps me stay in touch with ___ .",voc:"touch, message, share, video call"},
+{q:"Have you ever taken a break from social media?",en:"Yes, I once took a one-week break from social media. I felt more focused and slept better. Now I take regular breaks to relax.",my:"ဟုတ်ပါသည်။ တစ်ခါက တစ်ပတ်ကြာ အနားယူခဲ့သည်။",st:"Yes, I once took a ___ break from social media.",voc:"break, focused, sleep, regular"},
+{q:"What is your advice for using social media wisely?",en:"Set a time limit and turn off notifications. Do not compare your life with others. Use social media to learn and connect, not to waste time.",my:"အချိန်ကန့်သတ်ချက်ထားပြီး အသိပေးချက်များကို ပိတ်ပါ။",st:"Set a ___ and turn off ___ .",voc:"limit, notification, compare, connect"}
+],
+// Day 23
+[
+{q:"What are examples of enclosed spaces on ships?",en:"Enclosed spaces include cargo holds, ballast tanks, pump rooms, and chain lockers. These areas have limited ventilation and access.",my:"Enclosed space များတွင် cargo hold, ballast tank, pump room နှင့် chain locker များ ပါဝင်သည်။",st:"Enclosed spaces include ___ , ___ , and ___ .",voc:"cargo hold, ballast tank, pump room, ventilation"},
+{q:"Why are enclosed spaces dangerous?",en:"Enclosed spaces are dangerous because they can have low oxygen or toxic gases. These gases can kill quickly. Many enclosed space accidents are fatal.",my:"အောက်ဆီဂျင်နည်းခြင်း သို့မဟုတ် အဆိပ်ရှိသောဓာတ်ငွေ့များ ရှိနိုင်သောကြောင့် အန္တရာယ်ရှိသည်။",st:"Enclosed spaces are dangerous because they can have ___ or ___ .",voc:"oxygen, toxic, gas, fatal"},
+{q:"What should you do before entering an enclosed space?",en:"Before entering, you must obtain a permit. The atmosphere must be tested for oxygen and gases. The space must be ventilated. A standby person must be at the entrance.",my:"မဝင်မီ ခွင့်ပြုချက်ရယူရမည်။",st:"You must obtain ___ . The atmosphere must be ___ .",voc:"permit, test, ventilate, standby"},
+{q:"What equipment is needed for enclosed space entry?",en:"You need a safety harness, a personal gas detector, and a lifeline. Rescue equipment must be ready outside. Communication equipment is also essential.",my:"Safety harness, ကိုယ်ပိုင် gas detector နှင့် lifeline လိုသည်။",st:"You need ___ , ___ , and ___ .",voc:"harness, gas detector, lifeline, rescue"},
+{q:"Have you ever been trained for enclosed space entry?",en:"Yes, I have received enclosed space entry training. I learned how to test the atmosphere, use equipment, and follow rescue procedures. The training was very important.",my:"ဟုတ်ပါသည်။ Enclosed space entry သင်တန်းကို ရရှိခဲ့သည်။",st:"Yes, I have received ___ training.",voc:"training, test, equipment, rescue"}
+],
+// Day 24
+[
+{q:"What kind of food do you like at restaurants?",en:"I like Italian food like pasta and pizza. I also enjoy seafood and traditional Myanmar food. I prefer spicy food with lots of flavour.",my:"ပါစတာနှင့် ပီဇာကဲ့သို့ အီတလီအစားအစာများကို နှစ်သက်သည်။",st:"I like ___ like ___ and ___ .",voc:"Italian, pasta, pizza, seafood"},
+{q:"How was your last restaurant experience?",en:"My last restaurant experience was excellent. The food was delicious and the service was fast. The staff were friendly and helpful. I would go again.",my:"နောက်ဆုံးစားသောက်ဆိုင်အတွေ့အကြုံမှာ အလွန်ကောင်းမွန်ခဲ့သည်။",st:"My last experience was ___ .",voc:"excellent, delicious, service, friendly"},
+{q:"What makes a good restaurant?",en:"A good restaurant has delicious food, friendly staff, and a clean environment. Reasonable prices and good service are also important. A pleasant atmosphere makes it special.",my:"စားသောက်ဆိုင်ကောင်းတွင် အရသာရှိသောအစားအစာ၊ ဖော်ရွေသောဝန်ထမ်းများနှင့် သန့်ရှင်းသောပတ်ဝန်းကျင် ရှိသည်။",st:"A good restaurant has ___ , ___ , and ___ .",voc:"delicious, friendly, clean, reasonable"},
+{q:"Do you prefer eating out or cooking at home?",en:"I prefer cooking at home because it is cheaper and healthier. I can control the ingredients. But eating out is nice for special occasions.",my:"ပိုသက်သာပြီး ကျန်းမာရေးနှင့်ညီညွတ်သောကြောင့် အိမ်တွင် ချက်ပြုတ်ခြင်းကို ပိုနှစ်သက်သည်။",st:"I prefer ___ because it is ___ and ___ .",voc:"cook, cheaper, healthier, ingredient"},
+{q:"What service do you expect at a good restaurant?",en:"I expect friendly and fast service. The staff should be polite and attentive. They should also know the menu well and answer questions.",my:"ဖော်ရွေပြီး မြန်ဆန်သောဝန်ဆောင်မှုကို မျှော်လင့်သည်။",st:"I expect ___ and ___ service.",voc:"friendly, fast, polite, attentive"}
+],
+// Day 25
+[
+{q:"Do you like traveling by airplane?",en:"Yes, I like traveling by airplane because it is fast and comfortable. I enjoy looking out the window at the clouds. But airports can be stressful.",my:"မြန်ဆန်ပြီး သက်တောင့်သက်သာရှိသောကြောင့် လေယာဉ်ဖြင့်သွားရတာ နှစ်သက်သည်။",st:"Yes, I like traveling by airplane because it is ___ and ___ .",voc:"airplane, fast, comfortable, stressful"},
+{q:"What is the busiest airport you have been to?",en:"The busiest airport I have been to is Suvarnabhumi Airport in Bangkok. It was huge with many shops and restaurants. I had to walk a long way to my gate.",my:"ကျွန်ုပ်ရောက်ဖူးသော အလုပ်အရှုပ်ဆုံးလေဆိပ်မှာ ဘန်ကောက်ရှိ Suvarnabhumi လေဆိပ်ဖြစ်သည်။",st:"The busiest airport I have been to is ___ .",voc:"airport, busy, huge, gate"},
+{q:"What do you do while waiting at the airport?",en:"I read a book, check my emails, or listen to music. I also walk around the duty-free shops. Sometimes I buy a coffee and relax.",my:"စာအုပ်ဖတ်ခြင်း၊ အီးမေးလ်စစ်ခြင်း သို့မဟုတ် ဂီတနားထောင်ခြင်း ပြုလုပ်သည်။",st:"I ___ , ___ , or ___ .",voc:"read, email, music, duty-free"},
+{q:"Why should you arrive early at the airport?",en:"You should arrive early because check-in and security take time. Lines can be long. Arriving two hours early prevents stress and missed flights.",my:"Check-in နှင့် လုံခြုံရေးစစ်ဆေးမှုများသည် အချိန်ယူသောကြောင့် စောစောရောက်ရမည်။",st:"You should arrive early because ___ and ___ take time.",voc:"check-in, security, line, missed"},
+{q:"What is the most stressful part of flying?",en:"The most stressful part is going through security and waiting for the flight. Delays can be frustrating. But once I am on the plane, I feel relaxed.",my:"အစိတ်ဖိစီးဆုံးအပိုင်းမှာ လုံခြုံရေးစစ်ဆေးမှုဖြတ်သန်းခြင်းနှင့် လေယာဉ်စောင့်ခြင်းဖြစ်သည်။",st:"The most stressful part is ___ and ___ .",voc:"stressful, security, delay, frustrated"}
+],
+// Day 26
+[
+{q:"Do you like coffee or tea?",en:"I like both, but I prefer coffee in the morning and tea in the evening. Coffee helps me wake up. Tea helps me relax.",my:"နှစ်မျိုးလုံးကြိုက်သော်လည်း မနက်တွင် ကော်ဖီ၊ ညနေတွင် လက်ဖက်ရည်ကို ပိုနှစ်သက်သည်။",st:"I like both, but I prefer ___ in the morning and ___ in the evening.",voc:"coffee, tea, wake up, relax"},
+{q:"What is your favourite coffee shop?",en:"My favourite coffee shop is a small place near my office. It has a warm atmosphere and friendly staff. The coffee is always fresh.",my:"ကျွန်ုပ်၏ အနှစ်သက်ဆုံးကော်ဖီဆိုင်မှာ ရုံးအနီးရှိ ဆိုင်ငယ်လေးဖြစ်သည်။",st:"My favourite coffee shop is ___ near ___ .",voc:"favourite, atmosphere, friendly, fresh"},
+{q:"What do you usually order at a coffee shop?",en:"I usually order a cappuccino and a slice of cake. Sometimes I order a sandwich if I am hungry. I like to try new drinks too.",my:"များသောအားဖြင့် cappuccino တစ်ခွက်နှင့် ကိတ်မုန့်တစ်ချပ် မှာသည်။",st:"I usually order ___ and ___ .",voc:"cappuccino, cake, sandwich, hungry"},
+{q:"Why do people enjoy coffee shops?",en:"People enjoy coffee shops because they are relaxing places. They can meet friends, read, or work. The smell of coffee and soft music create a pleasant atmosphere.",my:"အနားယူရန်နေရာများဖြစ်သောကြောင့် လူများက ကော်ဖီဆိုင်များကို နှစ်သက်ကြသည်။",st:"People enjoy coffee shops because they are ___ .",voc:"relaxing, meet, read, atmosphere"},
+{q:"What makes a coffee shop special?",en:"A coffee shop is special when it has good coffee, friendly staff, and a cozy atmosphere. Good music and comfortable seats also make it special.",my:"ကော်ဖီကောင်း၊ ဖော်ရွေသောဝန်ထမ်းများနှင့် နွေးထွေးသောအငွေ့အသက်ရှိသောအခါ ကော်ဖီဆိုင်သည် ထူးခြားသည်။",st:"A coffee shop is special when it has ___ , ___ , and ___ .",voc:"cozy, comfortable, seat, special"}
+],
+// Day 27
+[
+{q:"Do you enjoy travelling by train?",en:"Yes, I enjoy travelling by train because it is relaxing. I can walk around and enjoy the views. Trains are also better for the environment than cars.",my:"အနားယူနိုင်သောကြောင့် ရထားဖြင့်သွားရတာ နှစ်သက်သည်။",st:"Yes, I enjoy travelling by train because it is ___ .",voc:"train, relaxing, view, environment"},
+{q:"What is the longest train journey you have taken?",en:"The longest train journey I have taken was from Yangon to Mandalay. It took about fourteen hours. I enjoyed the countryside views.",my:"ကျွန်ုပ်ရဲ့ အရှည်ဆုံးရထားခရီးမှာ ရန်ကုန်မှ မန္တလေးသို့ဖြစ်သည်။",st:"The longest train journey I have taken was from ___ to ___ .",voc:"journey, Yangon, Mandalay, countryside"},
+{q:"What do you do during a long train journey?",en:"I read a book, listen to music, and talk to other passengers. I also look out the window at the passing scenery. Sometimes I sleep.",my:"စာအုပ်ဖတ်ခြင်း၊ ဂီတနားထောင်ခြင်းနှင့် အခြားခရီးသည်များနှင့် စကားပြောခြင်းတို့ ပြုလုပ်သည်။",st:"I ___ , ___ , and ___ .",voc:"read, music, passenger, scenery"},
+{q:"Why do some people prefer trains to planes?",en:"Some people prefer trains because they are more comfortable and less stressful. There is no long security check. You can walk around and see the countryside.",my:"ပိုသက်တောင့်သက်သာရှိပြီး စိတ်ဖိစီးမှုနည်းသောကြောင့် အချို့လူများက ရထားကို ပိုနှစ်သက်သည်။",st:"Some people prefer trains because they are ___ and ___ .",voc:"comfortable, stressful, security, countryside"},
+{q:"How can train travel be improved?",en:"Train travel can be improved with cleaner carriages and better food. More frequent services would also help. Faster trains and better station facilities would attract more passengers.",my:"ပိုသန့်ရှင်းသော တွန်းလှည်းများနှင့် ပိုကောင်းသောအစားအစာများဖြင့် ရထားခရီးကို တိုးတက်စေနိုင်သည်။",st:"Train travel can be improved with ___ and ___ .",voc:"improve, carriage, frequent, facility"}
+],
+// Day 28
+[
+{q:"Why are slips dangerous on ships?",en:"Slips are dangerous because they can cause serious injuries. A fall on a steel deck can break bones. In rough weather, slips are even more likely.",my:"ပြင်းထန်သော ထိခိုက်ဒဏ်ရာများ ဖြစ်စေနိုင်သောကြောင့် ချော်လဲခြင်းသည် အန္တရာယ်ရှိသည်။",st:"Slips are dangerous because they can cause ___ .",voc:"slip, serious, injury, steel"},
+{q:"What prevents slips on wet decks?",en:"Non-slip safety shoes and warning signs prevent slips. Cleaning up spills immediately also helps. Handrails should be used on stairs.",my:"Non-slip safety shoes နှင့် သတိပေးဆိုင်းဘုတ်များက ချော်လဲခြင်းကို တားဆီးသည်။",st:"___ and ___ prevent slips.",voc:"non-slip, warning, clean, handrail"},
+{q:"Have you ever slipped on a wet floor?",en:"Yes, I once slipped on a wet deck but I did not get hurt. After that, I always wear non-slip shoes and watch my step. I also report wet areas immediately.",my:"ဟုတ်ပါသည်။ တစ်ခါက စိုစွတ်သောကုန်းပတ်တွင် ချော်လဲခဲ့သော်လည်း မထိခိုက်ခဲ့ပါ။",st:"Yes, I once slipped on ___ but I did not ___ .",voc:"slip, hurt, non-slip, step"},
+{q:"What warning signs prevent slips?",en:"Warning signs like 'Caution Wet Floor' warn people about slippery areas. They are placed where spills have happened. People should pay attention to these signs.",my:"'Caution Wet Floor' ကဲ့သို့သော သတိပေးဆိုင်းဘုတ်များက ချော်လဲနိုင်သောနေရာများကို သတိပေးသည်။",st:"Warning signs like '___' warn people about ___ .",voc:"caution, warn, slippery, attention"},
+{q:"Why is housekeeping important on ships?",en:"Housekeeping is important because a clean ship is a safe ship. Loose cables and ropes must be secured. Good lighting and clear walkways prevent accidents.",my:"သန့်ရှင်းသောသင်္ဘောသည် လုံခြုံသောသင်္ဘောဖြစ်သောကြောင့် housekeeping သည် အရေးကြီးသည်။",st:"Housekeeping is important because a ___ ship is a ___ ship.",voc:"housekeeping, clean, safe, secure"}
+],
+// Day 29
+[
+{q:"Why is teamwork important on a ship?",en:"Teamwork is important because a ship needs everyone to work together. No one can do everything alone. Good teamwork prevents accidents and improves efficiency.",my:"သင်္ဘောတွင် လူတိုင်း အတူတကွလုပ်ဆောင်ရန် လိုအပ်သောကြောင့် teamwork သည် အရေးကြီးသည်။",st:"Teamwork is important because a ship needs ___ .",voc:"teamwork, together, accident, efficiency"},
+{q:"What makes a good team leader?",en:"A good team leader communicates clearly and listens to the crew. They lead by example and stay calm in emergencies. They also support and encourage their team.",my:"ကောင်းသောအဖွဲ့ခေါင်းဆောင်သည် ရှင်းလင်းစွာဆက်သွယ်ပြီး သင်္ဘောသားများကို နားထောင်သည်။",st:"A good team leader ___ clearly and ___ to the crew.",voc:"leader, communicate, listen, calm"},
+{q:"How do meetings help daily operations?",en:"Meetings help the crew understand the plan for the day. Duties are assigned clearly. Problems can be discussed and solved together.",my:"သင်္ဘောသားများကို နေ့စဉ်အစီအစဉ်ကို နားလည်စေသောကြောင့် အစည်းအဝေးများက ကူညီသည်။",st:"Meetings help the crew understand ___ .",voc:"meeting, plan, assign, discuss"},
+{q:"What can you do to improve communication with crew?",en:"I can listen carefully and speak clearly. I should report problems immediately and share information. I also respect different opinions.",my:"ဂရုတစိုက်နားထောင်ပြီး ရှင်းလင်းစွာပြောဆိုနိုင်သည်။",st:"I can ___ carefully and ___ clearly.",voc:"listen, speak, report, respect"},
+{q:"Have you ever participated in a safety meeting?",en:"Yes, I have participated in many safety meetings. We discussed drills, hazards, and new procedures. The captain explained the safety plan and answered questions.",my:"ဟုတ်ပါသည်။ ဘေးကင်းရေးအစည်းအဝေးများစွာတွင် ပါဝင်ဖူးသည်။",st:"Yes, I have participated in ___ .",voc:"safety, meeting, discuss, procedure"}
+],
+// Day 30
+[
+{q:"What festivals do you celebrate?",en:"I celebrate Thingyan, the Water Festival, and Christmas. I also celebrate the New Year with family. Each festival has its own traditions.",my:"သင်္ကြန်ရေပွဲတော်နှင့် ခရစ္စမတ်ကို ကျင်းပသည်။",st:"I celebrate ___ and ___ .",voc:"festival, Thingyan, Christmas, tradition"},
+{q:"What is the most important festival in your country?",en:"The most important festival in Myanmar is Thingyan. It is the Water Festival that celebrates the New Year. People throw water and visit pagodas.",my:"မြန်မာနိုင်ငံ၏ အရေးကြီးဆုံးပွဲတော်မှာ သင်္ကြန်ဖြစ်သည်။",st:"The most important festival in Myanmar is ___ .",voc:"important, Thingyan, New Year, pagoda"},
+{q:"How do you celebrate the New Year?",en:"I celebrate the New Year with my family. We cook special food and visit relatives. We also go to the pagoda and make wishes for the new year.",my:"မိသားစုနှင့်အတူ နှစ်သစ်ကူးကို ကျင်းပသည်။",st:"I celebrate the New Year with ___ .",voc:"New Year, family, relative, wish"},
+{q:"What foods are eaten at festivals?",en:"At festivals, people eat traditional foods like mohinga, mont lone yay paw, and samosa. There are also many sweets and snacks. Food is a big part of every celebration.",my:"ပွဲတော်များတွင် မုန့်ဟင်းခါး၊ မုန့်လုံးရေပေါ်နှင့် စမူဆာကဲ့သို့ ရိုးရာအစားအစာများကို စားကြသည်။",st:"At festivals, people eat ___ like ___ and ___ .",voc:"traditional, mohinga, samosa, sweet"},
+{q:"Why are festivals important for communities?",en:"Festivals are important because they bring communities together. They keep traditions alive and create happy memories. People help each other and share joy.",my:"လူမျိုးစုများကို စုစည်းပေးသောကြောင့် ပွဲတော်များသည် အရေးကြီးသည်။",st:"Festivals are important because they bring ___ together.",voc:"community, tradition, memory, joy"}
+]
+];
+
+/* ===== MERGE: 3 original + 5 extra = 8 questions/day ===== */
+SPEAKING_EXTRA.forEach(function(extra, i) {
+  if(SB[i] && extra) {
+    SB[i].qs.push.apply(SB[i].qs, extra);
+  }
+});
 
 /* ===== CATEGORIES ===== */
 const CATS = [
   {id:'grammar', icon:'📐', title:'Grammar', sub:'Sentence structures & tenses', cls:'cat-grammar'},
   {id:'reading', icon:'📖', title:'Reading', sub:'Comprehension passage', cls:'cat-reading'},
   {id:'writing', icon:'✍️', title:'Writing', sub:'Guided writing task', cls:'cat-writing'},
-  {id:'speaking', icon:'🎤', title:'Speaking', sub:'Pronunciation practice', cls:'cat-speaking'},
+  {id:'speaking', icon:'🎤', title:'Speaking', sub:'8 practice questions', cls:'cat-speaking'},
   {id:'picture', icon:'🖼️', title:'Picture', sub:'Image description', cls:'cat-picture'},
   {id:'mock', icon:'🎯', title:'Mock Test', sub:'Full test simulation', cls:'cat-mock'}
 ];
 
 /* ===== DAYS (30) ===== */
-const DAYS = GB_ORDER.map((g, i) => ({
-  day: i + 1,
-  topic: PICTURES[i].title,
-  grammar: g,
-  reading: i,
-  writing: i,
-  speaking: i,
-  picture: i
-}));
+const DAYS = GB_ORDER.map(function(g, i) {
+  return {
+    day: i + 1,
+    topic: PICTURES[i].title,
+    grammar: g,
+    reading: i,
+    writing: i,
+    speaking: i,
+    picture: i
+  };
+});
 
 /* ===== STATE ===== */
 let progress = {};
@@ -673,7 +929,7 @@ function saveProgress() {
   try { localStorage.setItem('mept30_progress', JSON.stringify(progress)); } catch(e) {}
 }
 function isDayComplete(d) {
-  return progress[d] && CATS.every(c => progress[d][c.id] === true);
+  return progress[d] && CATS.every(function(c) { return progress[d][c.id] === true; });
 }
 function getDayProgress(d) { return progress[d] || {}; }
 function markCategoryDone(day, cat) {
@@ -685,12 +941,12 @@ function toast(msg) {
   const t = document.getElementById('toast');
   t.textContent = msg;
   t.classList.add('show');
-  setTimeout(() => t.classList.remove('show'), 2800);
+  setTimeout(function() { t.classList.remove('show'); }, 2800);
 }
 
 /* ===== SCREEN MANAGEMENT ===== */
 function showScreen(name) {
-  document.querySelectorAll('.screen').forEach(s => s.classList.add('hidden'));
+  document.querySelectorAll('.screen').forEach(function(s) { s.classList.add('hidden'); });
   const el = document.getElementById('screen-' + name);
   if(el) el.classList.remove('hidden');
   window.scrollTo({top:0, behavior:'smooth'});
@@ -703,7 +959,7 @@ function renderDays() {
   const grid = document.getElementById('dayGrid');
   grid.innerHTML = '';
   let doneCount = 0;
-  DAYS.forEach(d => {
+  DAYS.forEach(function(d) {
     const isDone = isDayComplete(d.day);
     if(isDone) doneCount++;
     const el = document.createElement('div');
@@ -712,12 +968,12 @@ function renderDays() {
       '<span class="day-status"></span>' +
       '<div class="day-num">' + d.day + '</div>' +
       '<div class="day-topic">' + d.topic + '</div>';
-    el.addEventListener('click', () => openDay(d.day));
+    el.addEventListener('click', function() { openDay(d.day); });
     grid.appendChild(el);
   });
   document.getElementById('ppDone').textContent = doneCount;
   document.getElementById('ppFill').style.width = (doneCount / 30 * 100) + '%';
-  const nextDay = DAYS.find(d => !isDayComplete(d.day)) || DAYS[29];
+  const nextDay = DAYS.find(function(d) { return !isDayComplete(d.day); }) || DAYS[29];
   document.getElementById('ppToday').textContent = 'Day ' + nextDay.day;
 }
 
@@ -740,7 +996,7 @@ function getCatCount(cat, day) {
   if(cat === 'writing') return 1;
   if(cat === 'speaking') return SB[d.speaking].qs.length;
   if(cat === 'picture') return 1;
-  if(cat === 'mock') return GB[d.grammar].qs.length + RB[d.reading].qs.length;
+  if(cat === 'mock') return GB[d.grammar].qs.length + RB[d.reading].qs.length + 8;
   return 0;
 }
 
@@ -750,7 +1006,7 @@ function renderCategories() {
   grid.innerHTML = '';
   const dp = getDayProgress(currentDay);
   let doneCount = 0;
-  CATS.forEach(c => {
+  CATS.forEach(function(c) {
     const isDone = dp[c.id] === true;
     if(isDone) doneCount++;
     const el = document.createElement('div');
@@ -761,7 +1017,7 @@ function renderCategories() {
       '<div class="cc-sub">' + c.sub + '</div>' +
       '<span class="cc-count">' + getCatCount(c.id, currentDay) + ' items</span>' +
       (isDone ? '<span class="cc-done">✓</span>' : '');
-    el.addEventListener('click', () => openExercise(c.id));
+    el.addEventListener('click', function() { openExercise(c.id); });
     grid.appendChild(el);
   });
   document.getElementById('catProgressFill').style.width = (doneCount / 6 * 100) + '%';
@@ -773,7 +1029,7 @@ function openExercise(cat) {
   currentCat = cat;
   const d = DAYS[currentDay - 1];
   document.getElementById('exDayTag').textContent = 'Day ' + currentDay;
-  const catObj = CATS.find(c => c.id === cat);
+  const catObj = CATS.find(function(c) { return c.id === cat; });
   document.getElementById('exCatTitle').textContent = catObj.title + ' — ' + d.topic;
   const content = document.getElementById('exerciseContent');
   content.innerHTML = '';
@@ -791,11 +1047,11 @@ function addCompleteButton(container, cat, day) {
   const btn = document.createElement('button');
   btn.className = 'complete-day-btn';
   btn.innerHTML = '<i class="fas fa-check"></i> Mark as Complete';
-  btn.addEventListener('click', () => {
+  btn.addEventListener('click', function() {
     markCategoryDone(day, cat);
-    const catObj = CATS.find(c => c.id === cat);
+    const catObj = CATS.find(function(c) { return c.id === cat; });
     toast('✅ ' + catObj.title + ' completed!');
-    setTimeout(() => { backToCategories(); }, 700);
+    setTimeout(function() { backToCategories(); }, 700);
   });
   container.appendChild(btn);
 }
@@ -956,7 +1212,7 @@ function renderSpeaking(container, d) {
   }
   const hint = document.createElement('div');
   hint.className = 'speaking-hint';
-  hint.innerHTML = '<b>🎤 Speaking Practice:</b> ' + s.hint + '<br>Record your answer, then show the sample to compare.';
+  hint.innerHTML = '<b>🎤 Speaking Practice (' + s.qs.length + ' questions):</b> ' + s.hint + '<br>Record your answer, then show the sample to compare.';
   container.appendChild(hint);
 
   s.qs.forEach(function(q, i) {
@@ -1087,16 +1343,30 @@ function renderPicture(container, d) {
   addCompleteButton(container, 'picture', d.day);
 }
 
-/* ===== MOCK TEST RENDERER ===== */
+/* ===== SHUFFLE HELPER ===== */
+function shuffle(arr) {
+  const a = arr.slice();
+  for(let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+  }
+  return a;
+}
+
+/* ===== MOCK TEST RENDERER (with Speaking) ===== */
 function renderMock(container, d) {
   const g = GB[d.grammar];
   const r = RB[d.reading];
+  const s = SB[d.speaking];
+  const speakingQs = shuffle(s.qs).slice(0, 8);
+
   const intro = document.createElement('div');
   intro.className = 'mock-intro';
   intro.innerHTML = '<h4>🎯 Mock Test — Day ' + d.day + '</h4>' +
-    '<p>Grammar (' + g.qs.length + ' questions) + Reading (' + r.qs.length + ' questions). Choose all answers, then submit. Score 70% or higher to pass.</p>';
+    '<p>Grammar (' + g.qs.length + ' Qs) + Reading (' + r.qs.length + ' Qs) + Speaking (8 random Qs). Submit to see your score.</p>';
   container.appendChild(intro);
 
+  /* ===== Section A: Grammar ===== */
   const gs = document.createElement('div');
   gs.className = 'mock-section';
   gs.innerHTML = '<div class="mock-section-head"><span class="ms-icon">📐</span><h5>Section A: Grammar</h5><span class="ms-count">' + g.qs.length + ' Qs</span></div>';
@@ -1113,6 +1383,7 @@ function renderMock(container, d) {
   });
   container.appendChild(gs);
 
+  /* ===== Section B: Reading ===== */
   const rs = document.createElement('div');
   rs.className = 'mock-section';
   rs.innerHTML = '<div class="mock-section-head"><span class="ms-icon">📖</span><h5>Section B: Reading</h5><span class="ms-count">' + r.qs.length + ' Qs</span></div>' +
@@ -1130,6 +1401,24 @@ function renderMock(container, d) {
   });
   container.appendChild(rs);
 
+  /* ===== Section C: Speaking (8 random) ===== */
+  const ss = document.createElement('div');
+  ss.className = 'mock-section';
+  ss.innerHTML = '<div class="mock-section-head"><span class="ms-icon">🎤</span><h5>Section C: Speaking</h5><span class="ms-count">' + speakingQs.length + ' Qs</span></div>' +
+    '<div class="speaking-hint" style="margin-bottom:11px"><b>🎤 Note:</b> Type your notes or answer, then show the sample to compare. Speaking counts as <b>attempted</b> if you type anything or view the sample.</div>';
+
+  speakingQs.forEach(function(q, i) {
+    const qEl = document.createElement('div');
+    qEl.className = 'mock-q-item';
+    qEl.innerHTML =
+      '<div class="mq-text"><span class="q-num">' + (i+1) + '</span>' + q.q + '</div>' +
+      '<textarea class="mock-textarea" data-sqi="' + i + '" placeholder="Type your notes or answer here..."></textarea>' +
+      '<button class="sample-answer-btn mock-show-sample" data-sqi="' + i + '" style="margin-top:8px"><i class="fas fa-eye"></i> Show Sample</button>' +
+      '<div class="sample-answer hidden mock-sample" data-sqi="' + i + '"></div>';
+    ss.appendChild(qEl);
+  });
+  container.appendChild(ss);
+
   const submitBtn = document.createElement('button');
   submitBtn.className = 'mock-submit-btn';
   submitBtn.innerHTML = '<i class="fas fa-paper-plane"></i> Submit Test';
@@ -1137,7 +1426,22 @@ function renderMock(container, d) {
 
   const answers = { g: {}, r: {} };
 
+  /* ===== Click handling ===== */
   container.addEventListener('click', function(e) {
+    const showBtn = e.target.closest('.mock-show-sample');
+    if(showBtn) {
+      const sqi = +showBtn.dataset.sqi;
+      const sample = ss.querySelector('.mock-sample[data-sqi="' + sqi + '"]');
+      if(sample.classList.contains('hidden')) {
+        sample.innerHTML = '<b>✓ Sample Answer:</b><br>' + speakingQs[sqi].en + '<br><br><b>🇲🇲 မြန်မာ:</b><br>' + speakingQs[sqi].my;
+        sample.classList.remove('hidden');
+        showBtn.innerHTML = '<i class="fas fa-eye-slash"></i> Hide Sample';
+      } else {
+        sample.classList.add('hidden');
+        showBtn.innerHTML = '<i class="fas fa-eye"></i> Show Sample';
+      }
+      return;
+    }
     const opt = e.target.closest('.opt-btn');
     if(opt && opt.dataset.type === 'g' && !opt.disabled) {
       const qi = +opt.dataset.qi;
@@ -1145,6 +1449,7 @@ function renderMock(container, d) {
       parent.querySelectorAll('.opt-btn').forEach(function(b) { b.classList.remove('selected'); });
       opt.classList.add('selected');
       answers.g[qi] = +opt.dataset.oi;
+      return;
     }
     const tf = e.target.closest('.tf-btn');
     if(tf && tf.dataset.type === 'r' && !tf.disabled) {
@@ -1153,9 +1458,11 @@ function renderMock(container, d) {
       parent.querySelectorAll('.tf-btn').forEach(function(b) { b.classList.remove('selected'); });
       tf.classList.add('selected');
       answers.r[qi] = tf.dataset.val === 'true';
+      return;
     }
   });
 
+  /* ===== Submit ===== */
   submitBtn.addEventListener('click', function() {
     let gCorrect = 0, rCorrect = 0;
     const gItems = gs.querySelectorAll('.mock-q-item');
@@ -1170,6 +1477,7 @@ function renderMock(container, d) {
       });
       if(answers.g[i] === q[2]) gCorrect++;
     });
+
     const rItems = rs.querySelectorAll('.mock-q-item');
     r.qs.forEach(function(q, i) {
       const qEl = rItems[i];
@@ -1182,6 +1490,22 @@ function renderMock(container, d) {
         if(bval === answers.r[i] && bval !== q[1]) b.classList.add('wrong');
       });
       if(answers.r[i] === q[1]) rCorrect++;
+    });
+
+    let speakingAttempted = 0;
+    speakingQs.forEach(function(q, i) {
+      const ta = ss.querySelector('.mock-textarea[data-sqi="' + i + '"]');
+      const sample = ss.querySelector('.mock-sample[data-sqi="' + i + '"]');
+      const showBtn = ss.querySelector('.mock-show-sample[data-sqi="' + i + '"]');
+      if((ta && ta.value.trim().length > 0) || (sample && !sample.classList.contains('hidden'))) {
+        speakingAttempted++;
+      }
+      if(sample) {
+        sample.innerHTML = '<b>✓ Sample Answer:</b><br>' + q.en + '<br><br><b>🇲🇲 မြန်မာ:</b><br>' + q.my;
+        sample.classList.remove('hidden');
+      }
+      if(showBtn) showBtn.style.display = 'none';
+      if(ta) ta.disabled = true;
     });
 
     const total = g.qs.length + r.qs.length;
@@ -1200,6 +1524,7 @@ function renderMock(container, d) {
       '<div class="result-breakdown">' +
       '<div class="rb-row"><span>Grammar (' + g.qs.length + ' Qs)</span><b>' + gCorrect + ' / ' + g.qs.length + '</b></div>' +
       '<div class="rb-row"><span>Reading (' + r.qs.length + ' Qs)</span><b>' + rCorrect + ' / ' + r.qs.length + '</b></div>' +
+      '<div class="rb-row"><span>Speaking (' + speakingQs.length + ' Qs)</span><b>' + speakingAttempted + ' / ' + speakingQs.length + ' attempted</b></div>' +
       '<div class="rb-row"><span>Total Score</span><b>' + score + ' / ' + total + '</b></div>' +
       '</div>';
     container.appendChild(result);
